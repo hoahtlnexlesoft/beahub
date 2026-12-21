@@ -60,11 +60,11 @@ const obWave = () => { // one sweeping paper-cut contour (high left, V-dip left 
     for (let i = 0; i < pts.length - 1; i++) { const [a, ya] = pts[i], [b, yb] = pts[i + 1]; if (u <= b) { const t = (1 - Math.cos(Math.PI * Math.max(0, (u - a) / (b - a)))) / 2; return ya + (yb - ya) * t; } }
     return pts[pts.length - 1][1];
   };
-  const LW = [80], LH = [15];
+  const LW = [50], LH = [13];
   const path = (base, vert, L, sx) => {
     const P = (u, v) => vert ? `${v.toFixed(1)} ${u.toFixed(1)}` : `${u.toFixed(1)} ${v.toFixed(1)}`;
-    let u = L / 2 - 240 + sx, k = 0, d = `M${P(u, base(u))}`;
-    while (u < L + 20) { const w = LW[k % LW.length], h = LH[k % LH.length], u1 = u + w; d += ` C${P(u + w * .1, base(u) - h * 1.35)} ${P(u1 - w * .1, base(u1) - h * 1.35)} ${P(u1, base(u1))}`; u = u1; k++; }
+    let u = L / 2 - 250 + sx, k = 0, d = `M${P(u, base(u))}`;
+    while (u < L + 20) { const w = LW[k % LW.length], h = LH[k % LH.length], u1 = u + w; d += ` C${P(u + w * .02, base(u) - h * 1.4)} ${P(u1 - w * .02, base(u1) - h * 1.4)} ${P(u1, base(u1))}`; u = u1; k++; }
     return d + (vert ? ` L400 ${u.toFixed(1)} L400 -40 Z` : ` L${u.toFixed(1)} 400 L-40 400 Z`);
   };
   const H = curve([[-60, 62], [0, 64], [200, 86], [400, 64], [460, 62]]);
