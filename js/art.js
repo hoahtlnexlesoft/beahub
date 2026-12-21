@@ -21,6 +21,13 @@ const ART = {
     return `<svg viewBox="0 0 200 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"${h ? ` style="height:${h}px"` : ''}><rect width="200" height="170" fill="${bg}"/><circle cx="170" cy="20" r="60" fill="#fff" opacity=".35"/>${m[cat] || m.Combo}</svg>`;
   },
   product(kind, h) {
+    // Real product photos (Unsplash License); falls back to the drawn art below
+    const PHOTO = {
+      shampoo: 'photo-1597931752949-98c74b5b159f', oil: 'photo-1781344116880-029945a42b75',
+      mask: 'photo-1785581778868-79100f7fe56c', comb: 'photo-1587477444258-096b2d514c12',
+      cream: 'photo-1638609927040-8a7e97cd9d6a', set: 'photo-1566669573233-38a0113fbc9d'
+    };
+    if (PHOTO[kind]) return `<img class="ph" src="https://images.unsplash.com/${PHOTO[kind]}?auto=format&fit=crop&w=640&h=640&q=75" alt="" loading="lazy" decoding="async"${h ? ` style="height:${h}px"` : ''}>`;
     const P = {
       shampoo: ['#EADFF0', `<rect x="78" y="52" width="44" height="98" rx="14" fill="#fff"/><rect x="90" y="36" width="20" height="18" rx="4" fill="#3B2340"/><path d="M100 36V22h18" stroke="#3B2340" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="84" y="84" width="32" height="40" rx="4" fill="#D6377A" opacity=".9"/><path d="M92 98h16M92 108h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`],
       oil: ['#F3E3CF', `<rect x="76" y="70" width="48" height="80" rx="16" fill="#C98A3E"/><rect x="76" y="70" width="48" height="80" rx="16" fill="#fff" opacity=".18"/><rect x="88" y="50" width="24" height="22" rx="4" fill="#2B1A2B"/><rect x="94" y="28" width="12" height="24" rx="6" fill="#2B1A2B"/><rect x="84" y="96" width="32" height="30" rx="3" fill="#F8EEDD"/><circle cx="100" cy="111" r="6" fill="#7BB441"/>`],
