@@ -263,3 +263,11 @@ textarea.inp{height:auto;min-height:110px;padding:14px 16px;resize:vertical}
 .quick{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 @media (max-width:560px){.quick{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 .embed #dev,.embed #drawer{display:none}
+/* thin scrollbars, transparent track */
+*{scrollbar-width:thin;scrollbar-color:rgb(120 100 115/.35) transparent}
+::-webkit-scrollbar{width:6px;height:6px;background:transparent}
+::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-thumb{background:rgb(120 100 115/.35);border-radius:6px}
+::-webkit-scrollbar-thumb:hover{background:rgb(120 100 115/.55)}
+.rail{scrollbar-color:rgb(255 255 255/.18) transparent}
+.rail::-webkit-scrollbar-thumb{background:rgb(255 255 255/.18)}
