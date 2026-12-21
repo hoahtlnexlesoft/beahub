@@ -11,29 +11,38 @@ function pane(o = {}) {
 const auth = (p, f) => `<div class="auth">${p}<section class="form"><div><span class="auth-logo">${ART.logo(30)}</span>${f}</div></section></div>`;
 const authHead = (t, d, backTo) => `${backTo ? `<button class="row link" data-go="${backTo}" style="gap:6px">${ic('left', 18)}Back</button>` : ''}<div class="col" style="gap:8px"><h1>${t}</h1>${d ? `<p class="lead">${d}</p>` : ''}</div>`;
 
+// guilloche: two families of arcs that interlace into a fine lattice at the sides and leave a clean lens in the middle.
+// Drawn from the element's real size, and redrawn when it changes (e.g. the Duo folds), so it never gets stretched.
+function guilloche(svg) {
+  const r = svg.getBoundingClientRect(), W = Math.max(1, Math.round(r.width)), H = Math.max(1, Math.round(r.height));
+  if (svg.dataset.k === W + 'x' + H) return; svg.dataset.k = W + 'x' + H;
+  const cx = W / 2, B = Math.min(W * .5, H * .3), step = B / 15, n = Math.ceil((cx + B) / step), lines = [];
+  for (let i = 0; i < n; i++) {
+    const a = i * step;
+    for (const s of [-1, 1]) {
+      lines.push(`M${cx + s * a} 0Q${cx + s * (a + B)} ${H / 2} ${cx + s * a} ${H}`);
+      lines.push(`M${cx + s * (a + B)} 0Q${cx + s * a} ${H / 2} ${cx + s * (a + B)} ${H}`);
+    }
+  }
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = `<g fill="none" stroke="#fff" stroke-width=".8">${lines.map(d => `<path d="${d}"/>`).join('')}</g>`;
+}
 screen('c01', G1, 'Splash', {
   layout: 'bare',
   // brand-colour splash: fine guilloche lines, white BeaHub logo, tagline
-  render: () => {
-    // guilloche: two families of arcs that interlace into a fine lattice at the sides and leave a clean lens in the middle
-    const W = Math.max(320, innerWidth), H = Math.max(480, innerHeight), cx = W / 2, B = Math.min(W * .5, H * .3), step = B / 15, n = Math.ceil((cx + B) / step), lines = [];
-    for (let i = 0; i < n; i++) {
-      const a = i * step;
-      for (const s of [-1, 1]) {
-        lines.push(`M${cx + s * a} 0 Q${cx + s * (a + B)} ${H / 2} ${cx + s * a} ${H}`);
-        lines.push(`M${cx + s * (a + B)} 0 Q${cx + s * a} ${H / 2} ${cx + s * (a + B)} ${H}`);
-      }
-    }
-    return `<div class="spl2" data-go="c02" role="button" tabindex="0" aria-label="Continue">
-      <svg class="spl2-lines" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width=".8" vector-effect="non-scaling-stroke">${lines.map(d => `<path d="${d}"/>`).join('')}</g></svg>
+  render: () => `<div class="spl2" data-go="c02" role="button" tabindex="0" aria-label="Continue">
+      <svg class="spl2-lines" preserveAspectRatio="none" aria-hidden="true"></svg>
       <div class="spl2-c">
         <div class="spl2-mark">${ART.mark(96, '#fff')}</div>
         <div class="spl2-word">BeaHub</div>
         <p class="spl2-tag">Beauty, on your time.</p>
       </div>
-    </div>`;
-  },
-  mount: () => later(() => go('c02'), 2800)
+    </div>`,
+  mount: app => {
+    const svg = app.querySelector('.spl2-lines'); guilloche(svg);
+    const ro = new ResizeObserver(() => { if (!svg.isConnected) return ro.disconnect(); guilloche(svg); }); ro.observe(svg);
+    later(() => go('c02'), 2800);
+  }
 });
 
 // ---------- Onboarding & Welcome: illustrated scene, wavy edge, dark panel (game-like, premium) ----------
