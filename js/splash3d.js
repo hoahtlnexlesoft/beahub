@@ -12,16 +12,24 @@ export function start(canvas) {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
+  { // soft studio environment for reflections (no addons needed)
+    const env = new THREE.Scene(), box = new THREE.Mesh(new THREE.BoxGeometry(20, 20, 20), new THREE.MeshBasicMaterial({ color: '#2A1630', side: THREE.BackSide }));
+    env.add(box);
+    for (const [c, x, y, z, w, h] of [['#FFE9D6', 0, 9, 0, 14, 1], ['#F7B6D6', -9, 3, 0, 1, 8], ['#C9B3FF', 9, 4, -3, 1, 6], ['#FFFFFF', 0, 4, 9, 8, 4]]) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, w === 1 ? 6 : 2), new THREE.MeshBasicMaterial({ color: c })); m.position.set(x, y, z); env.add(m);
+    }
+    const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(env, 0.04).texture; scene.environmentIntensity = 0.55; pm.dispose();
+  }
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
   const target = new THREE.Vector3(0, 1.35, 0);
 
   // ---------- materials ----------
   const M = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.55, metalness: 0, ...o });
-  const plinth = M('#EADCE8', { roughness: 0.28 });
-  const wallLight = M('#F6EEF8', { emissive: '#F3E6FA', emissiveIntensity: 0.55, roughness: 0.4 });
+  const plinth = M('#E6D6E4', { roughness: 0.22, metalness: 0.05 });
+  const wallLight = M('#E9DDF0', { emissive: '#E7D6F5', emissiveIntensity: 0.18, roughness: 0.12, metalness: 0.35 });
   const frame = M('#D9C7DD', { metalness: 0.6, roughness: 0.25 });
   const warm = M('#E8A07C', { emissive: '#C9714E', emissiveIntensity: 0.25, roughness: 0.7 });
-  const velvet = M('#C23A74', { roughness: 0.85 });
+  const velvet = M('#B8336C', { roughness: 0.8, sheen: 1 });
   const velvetDark = M('#9E2A5C', { roughness: 0.85 });
   const chrome = M('#E7E1EC', { metalness: 1, roughness: 0.18 });
   const brass = M('#D4AE77', { metalness: 0.9, roughness: 0.3 });
@@ -40,7 +48,7 @@ export function start(canvas) {
 
   // ---------- plinth + glowing rim ----------
   add(new THREE.CylinderGeometry(3.1, 3.1, 0.32, 96), plinth, 0, 0.16, 0);
-  add(new THREE.CylinderGeometry(3.15, 3.15, 0.06, 96), M('#F7D3E6', { emissive: '#F28DBE', emissiveIntensity: 2.2 }), 0, 0.02, 0);
+  add(new THREE.CylinderGeometry(3.15, 3.15, 0.06, 96), M('#F7D3E6', { emissive: '#F28DBE', emissiveIntensity: 1.6 }), 0, 0.02, 0);
   // halo under the plinth
   const halo = (() => {
     const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
@@ -83,6 +91,7 @@ export function start(canvas) {
   add(new THREE.CylinderGeometry(0.07, 0.09, 0.55, 24), chrome, 0, 0.33, 0, chair);
   const seat = add(rr(1.15, 0.28, 1.0, 0.12), velvet, 0, 0.72, 0, chair); seat.rotation.x = -Math.PI / 2; seat.rotation.z = 0;
   const back = add(rr(1.1, 1.05, 0.26, 0.12), velvet, 0, 1.28, -0.42, chair); back.rotation.x = -0.12;
+  add(rr(0.6, 0.26, 0.2, 0.09), velvetDark, 0, 1.92, -0.5, chair).rotation.x = -0.12;
   for (const sx of [-0.62, 0.62]) { const a = add(rr(0.18, 0.2, 0.9, 0.08), velvetDark, sx, 0.98, 0.02, chair); a.rotation.x = -Math.PI / 2; }
   add(new THREE.CylinderGeometry(0.04, 0.04, 0.5, 12), chrome, 0, 0.42, 0.55, chair).rotation.x = Math.PI / 2.6;
 
@@ -126,8 +135,10 @@ export function start(canvas) {
   const size = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false); camera.aspect = w / h;
-    camera.fov = w / h < 0.9 ? 40 : 30; camera.updateProjectionMatrix();
+    camera.fov = w / h < 0.9 ? 42 : 30;
+    camera.setViewOffset(w, h, 0, h * (w / h < 0.9 ? 0.1 : 0.15), w, h); narrow = w / h < 0.9; camera.updateProjectionMatrix();
   };
+  let narrow = false;
   const ro = new ResizeObserver(size); ro.observe(canvas); size();
 
   // ---------- animate ----------
@@ -139,7 +150,7 @@ export function start(canvas) {
     const t = (now - t0) / 1000, k = reduce ? 1 : ease(t / 2.6);
     room.rotation.y = reduce ? -0.35 : -1.1 + 0.75 * k + Math.sin(t * 0.22) * 0.18 * k;
     room.position.y = reduce ? 0 : Math.sin(t * 0.9) * 0.05 - (1 - k) * 0.6;
-    const dist = 13.5 - 2.5 * k;
+    const dist = (narrow ? 23 : 20.5) - 2.6 * k;
     camera.position.set(0, 4.3 + (1 - k) * 1.5, dist); camera.lookAt(target);
     lampLight.intensity = 9 * (0.92 + Math.sin(t * 2.1) * 0.04) * (0.3 + 0.7 * k);
     renderer.render(scene, camera);

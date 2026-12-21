@@ -694,7 +694,7 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 .splash3d{height:100%;position:relative;overflow:hidden;isolation:isolate;color:#fff;display:grid}
 .s3-bg{position:absolute;inset:0;z-index:-2;background:radial-gradient(60% 50% at 50% 38%,#5B2A66 0%,#3A1A45 45%,#1E0F26 100%)}
 .s3-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(40% 18% at 50% 62%,rgb(242 120 180/.28),transparent 70%)}
-.s3-canvas{position:absolute;left:0;right:0;top:0;height:74%;width:100%;z-index:-1;opacity:0;animation:s3in 1.4s .1s ease forwards}
+.s3-canvas{position:absolute;inset:0;height:100%;width:100%;z-index:-1;opacity:0;animation:s3in 1.4s .1s ease forwards}
 .splash3d.nogl .s3-canvas{display:none}
 .s3-copy{align-self:end;justify-self:center;text-align:center;display:grid;justify-items:center;gap:14px;padding:0 24px clamp(36px,7vh,72px);max-width:620px}
 .s3-eyebrow{font:600 13px/1 var(--sans);letter-spacing:.42em;text-transform:uppercase;color:#E9D3EE;opacity:0;animation:s3up .9s 1.2s cubic-bezier(.2,.7,.2,1) forwards}
@@ -823,3 +823,6 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 .dshell.open .detail .dtop{padding-left:22px}
 .dshell.open .detail .view{padding-left:22px}
 .dshell.open .drail{margin:-8px 0}
+.splash3d.nogl .s3-bg::before{content:"";position:absolute;left:50%;top:7%;width:min(72%,720px);aspect-ratio:962/564;background:url(/img/splash-diorama.webp) center/contain no-repeat;transform:translateX(-50%);animation:s3float 6s ease-in-out infinite;filter:drop-shadow(0 30px 40px rgb(240 120 190/.35))}
+@media (max-aspect-ratio:9/10){.splash3d.nogl .s3-bg::before{width:92%;top:14%}}
+@keyframes s3float{50%{transform:translate(-50%,-10px)}}
