@@ -13,16 +13,26 @@ const authHead = (t, d, backTo) => `${backTo ? `<button class="row link" data-go
 
 screen('c01', G1, 'Splash', {
   layout: 'bare',
-  // real photography + the real BeaHub logo (no drawn/sample art)
-  render: () => `<div class="sph">
-    <div class="sph-photo">${ART.scene()}</div><i class="sph-shade"></i>
-    <div class="sph-copy">
-      <div class="sph-logo">${ART.logo(46).replace(/stroke-width="3"/g, 'stroke-width="6"')}</div>
-      <p class="sph-tag">Beauty, on your time.</p>
-      <p class="sph-sub">Book your rituals, reschedule anytime and earn rewards at the salon and spa you love.</p>
-      <div class="sph-cta"><button class="sph-btn gold" data-go="c02">Get started</button><button class="sph-btn glass" data-go="c04">Sign in</button></div>
-    </div>
-  </div>`
+  // brand-colour splash: fine guilloche lines, white BeaHub logo, tagline
+  render: () => {
+    const W = Math.max(320, innerWidth), H = Math.max(480, innerHeight), cx = W / 2, lines = [], n = 15, gap = W / 2 / (n + 4);
+    for (let i = 0; i < n; i++) {
+      const a = gap * 1.4 + i * gap;
+      for (const sgn of [-1, 1]) {
+        lines.push(`M${cx + sgn * a} -20 Q${cx + sgn * a * 2.35} ${H / 2} ${cx + sgn * a} ${H + 20}`);
+        lines.push(`M${cx + sgn * a * 1.55} -20 Q${cx + sgn * a * 1.05} ${H / 2} ${cx + sgn * a * 1.55} ${H + 20}`);
+      }
+    }
+    return `<div class="spl2" data-go="c02" role="button" tabindex="0" aria-label="Continue">
+      <svg class="spl2-lines" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width=".7">${lines.map(d => `<path d="${d}"/>`).join('')}</g></svg>
+      <div class="spl2-c">
+        <div class="spl2-mark">${ART.mark(96, '#fff')}</div>
+        <div class="spl2-word">BeaHub</div>
+        <p class="spl2-tag">Beauty, on your time.</p>
+      </div>
+    </div>`;
+  },
+  mount: () => later(() => go('c02'), 2800)
 });
 
 // ---------- Onboarding & Welcome: illustrated scene, wavy edge, dark panel (game-like, premium) ----------

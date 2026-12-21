@@ -836,3 +836,15 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 .ob-gk{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:999px;background:rgb(255 255 255/.92);color:#2B1A2B;font-weight:800;font-size:12.5px;flex:none}.ob-gk .i{fill:#E2A23B;stroke:#E2A23B}
 .ob-edge.h{height:40px}
 @media (min-aspect-ratio:5/4){.ob-glass{bottom:40px;left:calc(50% - 10px)}.ob-edge.v{width:38px}}
+
+/* ---------- C01 Splash: brand rose with fine guilloche lines, white logo ---------- */
+.spl2{position:relative;height:100%;overflow:hidden;display:grid;place-items:center;cursor:pointer;color:#fff;
+  background:radial-gradient(70% 50% at 50% 48%,#DE4A8A 0%,#CC3477 55%,#AE2563 100%)}
+.spl2-lines{position:absolute;inset:0;width:100%;height:100%;opacity:.42;animation:spl2in 1.6s ease-out both}
+.spl2-c{position:relative;display:grid;justify-items:center;gap:14px;margin-top:-2%}
+.spl2-mark{filter:drop-shadow(0 10px 24px rgb(90 10 50/.35));animation:spl2pop 1s cubic-bezier(.2,.8,.2,1) both}
+.spl2-word{margin-top:4px;font-size:30px;font-weight:600;letter-spacing:.01em;animation:up .8s .25s both}
+.spl2-word svg path:first-child{display:none} /* wordmark only; the mark sits above */
+.spl2-tag{font-size:14px;letter-spacing:.04em;color:rgb(255 255 255/.82);animation:fade 1s .45s both}
+@keyframes spl2in{from{opacity:0;transform:scale(1.06)}}
+@keyframes spl2pop{from{opacity:0;transform:scale(.86)}}
