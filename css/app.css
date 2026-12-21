@@ -129,8 +129,13 @@ textarea.inp{height:auto;min-height:110px;padding:14px 16px;resize:vertical}
 .pre{display:flex;align-items:center;border:1px solid var(--line);border-radius:14px;background:var(--surf);overflow:hidden}
 .pre span{padding:0 14px;color:var(--mut);font-weight:700;border-right:1px solid var(--line);height:52px;display:grid;place-items:center}
 .pre .inp{border:0;border-radius:0}
-.check{display:flex;gap:12px;align-items:flex-start;font-size:14px;cursor:pointer}
-.check input{width:22px;height:22px;accent-color:var(--rose);margin:0;flex:none}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:14px;cursor:pointer;line-height:1.4}
+.check input{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:0;margin-top:0;flex:none;border-radius:6px;border:1.5px solid color-mix(in srgb,var(--mut) 55%,transparent);background:var(--surf);display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s}
+.check input::after{content:"";width:11px;height:11px;background:#fff;clip-path:polygon(14% 50%,0 64%,38% 100%,100% 22%,86% 9%,38% 72%);transform:scale(0);transition:transform .18s cubic-bezier(.2,.8,.2,1.4)}
+.check input:checked{background:var(--rose);border-color:var(--rose)}
+.check input:checked::after{transform:scale(1)}
+.check input:hover{border-color:var(--rose)}
+.check input:focus-visible{outline:0;box-shadow:0 0 0 4px var(--rsoft)}
 .sw{position:relative;width:50px;height:30px;flex:none}
 .sw input{opacity:0;position:absolute;inset:0;margin:0;cursor:pointer;z-index:1}
 .sw i{position:absolute;inset:0;border-radius:20px;background:var(--line);transition:.25s}
