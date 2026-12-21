@@ -355,3 +355,7 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 .ico.rose{background:linear-gradient(160deg,var(--rsoft),color-mix(in srgb,var(--rsoft) 60%,var(--surf)))}
 /* avatars */
 .av{box-shadow:0 0 0 2px var(--surf),0 4px 12px -4px rgb(30 15 35/.35)}
+
+/* auth: compact intro copy so forms fit short screens without scrolling */
+.auth .form .lead{font-size:15px;line-height:1.4}
+@media (max-height:760px){.auth .form{padding-block:20px}.auth .form>div{gap:12px}.auth .form h1{font-size:30px}.auth .form .inp{height:46px}.auth .form .pre span{height:46px}.auth .form .btn{height:46px}}
