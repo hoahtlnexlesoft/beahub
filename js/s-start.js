@@ -68,8 +68,9 @@ const obWave = () => { // one sweeping paper-cut contour (high left, V-dip left 
     while (u < L + 20) { const w = LW[k % LW.length], h = LH[k % LH.length], u1 = u + w; d += ` C${P(u + w * .02, base(u) - h * 1.4)} ${P(u1 - w * .02, base(u1) - h * 1.4)} ${P(u1, base(u1))}`; u = u1; k++; }
     return d + (vert ? ` L400 ${u.toFixed(1)} L400 -40 Z` : ` L${u.toFixed(1)} 400 L-40 400 Z`);
   };
-  const H = curve([[-60, 62], [0, 64], [200, 86], [400, 64], [460, 62]]);
-  const V = curve([[-60, 46], [0, 48], [200, 62], [400, 48], [460, 46]]);
+  const vee = (edge, tip, L) => u => edge + (tip - edge) * Math.max(0, 1 - Math.abs(u - L / 2) / (L / 2)); // straight V, deepest at the centre
+  const H = vee(42, 104, 400);
+  const V = vee(28, 72, 400);
   const set = (f, vert, L) => [[-22, 0, '#5B3A55'], [-11, 0, '#432840'], [0, 0, '#2B1A2B']]
     .map(([dy, sx, c]) => `<path d="${path(u => f(u) + dy, vert, L, sx)}" fill="${c}"/>`).join('');
   return `<svg class="ob-edge h" viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true">${set(H, false, 400)}</svg>
