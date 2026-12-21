@@ -1,6 +1,7 @@
 // Router, shell and event wiring
 {
   const app = document.getElementById('app');
+  if (window.top !== window) document.body.classList.add('embed');
   const H = [];
   let current = null;
   const NAV = [['home', 'Home', 'c09', 'home'], ['cal', 'Bookings', 'c35', 'bookings'], ['bag', 'Shop', 'c36', 'shop'], ['gift', 'Rewards', 'c50', 'rewards'], ['user', 'Profile', 'c60', 'profile']];

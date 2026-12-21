@@ -24,7 +24,7 @@ screen('c09', G2, 'Home', {
       </div>
       <div class="art" style="margin:-32px -32px -32px 0;border-radius:0">${ART.scene()}</div>
     </section>` : `<section class="card dark" style="display:grid;gap:12px;padding:32px">${empty('cal', 'No upcoming visits', 'Book your next appointment and it will appear here.', btn('Book now', { go: 'c21' }))}</section>`}
-    <nav class="g4" style="grid-template-columns:repeat(5,minmax(0,1fr))" aria-label="Quick links">${quick.map(([i, l, g]) => `<button class="card flat hov" style="display:grid;justify-items:center;gap:10px;padding:18px 8px" data-go="${g}"><span class="ico rose">${ic(i)}</span><b class="sm">${l}</b></button>`).join('')}</nav>
+    <nav class="g4 quick" aria-label="Quick links">${quick.map(([i, l, g]) => `<button class="card flat hov" style="display:grid;justify-items:center;gap:10px;padding:18px 8px" data-go="${g}"><span class="ico rose">${ic(i)}</span><b class="sm">${l}</b></button>`).join('')}</nav>
     <section class="sec">${sech('Picked from your visits', 'c13', 'All services', 'Across your last two visits at Downtown — not a paid placement.')}
       ${chips(['All', ...D.cats], 'home', 'All')}
       <div class="g3">${list.slice(0, 6).map(s => svcCard(s)).join('') || `<p class="mut">No ${cat.toLowerCase()} services at this salon yet.</p>`}</div></section>

@@ -259,3 +259,7 @@ textarea.inp{height:auto;min-height:110px;padding:14px 16px;resize:vertical}
 @keyframes pls{0%{box-shadow:0 0 0 0 rgb(214 55 122/.4)}70%{box-shadow:0 0 0 16px rgb(214 55 122/0)}}
 .marq{font-family:var(--serif);font-size:120px;line-height:1;opacity:.07;position:absolute;white-space:nowrap;bottom:-20px;left:0;animation:mq 30s linear infinite}
 @keyframes mq{to{transform:translateX(-50%)}}
+
+.quick{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+@media (max-width:560px){.quick{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.embed #dev,.embed #drawer{display:none}

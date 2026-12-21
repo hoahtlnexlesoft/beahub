@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BeaHub · Screens</title>
+<meta name="description" content="Browse every BeaHub screen on website, tablet, iPhone 16 Pro Max and iPhone Duo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEEBEE;--side:#FFFFFF;--ink:#1E1A1F;--mut:#6B646D;--line:#E3DDE2;--rose:#D6377A;--rsoft:#FBEAF1;--plum:#2B1A2B;--sh:0 30px 80px -30px rgb(30 15 35/.45)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{font:14px/1.5 Manrope,system-ui,sans-serif;color:var(--ink);background:var(--bg);display:grid;grid-template-rows:auto 1fr;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* header */
+header{display:flex;align-items:center;gap:12px;padding:12px 18px;background:var(--side);border-bottom:1px solid var(--line);flex-wrap:wrap;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;margin-right:6px}
+.brand svg{height:26px;width:auto}
+.brand span{color:var(--mut);font-weight:600}
+.seg{display:inline-flex;background:#F1EDF0;border-radius:12px;padding:3px;gap:2px}
+.seg button{height:34px;padding:0 14px;border-radius:9px;font-weight:700;font-size:13px;color:var(--mut);white-space:nowrap;display:inline-flex;align-items:center;gap:7px;transition:background .2s,color .2s}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+.seg button[disabled]{opacity:.35;cursor:not-allowed}
+.seg svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dim{font:500 12px "JetBrains Mono",ui-monospace,monospace;color:var(--mut);white-space:nowrap}
+.sp{flex:1}
+.lnk{height:36px;padding:0 14px;border-radius:10px;background:var(--plum);color:#fff;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.sub{display:flex;gap:10px;align-items:center}
+/* layout */
+.body{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:0}
+aside{background:var(--side);border-right:1px solid var(--line);overflow:auto;padding:14px 12px 30px}
+.q{width:100%;height:40px;border-radius:10px;border:1px solid var(--line);padding:0 12px;font:inherit;font-size:14px;margin-bottom:8px;outline:0}
+.q:focus{border-color:var(--rose)}
+.grp{margin-top:14px}
+.grp h4{margin:0 0 4px;font-size:11px;font-weight:800;color:var(--mut);display:flex;justify-content:space-between;padding:0 8px}
+.it{display:flex;gap:10px;width:100%;text-align:left;padding:7px 8px;border-radius:9px;font-size:13.5px;transition:background .15s}
+.it small{font:500 11px "JetBrains Mono",monospace;color:var(--mut);width:40px;flex:none;padding-top:2px}
+.it:hover{background:#F6F2F5}
+.it.on{background:var(--rsoft);color:#9E1F53;font-weight:700}
+.it.on small{color:#9E1F53}
+main{position:relative;overflow:hidden;display:flex;flex-direction:column}
+#stage{flex:1;position:relative;display:grid;place-items:center;min-height:0}
+#holder{position:relative}
+.dev{position:absolute;left:0;top:0;transform-origin:0 0;transition:width .4s,height .4s}
+.cap{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px 16px}
+.cap b{font-size:15px}.cap small{font:500 12px "JetBrains Mono",monospace;color:var(--mut)}
+.nb{width:38px;height:38px;border-radius:11px;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
+.nb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* frames */
+.f-browser{background:#fff;border-radius:14px;box-shadow:var(--sh),0 0 0 1px #d9d3d8;overflow:hidden;display:flex;flex-direction:column}
+.f-browser .bar{height:44px;flex:none;background:#F3F0F3;border-bottom:1px solid #E1DBE0;display:flex;align-items:center;gap:14px;padding:0 16px}
+.f-browser .dots{display:flex;gap:7px}.f-browser .dots i{width:12px;height:12px;border-radius:50%;background:#FF5F57}.f-browser .dots i:nth-child(2){background:#FEBC2E}.f-browser .dots i:nth-child(3){background:#28C840}
+.f-browser .url{flex:1;max-width:520px;margin:0 auto;height:28px;border-radius:8px;background:#fff;border:1px solid #E1DBE0;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:#5d565f}
+.f-hw{background:#141316;box-shadow:var(--sh),0 0 0 2px #3a383e,inset 0 0 0 2px #2b2a2f;position:relative}
+.scr{position:absolute;overflow:hidden;background:#F8F4F1;display:flex;flex-direction:column}
+.scr iframe,.f-browser iframe{border:0;display:block;width:100%;flex:1;background:#F8F4F1}
+.sbar{flex:none;display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:15px;color:#1E1A1F;background:#F8F4F1;position:relative;z-index:1}
+.sbar .ri{display:flex;gap:6px;align-items:center}
+.island{position:absolute;left:50%;transform:translateX(-50%);background:#000;border-radius:20px}
+.hole{position:absolute;left:50%;transform:translateX(-50%);background:#0b0b0d;border-radius:50%;box-shadow:inset 0 0 0 2px #222}
+.crease{position:absolute;pointer-events:none;z-index:3}
+.btnside{position:absolute;background:#2a292e;border-radius:3px}
+/* grid */
+#grid{flex:1;overflow:auto;padding:24px;display:none}
+#grid .cards{display:grid;gap:22px;justify-content:center}
+.card{display:grid;gap:8px;justify-items:center;cursor:pointer}
+.card .th{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 12px 30px -16px rgb(30 15 35/.4),0 0 0 1px var(--line);position:relative;transition:transform .2s,box-shadow .2s}
+.card:hover .th{transform:translateY(-3px);box-shadow:0 20px 40px -18px rgb(30 15 35/.5),0 0 0 2px var(--rose)}
+.card iframe{border:0;transform-origin:0 0;pointer-events:none;position:absolute;left:0;top:0;background:#F8F4F1}
+.card .lb{font-size:13px;font-weight:700;text-align:center}.card .lb small{display:block;font:500 11px "JetBrains Mono",monospace;color:var(--mut)}
+body.grid #stage,body.grid .cap{display:none}body.grid #grid{display:block}
+@media (max-width:900px){.body{grid-template-columns:1fr}aside{display:none}header{gap:8px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand" id="brand"></div>
+  <div class="seg" id="appSeg" role="tablist" aria-label="App"><button data-app="customer" class="on">Customer app</button><button data-app="staff">Staff app</button></div>
+  <div class="seg" id="devSeg" role="tablist" aria-label="Device">
+    <button data-dev="web"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Website</button>
+    <button data-dev="tablet" class="on"><svg viewBox="0 0 24 24"><rect x="3.5" y="2.5" width="17" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Tablet</button>
+    <button data-dev="mobile"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Mobile</button></div>
+  <div class="sub" id="sub"></div>
+  <span class="dim" id="dim"></span>
+  <span class="sp"></span>
+  <div class="seg" id="viewSeg" aria-label="View"><button data-view="single" class="on">Single</button><button data-view="grid">Grid</button></div>
+  <a class="lnk" id="open" href="/" target="_blank" rel="noopener">Open live ↗</a>
+</header>
+<div class="body">
+  <aside><input class="q" id="q" placeholder="Search screens" aria-label="Search screens"><div id="list"></div></aside>
+  <main>
+    <div id="stage"><div id="holder"><div class="dev" id="dev"></div></div></div>
+    <div class="cap"><button class="nb" id="prev" aria-label="Previous screen"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><div style="text-align:center"><b id="capT"></b><br><small id="capS"></small></div><button class="nb" id="next" aria-label="Next screen"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
+    <div id="grid"><div class="cards" id="cards"></div></div>
+  </main>
+</div>
+<script src="/js/art.js"></script>
+<script>
+{
+// ---------- devices ----------
+const DEV = {
+  web: { label: 'Website · 1440 × 900', w: 1440, h: 900, kind: 'browser' },
+  'tablet-land': { label: 'iPad Pro 11″ · 1194 × 834', w: 1194, h: 834, bz: 18, r: 46, ir: 28, sb: 24, cam: 'side' },
+  'tablet-port': { label: 'iPad Pro 11″ · 834 × 1194', w: 834, h: 1194, bz: 18, r: 46, ir: 28, sb: 24, cam: 'top' },
+  i16: { label: 'iPhone 16 Pro Max · 440 × 956', w: 440, h: 956, bz: 12, r: 68, ir: 56, sb: 58, island: 1 },
+  'duo-closed': { label: 'iPhone Duo · OUTER 466 × 678', w: 466, h: 678, bz: 12, r: 46, ir: 36, sb: 36, hole: 1 },
+  'duo-open': { label: 'iPhone Duo · INNER 669 × 951', w: 669, h: 951, bz: 12, r: 36, ir: 26, sb: 36, hole: 1, crease: 'v' },
+  'duo-half': { label: 'iPhone Duo · FOLDED 951 × 669', w: 951, h: 669, bz: 12, r: 36, ir: 26, sb: 30, hole: 1, crease: 'h' }
+};
+const APPS = { customer: { src: id => `/#${id}`, live: '/', first: 'c09' }, staff: { src: id => `/staff?frame=0#${id}`, live: '/staff', first: 's02' } };
+let st = { app: 'customer', dev: 'tablet', tab: 'land', phone: 'i16', duo: 'open', view: 'single', id: null };
+try { Object.assign(st, JSON.parse(localStorage.getItem('bh-show') || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem('bh-show', JSON.stringify(st)); } catch (e) {} };
+const devKey = () => st.dev === 'web' ? 'web' : st.dev === 'tablet' ? 'tablet-' + st.tab : st.phone === 'i16' ? 'i16' : 'duo-' + st.duo;
+const $ = id => document.getElementById(id);
+$('brand').innerHTML = ART.logo(26) + '<span>· Screens</span>';
+const LISTS = {};
+let iframe = null, loadedApp = null;
+
+// ---------- frame ----------
+function frameHTML(k, src) {
+  const d = DEV[k];
+  if (d.kind === 'browser') return `<div class="f-browser" style="width:${d.w}px;height:${d.h}px"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">🔒 beahub.vercel.app${st.app === 'staff' ? '/staff' : ''}</span><span style="width:52px"></span></div><iframe title="BeaHub screen" src="${src}"></iframe></div>`;
+  const W = d.w + d.bz * 2, H = d.h + d.bz * 2;
+  const sbar = `<div class="sbar" style="height:${d.sb}px;padding:0 ${d.island ? 34 : 22}px;font-size:${d.sb > 40 ? 17 : 13}px;${st.app === 'staff' || d.sb < 30 ? 'background:#2B1A2B;color:#fff' : ''}"><span>9:41</span><span class="ri"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".5"/></svg></span>
+    ${d.island ? `<i class="island" style="top:12px;width:126px;height:37px"></i>` : ''}${d.hole ? `<i class="hole" style="top:${(d.sb - 12) / 2}px;width:12px;height:12px"></i>` : ''}</div>`;
+  const crease = d.crease === 'v' ? `<i class="crease" style="left:50%;top:0;bottom:0;width:18px;margin-left:-9px;background:linear-gradient(90deg,transparent,rgb(0 0 0/.06),rgb(255 255 255/.25),rgb(0 0 0/.06),transparent)"></i>`
+    : d.crease === 'h' ? `<i class="crease" style="top:50%;left:0;right:0;height:22px;margin-top:-11px;background:linear-gradient(180deg,transparent,rgb(0 0 0/.08),rgb(255 255 255/.3),rgb(0 0 0/.12),transparent)"></i><i class="crease" style="top:50%;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgb(0 0 0/.06),rgb(0 0 0/0) 40%)"></i>` : '';
+  const btns = d.island ? `<i class="btnside" style="left:-4px;top:180px;width:4px;height:34px"></i><i class="btnside" style="left:-4px;top:240px;width:4px;height:64px"></i><i class="btnside" style="left:-4px;top:320px;width:4px;height:64px"></i><i class="btnside" style="right:-4px;top:260px;width:4px;height:100px"></i>`
+    : d.cam ? `<i class="hole" style="${d.cam === 'side' ? `left:8px;top:50%;margin-top:-4px;transform:none` : 'top:7px'};width:8px;height:8px"></i>` : `<i class="btnside" style="right:-4px;top:120px;width:4px;height:70px"></i>`;
+  return `<div class="f-hw" style="width:${W}px;height:${H}px;border-radius:${d.r}px">${btns}<div class="scr" style="left:${d.bz}px;top:${d.bz}px;width:${d.w}px;height:${d.h}px;border-radius:${d.ir}px">${sbar}<iframe title="BeaHub screen" src="${src}"></iframe>${crease}</div></div>`;
+}
+function fit() {
+  const d = DEV[devKey()], el = $('dev').firstElementChild; if (!el) return;
+  const W = el.offsetWidth, H = el.offsetHeight, s = Math.min(($('stage').clientWidth - 40) / W, ($('stage').clientHeight - 24) / H, 1);
+  $('dev').style.transform = `scale(${s})`; $('holder').style.width = W * s + 'px'; $('holder').style.height = H * s + 'px';
+}
+function mount(force) {
+  const k = devKey(), a = APPS[st.app];
+  const same = !force && iframe && loadedApp === st.app && $('dev').dataset.k === k;
+  if (same) { try { iframe.contentWindow.location.hash = st.id; } catch (e) { iframe.src = a.src(st.id); } }
+  else { $('dev').innerHTML = frameHTML(k, a.src(st.id)); $('dev').dataset.k = k; iframe = $('dev').querySelector('iframe'); loadedApp = st.app; iframe.addEventListener('load', onLoad); }
+  fit(); ui();
+}
+function onLoad() {
+  try {
+    const w = iframe.contentWindow;
+    if (!LISTS[st.app]) { LISTS[st.app] = w.eval('ORDER.map(i=>[i,SC[i].g,SC[i].n])'); list(); ui(); if (st.view === 'grid') grid(); }
+  } catch (e) {}
+}
+// follow navigation that happens inside the app
+setInterval(() => { try { const h = iframe && iframe.contentWindow.location.hash.slice(1); if (h && h !== st.id && (LISTS[st.app] || []).some(r => r[0] === h)) { st.id = h; save(); list(); ui(); history.replaceState(null, '', '#' + h); } } catch (e) {} }, 500);
+
+// ---------- controls ----------
+function sub() {
+  const s = $('sub');
+  if (st.dev === 'tablet') s.innerHTML = seg('tab', [['land', 'Landscape'], ['port', 'Portrait']]);
+  else if (st.dev === 'mobile') s.innerHTML = seg('phone', [['i16', 'iPhone 16 Pro Max'], ['duo', 'iPhone Duo']]) + (st.phone === 'duo' ? seg('duo', [['closed', 'Closed'], ['open', 'Open'], ['half', 'Half-folded']]) : '');
+  else s.innerHTML = '';
+  s.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { st[b.dataset.k] = b.dataset.v; save(); sub(); go(); });
+}
+const seg = (k, opts) => `<div class="seg">${opts.map(([v, l]) => `<button class="${st[k] === v ? 'on' : ''}" data-k="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
+function ui() {
+  document.querySelectorAll('#appSeg button').forEach(b => b.classList.toggle('on', b.dataset.app === st.app));
+  document.querySelectorAll('#devSeg button').forEach(b => { b.classList.toggle('on', b.dataset.dev === st.dev); b.disabled = st.app === 'staff' && b.dataset.dev === 'mobile'; b.title = b.disabled ? 'The staff app is built for the front-desk tablet' : ''; });
+  document.querySelectorAll('#viewSeg button').forEach(b => b.classList.toggle('on', b.dataset.view === st.view));
+  document.body.classList.toggle('grid', st.view === 'grid');
+  $('dim').textContent = DEV[devKey()].label;
+  const L = LISTS[st.app] || [], r = L.find(x => x[0] === st.id) || [st.id, '', ''];
+  $('capT').textContent = r[2] || ''; $('capS').textContent = `${(r[0] || '').toUpperCase()} · ${r[1]} · ${L.findIndex(x => x[0] === st.id) + 1} of ${L.length}`;
+  $('open').href = APPS[st.app].live + '#' + st.id;
+}
+function list() {
+  const L = LISTS[st.app] || [], q = $('q').value.trim().toLowerCase();
+  const rows = L.filter(r => !q || (r[0] + ' ' + r[2]).toLowerCase().includes(q));
+  const groups = [...new Set(rows.map(r => r[1]))];
+  $('list').innerHTML = groups.map(g => { const gr = rows.filter(r => r[1] === g); return `<div class="grp"><h4><span>${g}</span><span>${gr.length}</span></h4>${gr.map(r => `<button class="it${r[0] === st.id ? ' on' : ''}" data-id="${r[0]}"><small>${r[0].toUpperCase()}</small>${r[2]}</button>`).join('')}</div>`; }).join('') || '<p style="color:var(--mut);padding:8px">No screens match.</p>';
+  $('list').querySelector('.on')?.scrollIntoView({ block: 'nearest' });
+}
+$('list').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) pick(b.dataset.id); });
+$('q').addEventListener('input', list);
+function pick(id) { st.id = id; save(); history.replaceState(null, '', '#' + id); if (st.view === 'grid') { st.view = 'single'; } go(); list(); }
+function go() { if (st.app === 'staff' && st.dev === 'mobile') st.dev = 'tablet'; mount(); if (st.view === 'grid') grid(); }
+function step(d) { const L = LISTS[st.app] || []; const i = L.findIndex(x => x[0] === st.id); if (L.length) pick(L[(i + d + L.length) % L.length][0]); }
+$('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
+document.querySelectorAll('#appSeg button').forEach(b => b.onclick = () => { if (st.app === b.dataset.app) return; st.app = b.dataset.app; st.id = APPS[st.app].first; $('q').value = ''; save(); history.replaceState(null, '', '#' + st.id); if (st.app === 'staff' && st.dev === 'mobile') st.dev = 'tablet'; sub(); mount(true); list(); if (st.view === 'grid') grid(); });
+document.querySelectorAll('#devSeg button').forEach(b => b.onclick = () => { if (b.disabled) return; st.dev = b.dataset.dev; save(); sub(); go(); });
+document.querySelectorAll('#viewSeg button').forEach(b => b.onclick = () => { st.view = b.dataset.view; save(); ui(); if (st.view === 'grid') grid(); else fit(); });
+document.addEventListener('keydown', e => { if (e.target.matches('input')) return; if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); if (e.key.toLowerCase() === 'g') $('viewSeg').querySelector(`[data-view="${st.view === 'grid' ? 'single' : 'grid'}"]`).click(); });
+new ResizeObserver(fit).observe($('stage'));
+
+// ---------- grid of the current group ----------
+let io;
+function grid() {
+  const L = LISTS[st.app] || [], cur = L.find(x => x[0] === st.id), g = cur ? cur[1] : (L[0] || [])[1];
+  const d = DEV[devKey()], tw = d.w > d.h ? 340 : d.w > 600 ? 260 : 210, s = tw / d.w, th = Math.round(d.h * s);
+  $('cards').style.gridTemplateColumns = `repeat(auto-fill,${tw}px)`;
+  $('cards').innerHTML = `<h3 style="grid-column:1/-1;margin:0;font:500 26px Fraunces,serif">${g} <span style="font:600 14px Manrope;color:var(--mut)">· ${L.filter(r => r[1] === g).length} screens · ${d.label}</span></h3>` + L.filter(r => r[1] === g).map(r => `<div class="card" data-id="${r[0]}" role="button" tabindex="0" aria-label="${r[2]}"><div class="th" style="width:${tw}px;height:${th}px"><iframe data-src="${APPS[st.app].src(r[0])}" style="width:${d.w}px;height:${d.h}px;transform:scale(${s})" tabindex="-1" title="${r[2]}" loading="lazy"></iframe></div><div class="lb">${r[2]}<small>${r[0].toUpperCase()}</small></div></div>`).join('');
+  io && io.disconnect();
+  io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const f = e.target.querySelector('iframe'); if (!f.src) f.src = f.dataset.src; io.unobserve(e.target); } }), { root: $('grid'), rootMargin: '200px' });
+  document.querySelectorAll('.card').forEach(c => { io.observe(c); c.onclick = () => pick(c.dataset.id); c.onkeydown = e => { if (e.key === 'Enter') pick(c.dataset.id); }; });
+}
+
+// ---------- start ----------
+const h = location.hash.slice(1);
+if (/^s\d/.test(h)) st.app = 'staff'; else if (/^c\d/.test(h)) st.app = 'customer';
+st.id = /^[cs]\d/.test(h) ? h : (st.id && st.id[0] === (st.app === 'staff' ? 's' : 'c') ? st.id : APPS[st.app].first);
+if (st.app === 'staff' && st.dev === 'mobile') st.dev = 'tablet';
+sub(); mount(true); ui();
+}
+</script>
+</body>
+</html>
