@@ -72,7 +72,7 @@ main{position:relative;overflow:hidden;display:flex;flex-direction:column}
 .card:hover .th{transform:translateY(-3px);box-shadow:0 20px 40px -18px rgb(30 15 35/.5),0 0 0 2px var(--rose)}
 .card iframe{border:0;transform-origin:0 0;pointer-events:none;position:absolute;left:0;top:0;background:#F8F4F1}
 .card .lb{font-size:13px;font-weight:700;text-align:center}.card .lb small{display:block;font:500 11px "JetBrains Mono",monospace;color:var(--mut)}
-body.grid #stage,body.grid .cap{display:none}body.grid #grid{display:block}
+body.grid #stage{display:none}body.grid #grid{display:block}
 /* right control panel */
 .panel{background:var(--side);border-left:1px solid var(--line);overflow:auto;padding:22px 18px 30px;display:grid;align-content:start;gap:10px}
 .panel h3{margin:14px 0 2px;font:600 20px Manrope,sans-serif}
@@ -143,7 +143,6 @@ aside .lbl{font-size:11px;padding:8px 6px 0}
   <aside><div class="brand" id="brand"></div><input class="q" id="q" placeholder="Search screens" aria-label="Search screens"><div class="lbl" id="cnt">screen:</div><div id="list"></div></aside>
   <main>
     <div id="stage"><div id="holder"><div class="dev" id="dev"></div></div></div>
-    <div class="cap"><button class="nb" id="prev" aria-label="Previous screen"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><div style="text-align:center"><b id="capT"></b><br><small id="capS"></small></div><button class="nb" id="next" aria-label="Next screen"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
     <div id="grid"><div class="cards" id="cards"></div></div>
   </main>
   <section class="panel" aria-label="Viewer settings">
@@ -295,7 +294,6 @@ function ui() {
   document.querySelectorAll('#viewSeg button').forEach(b => b.classList.toggle('on', b.dataset.view === st.view));
   document.body.classList.toggle('grid', st.view === 'grid');
   const L = LISTS[st.app] || [], r = L.find(x => x[0] === st.id) || [st.id, '', ''];
-  $('capT').textContent = r[2] || ''; $('capS').textContent = `${(r[0] || '').toUpperCase()} · ${r[1]} · ${L.findIndex(x => x[0] === st.id) + 1} of ${L.length}`;
   $('cnt').textContent = `screen: ${L.length}`;
   $('open').href = APPS[st.app].live + '#' + st.id;
 }
@@ -316,7 +314,7 @@ $('q').addEventListener('input', list);
 function pick(id) { st.id = id; save(); history.replaceState(null, '', '#' + id); if (st.view === 'grid') { st.view = 'single'; } go(); list(); }
 function go() { if (st.app === 'staff' && isPhone(st.dk)) st.dk = 'tablet-land'; mount(); if (st.view === 'grid') grid(); }
 function step(d) { const L = LISTS[st.app] || []; const i = L.findIndex(x => x[0] === st.id); if (L.length) pick(L[(i + d + L.length) % L.length][0]); }
-$('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
+
 document.querySelectorAll('#viewSeg button').forEach(b => b.onclick = () => { st.view = b.dataset.view; save(); ui(); if (st.view === 'grid') grid(); else fit(); });
 document.addEventListener('keydown', e => { if (e.target.matches('input')) return; if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); if (e.key.toLowerCase() === 'g') $('viewSeg').querySelector(`[data-view="${st.view === 'grid' ? 'single' : 'grid'}"]`).click(); });
 new ResizeObserver(fit).observe($('stage'));
