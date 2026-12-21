@@ -994,3 +994,7 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 .spl3 .g-spl3{-webkit-mask:radial-gradient(ellipse 36% 12% at 50% 52%,transparent 0,transparent 55%,#000 100%);mask:radial-gradient(ellipse 36% 12% at 50% 52%,transparent 0,transparent 55%,#000 100%)}
 .g-home{width:340px;top:-20px;opacity:.7}
 .g-prof{width:380px;opacity:.6}
+/* full-page states sit on the page itself — no card */
+.card.state-card{background:none;border:0;box-shadow:none;padding:clamp(24px,8vh,88px) 16px 32px}
+.state-card .es-art .sh{fill:light-dark(#EADFE6,#2A232D)}
+.state-card .card.tint{background:color-mix(in srgb,var(--surf) 70%,transparent);border:1px solid var(--line)}
