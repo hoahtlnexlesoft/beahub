@@ -139,11 +139,19 @@ screen('c71', G7, 'Salon closed', {
 });
 screen('c72', G7, 'Permission', {
   layout: 'bare',
-  render: () => `<div style="height:100%;display:grid;place-items:center;padding:24px;background:var(--bg);overflow:auto"><section class="card" style="max-width:520px;display:grid;justify-items:center;text-align:center;gap:16px;padding:44px 32px;animation:pop .5s both">
-    <span class="ico rose pulse" style="width:96px;height:96px;border-radius:50%">${ic('bell', 42)}</span><h1>Never miss a visit</h1><p class="lead">Get appointment reminders, order updates and reward alerts. We'll only send what matters.</p>
-    <div class="opt on" style="cursor:default;text-align:left"><span class="ico rose">${ic('bell')}</span><span style="flex:1;display:grid"><b>Notifications</b><span class="mut sm">Reminders and updates</span></span>${tag('Suggested', 'rose')}</div>
-    ${btn('Allow notifications', { full: true, act: 'perm:1' })}${btn('Not now', { full: true, k: 'ghost', act: 'perm:0' })}
-    <p class="xs mut">You can change this anytime in Profile → Notifications. If you decline, we'll show a shortcut to settings instead of asking again.</p></section></div>`
+  render: () => `<div class="pm">${KW.sparks(22, 7)}
+    <button class="pm-x" data-act="perm:0" aria-label="Close">${ic('x', 20)}</button>
+    <section class="pm-card">
+      <div class="pm-peek">${KW.mascot('puff', 'coral', { hands: 1 })}${KW.mascot('puff', 'pink', { hands: 1, cls: 'big' })}${KW.mascot('puff', 'coral', { hands: 1 })}</div>
+      <div class="pm-in">
+        <div class="pm-link"><span class="pm-dot">${ART.mark(30)}</span><span class="pm-hex">${KW.sparks(9, 1)}</span><span class="pm-dot">${ic('bell', 26)}</span></div>
+        <h1 class="pm-t">BeaHub would like to send you reminders</h1>
+        <p class="pm-d">Appointment reminders, order updates and reward alerts. We'll only send what matters.</p>
+        <button class="pm-cta" data-act="perm:1">${ic('bell', 18)}Allow notifications</button>
+        <button class="pm-no" data-act="perm:0">Not now</button>
+        <p class="pm-f">Change this anytime in Profile → Notifications</p>
+      </div>
+    </section></div>`
 });
 ACT.perm = v => { go('c09'); toast(+v ? 'Notifications on' : 'No problem', +v ? "We'll remind you before each visit" : 'You can turn them on in Profile', +v ? 'bell' : 'info'); };
 

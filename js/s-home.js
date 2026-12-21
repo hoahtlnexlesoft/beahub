@@ -11,8 +11,12 @@ screen('c09', G2, 'Home', {
     const cat = curF('home', 'All');
     const list = D.services.filter(s => cat === 'All' || s.cat === cat);
     return `
-    <div class="between"><div class="col" style="gap:6px"><h1>Good morning, ${D.user.first}</h1><p class="lead">Ready for your next glow?</p></div>
-      <button class="chip" data-go="c10" style="height:48px">${ic('store', 18)}${salon().name}${ic('down', 16)}</button></div>
+    <section class="hm-aur">${KW.sparks(14, 2)}
+      <div class="hm-top"><span class="hm-hi">Good morning, ${D.user.first}</span><button class="glass-pill" data-go="c10">${ic('store', 17)}${salon().name}${ic('down', 15)}</button></div>
+      <div class="hm-orb">${KW.mascot('flower', 'pink')}</div>
+      <h1 class="hm-q">What would you like<br>to do today?</h1>
+      <nav class="hm-acts" aria-label="Quick actions">${[['cal', 'Book a visit', 'Pick a service and a time that suits you', 'c21', 'blob', 'pink'], ['spark', 'Services', 'Hair, colour, skin, nails and more', 'c13', 'star', 'coral'], ['tag', 'Offers', 'Member prices and seasonal treats', 'c19', 'puff', 'peach'], ['gift', 'Gift cards', 'Send a little glow to someone', 'c57', 'blob', 'gold']].map(([i, t, d, g, sh, tone], k) => `<button class="hm-act${k ? '' : ' hot'}" data-go="${g}"><span class="hm-mas">${KW.mascot(sh, tone, { smile: k % 2 === 1 })}</span><span class="hm-ic ${tone}">${ic(i, 22)}</span><b>${t}</b><span>${d}</span></button>`).join('')}</nav>
+    </section>
     ${S.booked ? `<section class="hero">
       <div style="display:grid;gap:18px;align-content:space-between;position:relative;z-index:1">
         <div class="row" style="gap:10px">${tag('Confirmed', 'ok')}<span style="color:#CDBAC7;font-size:13px;font-weight:600">Next appointment · in 4 days</span></div>
@@ -24,7 +28,6 @@ screen('c09', G2, 'Home', {
       </div>
       <div class="art" style="margin:-32px -32px -32px 0;border-radius:0">${ART.scene()}</div>
     </section>` : `<section class="card dark" style="display:grid;gap:12px;padding:32px">${empty('cal', 'No upcoming visits', 'Book your next appointment and it will appear here.', btn('Book now', { go: 'c21' }))}</section>`}
-    <nav class="g4 quick" aria-label="Quick links">${quick.map(([i, l, g]) => `<button class="card flat hov" style="display:grid;justify-items:center;gap:10px;padding:18px 8px" data-go="${g}"><span class="ico rose">${ic(i)}</span><b class="sm">${l}</b></button>`).join('')}</nav>
     <section class="sec">${sech('Picked from your visits', 'c13', 'All services', 'Across your last two visits at Downtown — not a paid placement.')}
       ${chips(['All', ...D.cats], 'home', 'All')}
       <div class="g3">${list.slice(0, 6).map(s => svcCard(s)).join('') || `<p class="mut">No ${cat.toLowerCase()} services at this salon yet.</p>`}</div></section>
@@ -102,14 +105,20 @@ screen('c13', G2, 'Services', {
 });
 
 function detailAside(s, isCombo) {
-  return `<aside class="side"><div class="card" style="display:grid;gap:14px">
-    <div class="between"><span class="mut sm">Price</span>${isCombo ? tag('Save $10', 'ok') : ''}</div>
-    <div><span class="big-num" style="font-size:44px">${money(s.price)}</span>${isCombo ? ` <s class="mut">${money(s.was)}</s>` : ''}</div>
-    <div class="row mut sm" style="gap:16px">${ic('clock', 16)}${s.min} min<span>·</span>CAD · pay at the salon</div>
-    ${btn(isCombo ? 'Book combo' : 'Book now', { full: true, act: `bookSvc:${s.id}`, ar: true })}
-    ${isCombo ? '' : btn('Add to an existing booking', { full: true, k: 'ghost', act: `addSvc:${s.id}` })}
-    <hr class="hr">${note('Free cancellation up to 24 hours before. You can add a guest in the next step.', 'shield')}
-  </div></aside>`;
+  const inc = isCombo ? ['Signature Haircut & Blowdry', 'Full Colour', 'Finishing gloss', 'One specialist, one chair'] : ['Consultation before we start', 'Products matched to you', 'Free cancellation up to 24 h'];
+  return `<aside class="side"><div class="plan">
+    <div class="plan-hd">${KW.sparks(10, 5)}<span>${isCombo ? 'Combo price' : 'Price'}</span></div>
+    <div class="plan-bd">
+      <div class="col" style="gap:4px"><h3 class="plan-t">${s.name}</h3><p class="mut">${s.min} min · CAD · pay at the salon</p></div>
+      <div class="plan-price">
+        <div class="between">${isCombo ? '<span class="plan-pop">Popular</span>' : '<span></span>'}${ic('crown', 26)}</div>
+        ${isCombo ? `<s class="plan-was">${money(s.was)}</s>` : ''}
+        <div class="row" style="align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:8px"><span><span class="plan-big">${money(s.price)}</span><span class="plan-per">/visit</span></span>${isCombo ? `<span class="plan-off">Save ${money(s.was - s.price)}</span>` : ''}</div>
+        <button class="plan-cta" data-act="bookSvc:${s.id}">${isCombo ? 'Book this combo' : 'Book now'}${ic('arrow', 18)}</button>
+      </div>
+      ${isCombo ? '' : btn('Add to an existing booking', { full: true, k: 'ghost', act: `addSvc:${s.id}` })}
+      <ul class="plan-list">${inc.map(t => `<li><span class="plan-ck">${ic('check', 13)}</span>${t}</li>`).join('')}</ul>
+    </div></div></aside>`;
 }
 ACT.bookSvc = id => { S.book.items = [id]; if (id === 'combo') S.book.staff = 'er'; go('c22'); };
 ACT.addSvc = id => { if (!S.book.items.includes(id)) S.book.items.push(id); toast('Added to your booking', svc(id).name, 'plus'); go('c21'); };
