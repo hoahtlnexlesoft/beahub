@@ -60,16 +60,16 @@ const obWave = () => { // one sweeping paper-cut contour (high left, V-dip left 
     for (let i = 0; i < pts.length - 1; i++) { const [a, ya] = pts[i], [b, yb] = pts[i + 1]; if (u <= b) { const t = (1 - Math.cos(Math.PI * Math.max(0, (u - a) / (b - a)))) / 2; return ya + (yb - ya) * t; } }
     return pts[pts.length - 1][1];
   };
-  const LW = [74, 66, 82, 62, 76, 70], LH = [17, 14, 19, 13, 16, 15];
+  const LW = [80], LH = [15];
   const path = (base, vert, L, sx) => {
     const P = (u, v) => vert ? `${v.toFixed(1)} ${u.toFixed(1)}` : `${u.toFixed(1)} ${v.toFixed(1)}`;
-    let u = -30 + sx, k = 0, d = `M${P(u, base(u))}`;
+    let u = L / 2 - 240 + sx, k = 0, d = `M${P(u, base(u))}`;
     while (u < L + 20) { const w = LW[k % LW.length], h = LH[k % LH.length], u1 = u + w; d += ` C${P(u + w * .1, base(u) - h * 1.35)} ${P(u1 - w * .1, base(u1) - h * 1.35)} ${P(u1, base(u1))}`; u = u1; k++; }
     return d + (vert ? ` L400 ${u.toFixed(1)} L400 -40 Z` : ` L${u.toFixed(1)} 400 L-40 400 Z`);
   };
-  const H = curve([[-40, 18], [0, 34], [80, 74], [170, 128], [250, 104], [330, 92], [440, 84]]);
-  const V = curve([[-40, 16], [0, 22], [110, 50], [210, 92], [290, 74], [360, 66], [440, 62]]);
-  const set = (f, vert, L) => [[-22, -8, '#5B3A55'], [-11, -4, '#432840'], [0, 0, '#2B1A2B']]
+  const H = curve([[-60, 62], [0, 64], [200, 86], [400, 64], [460, 62]]);
+  const V = curve([[-60, 46], [0, 48], [200, 62], [400, 48], [460, 46]]);
+  const set = (f, vert, L) => [[-22, 0, '#5B3A55'], [-11, 0, '#432840'], [0, 0, '#2B1A2B']]
     .map(([dy, sx, c]) => `<path d="${path(u => f(u) + dy, vert, L, sx)}" fill="${c}"/>`).join('');
   return `<svg class="ob-edge h" viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true">${set(H, false, 400)}</svg>
   <svg class="ob-edge v" viewBox="0 0 110 400" preserveAspectRatio="none" aria-hidden="true">${set(V, true, 400)}</svg>`;
