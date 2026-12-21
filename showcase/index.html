@@ -127,7 +127,7 @@ aside .lbl{font-size:11px;padding:8px 6px 0}
 .duo-hw{background:#0c0c0e;box-shadow:var(--sh),0 0 0 2.5px #d8d1c4,0 0 0 3.5px #a9a194,inset 0 0 0 1.5px #2a292d} /* Star White titanium rim */
 .duo-hw .tbtn{position:absolute;top:-6px;height:4px;border-radius:3px 3px 0 0;background:linear-gradient(#e9e3d8,#b9b1a3)}
 .duo-hw .sbtn{position:absolute;right:-6px;width:4px;height:78px;border-radius:0 3px 3px 0;background:linear-gradient(90deg,#b9b1a3,#ece6db)}
-.duo-hw .spine{position:absolute;left:-10px;top:4px;bottom:4px;width:13px;border-radius:9px 2px 2px 9px;background:linear-gradient(90deg,#8f877a 0%,#e7e0d3 22%,#cfc7b9 46%,#7d766b 52%,#d9d2c5 60%,#efe9de 82%,#a39b8e 100%);box-shadow:-1px 0 2px rgb(0 0 0/.25)}
+.duo-hw .spine{position:absolute;left:-4px;top:-3.5px;bottom:-3.5px;width:8px;border-radius:12px 0 0 12px;background:linear-gradient(90deg,#b9b1a3 0%,#ece6db 30%,#d6cfc2 55%,#9b9385 62%,#d9d2c5 70%,#cfc7b9 100%);box-shadow:inset 0 1px 0 rgb(255 255 255/.6),inset 0 -1px 0 rgb(0 0 0/.12)} /* flush hinge edge, like the real folded Duo: a thin flat titanium strip with one seam */
 .hingeb{position:absolute;left:50%;top:-1px;bottom:-1px;width:10px;margin-left:-5px;background:linear-gradient(90deg,#0d0d10,#3a3940 45%,#55545b 50%,#3a3940 55%,#0d0d10);border-radius:2px;z-index:0}
 .fold-line{left:50%;top:0;bottom:0;width:26px;margin-left:-13px;background:linear-gradient(90deg,transparent,rgb(0 0 0/.05) 35%,rgb(255 255 255/.22) 50%,rgb(0 0 0/.05) 65%,transparent);opacity:.18;transition:opacity .5s}
 .fold-l,.fold-r{top:0;bottom:0;width:50%;opacity:0;transition:opacity .6s}
@@ -213,9 +213,9 @@ function morphDuo(k) {
   const d = DEV[k], hw = $('dev').querySelector('.duo-hw'), scr = hw.querySelector('.scr'), closed = d.duo === 'closed';
   // Folded: the hinge is the left edge, so the body and glass are squared off there and fully rounded on the right (like the real iPhone Duo).
   hw.style.width = d.w + d.bz * 2 + 'px'; hw.style.height = d.h + d.bz * 2 + 'px';
-  hw.style.borderRadius = closed ? `14px ${d.r}px ${d.r}px 14px` : d.r + 'px';
+  hw.style.borderRadius = closed ? `12px ${d.r}px ${d.r}px 12px` : d.r + 'px';
   hw.classList.toggle('closed', closed); hw.classList.toggle('half', d.duo === 'half');
-  const ir = closed ? `5px ${d.ir}px ${d.ir}px 5px` : d.ir + 'px';
+  const ir = closed ? `7px ${d.ir}px ${d.ir}px 7px` : d.ir + 'px';
   // clip-path as well as border-radius: Safari/Chrome on Mac don't always clip a composited iframe to border-radius alone after a 3D transform
   Object.assign(scr.style, { left: d.bz + 'px', top: d.bz + 'px', width: d.w + 'px', height: d.h + 'px', borderRadius: ir, clipPath: `inset(0 round ${ir})` });
   hw.querySelectorAll(':scope>i,.crease,.scr>.hole').forEach(e => e.remove());
