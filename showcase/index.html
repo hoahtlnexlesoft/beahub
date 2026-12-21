@@ -9,10 +9,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0E0B10;--side:#141017;--ink:#F4EEF2;--mut:#9C93A0;--line:#2A2330;--rose:#E0458A;--rsoft:#3A1A2B;--plum:#2B1A2B;--card:#1D1722;--sh:0 40px 90px -30px rgb(0 0 0/.8)}
+:root{--bg:#F3EFF1;--side:#FFFFFF;--ink:#1E1A1F;--mut:#6B646D;--line:#E6E0E4;--rose:#D6377A;--rsoft:#FBEAF1;--plum:#2B1A2B;--card:#F5F1F4;--sh:0 40px 90px -36px rgb(60 30 60/.45)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{font:14px/1.5 Manrope,system-ui,sans-serif;color:var(--ink);background:radial-gradient(900px 600px at 50% 40%,#22182a,transparent),var(--bg);overflow:hidden;-webkit-font-smoothing:antialiased}
+body{font:14px/1.5 Manrope,system-ui,sans-serif;color:var(--ink);background:radial-gradient(900px 600px at 50% 40%,#FFFFFF,transparent),var(--bg);overflow:hidden;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 :focus-visible{outline:2px solid var(--rose);outline-offset:2px;border-radius:8px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -39,9 +39,9 @@ aside{background:var(--side);border-right:1px solid var(--line);overflow:auto;pa
 .grp h4{margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between;padding:0 8px}
 .it{display:flex;gap:10px;width:100%;text-align:left;padding:7px 8px;border-radius:9px;font-size:13.5px;transition:background .15s}
 .it small{font:500 11px "JetBrains Mono",monospace;color:var(--mut);width:40px;flex:none;padding-top:2px}
-.it{color:#E4DCE6}.it:hover{background:#1F1925}
-.it.on{background:var(--rsoft);color:#FF8DBC;font-weight:700}
-.it.on small{color:#FF8DBC}
+.it{color:var(--ink)}.it:hover{background:var(--card)}
+.it.on{background:var(--rsoft);color:#A8235B;font-weight:700}
+.it.on small{color:#A8235B}
 main{position:relative;overflow:hidden;display:flex;flex-direction:column}
 #stage{flex:1;position:relative;display:grid;place-items:center;min-height:0}
 #holder{position:relative}
@@ -68,7 +68,7 @@ main{position:relative;overflow:hidden;display:flex;flex-direction:column}
 #grid{flex:1;overflow:auto;padding:24px;display:none}
 #grid .cards{display:grid;gap:22px;justify-content:center}
 .card{display:grid;gap:8px;justify-items:center;cursor:pointer}
-.card .th{border-radius:14px;overflow:hidden;background:#222;box-shadow:0 12px 30px -16px rgb(30 15 35/.4),0 0 0 1px var(--line);position:relative;transition:transform .2s,box-shadow .2s}
+.card .th{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 12px 30px -16px rgb(30 15 35/.4),0 0 0 1px var(--line);position:relative;transition:transform .2s,box-shadow .2s}
 .card:hover .th{transform:translateY(-3px);box-shadow:0 20px 40px -18px rgb(30 15 35/.5),0 0 0 2px var(--rose)}
 .card iframe{border:0;transform-origin:0 0;pointer-events:none;position:absolute;left:0;top:0;background:#F8F4F1}
 .card .lb{font-size:13px;font-weight:700;text-align:center}.card .lb small{display:block;font:500 11px "JetBrains Mono",monospace;color:var(--mut)}
@@ -77,16 +77,16 @@ body.grid #stage,body.grid .cap{display:none}body.grid #grid{display:block}
 .panel{background:var(--side);border-left:1px solid var(--line);overflow:auto;padding:22px 18px 30px;display:grid;align-content:start;gap:10px}
 .panel h3{margin:14px 0 2px;font:600 20px Manrope,sans-serif}
 .panel h3:first-child{margin-top:0}
-.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 14px;border-radius:12px;background:var(--card);font-weight:700;font-size:14.5px;color:#EDE6EF;transition:background .15s,transform .15s}
-.opt:hover{background:#27202D}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 14px;border-radius:12px;background:var(--card);font-weight:700;font-size:14.5px;color:var(--ink);transition:background .15s,transform .15s}
+.opt:hover{background:#ECE5EA}
 .opt.on{background:var(--rose);color:#fff}
 .opt[disabled]{opacity:.3;cursor:not-allowed}
 .opt small{margin-left:auto;font:500 11px "JetBrains Mono",monospace;opacity:.75}
 .panel .dim{display:block;margin:6px 2px;white-space:normal;line-height:1.6}
-.panel .seg{background:var(--card);width:100%}.panel .seg button{flex:1;color:var(--mut)}.panel .seg button.on{background:#332A39;color:#fff;box-shadow:none}
+.panel .seg{background:var(--card);width:100%}.panel .seg button{flex:1;color:var(--mut)}.panel .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
 .pbtn{height:42px;border-radius:12px;border:1px solid var(--line);font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink);text-decoration:none}
-.pbtn:hover{background:#1F1925}
-.pbtn.pri{background:var(--ink);color:#141017;border:0}
+.pbtn:hover{background:var(--card)}
+.pbtn.pri{background:var(--plum);color:#fff;border:0}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;padding:4px 8px}
 .brand svg{height:26px;width:auto}.brand span{color:var(--mut);font-weight:600}
 aside .lbl{font-size:12px;color:var(--mut);padding:10px 8px 0}
