@@ -138,14 +138,15 @@ aside .lbl{font-size:11px;padding:8px 6px 0}
 .f-hw.half{transform:perspective(2400px) rotateX(9deg);transition:transform .6s}
 .f-hw.duo-hw{transition:transform .6s}
 .d3{position:relative}
-.leaf{position:absolute;right:50%;top:0;transform-origin:100% 50%;transform-style:preserve-3d;pointer-events:none;z-index:6}
+.leaf{position:absolute;right:50%;top:0;transform-origin:100% 50%;transform-style:preserve-3d;pointer-events:none;z-index:6;will-change:transform}
+.d3{will-change:transform}
 .leaf .lf{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#0c0c0e;border-radius:40px 0 0 40px;box-shadow:-2.5px 0 0 0 #d8d1c4,0 -2.5px 0 0 #d8d1c4,0 2.5px 0 0 #d8d1c4,-3.5px 0 0 0 #a9a194;padding:12px 0 12px 12px} /* inner half while it swings: rim on the outer edges only */
 .leaf .lfs{position:relative;width:100%;height:100%;overflow:hidden;border-radius:30px 0 0 30px;background:#F8F4F1}
 .leaf .lfs iframe{position:absolute;left:0;top:0;border:0;pointer-events:none}
-.leaf .lfs::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(0 0 0/0),rgb(0 0 0/.55));opacity:var(--shf,0);pointer-events:none}
+.leaf .lshf{position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgb(0 0 0/0),rgb(0 0 0/.55));opacity:0;pointer-events:none;will-change:opacity}
 .leaf .lb{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#0c0c0e;border-radius:14px 46px 46px 14px;box-shadow:2.5px 0 0 0 #d8d1c4,0 -2.5px 0 0 #d8d1c4,0 2.5px 0 0 #d8d1c4,3.5px 0 0 0 #a9a194;padding:11px}
 .leaf .lg{position:relative;width:100%;height:100%;border-radius:5px 36px 36px 5px;background:linear-gradient(135deg,#1b1a20 0%,#0a0a0c 45%,#15141a 60%,#050506 100%);overflow:hidden}
-.leaf .lg::before{content:"";position:absolute;inset:0;background:#000;opacity:var(--sh,0);z-index:1}
+.leaf .lsh{position:absolute;inset:0;background:#000;opacity:0;z-index:1;will-change:opacity}
 .leaf .lg::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgb(255 255 255/.07) 50%,transparent 60%)}
 
 /* screen ID sits on the same line as the name, vertically centred */
@@ -261,8 +262,8 @@ function fold(dir, k) {
   const openKey = dir === 'open' ? k : $('dev').dataset.k;
   const ifr = $('dev').querySelector('iframe');
   if (dir === 'open' && !fold.snapReady && ifr.style.opacity !== '0') { // outer screen switches off first, then the phone unfolds
-    ifr.style.transition = 'opacity .18s'; ifr.style.opacity = '0'; animating = false;
-    setTimeout(() => { if (!animating) fold(dir, k); }, 190); return;
+    ifr.style.transition = 'opacity .2s ease-in'; ifr.style.opacity = '0'; animating = false;
+    setTimeout(() => { if (!animating) fold(dir, k); }, 210); return;
   }
   if (dir === 'open' && !fold.snapReady) { // reshape to the inner display, let the app re-lay out, then take the still
     morphDuo(openKey); ifr.style.transition = 'none'; ifr.style.opacity = '1';
@@ -273,45 +274,49 @@ function fold(dir, k) {
   }
   if (dir === 'open') ifr.style.opacity = '1';
   fold.snapReady = false;
-  const hw = $('dev').querySelector('.f-hw'), wrap = $('dev').querySelector('.d3'); wrap.style.willChange = 'transform';
+  const hw = $('dev').querySelector('.f-hw'), wrap = $('dev').querySelector('.d3');
   const leaf = document.createElement('div'); leaf.className = 'leaf';
-  leaf.innerHTML = `<div class="lf"><div class="lfs"></div></div><div class="lb"><div class="lg"><i class="hole" style="top:15px;right:35px;left:auto;transform:none;width:13px;height:13px"></i></div></div>`;
+  leaf.innerHTML = `<div class="lf"><div class="lfs"><b class="lshf"></b></div></div><div class="lb"><div class="lg"><b class="lsh"></b><i class="hole" style="top:15px;right:35px;left:auto;transform:none;width:13px;height:13px"></i></div></div>`;
   leaf.style.cssText = `width:${OW / 2}px;height:${OH}px`; wrap.appendChild(leaf);
-  const snap = snapshot(ifr, OPEN.w, OPEN.h); leaf.querySelector('.lfs').appendChild(snap.el);
+  const snap = snapshot(ifr, OPEN.w, OPEN.h); leaf.querySelector('.lfs').prepend(snap.el);
   const so = Math.min(($('stage').clientWidth - 40) / OW, ($('stage').clientHeight - 24) / OH, 1);
   $('dev').style.transform = `scale(${so})`; $('holder').style.width = OW * so + 'px'; $('holder').style.height = OH * so + 'px';
-  const T = 1100, ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  const draw = a => { // a: 0 = flat open, 180 = folded shut
-    const r = a * Math.PI / 180, c = Math.cos(r);
-    leaf.style.transform = `perspective(2600px) rotateY(${a}deg)`;
-    const clip = OW / 2 - (OW / 2) * Math.max(0, c);
-    // keep the titanium rim and drop shadow outside the clip, so the frame looks the same during the fold as before and after it
-    const L = c <= 0 ? OW / 2 : clip > 0.5 ? clip - 4 : -140; // folded past 90°: cut exactly at the hinge, no sliver
-    // past 90° the base is cut flush at the hinge (top/bottom too) and widens towards the outer edge, so no rim stub or shadow edge shows beside the folded half
-    hw.style.clipPath = c <= 0 ? `polygon(${L + 18}px 0, ${L + 70}px -140px, calc(100% + 140px) -140px, calc(100% + 140px) calc(100% + 140px), ${L + 70}px calc(100% + 140px), ${L + 18}px 100%, ${L}px 100%, ${L}px 0)` : `polygon(${L}px -140px, calc(100% + 140px) -140px, calc(100% + 140px) calc(100% + 140px), ${L}px calc(100% + 140px))`;
-    wrap.style.transform = `translateX(${-(OW / 4) * (1 - c) / 2}px)`;
-    leaf.querySelector('.lg').style.setProperty('--sh', (0.35 * (1 - Math.abs(c))).toFixed(3));
-    leaf.querySelector('.lfs').style.setProperty('--shf', (Math.min(1, a / 90) * .6).toFixed(3));
-  };
-  draw(dir === 'open' ? 180 : 0);
-  let t0x = null;
-  const step = now => {
-    if (t0x === null) t0x = now; const t0 = t0x;
-    const p = Math.min(1, (now - t0) / T), e = ease(p), a = dir === 'open' ? 180 * (1 - e) : 180 * e;
-    draw(a);
-    if (p < 1) requestAnimationFrame(step);
-    else {
-      animating = false;
-      leaf.remove(); wrap.style.transform = ''; wrap.style.willChange = ''; hw.style.clipPath = '';
-      // drop the 3D layers and repaint once, so no stale tile of the folding leaf (grey corner / edge line) stays on screen
-      hw.style.transform = 'translateZ(0)'; requestAnimationFrame(() => requestAnimationFrame(() => { hw.style.transform = ''; }));
-      morphDuo(k); fit();
-      if (dir === 'close') { ifr.style.transition = 'none'; ifr.style.opacity = '0'; ifr.offsetWidth; ifr.style.transition = 'opacity .3s'; ifr.style.opacity = '1'; } // outer screen lights up
-      ui();
-    }
+  // Smooth by construction: the whole swing runs as compositor-only keyframes (transform + opacity), so nothing is repainted per frame
+  // and the live app / still loading in the background cannot make it stutter. The base is clipped once per half of the swing.
+  const T = 1150, H = OW / 2, N = 60;
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const angle = p => { const e = ease(p); return dir === 'open' ? 180 * (1 - e) : 180 * e; };
+  const kLeaf = [], kWrap = [], kSh = [], kShf = [];
+  for (let i = 0; i <= N; i++) {
+    const p = i / N, a = angle(p), c = Math.cos(a * Math.PI / 180);
+    kLeaf.push({ offset: p, transform: `perspective(2600px) rotateY(${a.toFixed(3)}deg)` });
+    kWrap.push({ offset: p, transform: `translateX(${(-(OW / 4) * (1 - c) / 2).toFixed(2)}px)` });
+    kSh.push({ offset: p, opacity: +(0.35 * (1 - Math.abs(c))).toFixed(3) });
+    kShf.push({ offset: p, opacity: +(Math.min(1, a / 90) * .6).toFixed(3) });
+  }
+  const clipNear = `polygon(${H}px -140px, calc(100% + 140px) -140px, calc(100% + 140px) calc(100% + 140px), ${H}px calc(100% + 140px))`;
+  const clipFar = `polygon(${H + 18}px 0, ${H + 70}px -140px, calc(100% + 140px) -140px, calc(100% + 140px) calc(100% + 140px), ${H + 70}px calc(100% + 140px), ${H + 18}px 100%, ${H}px 100%, ${H}px 0)`;
+  const setPose = a => { // static pose before the swing starts
+    const c = Math.cos(a * Math.PI / 180);
+    leaf.style.transform = `perspective(2600px) rotateY(${a}deg)`; wrap.style.transform = `translateX(${-(OW / 4) * (1 - c) / 2}px)`;
+    leaf.querySelector('.lsh').style.opacity = 0.35 * (1 - Math.abs(c)); leaf.querySelector('.lshf').style.opacity = Math.min(1, a / 90) * .6;
+    hw.style.clipPath = c > 0 ? clipNear : clipFar;
   };
   if (dir === 'close') { leaf.style.visibility = 'hidden'; hw.style.clipPath = ''; } // until the still is painted, the real screen stays in view
-  snap.ready.then(() => { leaf.style.visibility = ''; requestAnimationFrame(step); }); ui();
+  else setPose(180);
+  const go = () => {
+    setPose(dir === 'open' ? 180 : 0); leaf.style.visibility = '';
+    const o = { duration: T, easing: 'linear', fill: 'forwards' };
+    const anims = [leaf.animate(kLeaf, o), wrap.animate(kWrap, o), leaf.querySelector('.lsh').animate(kSh, o), leaf.querySelector('.lshf').animate(kShf, o)];
+    setTimeout(() => { hw.style.clipPath = dir === 'open' ? clipNear : clipFar; }, T / 2); // the leaf is edge-on at the midpoint, so the swap is invisible
+    anims[0].finished.then(() => {
+      animating = false;
+      hw.style.clipPath = ''; morphDuo(k); fit(); wrap.style.transform = ''; leaf.remove(); anims.forEach(x => x.cancel());
+      if (dir === 'close') { ifr.style.transition = 'none'; ifr.style.opacity = '0'; ifr.offsetWidth; ifr.style.transition = 'opacity .35s ease-out'; ifr.style.opacity = '1'; } // outer screen lights up
+      ui();
+    });
+  };
+  snap.ready.then(() => requestAnimationFrame(go)); ui();
 }
 // A still copy of the app screen (no scripts) for the swinging half, so it shows real content instead of a black slab
 function snapshot(src, w, h) {
@@ -323,7 +328,7 @@ function snapshot(src, w, h) {
     const html = d.documentElement.cloneNode(true); html.querySelectorAll('script').forEach(x => x.remove());
     const kill = d.createElement('style'); kill.textContent = '*,*::before,*::after{animation:none!important;transition:none!important}'; html.querySelector('head').appendChild(kill);
     el.srcdoc = '<!DOCTYPE html>' + html.outerHTML;
-    ready = new Promise(res => { el.onload = () => { try { const nv = el.contentDocument.querySelector('.view'); if (nv) nv.scrollTop = top; } catch (e) {} res(); }; setTimeout(res, 260); });
+    ready = new Promise(res => { el.onload = () => { try { const nv = el.contentDocument.querySelector('.view'); if (nv) nv.scrollTop = top; } catch (e) {} res(); }; setTimeout(res, 160); });
   } catch (e) {}
   return { el, ready };
 }
