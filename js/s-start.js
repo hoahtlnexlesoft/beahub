@@ -13,18 +13,48 @@ const authHead = (t, d, backTo) => `${backTo ? `<button class="row link" data-go
 
 screen('c01', G1, 'Splash', {
   layout: 'bare',
-  render: () => `<div class="splash lux" data-go="c02" role="button" tabindex="0" aria-label="Continue">
-    <i class="lx-light"></i>
-    <svg class="lx-silk" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="lxg" x1="0" x2="1"><stop offset="0" stop-color="#C9A27E" stop-opacity="0"/><stop offset=".5" stop-color="#C08A6E"/><stop offset="1" stop-color="#B9727F" stop-opacity="0"/></linearGradient></defs>
-      ${[0, 1, 2, 3, 4, 5].map(i => `<path d="M-60 ${520 + i * 16} C 180 ${380 + i * 22}, 420 ${700 - i * 10}, 860 ${470 + i * 18}" fill="none" stroke="url(#lxg)" stroke-width="${i === 2 ? 1.4 : .8}" opacity="${(.55 - i * .07).toFixed(2)}"/>`).join('')}</svg>
-    <i class="sp-grain"></i>
-    <div class="lx-stack"><i class="lx-mono" aria-hidden="true">B</i>
-      <div class="lx-logo">${ART.logo(60).replace(/stroke-width="3"/g, 'stroke-width="6"')}</div>
-      <i class="lx-rule"></i>
-      <p class="lx-tag">Beauty, on your time.</p>
-      <div class="lx-bar"><i></i></div>
+  render: () => `<div class="splash calm" data-go="c02" role="button" tabindex="0" aria-label="BeaHub — tap to continue">
+    <svg class="cm-scene" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+      <linearGradient id="cmSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9B4D3"/><stop offset=".45" stop-color="#C3C1DA"/><stop offset=".62" stop-color="#E7CFD6"/><stop offset=".66" stop-color="#F1D9D8"/></linearGradient>
+      <linearGradient id="cmSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B7BED6"/><stop offset=".3" stop-color="#97A6C4"/><stop offset="1" stop-color="#6F82A6"/></linearGradient>
+      <radialGradient id="cmSunG" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#FFC9C9"/><stop offset=".7" stop-color="#F59CB0"/><stop offset="1" stop-color="#EE8FA7"/></radialGradient>
+      <linearGradient id="cmSunFade" gradientUnits="userSpaceOnUse" x1="0" y1="492" x2="0" y2="570"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <mask id="cmSunM"><rect x="0" y="0" width="1200" height="900" fill="url(#cmSunFade)"/></mask>
+      <radialGradient id="cmMist" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="cmStone" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8E8A96"/><stop offset=".55" stop-color="#4E4B58"/><stop offset="1" stop-color="#2F2D38"/></radialGradient>
+      <linearGradient id="cmGlow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7B9C6" stop-opacity=".55"/><stop offset="1" stop-color="#F7B9C6" stop-opacity="0"/></linearGradient>
+    </defs>
+      <rect width="1200" height="600" fill="url(#cmSky)"/>
+      <ellipse class="cm-mist" cx="380" cy="520" rx="420" ry="40" fill="url(#cmMist)"/>
+      <g class="cm-sun" mask="url(#cmSunM)"><circle cx="600" cy="512" r="44" fill="url(#cmSunG)"/></g>
+      <rect y="572" width="1200" height="328" fill="url(#cmSea)"/>
+      <rect y="572" width="1200" height="60" fill="url(#cmGlow)"/>
+      <ellipse class="cm-refl" cx="600" cy="600" rx="40" ry="5" fill="#F7B3C2" opacity=".55"/>
+      <ellipse class="cm-refl" cx="600" cy="618" rx="26" ry="3" fill="#F7B3C2" opacity=".4"/>
+      <ellipse class="cm-refl" cx="600" cy="640" rx="16" ry="2" fill="#F7B3C2" opacity=".3"/>
+      <g class="cm-rip" stroke="#fff" stroke-linecap="round" fill="none">${Array.from({ length: 16 }, (_, i) => { const y = 580 + i * i * 1.25 + i * 4, len = 10 + i * 5, sw = (.6 + i * .09).toFixed(2), op = (.12 + i * .018).toFixed(2); return [0, 1, 2, 3, 4, 5, 6].map(k => { const x = ((i * 131 + k * 197) % 1320) - 60; return `<path d="M${x} ${y.toFixed(1)}h${len}" stroke-width="${sw}" opacity="${op}"/>`; }).join(''); }).join('')}</g>
+      <g class="cm-rip b" stroke="#E3E8F5" stroke-linecap="round" fill="none">${Array.from({ length: 12 }, (_, i) => { const y = 592 + i * i * 1.6 + i * 6, len = 18 + i * 7; return [0, 1, 2, 3].map(k => `<path d="M${((i * 89 + k * 263) % 1280) - 40} ${y.toFixed(1)}h${len}" stroke-width="${(.8 + i * .1).toFixed(2)}" opacity="${(.1 + i * .015).toFixed(2)}"/>`).join(''); }).join('')}</g>
+      <ellipse class="cm-mist b" cx="820" cy="566" rx="420" ry="26" fill="url(#cmMist)"/>
+      <g transform="translate(720 742)">
+        <ellipse cx="22" cy="118" rx="150" ry="22" fill="#55688C" opacity=".45"/>
+        <ellipse cx="20" cy="92" rx="118" ry="34" fill="url(#cmStone)"/>
+        <ellipse cx="14" cy="44" rx="84" ry="27" fill="url(#cmStone)"/>
+        <ellipse cx="22" cy="4" rx="56" ry="21" fill="url(#cmStone)"/>
+        <ellipse cx="18" cy="-28" rx="34" ry="14" fill="url(#cmStone)"/>
+        <path d="M-10 -36c10-6 30-7 44 0" stroke="#C9C6D2" stroke-width="2" fill="none" opacity=".45"/><path d="M-40 30c20-8 60-9 92 0" stroke="#C9C6D2" stroke-width="2" fill="none" opacity=".35"/>
+        <g class="cm-steam" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".7"><path d="M6 -52c-10-14 10-22 0-38"/><path d="M22 -54c-10-14 10-22 0-38"/><path d="M38 -50c-10-14 10-22 0-38"/></g>
+      </g>
+      <g transform="translate(360 760)">
+        <path d="M30 160C40 90 60 40 110 -10" stroke="#5E7A55" stroke-width="3" fill="none"/>
+        <path d="M70 60c-30-10-48 4-56 24 26 6 46-4 56-24z" fill="#7E9C6C" opacity=".9"/>
+        ${[[110, -10, 0], [84, 22, 30], [64, 56, -10]].map(([x, y, r]) => `<g transform="translate(${x} ${y}) rotate(${r})">${[0, 72, 144, 216, 288].map(a => `<ellipse rx="9" ry="20" transform="rotate(${a}) translate(0 -14)" fill="#FBE6EE"/>`).join('')}<circle r="6" fill="#E77FA1"/></g>`).join('')}
+      </g>
+    </svg>
+    <div class="cm-top">
+      <svg class="cm-logo" viewBox="0 0 1694 420" role="img" aria-label="BeaHub"><path d="${MARK}" fill="#fff"/>${WORD.map(d => `<path d="${d}" fill="#fff"/>`).join('')}</svg>
+      <p class="cm-tag">Beauty, on your time.</p>
     </div>
-    <p class="lx-foot">Salon · Spa · Rewards</p>
+    <div class="cm-bot"><div class="cm-load"><i></i></div><p class="cm-foot">Salon · Spa · Rewards</p></div>
   </div>`,
   mount: () => later(() => go('c02'), 2800)
 });
