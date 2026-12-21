@@ -842,6 +842,3 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 .sph-btn.gold{color:#2A1A10;background:linear-gradient(180deg,#F1D39C,#C99A5B);box-shadow:inset 0 1px 0 rgb(255 255 255/.6),0 14px 26px -14px rgb(201 154 91/.9)}
 .sph-btn.glass{color:#fff;background:rgb(255 255 255/.12);border:1px solid rgb(255 255 255/.3);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 @media (min-width:860px){.sph-copy{padding-bottom:56px}}
-.s3-logo{margin:4px 0 2px;opacity:0;transform:translateY(16px) scale(.96);filter:blur(6px);animation:s3letter 1.1s 1.35s cubic-bezier(.2,.7,.2,1) forwards}
-.s3-logo svg{height:clamp(52px,7vw,80px)!important;display:block;filter:drop-shadow(0 8px 24px rgb(220 59 127/.35))}
-@media (prefers-reduced-motion:reduce){.s3-logo{opacity:1!important;transform:none!important;filter:none!important}}
