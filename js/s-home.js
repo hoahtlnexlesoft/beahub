@@ -13,7 +13,7 @@ screen('c09', G2, 'Home', {
     return `
     <section class="hm-aur">${KW.sparks(14, 2)}
       <div class="hm-top"><span class="hm-hi">Good morning, ${D.user.first}</span><button class="glass-pill" data-go="c10">${ic('store', 17)}${salon().name}${ic('down', 15)}</button></div>
-      ${ART.globe({ cls: 'g-home' })}<div class="hm-orb">${KW.mascot('flower', 'pink')}</div>
+      ${ART.globe({ cls: 'g-home', dome: 1 })}<div class="hm-orb">${KW.mascot('flower', 'pink')}</div>
       <h1 class="hm-q">What would you like<br>to do today?</h1>
       <nav class="hm-acts" aria-label="Quick actions">${[['cal', 'Book a visit', 'Pick a service and a time that suits you', 'c21', 'blob', 'pink'], ['spark', 'Services', 'Hair, colour, skin, nails and more', 'c13', 'star', 'coral'], ['tag', 'Offers', 'Member prices and seasonal treats', 'c19', 'puff', 'peach'], ['gift', 'Gift cards', 'Send a little glow to someone', 'c57', 'blob', 'gold']].map(([i, t, d, g, sh, tone], k) => `<button class="hm-act${k ? '' : ' hot'}" data-go="${g}"><span class="hm-mas">${KW.mascot(sh, tone, { smile: k % 2 === 1 })}</span><span class="hm-ic ${tone}">${ic(i, 22)}</span><b>${t}</b><span>${d}</span></button>`).join('')}</nav>
     </section>
@@ -111,7 +111,7 @@ function detailAside(s, isCombo) {
     <div class="plan-bd">
       <div class="col" style="gap:4px"><h3 class="plan-t">${s.name}</h3><p class="mut">${s.min} min · CAD · pay at the salon</p></div>
       <div class="plan-price">
-        ${ART.globe({ cls: 'g-plan', r: 3.6 })}<div class="between">${isCombo ? '<span class="plan-pop">Popular</span>' : '<span></span>'}${ic('crown', 26)}</div>
+        ${ART.globe({ cls: 'g-plan', dome: 1, r: 2.4 })}<div class="between">${isCombo ? '<span class="plan-pop">Popular</span>' : '<span></span>'}${ic('crown', 26)}</div>
         ${isCombo ? `<s class="plan-was">${money(s.was)}</s>` : ''}
         <div class="row" style="align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:8px"><span><span class="plan-big">${money(s.price)}</span><span class="plan-per">/visit</span></span>${isCombo ? `<span class="plan-off">Save ${money(s.was - s.price)}</span>` : ''}</div>
         <button class="plan-cta" data-act="bookSvc:${s.id}">${isCombo ? 'Book this combo' : 'Book now'}${ic('arrow', 18)}</button>

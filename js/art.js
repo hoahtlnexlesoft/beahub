@@ -5,6 +5,24 @@ const PH = (id, w = 800, extra = '') => `<img class="ph" src="https://images.uns
 const ART = {
   // halftone dot globe: dots on latitude rings of a sphere tilted toward the viewer; bigger and brighter where they face you
   globe(o = {}) {
+    // dome: the upper half of the sphere seen from just below the equator, so each latitude row arcs gently down at the sides;
+    // dots are largest on the front rows near the equator and fade to pin-points toward the top and edges (like a halftone)
+    if (o.dome) {
+      const R = 96, cx = 100, cy = 104, tilt = (o.tilt ?? -12) * Math.PI / 180, rmax = o.r || 1.9, out = [];
+      for (let la = -16; la <= 86; la += o.step || 4.6) {
+        const lat = la * Math.PI / 180, ring = Math.max(6, Math.round((o.per || 92) * Math.cos(lat)));
+        for (let j = 0; j < ring; j++) {
+          const lon = (j / ring) * 2 * Math.PI + (Math.round(la) % 2 ? Math.PI / ring : 0);
+          const x = Math.cos(lat) * Math.sin(lon), y = Math.sin(lat), z = Math.cos(lat) * Math.cos(lon);
+          const y2 = y * Math.cos(tilt) - z * Math.sin(tilt), z2 = y * Math.sin(tilt) + z * Math.cos(tilt);
+          if (z2 < .04) continue;
+          const face = Math.pow(z2, 1.5), low = Math.pow(Math.cos(lat), .9), r = rmax * face * low;
+          if (r < .14) continue;
+          out.push(`<circle cx="${(cx + x * R).toFixed(1)}" cy="${(cy - y2 * R).toFixed(1)}" r="${r.toFixed(2)}" opacity="${(.25 + .75 * face).toFixed(2)}"/>`);
+        }
+      }
+      return `<svg class="globe ${o.cls || ''}" viewBox="0 0 200 200" aria-hidden="true"><g fill="currentColor">${out.join('')}</g></svg>`;
+    }
     const R = 96, cx = 100, cy = 100, tilt = (o.tilt ?? -22) * Math.PI / 180, rmax = o.r || 3.1, out = [];
     for (let la = -84; la <= 84; la += o.step || 7) {
       const lat = la * Math.PI / 180, ring = Math.max(4, Math.round(52 * Math.cos(lat)));

@@ -30,7 +30,7 @@ screen('c01', G1, 'Splash', {
   // one motif only: a halftone dot globe rising behind the real, full-colour BeaHub logo
   render: () => `<div class="spl3" data-go="c02" role="button" tabindex="0" aria-label="Continue">
       <div class="spl3-stage">
-        ${ART.globe({ cls: 'g-spl3', r: 2.1, step: 5 })}
+        ${ART.globe({ cls: 'g-spl3', dome: 1 })}
         <div class="spl3-c">
           <div class="spl3-logo">${ART.logo(58, '', '#8CCB4E').replace(/stroke-width="3"/g, 'stroke-width="5"')}</div>
           <p class="spl3-tag">Beauty, on your time.</p>

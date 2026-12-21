@@ -20,7 +20,7 @@ screen('c60', G6, 'Profile', {
       <section class="pf-hero">
         <i class="pf-sky"></i>
         <button class="pf-gear" data-go="c63" aria-label="Settings">${ic('sliders', 20)}</button>
-        <div class="pf-orbwrap" aria-hidden="true">${ART.globe({ cls: 'g-prof' })}<i class="pf-pill l2"></i><i class="pf-pill l1"></i><i class="pf-pill r1"></i><i class="pf-pill r2"></i><i class="pf-beam"></i>${Array.from({ length: 7 }, (_, k) => `<i class="pf-spark" style="--x:${[12, 22, 78, 88, 34, 66, 50][k]}%;--y:${[18, 62, 22, 58, 8, 10, 2][k]}%;--d:${k * .4}s"></i>`).join('')}
+        <div class="pf-orbwrap" aria-hidden="true">${ART.globe({ cls: 'g-prof', dome: 1 })}<i class="pf-pill l2"></i><i class="pf-pill l1"></i><i class="pf-pill r1"></i><i class="pf-pill r2"></i><i class="pf-beam"></i>${Array.from({ length: 7 }, (_, k) => `<i class="pf-spark" style="--x:${[12, 22, 78, 88, 34, 66, 50][k]}%;--y:${[18, 62, 22, 58, 8, 10, 2][k]}%;--d:${k * .4}s"></i>`).join('')}
           <span class="pf-orb"><span>${u.first[0]}${u.last[0]}</span></span></div>
         <p class="pf-role">Gold member · since ${u.since}</p>
         <h1 class="pf-name">${u.first} ${u.last}<button class="pf-edit" data-go="c61" aria-label="Edit profile">${ic('edit', 18)}</button></h1>

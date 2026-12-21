@@ -955,6 +955,7 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 @keyframes g4in{from{opacity:0;transform:translateY(14px) scale(.96)}}
 @media (min-aspect-ratio:1/1){.spl3-stage{width:min(82vh,560px)}}
 
+<<<<<<< Updated upstream
 /* ===== Permission (C72): blurred salon, notification preview card ===== */
 .pq{height:100%;position:relative;display:grid;place-items:center;padding:24px;overflow:auto;isolation:isolate}
 .pq-bg{position:absolute;inset:0;z-index:-1}
@@ -985,3 +986,14 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 .pq-f{font-size:12px;color:var(--mut);margin-top:6px}
 @keyframes pqf{from{opacity:0;transform:translateY(-18px) scale(.96)}}
 @keyframes pqb{from{opacity:0;transform:translateY(-10px) scale(.86)}}
+=======
+/* dome dots: pale and light, like the reference */
+.spl3 .g-spl3{color:#F4C6DA;opacity:.8;-webkit-mask:none;mask:none}
+.spl3 .spl3-c{top:54%}
+/* clear a soft pocket in the dots behind the logo and tagline so they read cleanly */
+.spl3 .g-spl3{-webkit-mask:radial-gradient(ellipse 36% 13% at 50% 58%,transparent 0,transparent 55%,#000 100%);mask:radial-gradient(ellipse 36% 13% at 50% 58%,transparent 0,transparent 55%,#000 100%)}
+.spl3 .spl3-c{top:50%}
+.spl3 .g-spl3{-webkit-mask:radial-gradient(ellipse 36% 12% at 50% 52%,transparent 0,transparent 55%,#000 100%);mask:radial-gradient(ellipse 36% 12% at 50% 52%,transparent 0,transparent 55%,#000 100%)}
+.g-home{width:340px;top:-20px;opacity:.7}
+.g-prof{width:380px;opacity:.6}
+>>>>>>> Stashed changes
