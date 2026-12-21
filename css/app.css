@@ -613,3 +613,9 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
   .side{position:static}
 }
 @container (max-width:440px){.g2{grid-template-columns:1fr}}
+
+/* back to the device showcase from the full-page app */
+#devices{position:fixed;right:160px;bottom:20px;z-index:50;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:14px;background:var(--plum);color:#fff;box-shadow:var(--sh2);font-weight:700;font-size:13px;text-decoration:none}
+#devices:hover{filter:brightness(1.15)}
+@media (max-width:900px){#devices{bottom:84px}}
+.embed #devices{display:none}
