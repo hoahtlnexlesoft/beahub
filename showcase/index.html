@@ -283,7 +283,8 @@ function fold(dir, k) {
     const clip = OW / 2 - (OW / 2) * Math.max(0, c);
     // keep the titanium rim and drop shadow outside the clip, so the frame looks the same during the fold as before and after it
     const L = c <= 0 ? OW / 2 : clip > 0.5 ? clip - 4 : -140; // folded past 90°: cut exactly at the hinge, no sliver
-    hw.style.clipPath = `polygon(${L}px -140px, calc(100% + 140px) -140px, calc(100% + 140px) calc(100% + 140px), ${L}px calc(100% + 140px))`;
+    // past 90° the base is cut flush at the hinge (top/bottom too) and widens towards the outer edge, so no rim stub or shadow edge shows beside the folded half
+    hw.style.clipPath = c <= 0 ? `polygon(${L + 18}px 0, ${L + 70}px -140px, calc(100% + 140px) -140px, calc(100% + 140px) calc(100% + 140px), ${L + 70}px calc(100% + 140px), ${L + 18}px 100%, ${L}px 100%, ${L}px 0)` : `polygon(${L}px -140px, calc(100% + 140px) -140px, calc(100% + 140px) calc(100% + 140px), ${L}px calc(100% + 140px))`;
     wrap.style.transform = `translateX(${-(OW / 4) * (1 - c) / 2}px)`;
     leaf.querySelector('.lg').style.setProperty('--sh', (0.35 * (1 - Math.abs(c))).toFixed(3));
     leaf.querySelector('.lfs').style.setProperty('--shf', (Math.min(1, a / 90) * .6).toFixed(3));
