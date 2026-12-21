@@ -116,7 +116,7 @@ ACT.card = v => { S.card = v; rerender(); };
 screen('c41', G4, 'Order placed', {
   nav: 'shop', title: 'Order placed', back: false,
   render: () => `<section class="card" style="position:relative;overflow:hidden;display:grid;justify-items:center;text-align:center;gap:14px;padding:48px 24px">
-    <svg class="chk" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><path d="M30 52l14 14 26-30"/></svg>
+    ${succ()}
     <h1>Thank you, ${D.user.first}.</h1><p class="lead">Your order is pending salon confirmation.</p>
     <div class="card tint" style="text-align:left;width:min(480px,100%);display:grid;gap:8px"><div class="between"><b>Order ORD-003</b>${tag('Pending', 'warn')}</div><p class="mut">2 × Silk Repair Shampoo · 1 × Calm Hand Cream</p>${pr('Delivery', '<b>$92.66</b>')}</div>
     <div class="row">${btn('View order', { go: 'c42' })}${btn('Continue shopping', { k: 'ghost', go: 'c36' })}</div>

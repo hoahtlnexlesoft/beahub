@@ -927,3 +927,22 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 .spl3-tag{font-family:var(--serif);font-style:italic;font-size:17px;color:#D9C6D3;letter-spacing:.01em;animation:fade 1s .5s both}
 @keyframes g3in{from{opacity:0;transform:translate(-50%,-46%) scale(.94)}}
 @media (min-aspect-ratio:1/1){.g-spl3{width:min(70vh,560px);top:34%}.spl3-c{margin-top:26vh}}
+
+/* ===== State screens & success mark ===== */
+.state-card{display:grid;justify-items:center;text-align:center;gap:14px;padding:48px 28px;max-width:640px;margin:0 auto;width:100%}
+.state-card .es-art{width:168px;margin-bottom:4px}
+.state-card h1{font-size:clamp(28px,3vw,36px)}
+.es-art .bd.bad{fill:var(--bad)}.es-art .bd.warn{fill:var(--gold)}
+.succ{width:136px;height:136px;overflow:visible}
+.succ .r1{fill:none;stroke:light-dark(#EBD9E3,#3A2A36);stroke-width:1.4;stroke-dasharray:3 6;transform-origin:70px 70px;animation:succspin 24s linear infinite,succfade .6s both}
+.succ .r2{fill:var(--rsoft);transform-origin:70px 70px;animation:succpop .7s .05s cubic-bezier(.2,1.4,.4,1) both}
+.succ .r3{fill:var(--rose);transform-origin:70px 70px;animation:succpop .6s .2s cubic-bezier(.2,1.5,.4,1) both;filter:drop-shadow(0 8px 14px rgb(214 55 122/.4))}
+.succ .ck{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:46;stroke-dashoffset:46;animation:succdraw .45s .62s ease-out forwards}
+.succ .cf{animation:succfade .5s .8s both}
+.succ .cf .g{fill:#C9A36B}.succ .cf .b{fill:light-dark(#9FB6D8,#6C83A8)}.succ .cf .r{fill:light-dark(#F2B3CC,#8A3A5E)}
+.succ .cf .sp{stroke:#C9A36B;stroke-width:1.6;stroke-linecap:round}
+@keyframes succpop{from{transform:scale(.4);opacity:0}}
+@keyframes succdraw{to{stroke-dashoffset:0}}
+@keyframes succfade{from{opacity:0}}
+@keyframes succspin{to{transform:rotate(360deg)}}
+.es-art .ln .tx{fill:var(--es-line);stroke:none;font:800 8px var(--sans);letter-spacing:1.6px}

@@ -128,7 +128,7 @@ screen('c69', G7, 'Offline', {
 });
 ACT.retry = (_, el) => { el.innerHTML = '<span class="spin"></span>Checking…'; later(() => { go('c09'); toast('Back online', 'Everything is synced', 'wifi'); }, 1200); };
 
-const stateCard = (icn, tone, t, d, cta) => `<section class="card" style="display:grid;justify-items:center;text-align:center;gap:16px;padding:56px 24px;max-width:640px;margin:0 auto;width:100%"><span class="ico" style="width:96px;height:96px;border-radius:32px;background:var(--${tone}soft);color:var(--${tone === 'b' ? 'bad' : tone === 'w' ? 'warn' : 'rink'})">${ic(icn, 42)}</span><h1>${t}</h1><p class="lead">${d}</p>${cta}</section>`;
+const stateCard = (icn, tone, t, d, cta) => `<section class="card state-card"><div class="empty" style="padding:0">${esArt(icn, tone === 'b' ? 'bad' : tone === 'w' ? 'warn' : '')}</div><h1>${t}</h1><p class="lead">${d}</p>${cta}</section>`;
 screen('c70', G7, 'Error', {
   nav: 'home', title: 'Something went wrong',
   render: () => stateCard('alert', 'b', 'Something went wrong', 'Try again. If it keeps happening, contact support.', `<span class="kbd">Error code E-204</span><div class="row">${btn('Try again', { ic: 'refresh', act: 'retry' })}${btn('Contact support', { k: 'ghost', go: 'c66' })}</div><p class="xs mut">No technical details are shown. Your data is safe.</p>`)
@@ -168,6 +168,6 @@ screen('c74', G7, 'Success & toast', {
   nav: 'home', title: 'Success & toast',
   render: () => `<p class="lead">One clear next step, a quiet check and a short confirmation. Errors appear inline when you need to fix something, not as toasts.</p>
     <div class="g2" style="align-items:start"><section class="sec"><span class="eyebrow">Toasts · tap to preview</span><div class="col">${[['store', 'Salon changed', 'Downtown is now your salon.'], ['tag', 'Voucher applied', 'WELCOME10 · 10% off'], ['cal', 'Booking moved', 'Sat, 4 Apr · 2:00 PM'], ['star', 'Review posted', 'Thank you for your feedback.']].map(([i, t, d]) => `<button class="card flat hov row" style="text-align:left" data-act="toast:${t}|${d}|${i}"><span class="ico rose">${ic(i)}</span><span style="flex:1;display:grid"><b>${t}</b><span class="mut sm">${d}</span></span>${ic('bolt', 18)}</button>`).join('')}</div></section>
-    <section class="sec"><span class="eyebrow">Success screen</span><div class="card" style="position:relative;overflow:hidden;display:grid;justify-items:center;text-align:center;gap:12px;padding:40px 24px"><svg class="chk" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><path d="M30 52l14 14 26-30"/></svg><h2>Reward unlocked</h2><p class="mut">A voucher is in your wallet.</p>${btn('View', { go: 'c54' })}${btn('Replay animation', { k: 'ghost', sm: true, act: 'replay' })}</div></section></div>`
+    <section class="sec"><span class="eyebrow">Success screen</span><div class="card" style="position:relative;overflow:hidden;display:grid;justify-items:center;text-align:center;gap:12px;padding:40px 24px">${succ()}<h2>Reward unlocked</h2><p class="mut">A voucher is in your wallet.</p>${btn('View', { go: 'c54' })}${btn('Replay animation', { k: 'ghost', sm: true, act: 'replay' })}</div></section></div>`
 });
 ACT.replay = () => { rerender(); confetti(document.querySelectorAll('.view .card')[4]); };

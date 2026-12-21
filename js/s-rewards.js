@@ -49,7 +49,7 @@ screen('c53', G5, 'Redeem reward', {
   render: () => {
     const r = rw(), after = D.user.points - r.cost;
     if (S.cur.redeemed) return `<section class="card" style="position:relative;overflow:hidden;display:grid;justify-items:center;text-align:center;gap:14px;padding:48px 24px">
-      <svg class="chk" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><path d="M30 52l14 14 26-30"/></svg><h1>Reward unlocked</h1><p class="lead">A voucher for ${r.title.toLowerCase()} is in your wallet.</p>
+      ${succ()}<h1>Reward unlocked</h1><p class="lead">A voucher for ${r.title.toLowerCase()} is in your wallet.</p>
       <div style="width:min(420px,100%)">${vch({ code: 'REWARD10', title: r.title, val: r.title.match(/\$\d+/)?.[0] ? r.title.match(/\$\d+/)[0] + ' off' : 'Free', exp: 'Expires in 90 days' })}</div>
       <div class="row">${btn('View my vouchers', { go: 'c54' })}${btn('Use in booking', { k: 'ghost', go: 'c21' })}</div></section>`;
     return `<div class="split"><div class="sec"><h1>Redeem reward</h1><div class="card row"><span class="ico gold" style="width:56px;height:56px">${ic('crown', 26)}</span><span style="display:grid"><b style="font-size:18px">${r.title}</b><span class="mut">${r.cost} points</span></span></div>

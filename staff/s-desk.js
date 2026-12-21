@@ -227,7 +227,7 @@ screen('s07', GD, 'Payment complete', {
   render: () => {
     const B = ST.lastBill || bill();
     return `<div class="split"><section class="card" style="position:relative;overflow:hidden;display:grid;justify-items:center;text-align:center;gap:12px;padding:44px 24px">
-      <svg class="chk" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><path d="M30 52l14 14 26-30"/></svg>
+      ${succ()}
       <h1>${money(B.total)} paid</h1><p class="lead">${B.c.name} earned ${B.pts} points · ${{ card: 'Visa •••• 4242', cash: 'Cash', gift: 'Gift card', link: 'Pay link' }[ST.pay]}</p>
       <div class="row" style="flex-wrap:wrap;justify-content:center">${btn('Book next visit', { ic: 'cal', act: `apst:${B.a.id}:rebook` })}${btn('Email receipt', { k: 'ghost', ic: 'mail', act: 'toast:Receipt emailed|Sent to the client|mail' })}${btn('Print', { k: 'ghost', ic: 'receipt', act: 'toast:Sent to printer|Front desk printer|receipt' })}${btn('Done', { k: 'soft', act: 'done' })}</div></section>
       <aside class="side"><article class="card col" style="gap:6px"><div class="between">${ART.logo(24)}${tag('Paid', 'ok')}</div><p class="mut xs">Downtown · RCP-2026-0482 · Sat 4 Apr</p><hr class="hr">${B.lines.map(([n, p]) => pr(n, money(p))).join('')}${B.disc ? pr('Discounts', money(-B.disc)) : ''}${pr('Tax (13%)', money(B.tax))}${pr('Tip', money(B.tip))}${pr('Total', money(B.total), 'tot')}</article></aside></div>`;

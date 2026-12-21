@@ -140,7 +140,7 @@ screen('c26', G3, 'Confirmed', {
   render: () => {
     const T = bookTotals();
     return `<section class="card" style="position:relative;overflow:hidden;display:grid;justify-items:center;text-align:center;gap:14px;padding:48px 24px">
-      <svg class="chk" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><path d="M30 52l14 14 26-30"/></svg>
+      ${succ()}
       <h1>You're booked, ${D.user.first}.</h1><p class="lead">Your appointment is confirmed. We've texted the details to ${D.user.phone}.</p>
       <div class="card tint" style="text-align:left;width:min(520px,100%);display:grid;gap:10px;margin-top:8px">
         <div class="between"><b style="font-size:18px">${T.items.map(s => s.name).join(' + ')}</b>${tag('Confirmed', 'ok')}</div>
@@ -208,7 +208,7 @@ screen('c32', G3, 'Check-in', {
     const view = {
       Ready: `<div style="position:relative;width:220px;height:220px;display:grid;place-items:center"><svg class="ring" width="220" height="220" viewBox="0 0 220 220" style="position:absolute;inset:0"><circle cx="110" cy="110" r="100" stroke="var(--line)"/><circle id="ci-r" cx="110" cy="110" r="100" stroke="var(--rose)" stroke-dasharray="628" stroke-linecap="round" style="transition:stroke-dashoffset 1s linear"/></svg><div class="col" style="justify-items:center;gap:4px"><span class="code" id="ci-code">5708</span><span class="xs mut" id="ci-t">refreshes in 60s</span></div></div>
         <p class="mut sm">One-time code · refreshes every 60 seconds</p>${btn("I'm at reception", { act: 'checkin', ic: 'check' })}`,
-      'Checked in': `<svg class="chk" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><path d="M30 52l14 14 26-30"/></svg><h2>You're checked in</h2><p class="mut">Take a seat — Emily will be with you shortly.</p>`,
+      'Checked in': `${succ()}<h2>You're checked in</h2><p class="mut">Take a seat — Emily will be with you shortly.</p>`,
       Expired: `<span class="ico" style="width:88px;height:88px;border-radius:50%;background:var(--wsoft);color:var(--warn)">${ic('clock', 38)}</span><h2>This code has expired</h2><p class="mut">Codes last 60 seconds. Get a fresh one.</p>${btn('Get a new code', { act: 'tab:ci:Ready', ic: 'refresh' })}`,
       'Too early': `<span class="ico" style="width:88px;height:88px;border-radius:50%;background:var(--surf2)">${ic('moon', 38)}</span><h2>Check-in opens 2 hours before</h2><p class="mut">Come back on Sat, 4 Apr from 8:00 AM.</p>`
     }[mode];
