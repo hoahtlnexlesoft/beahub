@@ -57,11 +57,18 @@ function obScene(kind) { // real photography, slow Ken Burns drift, one quiet gl
   }[kind];
   return `<div class="ob-top"><div class="ob-photo">${PH(P[kind], 1400)}</div><div class="ob-shade"></div>${glass ? `<div class="ob-glass">${glass}</div>` : ''}</div>`;
 }
-const obWave = () => { // layered pointed (triangle) edge into the panel
-  const zz = (y, w, h, ph = 0) => { let d = `M0 ${y}`; for (let x = -ph; x < 400 + w; x += w) d += ` L${(x + w / 2).toFixed(1)} ${y - h} L${(x + w).toFixed(1)} ${y}`; return d + ' V200 H0Z'; };
-  const zv = (x0, w, h, ph = 0) => { let d = `M${x0} 0`; for (let y = -ph; y < 400 + w; y += w) d += ` L${x0 - h} ${(y + w / 2).toFixed(1)} L${x0} ${(y + w).toFixed(1)}`; return d + ' H200 V0Z'; };
-  return `<svg class="ob-edge h" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="${zz(30, 46, 26, 10)}" fill="#7B3E68" opacity=".55"/><path d="${zz(44, 34, 22, 22)}" fill="#4E2647"/><path d="${zz(56, 26, 16, 4)}" fill="#2B1A2B"/></svg>
-  <svg class="ob-edge v" viewBox="0 0 60 400" preserveAspectRatio="none" aria-hidden="true"><path d="${zv(30, 46, 26, 10)}" fill="#7B3E68" opacity=".55"/><path d="${zv(44, 34, 22, 22)}" fill="#4E2647"/><path d="${zv(56, 26, 16, 4)}" fill="#2B1A2B"/></svg>`;
+const obWave = () => { // layered cloud domes meeting in sharp points (like stacked foliage), darker towards the panel
+  const W = [104, 132, 88, 146, 116, 96, 124];
+  const domes = (base, hs, off, vert) => { // hs: dome heights cycle; off: phase shift
+    let d = '', x = -off, k = 0; const pt = (u, v) => vert ? `${v.toFixed(1)} ${u.toFixed(1)}` : `${u.toFixed(1)} ${v.toFixed(1)}`;
+    d = 'M' + pt(x, base);
+    while (x < 400) { const w = W[k % W.length], h = hs[k % hs.length]; d += ` C${pt(x + w * .06, base - h * 1.3)} ${pt(x + w * .94, base - h * 1.3)} ${pt(x + w, base)}`; x += w; k++; }
+    return d + (vert ? ` L140 ${x.toFixed(1)} L140 ${-off} Z` : ` L${x.toFixed(1)} 140 L${-off} 140 Z`);
+  };
+  const layers = vert => [[50, [30, 40, 26, 42, 34, 28, 38], 40, '#6A3460'], [78, [26, 34, 22, 36, 30, 24], 96, '#47223F'], [104, [22, 30, 20, 32, 26], 18, '#2B1A2B']]
+    .map(([b, hs, o, c]) => `<path d="${domes(b, hs, o, vert)}" fill="${c}"/><path d="${domes(b, hs, o, vert).split(vert ? ' L140' : ' L' )[0]}" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="1.5"/>`).join('');
+  return `<svg class="ob-edge h" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">${layers(false)}</svg>
+  <svg class="ob-edge v" viewBox="0 0 120 400" preserveAspectRatio="none" aria-hidden="true">${layers(true)}</svg>`;
 };
 const obPage = (kind, top, panel) => `<div class="ob ob-${kind}">${obScene(kind)}<div class="ob-tbar">${ART.logo(26, '', '#fff')}${top || ''}</div><section class="ob-panel">${obWave()}<div class="ob-in">${panel}</div></section></div>`;
 

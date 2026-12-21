@@ -851,3 +851,16 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 /* panel starts in exactly the colour of the front triangle layer, so the edge melts into it (no band) */
 .ob-panel{background:linear-gradient(180deg,#2B1A2B 0,#2B1A2B 18%,#211320 70%,#1A0E19 100%)}
 @media (min-aspect-ratio:5/4){.ob-panel{background:linear-gradient(90deg,#2B1A2B 0,#2B1A2B 14%,#231522 100%)}}
+/* cloud-dome edge (tall, layered) + a roomier panel */
+.ob-edge.h{height:clamp(96px,26vw,150px);bottom:calc(100% - 3px)}
+.ob-panel{min-height:min(46%,440px);display:flex;flex-direction:column;justify-content:center;padding-top:10px}
+.ob-in{width:100%}
+.ob-glass{bottom:calc(clamp(96px,26vw,150px) - 24px)}
+.ob-shade{background:linear-gradient(180deg,rgb(27 15 27/.55) 0%,rgb(27 15 27/0) 28%,rgb(27 15 27/0) 70%,rgb(43 26 43/.35) 100%)}
+@media (min-aspect-ratio:5/4){
+  .ob-panel{min-height:0;display:grid}
+  .ob-edge.v{width:clamp(80px,9vw,120px);right:calc(100% - 3px)}
+  .ob-glass{bottom:40px;left:calc(50% - 40px)}
+}
+.ob-glass{bottom:calc(clamp(96px,26vw,150px) - 6px)}
+@media (min-aspect-ratio:5/4){.ob-edge.v{width:clamp(64px,7vw,96px)}.ob-glass{bottom:40px}}
