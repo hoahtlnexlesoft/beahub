@@ -48,7 +48,34 @@ function prodCard(p) {
 function vch(v, go = 'c55') {
   return `<button class="vch hov" data-go="${go}" data-set="voucher=${v.code}" style="text-align:left"><span class="l">${v.val.replace(' off', '<br><small style="font-size:13px;font-family:var(--sans)">off</small>')}</span><span class="r"><b>${v.title}</b><span class="mut sm">${v.code}</span><span class="xs mut">${v.exp}</span></span></button>`;
 }
-const empty = (icn, t, d, cta = '') => `<div class="empty"><span class="ico rose" style="width:72px;height:72px;border-radius:24px">${ic(icn, 30)}</span><h3>${t}</h3><p class="mut" style="max-width:40ch">${d}</p>${cta}</div>`;
+// Empty-state illustrations: thin line art, white fills, a filled badge and a few confetti dots
+const ES_BADGE = {
+  plus: '<path d="M88 20v10M83 25h10"/>',
+  check: '<path d="M83.5 25.5l3 3 5.5-6"/>',
+  clock: '<circle cx="88" cy="25" r="5"/><path d="M88 22.2v3l2 1.4"/>',
+  search: '<circle cx="87" cy="24" r="3.6"/><path d="M89.7 26.7l2.8 2.8"/>',
+  heart: '<path d="M88 29.5s-5-3-5-6.4a2.6 2.6 0 0 1 5-1 2.6 2.6 0 0 1 5 1c0 3.4-5 6.4-5 6.4z"/>'
+};
+const ES_ART = {
+  cal: ['plus', `<rect x="30" y="28" width="56" height="50" rx="7" class="f"/><path d="M30 43h56" /><rect x="30.8" y="28.8" width="54.4" height="14" rx="6.4" class="s" stroke="none"/><path d="M42 23v10M74 23v10"/>
+    ${[0, 1, 2, 3].map(c => [0, 1].map(r => `<rect x="${38 + c * 11}" y="${50 + r * 11}" width="7" height="7" rx="2" class="${c === 2 && r === 0 ? 'a' : 'g'}" stroke="none"/>`).join('')).join('')}`],
+  bag: ['plus', `<path d="M33 40h50l-3.5 37a4 4 0 0 1-4 3.6H40.5a4 4 0 0 1-4-3.6z" class="f"/><path d="M47 47v-9a11 11 0 0 1 22 0v9"/><path d="M48 58c3 4 17 4 20 0" class="l"/>`],
+  bell: ['check', `<path d="M30 40c1.5-5 4-8.5 7.5-11M86 40c-1.5-5-4-8.5-7.5-11" class="l"/><path d="M58 24a3 3 0 0 1 3 3v1.2c9 2 15 9.6 15 19v10l5 8H35l5-8v-10c0-9.4 6-17 15-19V27a3 3 0 0 1 3-3z" class="f"/><path d="M52 69a6 6 0 0 0 12 0"/><path d="M46 46c0-5 3-9 8-10.5" class="l"/>`],
+  scissors: ['plus', `<rect x="30" y="32" width="50" height="44" rx="7" class="f"/><path d="M39 44h20M39 52h14" class="l"/><path d="M53 64.5L89.5 41.5 86.5 37.5 50.5 59z" class="f"/><path d="M61 71.5L85 33.5 80.5 32 56.5 67.5z" class="f"/><circle cx="49" cy="66" r="6" class="f"/><circle cx="58" cy="74" r="6" class="f"/><circle cx="68.6" cy="53.4" r="1.4"/>`],
+  search: ['search', `<rect x="28" y="26" width="46" height="54" rx="6" class="f"/><path d="M37 38h22M37 46h28M37 54h16" class="l"/><circle cx="68" cy="62" r="11" class="f"/><circle cx="68" cy="62" r="6" class="s" stroke="none"/><path d="M76 70l8 8"/>`],
+  ticket: ['clock', `<path d="M28 38a4 4 0 0 1 4-4h52a4 4 0 0 1 4 4v8a6 6 0 0 0 0 12v8a4 4 0 0 1-4 4H32a4 4 0 0 1-4-4v-8a6 6 0 0 0 0-12z" class="f"/><path d="M68 36v32" stroke-dasharray="2.5 3"/><path d="M42 60l12-14"/><circle cx="43.5" cy="47.5" r="2.6"/><circle cx="52.5" cy="58.5" r="2.6"/>`],
+  user: ['search', `<rect x="30" y="30" width="54" height="46" rx="7" class="f"/><circle cx="47" cy="49" r="7" class="s"/><path d="M36 66c2-6 6-8.5 11-8.5s9 2.5 11 8.5"/><path d="M64 46h12M64 53h9M64 60h11" class="l"/>`],
+  sun: ['clock', `<rect x="30" y="28" width="56" height="50" rx="7" class="f"/><path d="M30 41h56"/><path d="M42 23v10M74 23v10"/><circle cx="58" cy="59" r="7" class="a" stroke="none"/>${[0, 45, 90, 135, 180, 225, 270, 315].map(a => { const r = a * Math.PI / 180; return `<path d="M${(58 + Math.cos(r) * 11).toFixed(1)} ${(59 + Math.sin(r) * 11).toFixed(1)}L${(58 + Math.cos(r) * 14).toFixed(1)} ${(59 + Math.sin(r) * 14).toFixed(1)}" class="l"/>`; }).join('')}`]
+};
+const ES_BACK = { cal: 1, scissors: 1, search: 1, user: 1, sun: 1, ticket: 1 };
+const esArt = icn => {
+  const [b, body] = ES_ART[icn] || ES_ART.search;
+  const back = ES_BACK[icn] ? '<rect x="40" y="20" width="48" height="46" rx="6" transform="rotate(9 64 43)" class="s"/>' : '';
+  return `<svg class="es-art" viewBox="0 0 120 96" aria-hidden="true"><ellipse cx="58" cy="86" rx="34" ry="4.5" class="sh"/>
+    <circle cx="20" cy="40" r="2" class="dot1"/><circle cx="98" cy="58" r="1.8" class="dot2"/><circle cx="24" cy="66" r="1.4" class="dot2"/><circle cx="96" cy="74" r="1.2" class="dot1"/>
+    <g class="ln">${back}${body}</g><circle cx="88" cy="25" r="10" class="bd"/><g class="bg">${ES_BADGE[b]}</g></svg>`;
+};
+const empty = (icn, t, d, cta = '') => `<div class="empty">${esArt(icn)}<h3 class="es-t">${t}</h3><p class="es-d">${d}</p>${cta}</div>`;
 const note = (t, icn = 'info') => `<p class="row sm mut" style="align-items:flex-start;gap:10px">${ic(icn, 18)}<span>${t}</span></p>`;
 
 function toast(t, d = '', icn = 'check') {
