@@ -120,6 +120,7 @@
     const v = document.getElementById('view') || app.firstElementChild;
     if (anim && v) { v.classList.add('enter'); if (v.id === 'view') v.scrollTop = 0; }
     if (!anim && keepScroll) document.getElementById('view').scrollTop = keepScroll;
+    { const on = document.querySelector('.mp-row.on'); if (on) on.scrollIntoView({ block: 'center' }); }
     document.title = `${def.n} · BeaHub`;
     try { def.mount && def.mount(app); } catch (e) { console.error(e); }
     drawDrawer();

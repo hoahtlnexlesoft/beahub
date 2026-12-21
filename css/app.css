@@ -785,3 +785,33 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
   .embed .ob-tbar,.ob-tbar{padding-top:calc(22px + var(--sat,0px))}
 }
 @media (max-height:640px){.ob-in{gap:9px}.ob-h{font-size:26px}.b3d{height:50px}}
+
+/* ---------- Duo open polish: calmer, more premium list + detail (HIG: fully open = narrower leading pane) ---------- */
+.dshell.open{grid-template-columns:40% minmax(0,1fr) 84px}
+.dshell.open .pane.master{background:linear-gradient(180deg,#FFFDFB,#FBF6F3);box-shadow:inset -1px 0 0 var(--line);padding:18px 16px 0 18px;position:relative}
+.mp-h{padding:16px 6px 12px}.mp-h h2{font-size:32px;letter-spacing:-.01em}.mp-h p{font-size:13px;letter-spacing:.01em}
+.mp-b{background:#fff;box-shadow:0 0 0 1px var(--line),0 6px 14px -10px rgb(43 26 43/.3)}
+.mp-pill{background:#fff;box-shadow:0 0 0 1px var(--line),0 6px 14px -10px rgb(43 26 43/.3)}
+.mp-chip{background:#fff;box-shadow:0 0 0 1px var(--line);height:34px;font-size:13px}
+.mp-chip.on{background:#2B1A2B;color:#fff;box-shadow:none}
+.mp-list{gap:4px;margin:0 -4px;padding-bottom:84px}
+.mp-row{padding:11px 12px;border-radius:16px;transition:background .2s,box-shadow .2s}
+.mp-row:hover{background:rgb(255 255 255/.7)}
+.mp-row+.mp-row:not(.on)::before{left:66px;background:rgb(232 225 220/.8)}
+.mp-row.on{background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgb(214 55 122/.16),0 14px 28px -18px rgb(120 40 70/.45)}
+.mp-row.on::after{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(#E85C97,#B8326F)}
+.mp-row.on+.mp-row::before{display:none}
+.mp-ic{background:#F8ECEF;color:#B8326F}
+.mp-row.on .mp-ic{background:linear-gradient(160deg,#EE7BA8,#C93A78);color:#fff;box-shadow:0 8px 14px -8px rgb(201 58 120/.7)}
+.mp-row.on .mp-ic.th{background:var(--surf2);box-shadow:0 0 0 2px #fff,0 0 0 3.5px rgb(214 55 122/.45)}
+.mp-row.on .mp-t span{color:var(--mut)}
+.mp-row.on em{color:#B8326F;font-weight:600}
+.mp-row.on>svg{color:#B8326F}
+.mp-t b{font-weight:600;letter-spacing:-.005em}
+.mp-search{left:16px;right:16px;background:rgb(255 255 255/.9)}
+/* detail page: one calm title, no breadcrumb clutter */
+.dshell.open .detail .dtop{border-bottom:0;background:transparent;padding:20px 12px 6px 28px}
+.dshell.open .detail .dtop .crumb{display:none}
+.dshell.open .detail .dtop .ttl span{font-size:24px}
+.dshell.open .detail .view{padding:10px 14px 20px 28px}
+.dshell.open .detail .hero{padding:26px;min-height:0;border-radius:28px}
