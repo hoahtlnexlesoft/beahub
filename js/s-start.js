@@ -1,14 +1,14 @@
 // GETTING STARTED  C01–C08
 const G1 = 'Getting started';
 function pane(o = {}) {
-  return `<aside class="pane">
+  return `<aside class="pane${o.cls ? ' ' + o.cls : ''}">
     <div class="between" style="position:relative;z-index:2">${ART.logo(30)}${o.top || ''}</div>
     ${o.art && !o.bg ? `<div style="position:absolute;top:84px;right:0;width:min(100%,520px);height:min(56%,420px);opacity:.95" class="art">${o.art}</div>` : (o.bg ? `<div class="pane-bg">${o.bg}</div>` : ART.hiwBg() + ART.hiw())}
     <div class="marq">calm · glow · ritual · calm · glow · ritual · calm · glow · ritual ·</div>
     <div style="position:relative;z-index:2;display:grid;gap:14px;max-width:440px">${o.body || `<p class="big">Beauty, on your time.</p><p style="color:#D9C6D3;font-size:17px">Book, shop and earn rewards at the salon you love.</p>`}</div>
   </aside>`;
 }
-const auth = (p, f) => `<div class="auth">${p}<section class="form"><div>${f}</div></section></div>`;
+const auth = (p, f) => `<div class="auth">${p}<section class="form"><div><span class="auth-logo">${ART.logo(30)}</span>${f}</div></section></div>`;
 const authHead = (t, d, backTo) => `${backTo ? `<button class="row link" data-go="${backTo}" style="gap:6px">${ic('left', 18)}Back</button>` : ''}<div class="col" style="gap:8px"><h1>${t}</h1>${d ? `<p class="lead">${d}</p>` : ''}</div>`;
 
 screen('c01', G1, 'Splash', {
@@ -36,7 +36,7 @@ screen('c02', G1, 'Onboarding', {
     const i = S.cur.slide || 0, [eb, t, d, kind] = SLIDES[i];
     const art = kind === 'team' ? `<div style="display:grid;grid-template-columns:repeat(2,160px);gap:18px;padding:40px" class="float">${D.staff.map((s, k) => `<div style="border-radius:28px;overflow:hidden;transform:translateY(${k % 2 ? 30 : 0}px);box-shadow:var(--sh2)">${ART.portrait(s.p)}</div>`).join('')}</div>`
       : kind === 'rewards' ? `<div style="display:grid;place-items:center;height:100%"><div class="gc float" style="width:320px;transform:rotate(-6deg)"><b>${ART.logo(22, '', '#fff')}</b><div><div class="big-num">1,240</div><span style="opacity:.8">points · Downtown</span></div></div></div>` : null;
-    return auth(pane({ art, bg: art ? null : ART.scene(), top: `<button class="btn lite sm" data-go="c03">Skip</button>`, body: `<div class="dots">${SLIDES.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div><p class="big">${t}</p>` }),
+    return auth(pane({ art, bg: art ? null : ART.scene(), cls: 'onb', top: `<button class="btn lite sm" data-go="c03">Skip</button>`, body: `<div class="dots">${SLIDES.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div><p class="big">${t}</p>` }),
       `<span class="eyebrow">${eb}</span><h1>${t}</h1><p class="lead">${d}</p>
        <div class="row" style="margin-top:12px">${i > 0 ? btn('Back', { k: 'ghost', act: 'slide:-1' }) : ''}${btn(i < 2 ? 'Next' : 'Get started', { act: 'slide:1', ar: true, cls: 'grow' })}</div>
        <p class="sm mut">Already a member? <button class="link" data-go="c04">Sign in</button></p>`);
@@ -46,7 +46,7 @@ ACT.slide = d => { const n = (S.cur.slide || 0) + +d; if (n > 2) { S.cur.slide =
 
 screen('c03', G1, 'Welcome', {
   layout: 'bare',
-  render: () => auth(pane(), `${ART.mark(52)}<div class="col" style="gap:8px"><h1>Welcome to BeaHub</h1><p class="lead">Book, shop and earn rewards at your favourite salon.</p></div>
+  render: () => auth(pane(), `<span class="auth-mark">${ART.mark(52)}</span><div class="col" style="gap:8px"><h1>Welcome to BeaHub</h1><p class="lead">Book, shop and earn rewards at your favourite salon.</p></div>
     <div class="col">
       <button class="btn ink full" data-act="apple">${ic('apple')}Continue with Apple</button>
       <button class="btn ghost full" data-go="c09">${G_LOGO}Continue with Google</button>

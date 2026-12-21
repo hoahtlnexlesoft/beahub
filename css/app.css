@@ -510,3 +510,25 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 .pl-t{flex:1;display:grid;gap:1px}.pl-t b{font-weight:600}.pl-t span{font-size:13px;color:var(--mut)}
 .pf-code{gap:8px;padding:16px 18px}
 @media (max-width:760px){.pf-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-cols{grid-template-columns:1fr}.pf-orbwrap{height:180px}.pf-pill.l2,.pf-pill.r2{display:none}}
+
+/* ---------- Auth on phones: one clean column, no split hero ---------- */
+.auth-logo{display:none}
+@media (max-width:860px){
+  .auth{grid-template-columns:1fr;grid-template-rows:auto;overflow:auto}
+  .auth .pane{display:none}
+  .auth .form{align-content:start;padding:calc(28px + var(--sat,0px)) 24px 32px;min-height:100%;background:radial-gradient(120% 50% at 100% 0%,var(--rsoft),transparent 60%),var(--bg)}
+  .auth-logo{display:block;margin-bottom:10px}
+  .auth-logo svg{height:30px;width:auto}
+  .auth-mark{display:none}
+}
+/* onboarding keeps its picture on phones: a clean rounded hero, no text over it */
+@media (max-width:860px){
+  .auth:has(.pane.onb){grid-template-rows:minmax(300px,52%) auto}
+  .auth .pane.onb{display:flex;border-radius:0 0 32px 32px;padding:calc(20px + var(--sat,0px)) 20px 20px}
+  .auth .pane.onb .big,.auth .pane.onb .marq{display:none}
+  .auth .pane.onb>.art{inset:70px 0 30px!important;width:auto!important;height:auto!important;display:grid;place-items:center}
+  .auth .pane.onb>.art>div{transform:scale(.8)}
+  .auth .pane.onb .dots{justify-content:center}
+  .auth:has(.pane.onb) .auth-logo{display:none}
+  .auth:has(.pane.onb) .form{min-height:0;padding-top:24px;background:var(--bg)}
+}
