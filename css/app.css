@@ -884,3 +884,15 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 .spl2-mark{filter:drop-shadow(0 14px 30px rgb(214 55 122/.45))}
 .spl2-word{color:#fff}
 .spl2-tag{color:#CDBAC7}
+
+/* ---------- halftone dot globe (ART.globe) ---------- */
+.globe{position:absolute;pointer-events:none;display:block}
+.g-splash{width:min(96vw,440px);left:50%;top:41%;transform:translate(-50%,-50%);color:#F07AB0;opacity:.38;-webkit-mask:radial-gradient(closest-side,#000 55%,transparent);mask:radial-gradient(closest-side,#000 55%,transparent);animation:gspin 1.6s cubic-bezier(.2,.7,.2,1) both}
+.spl2-c{z-index:1}
+.g-home{width:300px;left:50%;top:-30px;transform:translateX(-50%);color:#fff;opacity:.55;z-index:0}
+.hm-aur>*:not(.globe):not(.kw-spark){position:relative;z-index:1}
+.g-prof{width:340px;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;opacity:.5}
+.g-plan{width:220px;right:-60px;top:-70px;color:#fff;opacity:.35}
+.plan-price>*:not(.globe){position:relative}
+@keyframes gspin{from{opacity:0;transform:translate(-50%,-50%) scale(.92) rotate(-6deg)}}
+.spl2-word,.spl2-tag{text-shadow:0 2px 14px rgb(26 14 25/.9)}

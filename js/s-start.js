@@ -30,8 +30,9 @@ screen('c01', G1, 'Splash', {
   // brand-colour splash: fine guilloche lines, white BeaHub logo, tagline
   render: () => `<div class="spl2" data-go="c02" role="button" tabindex="0" aria-label="Continue">
       <svg class="spl2-lines" preserveAspectRatio="none" aria-hidden="true"></svg>
+      ${ART.globe({ cls: 'g-splash' })}
       <div class="spl2-c">
-        <div class="spl2-mark">${ART.mark(96, '#E8559A')}</div>
+        <div class="spl2-mark">${ART.mark(96, '#fff')}</div>
         <div class="spl2-word">BeaHub</div>
         <p class="spl2-tag">Beauty, on your time.</p>
       </div>
