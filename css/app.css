@@ -594,17 +594,37 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 @media (max-width:900px){.view{padding-bottom:20px}}
 .duo .view{padding-bottom:20px}
 
-/* ---------- iPhone Duo inner display: two pages split at the hinge (HIG: adapt to the fold, keep controls on the trailing edge) ---------- */
+/* ---------- iPhone Duo inner display: Mail-style list (leading page) + detail (trailing page), split at the hinge ---------- */
 .dshell.open{grid-template-columns:50% minmax(0,1fr) 84px}
 .dshell.open .pane{display:flex;flex-direction:column;height:100%;min-width:0;overflow:hidden}
 .dshell.open .view{container-type:inline-size}
-.dshell.open .lead .view{padding:16px 26px 20px 20px}
-.dshell.open .lead .dtop{padding-right:26px}
-.dshell.open .trail .view{padding:22px 14px 20px 26px;flex:1;overflow:auto;scroll-behavior:smooth}
-.dshell.open .trail .wrap{gap:20px}
-.dshell.open .lead .wrap{gap:20px}
-.dshell.open.solo{grid-template-columns:minmax(0,1fr) 84px}
-.dshell.open .split,.dshell.open .split.wide{grid-template-columns:1fr}
+.dshell.open .detail .dtop{padding:16px 12px 12px 26px}
+.dshell.open .detail .view{padding:16px 12px 20px 26px}
+.master{position:relative;background:var(--surf);padding:16px 26px 0 18px;box-shadow:inset -1px 0 0 var(--line)}
+.mp-top{display:flex;justify-content:space-between;align-items:center}
+.mp-pill{display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--surf2)}
+.mp-b{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--surf2);color:var(--ink)}
+.mp-pill .mp-b{width:38px;height:38px;background:transparent}
+.mp-h{padding:14px 4px 10px}.mp-h h2{font-family:var(--serif);font-weight:500;font-size:30px;line-height:1.1}.mp-h p{color:var(--mut);font-size:13px;margin-top:4px}
+.mp-chips{display:flex;gap:8px;padding:0 2px 10px}
+.mp-chip{height:36px;min-width:46px;padding:0 14px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--surf2);color:var(--ink);font-weight:600;font-size:14px}
+.mp-chip.on{background:linear-gradient(135deg,#E85C97,#D6377A);color:#fff;box-shadow:0 8px 16px -10px rgb(214 55 122/.7)}
+.mp-list{flex:1;overflow:auto;display:grid;align-content:start;gap:2px;padding:2px 0 80px;margin:0 -6px}
+.mp-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:18px;text-align:left;width:100%;color:var(--ink);position:relative}
+.mp-row:hover{background:var(--surf2)}
+.mp-row+.mp-row:not(.on)::before{content:"";position:absolute;left:64px;right:12px;top:-1px;height:1px;background:var(--line)}
+.mp-row.on+.mp-row::before{display:none}
+.mp-row.on{background:linear-gradient(135deg,#E85C97,#D6377A);color:#fff;box-shadow:0 12px 22px -14px rgb(214 55 122/.8)}
+.mp-ic{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--rsoft);color:var(--rink)}
+.mp-ic b{font-size:15px}
+.mp-row.on .mp-ic{background:rgb(255 255 255/.22);color:#fff}
+.mp-row.todo{opacity:.55}
+.mp-t{flex:1;min-width:0;display:grid;gap:1px}.mp-t b{font-weight:600;font-size:15px}.mp-t span{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-row.on .mp-t span{color:rgb(255 255 255/.85)}
+.mp-row em{font-style:normal;font-size:12px;color:var(--mut);white-space:nowrap}.mp-row.on em{color:#fff}
+.mp-row>svg{color:var(--mut)}.mp-row.on>svg{color:#fff}
+.mp-search{position:absolute;left:14px;right:22px;bottom:16px;height:46px;border-radius:999px;display:flex;align-items:center;gap:10px;padding:0 16px;color:var(--mut);background:rgb(255 255 255/.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 26px -14px rgb(43 26 43/.35),0 0 0 1px var(--line)}
+.mp-search input{border:0;background:transparent;flex:1;font:inherit;color:var(--ink);outline:none}
 @container (max-width:560px){
   .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hm-acts,.pf-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -664,3 +684,4 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 .cm-load i{display:block;height:100%;background:#fff;border-radius:2px;animation:grow 2.6s cubic-bezier(.4,0,.2,1) both}
 .cm-foot{text-shadow:0 1px 10px rgb(50 60 100/.45);margin:0;font-size:11px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:rgb(255 255 255/.82)}
 @media (prefers-reduced-motion:reduce){.cm-steam{display:none}}
+@container (max-width:420px){.hm-q{font-size:26px;margin:6px 0 14px}.hm-act{padding:14px 12px;margin:5px}.hm-act b{font-size:15px}.hm-aur{padding:18px 14px}.pf-name{font-size:28px}}
