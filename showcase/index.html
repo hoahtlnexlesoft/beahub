@@ -60,6 +60,7 @@ main{position:relative;overflow:hidden;display:flex;flex-direction:column}
 .scr iframe,.f-browser iframe{border:0;display:block;width:100%;flex:1;background:#F8F4F1}
 .sbar{flex:none;display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:15px;color:#1E1A1F;background:#F8F4F1;position:relative;z-index:1}
 .sbar .ri{display:flex;gap:6px;align-items:center}
+.sbar.dark{background:#1b0e17!important;color:#fff!important;transition:background .3s,color .3s} /* light-content status bar over dark screens (Splash) */
 .island{position:absolute;left:50%;transform:translateX(-50%);background:#000;border-radius:20px}
 .hole{position:absolute;left:50%;transform:translateX(-50%);background:#0b0b0d;border-radius:50%;box-shadow:inset 0 0 0 2px #222}
 .crease{position:absolute;pointer-events:none;z-index:3}
@@ -299,7 +300,9 @@ function onLoad() {
 setInterval(() => { try { const h = iframe && iframe.contentWindow.location.hash.slice(1); if (h && h !== st.id && (LISTS[st.app] || []).some(r => r[0] === h)) { st.id = h; save(); list(); ui(); history.replaceState(null, '', '#' + h); } } catch (e) {} }, 500);
 
 // ---------- controls ----------
+const DARK_SCREENS = new Set(['c01']);
 function ui() {
+  { const sb = $('dev').querySelector('.sbar'); if (sb) sb.classList.toggle('dark', st.app === 'customer' && DARK_SCREENS.has(st.id)); }
   $('apps').innerHTML = [['customer', 'Customer app', '74'], ['staff', 'Staff app', '18']].map(([k, l, n]) => `<button class="opt${st.app === k ? ' on' : ''}" data-app="${k}" style="margin-bottom:8px">${l}<small>${(LISTS[k] || []).length || n} screens</small></button>`).join('');
   $('devs').innerHTML = DLIST.map(([k, l]) => { const off = st.app === 'staff' && isPhone(k); return `<button class="opt${st.dk === k ? ' on' : ''}" data-dk="${k}" style="margin-bottom:8px"${off ? ' disabled title="The staff app is built for the front-desk tablet"' : ''}>${l}</button>`; }).join('');
   document.querySelectorAll('#viewSeg button').forEach(b => b.classList.toggle('on', b.dataset.view === st.view));

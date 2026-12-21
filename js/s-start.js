@@ -13,12 +13,14 @@ const authHead = (t, d, backTo) => `${backTo ? `<button class="row link" data-go
 
 screen('c01', G1, 'Splash', {
   layout: 'bare',
-  render: () => `<div style="height:100%;background:var(--plum);display:grid;place-items:center;position:relative;overflow:hidden" data-go="c02" role="button" tabindex="0" aria-label="Continue">
-    <div class="blob" style="width:520px;height:520px;background:#D6377A;opacity:.16;left:-140px;top:-160px"></div><div class="blob" style="width:420px;height:420px;background:#7BB441;opacity:.1;right:-120px;bottom:-140px"></div>
+  render: () => `<div class="splash" data-go="c02" role="button" tabindex="0" aria-label="Continue">
+    <i class="sp-glow sp-g1"></i><i class="sp-glow sp-g2"></i><i class="sp-glow sp-g3"></i>
+    <svg class="sp-rings" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="150"/><circle cx="300" cy="300" r="210"/><circle cx="300" cy="300" r="270"/></svg>
+    <i class="sp-grain"></i>
     <div style="display:grid;justify-items:center;gap:28px;position:relative">
       <div class="logo-anim" style="animation:pop 1s both">${ART.logo(72).replace(/stroke-width="3"/g, 'stroke-width="6"')}</div>
-      <p style="color:#CDBAC7;font-size:14px;font-weight:600">Getting your salon ready</p>
-      <div style="width:180px;height:3px;border-radius:3px;background:rgb(255 255 255/.12);overflow:hidden"><i style="display:block;height:100%;background:var(--rose);animation:grow 2.4s ease both"></i></div>
+      <p class="sp-cap">Getting your salon ready</p>
+      <div class="sp-bar"><i></i></div>
     </div></div>`,
   mount: () => later(() => go('c02'), 2800)
 });

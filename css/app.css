@@ -445,3 +445,20 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 @container (max-width:520px){.hw-chip.c2{display:none}.hw-chip.c1{left:2%;top:0}.hw-chip.c3{left:2%;bottom:0}}
 @media (prefers-reduced-motion:reduce){.hw-s1{opacity:1}.hw-s2,.hw-s3,.hw-s4{opacity:0}}
 .hw-st,.hw-st i::after{animation-fill-mode:none}
+
+/* ---------- C01 Splash: deep aubergine with soft light, no flat circles ---------- */
+.splash{height:100%;display:grid;place-items:center;position:relative;overflow:hidden;cursor:pointer;
+  background:radial-gradient(120% 80% at 50% 38%,#3a2235 0%,#24141f 46%,#160c13 100%)}
+.sp-glow{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;mix-blend-mode:screen}
+.sp-g1{width:72%;aspect-ratio:1;left:-22%;top:-18%;background:radial-gradient(circle,rgb(214 55 122/.55),rgb(214 55 122/0) 70%);animation:spdrift 9s ease-in-out infinite alternate}
+.sp-g2{width:80%;aspect-ratio:1;right:-30%;bottom:-24%;background:radial-gradient(circle,rgb(201 160 120/.32),rgb(201 160 120/0) 70%);animation:spdrift 11s ease-in-out -4s infinite alternate-reverse}
+.sp-g3{width:46%;aspect-ratio:1;left:27%;top:30%;background:radial-gradient(circle,rgb(123 180 65/.16),rgb(123 180 65/0) 70%);filter:blur(50px)}
+.sp-rings{position:absolute;width:min(150%,900px);left:50%;top:50%;transform:translate(-50%,-50%);fill:none;stroke:rgb(255 255 255/.06);stroke-width:1;animation:sprise 1.6s cubic-bezier(.2,.7,.2,1) both}
+.sp-rings circle:nth-child(2){stroke:rgb(255 255 255/.045)}.sp-rings circle:nth-child(3){stroke:rgb(255 255 255/.03)}
+.sp-grain{position:absolute;inset:0;opacity:.18;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sp-cap{color:rgb(239 225 233/.72);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.sp-bar{width:160px;height:2px;border-radius:2px;background:rgb(255 255 255/.12);overflow:hidden}
+.sp-bar i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#F06BA6,#D6377A);box-shadow:0 0 12px rgb(240 107 166/.7);animation:grow 2.4s cubic-bezier(.4,0,.2,1) both}
+@keyframes spdrift{to{transform:translate(8%,6%) scale(1.08)}}
+@keyframes sprise{from{opacity:0;transform:translate(-50%,-50%) scale(.9)}}
+@media (prefers-reduced-motion:reduce){.sp-glow,.sp-rings{animation:none}}
