@@ -62,6 +62,7 @@ main{position:relative;overflow:hidden;display:flex;flex-direction:column}
 .sbar .ri{display:flex;gap:6px;align-items:center}
 .sbar.ovl{position:absolute;left:0;right:0;top:0;background:transparent!important;z-index:3;pointer-events:none;transition:color .25s}
 .sbar.ovl.dark{background:transparent!important}
+.sbar.light{background:#F7EEEA!important;color:#3A2A30!important}
 .sbar.dark{background:#DE4F93!important;color:#fff!important;transition:background .3s,color .3s} /* light-content status bar over dark screens (Splash) */
 .island{position:absolute;left:50%;transform:translateX(-50%);background:#000;border-radius:20px}
 .hole{position:absolute;left:50%;transform:translateX(-50%);background:#0b0b0d;border-radius:50%;box-shadow:inset 0 0 0 2px #222}
@@ -333,13 +334,14 @@ function onLoad() {
 setInterval(() => { try { const h = iframe && iframe.contentWindow.location.hash.slice(1); if (h && h !== st.id && (LISTS[st.app] || []).some(r => r[0] === h)) { st.id = h; save(); list(); ui(); history.replaceState(null, '', '#' + h); } } catch (e) {} }, 500);
 
 // ---------- controls ----------
-const DARK_SCREENS = new Set(['c01']);
+const DARK_SCREENS = new Set([]);
 // light status-bar text when the top of the app is dark (splash, photo header of the sign-in screens)
 function sbarTone() {
   const sb = $('dev').querySelector('.sbar'); if (!sb) return;
   let dark = st.app === 'customer' && DARK_SCREENS.has(st.id);
-  if (sb.classList.contains('ovl')) { try { dark = !!iframe.contentDocument.querySelector('.splash,.auth'); } catch (e) {} }
+  if (sb.classList.contains('ovl')) { try { dark = !!iframe.contentDocument.querySelector('.auth .pane'); } catch (e) {} }
   sb.classList.toggle('dark', dark);
+  sb.classList.toggle('light', !sb.classList.contains('ovl') && st.app === 'customer' && st.id === 'c01');
 }
 setInterval(sbarTone, 150);
 function ui() {

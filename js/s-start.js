@@ -13,15 +13,18 @@ const authHead = (t, d, backTo) => `${backTo ? `<button class="row link" data-go
 
 screen('c01', G1, 'Splash', {
   layout: 'bare',
-  render: () => `<div class="splash" data-go="c02" role="button" tabindex="0" aria-label="Continue">
-    <i class="sp-sky"></i>${KW.sparks(26, 4)}<i class="sp-beam"></i>
-    <div class="sp-stack">
-      <div class="sp-orb">${KW.mascot('flower', 'pink')}</div>
-      <div class="sp-halo"><div class="logo-anim">${ART.logo(64).replace(/stroke-width="3"/g, 'stroke-width="6"')}</div></div>
-      <p class="sp-cap">Getting your salon ready</p>
-      <div class="sp-bar"><i></i></div>
+  render: () => `<div class="splash lux" data-go="c02" role="button" tabindex="0" aria-label="Continue">
+    <i class="lx-light"></i>
+    <svg class="lx-silk" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="lxg" x1="0" x2="1"><stop offset="0" stop-color="#C9A27E" stop-opacity="0"/><stop offset=".5" stop-color="#C08A6E"/><stop offset="1" stop-color="#B9727F" stop-opacity="0"/></linearGradient></defs>
+      ${[0, 1, 2, 3, 4, 5].map(i => `<path d="M-60 ${520 + i * 16} C 180 ${380 + i * 22}, 420 ${700 - i * 10}, 860 ${470 + i * 18}" fill="none" stroke="url(#lxg)" stroke-width="${i === 2 ? 1.4 : .8}" opacity="${(.55 - i * .07).toFixed(2)}"/>`).join('')}</svg>
+    <i class="sp-grain"></i>
+    <div class="lx-stack"><i class="lx-mono" aria-hidden="true">B</i>
+      <div class="lx-logo">${ART.logo(60).replace(/stroke-width="3"/g, 'stroke-width="6"')}</div>
+      <i class="lx-rule"></i>
+      <p class="lx-tag">Beauty, on your time.</p>
+      <div class="lx-bar"><i></i></div>
     </div>
-    <div class="sp-peek">${KW.mascot('puff', 'coral', { hands: 1 })}${KW.mascot('puff', 'pink', { hands: 1, cls: 'big' })}${KW.mascot('puff', 'peach', { hands: 1 })}</div>
+    <p class="lx-foot">Salon · Spa · Rewards</p>
   </div>`,
   mount: () => later(() => go('c02'), 2800)
 });
