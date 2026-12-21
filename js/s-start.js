@@ -11,21 +11,19 @@ function pane(o = {}) {
 const auth = (p, f) => `<div class="auth">${p}<section class="form"><div><span class="auth-logo">${ART.logo(30)}</span>${f}</div></section></div>`;
 const authHead = (t, d, backTo) => `${backTo ? `<button class="row link" data-go="${backTo}" style="gap:6px">${ic('left', 18)}Back</button>` : ''}<div class="col" style="gap:8px"><h1>${t}</h1>${d ? `<p class="lead">${d}</p>` : ''}</div>`;
 
-// guilloche: two families of arcs that interlace into a fine lattice at the sides and leave a clean lens in the middle.
-// Drawn from the element's real size, and redrawn when it changes (e.g. the Duo folds), so it never gets stretched.
+// guilloche: fans of fine lines from the top and bottom centre that sweep out to the sides; where the two fans cross they form a lattice,
+// and the space they leave in the middle is a long, slightly curved diamond (like the reference). Drawn from the element's real size
+// and redrawn when it changes (e.g. the Duo folds), so it never gets stretched.
 function guilloche(svg) {
   const r = svg.getBoundingClientRect(), W = Math.max(1, Math.round(r.width)), H = Math.max(1, Math.round(r.height));
   if (svg.dataset.k === W + 'x' + H) return; svg.dataset.k = W + 'x' + H;
-  const cx = W / 2, B = Math.min(W * .5, H * .3), step = B / 15, n = Math.ceil((cx + B) / step), lines = [];
-  for (let i = 0; i < n; i++) {
-    const a = i * step;
-    for (const s of [-1, 1]) {
-      lines.push(`M${cx + s * a} 0Q${cx + s * (a + B)} ${H / 2} ${cx + s * a} ${H}`);
-      lines.push(`M${cx + s * (a + B)} 0Q${cx + s * a} ${H / 2} ${cx + s * (a + B)} ${H}`);
-    }
+  const cx = W / 2, k = Math.min(W * .3, H * .22), d = Math.max(7, k / 14), n = Math.ceil(cx / d) + 1, t = .35, lines = [];
+  for (let i = 0; i < n; i++) for (const sx of [-1, 1]) for (const [y0, y2] of [[0, H], [H, 0]]) {
+    const x0 = cx + sx * i * d, x2 = cx + sx * (i * d + 2 * k);
+    lines.push(`M${x0.toFixed(1)} ${y0}Q${(x0 + (x2 - x0) * t).toFixed(1)} ${H / 2} ${x2.toFixed(1)} ${y2}`);
   }
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  svg.innerHTML = `<g fill="none" stroke="#fff" stroke-width=".8">${lines.map(d => `<path d="${d}"/>`).join('')}</g>`;
+  svg.innerHTML = `<g fill="none" stroke="currentColor" stroke-width=".9">${lines.map(p => `<path d="${p}"/>`).join('')}</g>`;
 }
 screen('c01', G1, 'Splash', {
   layout: 'bare',
@@ -33,7 +31,7 @@ screen('c01', G1, 'Splash', {
   render: () => `<div class="spl2" data-go="c02" role="button" tabindex="0" aria-label="Continue">
       <svg class="spl2-lines" preserveAspectRatio="none" aria-hidden="true"></svg>
       <div class="spl2-c">
-        <div class="spl2-mark">${ART.mark(96, '#fff')}</div>
+        <div class="spl2-mark">${ART.mark(96, '#D6377A')}</div>
         <div class="spl2-word">BeaHub</div>
         <p class="spl2-tag">Beauty, on your time.</p>
       </div>

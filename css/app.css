@@ -864,3 +864,10 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 }
 .ob-glass{bottom:calc(clamp(96px,26vw,150px) - 6px)}
 @media (min-aspect-ratio:5/4){.ob-edge.v{width:clamp(64px,7vw,96px)}.ob-glass{bottom:40px}}
+
+/* Splash, in the app's own palette: warm cream like the screens inside, rose guilloche, rose mark, plum name */
+.spl2{color:var(--ink);background:radial-gradient(48% 30% at 50% 47%,#FFFFFF 0%,rgb(255 255 255/0) 100%),linear-gradient(180deg,#FAF5F1 0%,#F5ECE6 100%)}
+.spl2-lines{color:#D6377A;opacity:.3}
+.spl2-mark{filter:drop-shadow(0 14px 26px rgb(214 55 122/.28))}
+.spl2-word{color:#2B1A2B}
+.spl2-tag{color:var(--mut)}
