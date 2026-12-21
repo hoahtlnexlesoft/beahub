@@ -588,3 +588,8 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 .plan-list{list-style:none;display:grid;gap:12px;padding:4px 4px 6px;margin:0}
 .plan-list li{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:15px}
 .plan-ck svg{stroke:#fff;stroke-width:3.2}.plan-ck{width:22px;height:22px;flex:none;display:grid;place-items:center;color:#fff;background:#1E1A1F;clip-path:polygon(50% 0,63% 10%,80% 8%,85% 25%,100% 35%,92% 50%,100% 65%,85% 75%,80% 92%,63% 90%,50% 100%,37% 90%,20% 92%,15% 75%,0 65%,8% 50%,0 35%,15% 25%,20% 8%,37% 10%)}
+
+/* Tighter bottom padding on scroll views: content ends just above the tab bar */
+.view{padding-bottom:32px}
+@media (max-width:900px){.view{padding-bottom:20px}}
+.duo .view{padding-bottom:20px}
