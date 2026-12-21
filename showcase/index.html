@@ -9,10 +9,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#EEEBEE;--side:#FFFFFF;--ink:#1E1A1F;--mut:#6B646D;--line:#E3DDE2;--rose:#D6377A;--rsoft:#FBEAF1;--plum:#2B1A2B;--sh:0 30px 80px -30px rgb(30 15 35/.45)}
+:root{--bg:#0E0B10;--side:#141017;--ink:#F4EEF2;--mut:#9C93A0;--line:#2A2330;--rose:#E0458A;--rsoft:#3A1A2B;--plum:#2B1A2B;--card:#1D1722;--sh:0 40px 90px -30px rgb(0 0 0/.8)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{font:14px/1.5 Manrope,system-ui,sans-serif;color:var(--ink);background:var(--bg);display:grid;grid-template-rows:auto 1fr;overflow:hidden;-webkit-font-smoothing:antialiased}
+body{font:14px/1.5 Manrope,system-ui,sans-serif;color:var(--ink);background:radial-gradient(900px 600px at 50% 40%,#22182a,transparent),var(--bg);overflow:hidden;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 :focus-visible{outline:2px solid var(--rose);outline-offset:2px;border-radius:8px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -31,24 +31,24 @@ header{display:flex;align-items:center;gap:12px;padding:12px 18px;background:var
 .lnk{height:36px;padding:0 14px;border-radius:10px;background:var(--plum);color:#fff;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
 .sub{display:flex;gap:10px;align-items:center}
 /* layout */
-.body{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:0}
+.body{display:grid;grid-template-columns:290px minmax(0,1fr) 270px;height:100%}
 aside{background:var(--side);border-right:1px solid var(--line);overflow:auto;padding:14px 12px 30px}
-.q{width:100%;height:40px;border-radius:10px;border:1px solid var(--line);padding:0 12px;font:inherit;font-size:14px;margin-bottom:8px;outline:0}
+.q{width:100%;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font:inherit;font-size:14px;margin:12px 0 4px;outline:0}
 .q:focus{border-color:var(--rose)}
 .grp{margin-top:14px}
-.grp h4{margin:0 0 4px;font-size:11px;font-weight:800;color:var(--mut);display:flex;justify-content:space-between;padding:0 8px}
+.grp h4{margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);display:flex;justify-content:space-between;padding:0 8px}
 .it{display:flex;gap:10px;width:100%;text-align:left;padding:7px 8px;border-radius:9px;font-size:13.5px;transition:background .15s}
 .it small{font:500 11px "JetBrains Mono",monospace;color:var(--mut);width:40px;flex:none;padding-top:2px}
-.it:hover{background:#F6F2F5}
-.it.on{background:var(--rsoft);color:#9E1F53;font-weight:700}
-.it.on small{color:#9E1F53}
+.it{color:#E4DCE6}.it:hover{background:#1F1925}
+.it.on{background:var(--rsoft);color:#FF8DBC;font-weight:700}
+.it.on small{color:#FF8DBC}
 main{position:relative;overflow:hidden;display:flex;flex-direction:column}
 #stage{flex:1;position:relative;display:grid;place-items:center;min-height:0}
 #holder{position:relative}
 .dev{position:absolute;left:0;top:0;transform-origin:0 0;transition:width .4s,height .4s}
 .cap{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px 16px}
 .cap b{font-size:15px}.cap small{font:500 12px "JetBrains Mono",monospace;color:var(--mut)}
-.nb{width:38px;height:38px;border-radius:11px;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
+.nb{width:38px;height:38px;border-radius:11px;background:var(--card);color:var(--ink);border:1px solid var(--line);display:grid;place-items:center}
 .nb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* frames */
 .f-browser{background:#fff;border-radius:14px;box-shadow:var(--sh),0 0 0 1px #d9d3d8;overflow:hidden;display:flex;flex-direction:column}
@@ -68,35 +68,49 @@ main{position:relative;overflow:hidden;display:flex;flex-direction:column}
 #grid{flex:1;overflow:auto;padding:24px;display:none}
 #grid .cards{display:grid;gap:22px;justify-content:center}
 .card{display:grid;gap:8px;justify-items:center;cursor:pointer}
-.card .th{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 12px 30px -16px rgb(30 15 35/.4),0 0 0 1px var(--line);position:relative;transition:transform .2s,box-shadow .2s}
+.card .th{border-radius:14px;overflow:hidden;background:#222;box-shadow:0 12px 30px -16px rgb(30 15 35/.4),0 0 0 1px var(--line);position:relative;transition:transform .2s,box-shadow .2s}
 .card:hover .th{transform:translateY(-3px);box-shadow:0 20px 40px -18px rgb(30 15 35/.5),0 0 0 2px var(--rose)}
 .card iframe{border:0;transform-origin:0 0;pointer-events:none;position:absolute;left:0;top:0;background:#F8F4F1}
 .card .lb{font-size:13px;font-weight:700;text-align:center}.card .lb small{display:block;font:500 11px "JetBrains Mono",monospace;color:var(--mut)}
 body.grid #stage,body.grid .cap{display:none}body.grid #grid{display:block}
-@media (max-width:900px){.body{grid-template-columns:1fr}aside{display:none}header{gap:8px}}
+/* right control panel */
+.panel{background:var(--side);border-left:1px solid var(--line);overflow:auto;padding:22px 18px 30px;display:grid;align-content:start;gap:10px}
+.panel h3{margin:14px 0 2px;font:600 20px Manrope,sans-serif}
+.panel h3:first-child{margin-top:0}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 14px;border-radius:12px;background:var(--card);font-weight:700;font-size:14.5px;color:#EDE6EF;transition:background .15s,transform .15s}
+.opt:hover{background:#27202D}
+.opt.on{background:var(--rose);color:#fff}
+.opt[disabled]{opacity:.3;cursor:not-allowed}
+.opt small{margin-left:auto;font:500 11px "JetBrains Mono",monospace;opacity:.75}
+.panel .dim{display:block;margin:6px 2px;white-space:normal;line-height:1.6}
+.panel .seg{background:var(--card);width:100%}.panel .seg button{flex:1;color:var(--mut)}.panel .seg button.on{background:#332A39;color:#fff;box-shadow:none}
+.pbtn{height:42px;border-radius:12px;border:1px solid var(--line);font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink);text-decoration:none}
+.pbtn:hover{background:#1F1925}
+.pbtn.pri{background:var(--ink);color:#141017;border:0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;padding:4px 8px}
+.brand svg{height:26px;width:auto}.brand span{color:var(--mut);font-weight:600}
+aside .lbl{font-size:12px;color:var(--mut);padding:10px 8px 0}
+@media (max-width:1100px){.body{grid-template-columns:240px minmax(0,1fr) 230px}}
+@media (max-width:820px){.body{grid-template-columns:minmax(0,1fr)}aside{display:none}.panel{position:fixed;bottom:0;left:0;right:0;max-height:45vh;border-left:0;border-top:1px solid var(--line);z-index:4}}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand" id="brand"></div>
-  <div class="seg" id="appSeg" role="tablist" aria-label="App"><button data-app="customer" class="on">Customer app</button><button data-app="staff">Staff app</button></div>
-  <div class="seg" id="devSeg" role="tablist" aria-label="Device">
-    <button data-dev="web"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Website</button>
-    <button data-dev="tablet" class="on"><svg viewBox="0 0 24 24"><rect x="3.5" y="2.5" width="17" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Tablet</button>
-    <button data-dev="mobile"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Mobile</button></div>
-  <div class="sub" id="sub"></div>
-  <span class="dim" id="dim"></span>
-  <span class="sp"></span>
-  <div class="seg" id="viewSeg" aria-label="View"><button data-view="single" class="on">Single</button><button data-view="grid">Grid</button></div>
-  <a class="lnk" id="open" href="/" target="_blank" rel="noopener">Open live ↗</a>
-</header>
 <div class="body">
-  <aside><input class="q" id="q" placeholder="Search screens" aria-label="Search screens"><div id="list"></div></aside>
+  <aside><div class="brand" id="brand"></div><input class="q" id="q" placeholder="Search screens" aria-label="Search screens"><div class="lbl" id="cnt">screen:</div><div id="list"></div></aside>
   <main>
     <div id="stage"><div id="holder"><div class="dev" id="dev"></div></div></div>
     <div class="cap"><button class="nb" id="prev" aria-label="Previous screen"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><div style="text-align:center"><b id="capT"></b><br><small id="capS"></small></div><button class="nb" id="next" aria-label="Next screen"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
     <div id="grid"><div class="cards" id="cards"></div></div>
   </main>
+  <section class="panel" aria-label="Viewer settings">
+    <h3>App</h3><div id="apps" class="col"></div>
+    <h3>Device</h3><div id="devs"></div>
+    <span class="dim" id="dim"></span>
+    <h3>View</h3><div class="seg" id="viewSeg"><button data-view="single" class="on">Single</button><button data-view="grid">Grid</button></div>
+    <button class="pbtn" id="reload" style="margin-top:8px">Reload screen</button>
+    <a class="pbtn pri" id="open" href="/" target="_blank" rel="noopener">Open live ↗</a>
+    <p class="dim" style="margin-top:10px;white-space:normal;line-height:1.6">← → next screen · G grid</p>
+  </section>
 </div>
 <script src="/js/art.js"></script>
 <script>
@@ -112,19 +126,23 @@ const DEV = {
   'duo-half': { label: 'iPhone Duo · FOLDED 951 × 669', w: 951, h: 669, bz: 12, r: 36, ir: 26, sb: 30, hole: 1, crease: 'h' }
 };
 const APPS = { customer: { src: id => `/#${id}`, live: '/', first: 'c09' }, staff: { src: id => `/staff?frame=0#${id}`, live: '/staff', first: 's02' } };
-let st = { app: 'customer', dev: 'tablet', tab: 'land', phone: 'i16', duo: 'open', view: 'single', id: null };
-try { Object.assign(st, JSON.parse(localStorage.getItem('bh-show') || '{}')); } catch (e) {}
-const save = () => { try { localStorage.setItem('bh-show', JSON.stringify(st)); } catch (e) {} };
-const devKey = () => st.dev === 'web' ? 'web' : st.dev === 'tablet' ? 'tablet-' + st.tab : st.phone === 'i16' ? 'i16' : 'duo-' + st.duo;
+let st = { app: 'customer', dk: 'tablet-land', view: 'single', id: null };
+const DLIST = [['web', 'Web · Desktop browser'], ['tablet-land', 'iPad Pro 11″ · Landscape'], ['tablet-port', 'iPad Pro 11″ · Portrait'], ['i16', 'iPhone 16 Pro Max'], ['duo-closed', 'iPhone Duo · Folded'], ['duo-open', 'iPhone Duo · Open'], ['duo-half', 'iPhone Duo · Half-folded']];
+const isPhone = k => /^(i16|duo)/.test(k);
+try { Object.assign(st, JSON.parse(localStorage.getItem('bh-show2') || '{}')); } catch (e) {}
+if (!DEV[st.dk]) st.dk = 'tablet-land';
+const save = () => { try { localStorage.setItem('bh-show2', JSON.stringify(st)); } catch (e) {} };
+const devKey = () => st.dk;
 const $ = id => document.getElementById(id);
 $('brand').innerHTML = ART.logo(26) + '<span>· Screens</span>';
+$('reload').onclick = () => mount(true);
 const LISTS = {};
 let iframe = null, loadedApp = null;
 
 // ---------- frame ----------
 function frameHTML(k, src) {
   const d = DEV[k];
-  if (d.kind === 'browser') return `<div class="f-browser" style="width:${d.w}px;height:${d.h}px"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">🔒 beahub.vercel.app${st.app === 'staff' ? '/staff' : ''}</span><span style="width:52px"></span></div><iframe title="BeaHub screen" src="${src}"></iframe></div>`;
+  if (d.kind === 'browser') return `<div class="f-browser" style="width:${d.w}px;height:${d.h}px"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">beahub.vercel.app${st.app === 'staff' ? '/staff' : ''}</span><span style="width:52px"></span></div><iframe title="BeaHub screen" src="${src}"></iframe></div>`;
   const W = d.w + d.bz * 2, H = d.h + d.bz * 2;
   const sbar = `<div class="sbar" style="height:${d.sb}px;padding:0 ${d.island ? 34 : 22}px;font-size:${d.sb > 40 ? 17 : 13}px;${st.app === 'staff' || d.sb < 30 ? 'background:#2B1A2B;color:#fff' : ''}"><span>9:41</span><span class="ri"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".5"/></svg></span>
     ${d.island ? `<i class="island" style="top:12px;width:126px;height:37px"></i>` : ''}${d.hole ? `<i class="hole" style="top:${(d.sb - 12) / 2}px;width:12px;height:12px"></i>` : ''}</div>`;
@@ -156,24 +174,22 @@ function onLoad() {
 setInterval(() => { try { const h = iframe && iframe.contentWindow.location.hash.slice(1); if (h && h !== st.id && (LISTS[st.app] || []).some(r => r[0] === h)) { st.id = h; save(); list(); ui(); history.replaceState(null, '', '#' + h); } } catch (e) {} }, 500);
 
 // ---------- controls ----------
-function sub() {
-  const s = $('sub');
-  if (st.dev === 'tablet') s.innerHTML = seg('tab', [['land', 'Landscape'], ['port', 'Portrait']]);
-  else if (st.dev === 'mobile') s.innerHTML = seg('phone', [['i16', 'iPhone 16 Pro Max'], ['duo', 'iPhone Duo']]) + (st.phone === 'duo' ? seg('duo', [['closed', 'Closed'], ['open', 'Open'], ['half', 'Half-folded']]) : '');
-  else s.innerHTML = '';
-  s.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { st[b.dataset.k] = b.dataset.v; save(); sub(); go(); });
-}
-const seg = (k, opts) => `<div class="seg">${opts.map(([v, l]) => `<button class="${st[k] === v ? 'on' : ''}" data-k="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
 function ui() {
-  document.querySelectorAll('#appSeg button').forEach(b => b.classList.toggle('on', b.dataset.app === st.app));
-  document.querySelectorAll('#devSeg button').forEach(b => { b.classList.toggle('on', b.dataset.dev === st.dev); b.disabled = st.app === 'staff' && b.dataset.dev === 'mobile'; b.title = b.disabled ? 'The staff app is built for the front-desk tablet' : ''; });
+  $('apps').innerHTML = [['customer', 'Customer app', '74'], ['staff', 'Staff app', '18']].map(([k, l, n]) => `<button class="opt${st.app === k ? ' on' : ''}" data-app="${k}" style="margin-bottom:8px">${l}<small>${(LISTS[k] || []).length || n} screens</small></button>`).join('');
+  $('devs').innerHTML = DLIST.map(([k, l]) => { const off = st.app === 'staff' && isPhone(k); return `<button class="opt${st.dk === k ? ' on' : ''}" data-dk="${k}" style="margin-bottom:8px"${off ? ' disabled title="The staff app is built for the front-desk tablet"' : ''}>${l}</button>`; }).join('');
   document.querySelectorAll('#viewSeg button').forEach(b => b.classList.toggle('on', b.dataset.view === st.view));
   document.body.classList.toggle('grid', st.view === 'grid');
-  $('dim').textContent = DEV[devKey()].label;
+  $('dim').textContent = 'BeaHub prototype · ' + DEV[st.dk].label.split('· ').pop() + ' pt';
   const L = LISTS[st.app] || [], r = L.find(x => x[0] === st.id) || [st.id, '', ''];
   $('capT').textContent = r[2] || ''; $('capS').textContent = `${(r[0] || '').toUpperCase()} · ${r[1]} · ${L.findIndex(x => x[0] === st.id) + 1} of ${L.length}`;
+  $('cnt').textContent = `screen: ${L.length}`;
   $('open').href = APPS[st.app].live + '#' + st.id;
 }
+document.querySelector('.panel').addEventListener('click', e => {
+  const a = e.target.closest('[data-app]'), d = e.target.closest('[data-dk]');
+  if (a && st.app !== a.dataset.app) { st.app = a.dataset.app; st.id = APPS[st.app].first; $('q').value = ''; if (st.app === 'staff' && isPhone(st.dk)) st.dk = 'tablet-land'; save(); history.replaceState(null, '', '#' + st.id); mount(true); list(); if (st.view === 'grid') grid(); }
+  if (d && !d.disabled) { st.dk = d.dataset.dk; save(); go(); }
+});
 function list() {
   const L = LISTS[st.app] || [], q = $('q').value.trim().toLowerCase();
   const rows = L.filter(r => !q || (r[0] + ' ' + r[2]).toLowerCase().includes(q));
@@ -184,11 +200,9 @@ function list() {
 $('list').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) pick(b.dataset.id); });
 $('q').addEventListener('input', list);
 function pick(id) { st.id = id; save(); history.replaceState(null, '', '#' + id); if (st.view === 'grid') { st.view = 'single'; } go(); list(); }
-function go() { if (st.app === 'staff' && st.dev === 'mobile') st.dev = 'tablet'; mount(); if (st.view === 'grid') grid(); }
+function go() { if (st.app === 'staff' && isPhone(st.dk)) st.dk = 'tablet-land'; mount(); if (st.view === 'grid') grid(); }
 function step(d) { const L = LISTS[st.app] || []; const i = L.findIndex(x => x[0] === st.id); if (L.length) pick(L[(i + d + L.length) % L.length][0]); }
 $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
-document.querySelectorAll('#appSeg button').forEach(b => b.onclick = () => { if (st.app === b.dataset.app) return; st.app = b.dataset.app; st.id = APPS[st.app].first; $('q').value = ''; save(); history.replaceState(null, '', '#' + st.id); if (st.app === 'staff' && st.dev === 'mobile') st.dev = 'tablet'; sub(); mount(true); list(); if (st.view === 'grid') grid(); });
-document.querySelectorAll('#devSeg button').forEach(b => b.onclick = () => { if (b.disabled) return; st.dev = b.dataset.dev; save(); sub(); go(); });
 document.querySelectorAll('#viewSeg button').forEach(b => b.onclick = () => { st.view = b.dataset.view; save(); ui(); if (st.view === 'grid') grid(); else fit(); });
 document.addEventListener('keydown', e => { if (e.target.matches('input')) return; if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); if (e.key.toLowerCase() === 'g') $('viewSeg').querySelector(`[data-view="${st.view === 'grid' ? 'single' : 'grid'}"]`).click(); });
 new ResizeObserver(fit).observe($('stage'));
@@ -209,8 +223,8 @@ function grid() {
 const h = location.hash.slice(1);
 if (/^s\d/.test(h)) st.app = 'staff'; else if (/^c\d/.test(h)) st.app = 'customer';
 st.id = /^[cs]\d/.test(h) ? h : (st.id && st.id[0] === (st.app === 'staff' ? 's' : 'c') ? st.id : APPS[st.app].first);
-if (st.app === 'staff' && st.dev === 'mobile') st.dev = 'tablet';
-sub(); mount(true); ui();
+if (st.app === 'staff' && isPhone(st.dk)) st.dk = 'tablet-land';
+mount(true); ui();
 }
 </script>
 </body>
