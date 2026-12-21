@@ -60,6 +60,8 @@ main{position:relative;overflow:hidden;display:flex;flex-direction:column}
 .scr iframe,.f-browser iframe{border:0;display:block;width:100%;flex:1;background:#F8F4F1}
 .sbar{flex:none;display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:15px;color:#1E1A1F;background:#F8F4F1;position:relative;z-index:1}
 .sbar .ri{display:flex;gap:6px;align-items:center}
+.sbar.ovl{position:absolute;left:0;right:0;top:0;background:transparent!important;z-index:3;pointer-events:none;transition:color .25s}
+.sbar.ovl.dark{background:transparent!important}
 .sbar.dark{background:#1b0e17!important;color:#fff!important;transition:background .3s,color .3s} /* light-content status bar over dark screens (Splash) */
 .island{position:absolute;left:50%;transform:translateX(-50%);background:#000;border-radius:20px}
 .hole{position:absolute;left:50%;transform:translateX(-50%);background:#0b0b0d;border-radius:50%;box-shadow:inset 0 0 0 2px #222}
@@ -173,7 +175,7 @@ const DEV = {
   'duo-open': { label: 'iPhone Duo · Inner display · 890 × 626 pt', w: 890, h: 626, bz: 12, r: 40, ir: 30, duo: 'open' },
   'duo-half': { label: 'iPhone Duo · Book pose · 890 × 626 pt', w: 890, h: 626, bz: 12, r: 40, ir: 30, duo: 'half' }
 };
-const APPS = { customer: { src: (id, k) => DEV[k || st.dk].duo ? `/?duo=1#${id}` : `/#${id}`, live: '/', first: 'c09' }, staff: { src: id => `/staff?frame=0#${id}`, live: '/staff', first: 's02' } };
+const APPS = { customer: { src: (id, k) => { const d = DEV[k || st.dk]; return d.duo ? `/?duo=1#${id}` : d.island ? `/?sat=${d.sb}#${id}` : `/#${id}`; }, live: '/', first: 'c09' }, staff: { src: id => `/staff?frame=0#${id}`, live: '/staff', first: 's02' } };
 let st = { app: 'customer', dk: 'tablet-land', view: 'single', id: null };
 const DLIST = [['tablet-land', 'iPad Pro 11″ · Landscape'], ['tablet-port', 'iPad Pro 11″ · Portrait'], ['i16', 'iPhone 16 Pro Max'], ['duo-closed', 'iPhone Duo · Folded'], ['duo-open', 'iPhone Duo · Open']];
 const isPhone = k => /^(i16|duo)/.test(k);
@@ -194,7 +196,7 @@ function frameHTML(k, src) {
   if (d.kind === 'browser') return `<div class="f-browser" style="width:${d.w}px;height:${d.h}px"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">beahub.vercel.app${st.app === 'staff' ? '/staff' : ''}</span><span style="width:52px"></span></div><iframe title="BeaHub screen" src="${src}"></iframe></div>`;
   const W = d.w + d.bz * 2, H = d.h + d.bz * 2;
   if (d.duo) return `<div class="d3"><div class="f-hw duo-hw"><div class="scr"><iframe title="BeaHub screen" src="${src}"></iframe></div></div></div>`; // shaped by morphDuo()
-  const sbar = `<div class="sbar" style="height:${d.sb}px;padding:0 ${d.island ? 34 : 22}px;font-size:${d.sb > 40 ? 17 : 13}px;${st.app === 'staff' || d.sb < 30 ? 'background:#2B1A2B;color:#fff' : ''}"><span>9:41</span><span class="ri"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".5"/></svg></span>
+  const sbar = `<div class="sbar${d.island ? ' ovl' : ''}" style="height:${d.sb}px;padding:0 ${d.island ? 34 : 22}px;font-size:${d.sb > 40 ? 17 : 13}px;${st.app === 'staff' || d.sb < 30 ? 'background:#2B1A2B;color:#fff' : ''}"><span>9:41</span><span class="ri"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".5"/></svg></span>
     ${d.island ? `<i class="island" style="top:12px;width:126px;height:37px"></i>` : ''}${d.hole ? `<i class="hole" style="top:${(d.sb - 12) / 2}px;width:12px;height:12px"></i>` : ''}</div>`;
   const crease = d.crease === 'v' ? `<i class="crease" style="left:50%;top:0;bottom:0;width:18px;margin-left:-9px;background:linear-gradient(90deg,transparent,rgb(0 0 0/.06),rgb(255 255 255/.25),rgb(0 0 0/.06),transparent)"></i>`
     : d.crease === 'h' ? `<i class="crease" style="top:50%;left:0;right:0;height:22px;margin-top:-11px;background:linear-gradient(180deg,transparent,rgb(0 0 0/.08),rgb(255 255 255/.3),rgb(0 0 0/.12),transparent)"></i><i class="crease" style="top:50%;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgb(0 0 0/.06),rgb(0 0 0/0) 40%)"></i>` : '';
@@ -301,8 +303,16 @@ setInterval(() => { try { const h = iframe && iframe.contentWindow.location.hash
 
 // ---------- controls ----------
 const DARK_SCREENS = new Set(['c01']);
+// light status-bar text when the top of the app is dark (splash, photo header of the sign-in screens)
+function sbarTone() {
+  const sb = $('dev').querySelector('.sbar'); if (!sb) return;
+  let dark = st.app === 'customer' && DARK_SCREENS.has(st.id);
+  if (sb.classList.contains('ovl')) { try { dark = !!iframe.contentDocument.querySelector('.splash,.auth'); } catch (e) {} }
+  sb.classList.toggle('dark', dark);
+}
+setInterval(sbarTone, 150);
 function ui() {
-  { const sb = $('dev').querySelector('.sbar'); if (sb) sb.classList.toggle('dark', st.app === 'customer' && DARK_SCREENS.has(st.id)); }
+  sbarTone();
   $('apps').innerHTML = [['customer', 'Customer app', '74'], ['staff', 'Staff app', '18']].map(([k, l, n]) => `<button class="opt${st.app === k ? ' on' : ''}" data-app="${k}" style="margin-bottom:8px">${l}<small>${(LISTS[k] || []).length || n} screens</small></button>`).join('');
   $('devs').innerHTML = DLIST.map(([k, l]) => { const off = st.app === 'staff' && isPhone(k); return `<button class="opt${st.dk === k ? ' on' : ''}" data-dk="${k}" style="margin-bottom:8px"${off ? ' disabled title="The staff app is built for the front-desk tablet"' : ''}>${l}</button>`; }).join('');
   document.querySelectorAll('#viewSeg button').forEach(b => b.classList.toggle('on', b.dataset.view === st.view));

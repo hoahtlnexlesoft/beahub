@@ -462,3 +462,9 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 @keyframes spdrift{to{transform:translate(8%,6%) scale(1.08)}}
 @keyframes sprise{from{opacity:0;transform:translate(-50%,-50%) scale(.9)}}
 @media (prefers-reduced-motion:reduce){.sp-glow,.sp-rings{animation:none}}
+
+/* ---------- Edge-to-edge on iPhone: the status bar floats over the app; --sat is its height ---------- */
+.top{padding-top:calc(18px + var(--sat,0px))}
+.auth .pane{padding-top:calc(40px + var(--sat,0px))}
+@media (max-width:860px){.auth{grid-template-rows:calc(260px + var(--sat,0px)) auto}.auth .pane{padding-top:calc(24px + var(--sat,0px))}}
+.sat-pad{padding-top:var(--sat,0px)}
