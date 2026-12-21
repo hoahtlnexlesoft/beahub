@@ -593,3 +593,23 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 .view{padding-bottom:32px}
 @media (max-width:900px){.view{padding-bottom:20px}}
 .duo .view{padding-bottom:20px}
+
+/* ---------- iPhone Duo inner display: two pages split at the hinge (HIG: adapt to the fold, keep controls on the trailing edge) ---------- */
+.dshell.open{grid-template-columns:50% minmax(0,1fr) 84px}
+.dshell.open .pane{display:flex;flex-direction:column;height:100%;min-width:0;overflow:hidden}
+.dshell.open .view{container-type:inline-size}
+.dshell.open .lead .view{padding:16px 26px 20px 20px}
+.dshell.open .lead .dtop{padding-right:26px}
+.dshell.open .trail .view{padding:22px 14px 20px 26px;flex:1;overflow:auto;scroll-behavior:smooth}
+.dshell.open .trail .wrap{gap:20px}
+.dshell.open .lead .wrap{gap:20px}
+.dshell.open.solo{grid-template-columns:minmax(0,1fr) 84px}
+.dshell.open .split,.dshell.open .split.wide{grid-template-columns:1fr}
+@container (max-width:560px){
+  .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hm-acts,.pf-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pf-cols{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr!important}.hero>.art{display:none}
+  .side{position:static}
+}
+@container (max-width:440px){.g2{grid-template-columns:1fr}}

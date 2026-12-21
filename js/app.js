@@ -10,9 +10,27 @@
   { const m = location.search.match(/[?&]sat=(\d+)/); if (m) document.documentElement.style.setProperty('--sat', m[1] + 'px'); }
   if (DUO) document.body.classList.add('duo');
   // iPhone Duo: status bar, toolbar and tab bar sit in a vertical column on the trailing edge (Apple HIG, Designing for iPhone Duo)
+  // iPhone Duo inner display (open, landscape): two panes split at the hinge, like Mail/Notes on Duo
+  const isDuoOpen = () => DUO && innerWidth >= 700;
+  function splitPanes() {
+    const view = document.getElementById('view'), trail = document.querySelector('#trail .wrap'); if (!view || !trail) return;
+    let host = view.querySelector('.wrap') || view, kids = [...host.children];
+    while (kids.length === 1 && kids[0].children.length > 1 && !kids[0].matches('section,.card,.hero,.hm-aur,.pf-hero,form')) { host = kids[0]; kids = [...host.children]; }
+    if (kids.length < 2) { document.querySelector('.dshell').classList.add('solo'); return; }
+    let move = kids.findIndex(k => k.matches('aside,.side'));
+    if (move < 1) {
+      const room = view.clientHeight * .92; let h = 0; move = kids.length - 1;
+      for (let i = 0; i < kids.length; i++) { h += kids[i].offsetHeight + 20; if (h > room && i > 0) { move = i; break; } }
+      if (move === kids.length - 1 && kids.length > 2 && h < room) move = Math.ceil(kids.length / 2); // short page: balance the two pages
+    }
+    kids.slice(move).forEach(k => trail.appendChild(k));
+  }
+  let lastOpen = isDuoOpen();
+  addEventListener('resize', () => { const o = isDuoOpen(); if (DUO && o !== lastOpen) { lastOpen = o; render(current, false); } });
   function duoShell(def, body) {
     const bag = bagTotals().count, back = def.back !== false && (def.back || H.length > 1);
-    return `<div class="dshell"><div class="main"><header class="top dtop">${back ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div class="ttl"><div><div class="crumb">${def.crumb || def.g}</div><span>${def.title || def.n}</span></div></div></header><div class="view" id="view">${body}</div></div>
+    const open = isDuoOpen();
+    return `<div class="dshell${open ? ' open' : ''}"><div class="main${open ? ' pane lead' : ''}"><header class="top dtop">${back ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div class="ttl"><div><div class="crumb">${def.crumb || def.g}</div><span>${def.title || def.n}</span></div></div></header><div class="view" id="view">${body}</div></div>${open ? '<div class="pane trail"><div class="view" id="trail"><div class="wrap"></div></div></div>' : ''}
       <nav class="drail" aria-label="Main"><div class="dstat"><b>9:41</b><span><svg viewBox="0 0 18 12" width="15" height="10"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 26 12" width="22" height="10"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/></svg></span></div>
       <div class="dpill">${[['search', 'c11', 'Search', 0], ['bell', 'c12', 'Notifications', 1], ['bag', 'c39', 'Bag', bag]].map(([i, g, l, d]) => `<button class="dbtn" data-go="${g}" aria-label="${l}">${ic(i)}${d ? '<i class="dot"></i>' : ''}</button>`).join('')}</div>
       <div class="dpill dtabs">${NAV.map(([i, l, go, k]) => `<button class="dtab${def.nav === k ? ' on' : ''}" data-go="${go}" aria-current="${def.nav === k ? 'page' : 'false'}">${ic(i)}<span>${l}</span></button>`).join('')}</div></nav></div>`;
@@ -48,6 +66,7 @@
     const v = document.getElementById('view') || app.firstElementChild;
     if (anim && v) { v.classList.add('enter'); if (v.id === 'view') v.scrollTop = 0; }
     if (!anim && keepScroll) document.getElementById('view').scrollTop = keepScroll;
+    if (def.layout === 'shell' && isDuoOpen()) splitPanes();
     document.title = `${def.n} · BeaHub`;
     try { def.mount && def.mount(app); } catch (e) { console.error(e); }
     drawDrawer();
