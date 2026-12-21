@@ -3,7 +3,7 @@ const G1 = 'Getting started';
 function pane(o = {}) {
   return `<aside class="pane">
     <div class="between" style="position:relative;z-index:2">${ART.logo(30)}${o.top || ''}</div>
-    ${o.art && !o.bg ? `<div style="position:absolute;top:84px;right:0;width:min(100%,520px);height:min(56%,420px);opacity:.95" class="art">${o.art}</div>` : `<div class="pane-bg">${o.bg || ART.scene()}</div>`}
+    ${o.art && !o.bg ? `<div style="position:absolute;top:84px;right:0;width:min(100%,520px);height:min(56%,420px);opacity:.95" class="art">${o.art}</div>` : (o.bg ? `<div class="pane-bg">${o.bg}</div>` : ART.hiwBg() + ART.hiw())}
     <div class="marq">calm · glow · ritual · calm · glow · ritual · calm · glow · ritual ·</div>
     <div style="position:relative;z-index:2;display:grid;gap:14px;max-width:440px">${o.body || `<p class="big">Beauty, on your time.</p><p style="color:#D9C6D3;font-size:17px">Book, shop and earn rewards at the salon you love.</p>`}</div>
   </aside>`;
