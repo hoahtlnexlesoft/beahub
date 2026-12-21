@@ -139,18 +139,25 @@ screen('c71', G7, 'Salon closed', {
 });
 screen('c72', G7, 'Permission', {
   layout: 'bare',
-  render: () => `<div class="pm">${KW.sparks(22, 7)}
-    <button class="pm-x" data-act="perm:0" aria-label="Close">${ic('x', 20)}</button>
-    <section class="pm-card">
-      <div class="pm-peek">${KW.mascot('puff', 'coral', { hands: 1 })}${KW.mascot('puff', 'pink', { hands: 1, cls: 'big' })}${KW.mascot('puff', 'coral', { hands: 1 })}</div>
-      <div class="pm-in">
-        <div class="pm-link"><span class="pm-dot">${ART.mark(30)}</span><span class="pm-hex">${KW.sparks(9, 1)}</span><span class="pm-dot">${ic('bell', 26)}</span></div>
-        <h1 class="pm-t">BeaHub would like to send you reminders</h1>
-        <p class="pm-d">Appointment reminders, order updates and reward alerts. We'll only send what matters.</p>
-        <button class="pm-cta" data-act="perm:1">${ic('bell', 18)}Allow notifications</button>
-        <button class="pm-no" data-act="perm:0">Not now</button>
-        <p class="pm-f">Change this anytime in Profile → Notifications</p>
+  render: () => `<div class="pq">
+    <div class="pq-bg">${ART.scene()}</div>
+    <button class="pq-x" data-act="perm:0" aria-label="Close">${ic('x', 18)}</button>
+    <section class="pq-card" role="dialog" aria-labelledby="pqT">
+      <div class="pq-stack" aria-hidden="true">
+        <div class="pq-n back"><span class="pq-app">${ART.mark(16, '#fff')}</span><span class="pq-tx"><b>Order ready</b><span>Silk Repair Shampoo is waiting at Downtown.</span></span><i>2h</i></div>
+        <div class="pq-n front"><span class="pq-app">${ART.mark(16, '#fff')}</span><span class="pq-tx"><b>See you tomorrow, Sarah</b><span>Color Treatment with Emily R. · 10:00 AM</span></span><i>now</i></div>
       </div>
+      <p class="pq-eye">Notifications</p>
+      <h1 id="pqT" class="pq-t">Never miss a visit</h1>
+      <p class="pq-d">We'll only send what matters to you.</p>
+      <ul class="pq-list">
+        <li><span>${ic('cal', 18)}</span><div><b>Appointment reminders</b><small>A day before and two hours before</small></div></li>
+        <li><span>${ic('bag', 18)}</span><div><b>Order updates</b><small>When your products are ready</small></div></li>
+        <li><span>${ic('crown', 18)}</span><div><b>Rewards</b><small>When you unlock a voucher</small></div></li>
+      </ul>
+      <button class="pq-cta" data-act="perm:1">Allow notifications</button>
+      <button class="pq-no" data-act="perm:0">Not now</button>
+      <p class="pq-f">You can change this anytime in Profile › Notifications.</p>
     </section></div>`
 });
 ACT.perm = v => { go('c09'); toast(+v ? 'Notifications on' : 'No problem', +v ? "We'll remind you before each visit" : 'You can turn them on in Profile', +v ? 'bell' : 'info'); };
