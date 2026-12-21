@@ -6,7 +6,18 @@
   let current = null;
   const NAV = [['home', 'Home', 'c09', 'home'], ['cal', 'Bookings', 'c35', 'bookings'], ['bag', 'Shop', 'c36', 'shop'], ['gift', 'Rewards', 'c50', 'rewards'], ['user', 'Profile', 'c60', 'profile']];
 
+  const DUO = /[?&]duo=1/.test(location.search);
+  if (DUO) document.body.classList.add('duo');
+  // iPhone Duo: status bar, toolbar and tab bar sit in a vertical column on the trailing edge (Apple HIG, Designing for iPhone Duo)
+  function duoShell(def, body) {
+    const bag = bagTotals().count, back = def.back !== false && (def.back || H.length > 1);
+    return `<div class="dshell"><div class="main"><header class="top dtop">${back ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div class="ttl"><div><div class="crumb">${def.crumb || def.g}</div><span>${def.title || def.n}</span></div></div></header><div class="view" id="view">${body}</div></div>
+      <nav class="drail" aria-label="Main"><div class="dstat"><b>9:41</b><span><svg viewBox="0 0 18 12" width="15" height="10"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 26 12" width="22" height="10"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/></svg></span></div>
+      <div class="dpill">${[['search', 'c11', 'Search', 0], ['bell', 'c12', 'Notifications', 1], ['bag', 'c39', 'Bag', bag]].map(([i, g, l, d]) => `<button class="dbtn" data-go="${g}" aria-label="${l}">${ic(i)}${d ? '<i class="dot"></i>' : ''}</button>`).join('')}</div>
+      <div class="dpill dtabs">${NAV.map(([i, l, go, k]) => `<button class="dtab${def.nav === k ? ' on' : ''}" data-go="${go}" aria-current="${def.nav === k ? 'page' : 'false'}">${ic(i)}<span>${l}</span></button>`).join('')}</div></nav></div>`;
+  }
   function shell(def, body) {
+    if (DUO) return duoShell(def, body);
     const u = D.user, bag = bagTotals().count;
     const rail = `<nav class="rail" aria-label="Main">
       <div class="logo">${ART.logo(34)}</div>
