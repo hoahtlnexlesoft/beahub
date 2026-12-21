@@ -3,21 +3,41 @@ const G6 = 'Profile', G7 = 'States & system';
 const barcode = code => `<svg viewBox="0 0 220 56" style="width:100%;height:56px" aria-hidden="true">${Array.from({ length: 54 }, (_, k) => { const w = [1, 2, 3, 1, 2][(k * 7 + code.charCodeAt(k % code.length)) % 5]; return `<rect x="${k * 4.07}" y="0" width="${w}" height="56" fill="currentColor"/>`; }).join('')}</svg>`;
 const setRow = (i, t, d, go, tone) => li(i, t, d, ic('right', 18), { go, tone });
 
+// glossy, soft-3D tile art (drawn, no image requests)
+const P3D = {
+  crown: `<svg viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="p3c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7A3"/><stop offset="1" stop-color="#F2A93B"/></linearGradient><radialGradient id="p3cg" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><path d="M14 66 L20 28 L36 46 L48 20 L60 46 L76 28 L82 66 Z" fill="url(#p3c)"/><rect x="14" y="64" width="68" height="14" rx="6" fill="#E89A2C"/><path d="M14 66 L20 28 L36 46 L48 20 L60 46 L76 28 L82 66 Z" fill="url(#p3cg)"/><circle cx="48" cy="20" r="6" fill="#FF8FB8"/><circle cx="20" cy="28" r="5" fill="#FFF1C9"/><circle cx="76" cy="28" r="5" fill="#FFF1C9"/></svg>`,
+  cal: `<svg viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="p3k" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC2D6"/><stop offset="1" stop-color="#F0628F"/></linearGradient></defs><rect x="14" y="22" width="68" height="60" rx="16" fill="url(#p3k)"/><rect x="14" y="22" width="68" height="20" rx="10" fill="#E2477A"/><rect x="30" y="14" width="8" height="18" rx="4" fill="#fff"/><rect x="58" y="14" width="8" height="18" rx="4" fill="#fff"/><g fill="#fff" opacity=".9"><rect x="26" y="50" width="12" height="10" rx="3"/><rect x="42" y="50" width="12" height="10" rx="3"/><rect x="58" y="50" width="12" height="10" rx="3"/><rect x="26" y="64" width="12" height="10" rx="3"/><rect x="42" y="64" width="12" height="10" rx="3" fill="#FFE07A"/></g><ellipse cx="34" cy="34" rx="16" ry="6" fill="#fff" opacity=".25"/></svg>`,
+  ticket: `<svg viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="p3t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9D4FF"/><stop offset="1" stop-color="#7C8CF2"/></linearGradient></defs><path d="M10 34a8 8 0 0 0 0-16V14h76v4a8 8 0 0 0 0 16v4a8 8 0 0 0 0 16v4H10v-4a8 8 0 0 0 0-16z" transform="rotate(-14 48 40) translate(0 10)" fill="url(#p3t)"/><circle cx="50" cy="52" r="11" fill="#fff" opacity=".9"/><path d="M45 52l3.5 3.5L56 48" stroke="#6F7FE8" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="38" cy="34" rx="18" ry="5" fill="#fff" opacity=".3" transform="rotate(-14 38 34)"/></svg>`,
+  wallet: `<svg viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="p3w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC9B0"/><stop offset="1" stop-color="#F27B5C"/></linearGradient></defs><rect x="22" y="16" width="44" height="30" rx="8" fill="#7BC4A4" transform="rotate(-10 44 31)"/><rect x="12" y="30" width="72" height="50" rx="16" fill="url(#p3w)"/><rect x="56" y="46" width="30" height="18" rx="9" fill="#E8603F"/><circle cx="66" cy="55" r="4" fill="#FFE07A"/><ellipse cx="34" cy="40" rx="18" ry="5" fill="#fff" opacity=".3"/></svg>`
+};
 screen('c60', G6, 'Profile', {
   nav: 'profile', back: false, title: 'Profile',
   render: () => {
     const u = D.user;
-    return `<section class="hero" style="grid-template-columns:1fr 340px;align-items:center">
-      <div class="row" style="gap:22px;position:relative;z-index:1"><span class="av" style="width:104px;height:104px;background:var(--rose);display:grid;place-items:center;font-family:var(--serif);font-size:40px">SJ</span>
-        <div class="col" style="gap:6px"><h1>${u.first} ${u.last}</h1><p style="color:#D9C6D3">Member since ${u.since} · ${salon().name}</p>${btn('Edit profile', { k: 'lite', sm: true, ic: 'edit', go: 'c61' })}</div></div>
-      <div style="background:#fff;color:#1E1A1F;border-radius:20px;padding:16px 18px;display:grid;gap:6px"><div class="between"><b class="sm">Customer code</b><span class="xs" style="color:#6B646D">Show at reception</span></div>${barcode(u.code)}<span class="serif" style="font-size:20px;letter-spacing:.1em;text-align:center">${u.code}</span></div></section>
-    <div class="g3">${[['points', u.points.toLocaleString('en-US'), 'c56', 'crown'], ['bookings', u.bookings, 'c35', 'cal'], ['total spent', '$' + u.spent, 'c49', 'wallet']].map(([l, v, g, i]) => `<button class="card flat hov row" data-go="${g}" style="text-align:left"><span class="ico rose">${ic(i)}</span><span style="display:grid"><span class="serif" style="font-size:30px;line-height:1.1">${v}</span><span class="mut sm">${l}</span></span></button>`).join('')}</div>
-    <div class="g2" style="align-items:start">
-      <div class="col" style="gap:20px"><div class="card" style="padding:8px 18px"><span class="eyebrow" style="display:block;padding:10px 4px 0">Account</span><div class="list">${setRow('user', 'Personal info', 'Name, email, phone, birthday', 'c61')}${setRow('pin', 'Addresses', 'Delivery addresses', 'c47')}${setRow('card', 'Payment methods', 'Visa ending 4242', 'c48')}</div></div>
-        <div class="card" style="padding:8px 18px"><span class="eyebrow" style="display:block;padding:10px 4px 0">Activity</span><div class="list">${setRow('cal', 'Appointments', 'Active and history', 'c35')}${setRow('bag', 'Orders', 'Shop orders and refunds', 'c43')}${setRow('crown', 'Rewards', u.points.toLocaleString('en-US') + ' points · 3 vouchers', 'c50')}${setRow('gift', 'Gift cards', '2 active cards', 'c57')}${setRow('receipt', 'Payments & receipts', 'All transactions', 'c49')}</div></div></div>
-      <div class="col" style="gap:20px"><div class="card" style="padding:8px 18px"><span class="eyebrow" style="display:block;padding:10px 4px 0">Preferences</span><div class="list">${setRow('bell', 'Notifications', 'Reminders and offers', 'c63')}${setRow('globe', 'Language & region', 'English · CAD · 12-hour', 'c65')}${setRow('shield', 'Security', 'Password, devices', 'c64')}</div></div>
-        <div class="card" style="padding:8px 18px"><span class="eyebrow" style="display:block;padding:10px 4px 0">Support</span><div class="list">${setRow('help', 'Help & support', 'FAQs and contact', 'c66')}${setRow('doc', 'About & legal', 'Version, terms, privacy', 'c67')}</div></div>
-        ${btn('Sign out', { k: 'ghost', ic: 'out', full: true, act: 'signout' })}</div></div>`;
+    const tiles = [['Points', u.points.toLocaleString('en-US'), 'c56', 'crown', 'gold'], ['Bookings', String(u.bookings).padStart(2, '0'), 'c35', 'cal', 'rose'], ['Vouchers', '03', 'c51', 'ticket', 'sky'], ['Spent', '$' + u.spent, 'c49', 'wallet', 'coral']];
+    const group = (t, rows) => `<div class="pl-card"><span class="pl-eb">${t}</span>${rows.map(([i, l, d, g]) => `<button class="pl-row" data-go="${g}"><span class="pl-ic">${ic(i, 19)}</span><span class="pl-t"><b>${l}</b><span>${d}</span></span>${ic('right', 18)}</button>`).join('')}</div>`;
+    return `<div class="prof">
+      <section class="pf-hero">
+        <i class="pf-sky"></i>
+        <button class="pf-gear" data-go="c63" aria-label="Settings">${ic('sliders', 20)}</button>
+        <div class="pf-orbwrap" aria-hidden="true"><i class="pf-pill l2"></i><i class="pf-pill l1"></i><i class="pf-pill r1"></i><i class="pf-pill r2"></i><i class="pf-beam"></i>${Array.from({ length: 7 }, (_, k) => `<i class="pf-spark" style="--x:${[12, 22, 78, 88, 34, 66, 50][k]}%;--y:${[18, 62, 22, 58, 8, 10, 2][k]}%;--d:${k * .4}s"></i>`).join('')}
+          <span class="pf-orb"><span>${u.first[0]}${u.last[0]}</span></span></div>
+        <p class="pf-role">Gold member · since ${u.since}</p>
+        <h1 class="pf-name">${u.first} ${u.last}<button class="pf-edit" data-go="c61" aria-label="Edit profile">${ic('edit', 18)}</button></h1>
+        <div class="pf-tiles">${tiles.map(([l, v, g, art, tone]) => `<button class="pf-tile ${tone}" data-go="${g}"><span class="pf-tl">${l}</span><span class="pf-tv">${v}</span><span class="pf-art">${P3D[art]}</span></button>`).join('')}</div>
+      </section>
+      <div class="pf-cols">
+        <div class="col" style="gap:18px">
+          <button class="pl-card pf-code" data-go="c60" aria-label="Customer code"><div class="between"><span class="pl-eb" style="padding:0">Customer code</span><span class="xs mut">Show at reception</span></div>${barcode(u.code)}<span class="serif" style="font-size:19px;letter-spacing:.12em;text-align:center">${u.code}</span></button>
+          ${group('Account', [['user', 'Personal info', 'Name, email, phone, birthday', 'c61'], ['pin', 'Addresses', 'Delivery addresses', 'c47'], ['card', 'Payment methods', 'Visa ending 4242', 'c48']])}
+          ${group('Activity', [['cal', 'Appointments', 'Active and history', 'c35'], ['bag', 'Orders', 'Shop orders and refunds', 'c43'], ['gift', 'Gift cards', '2 active cards', 'c57'], ['receipt', 'Payments & receipts', 'All transactions', 'c49']])}
+        </div>
+        <div class="col" style="gap:18px">
+          ${group('Preferences', [['bell', 'Notifications', 'Reminders and offers', 'c63'], ['globe', 'Language & region', 'English · CAD · 12-hour', 'c65'], ['shield', 'Security', 'Password, devices', 'c64']])}
+          ${group('Support', [['help', 'Help & support', 'FAQs and contact', 'c66'], ['doc', 'About & legal', 'Version, terms, privacy', 'c67']])}
+          ${btn('Sign out', { k: 'ghost', ic: 'out', full: true, act: 'signout' })}
+        </div>
+      </div></div>`;
   }
 });
 ACT.signout = () => dialog(`<h2>Sign out?</h2><p class="mut">You can sign back in with your mobile number.</p><div class="row">${btn('Stay', { k: 'ghost' }).replace('<button', '<button data-close')}${btn('Sign out', { act: 'signoutDo' })}</div>`);
