@@ -916,3 +916,14 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 .card.dark .empty .es-t{color:#fff}.card.dark .empty .es-d{color:#C3B1BE}
 .card.dark .es-art{--es-fill:#3A2440;--es-soft:#4A2F50;--es-line:#B79FBC}
 .card.dark .es-art .sh{fill:rgb(0 0 0/.25)}.card.dark .es-art .bd{stroke:var(--plum)}
+
+/* ---------- C01 Splash (final direction): deep plum, a single dot globe, the real full-colour logo ---------- */
+.spl3{position:relative;height:100%;overflow:hidden;display:grid;place-items:center;cursor:pointer;
+  background:radial-gradient(70% 45% at 50% 36%,#43263F 0%,#2B1A2B 55%,#1A0E19 100%)}
+.g-spl3{width:min(130vw,640px);left:50%;top:31%;transform:translate(-50%,-50%);color:#E86CA4;opacity:.5;
+  -webkit-mask:radial-gradient(closest-side,#000 40%,transparent 100%);mask:radial-gradient(closest-side,#000 40%,transparent 100%);animation:g3in 1.8s cubic-bezier(.2,.7,.2,1) both}
+.spl3-c{position:relative;display:grid;justify-items:center;gap:18px;margin-top:22%}
+.spl3-logo{filter:drop-shadow(0 10px 30px rgb(0 0 0/.45));animation:up 1s .2s cubic-bezier(.2,.7,.2,1) both}
+.spl3-tag{font-family:var(--serif);font-style:italic;font-size:17px;color:#D9C6D3;letter-spacing:.01em;animation:fade 1s .5s both}
+@keyframes g3in{from{opacity:0;transform:translate(-50%,-46%) scale(.94)}}
+@media (min-aspect-ratio:1/1){.g-spl3{width:min(70vh,560px);top:34%}.spl3-c{margin-top:26vh}}

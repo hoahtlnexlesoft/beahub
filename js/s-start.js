@@ -27,21 +27,15 @@ function guilloche(svg) {
 }
 screen('c01', G1, 'Splash', {
   layout: 'bare',
-  // brand-colour splash: fine guilloche lines, white BeaHub logo, tagline
-  render: () => `<div class="spl2" data-go="c02" role="button" tabindex="0" aria-label="Continue">
-      <svg class="spl2-lines" preserveAspectRatio="none" aria-hidden="true"></svg>
-      ${ART.globe({ cls: 'g-splash' })}
-      <div class="spl2-c">
-        <div class="spl2-mark">${ART.mark(96, '#fff')}</div>
-        <div class="spl2-word">BeaHub</div>
-        <p class="spl2-tag">Beauty, on your time.</p>
+  // one motif only: a halftone dot globe rising behind the real, full-colour BeaHub logo
+  render: () => `<div class="spl3" data-go="c02" role="button" tabindex="0" aria-label="Continue">
+      ${ART.globe({ cls: 'g-spl3', r: 3.4, step: 6 })}
+      <div class="spl3-c">
+        <div class="spl3-logo">${ART.logo(58, '', '#8CCB4E').replace(/stroke-width="3"/g, 'stroke-width="5"')}</div>
+        <p class="spl3-tag">Beauty, on your time.</p>
       </div>
     </div>`,
-  mount: app => {
-    const svg = app.querySelector('.spl2-lines'); guilloche(svg);
-    const ro = new ResizeObserver(() => { if (!svg.isConnected) return ro.disconnect(); guilloche(svg); }); ro.observe(svg);
-    later(() => go('c02'), 2800);
-  }
+  mount: () => later(() => go('c02'), 2800)
 });
 
 // ---------- Onboarding & Welcome: illustrated scene, wavy edge, dark panel (game-like, premium) ----------
