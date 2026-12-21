@@ -848,3 +848,6 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 .spl2-tag{font-size:14px;letter-spacing:.04em;color:rgb(255 255 255/.82);animation:fade 1s .45s both}
 @keyframes spl2in{from{opacity:0;transform:scale(1.06)}}
 @keyframes spl2pop{from{opacity:0;transform:scale(.86)}}
+/* panel starts in exactly the colour of the front triangle layer, so the edge melts into it (no band) */
+.ob-panel{background:linear-gradient(180deg,#2B1A2B 0,#2B1A2B 18%,#211320 70%,#1A0E19 100%)}
+@media (min-aspect-ratio:5/4){.ob-panel{background:linear-gradient(90deg,#2B1A2B 0,#2B1A2B 14%,#231522 100%)}}
