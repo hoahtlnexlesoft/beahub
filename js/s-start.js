@@ -55,18 +55,24 @@ function obScene(kind) { // real photography, slow Ken Burns drift, one quiet gl
   }[kind];
   return `<div class="ob-top"><div class="ob-photo">${PH(P[kind], 1400)}</div><div class="ob-shade"></div>${glass ? `<div class="ob-glass">${glass}</div>` : ''}</div>`;
 }
-const obWave = () => { // layered cloud domes meeting in sharp points (like stacked foliage), darker towards the panel
-  const W = [104, 132, 88, 146, 116, 96, 124];
-  const domes = (base, hs, off, vert) => { // hs: dome heights cycle; off: phase shift
-    let d = '', x = -off, k = 0; const pt = (u, v) => vert ? `${v.toFixed(1)} ${u.toFixed(1)}` : `${u.toFixed(1)} ${v.toFixed(1)}`;
-    d = 'M' + pt(x, base);
-    while (x < 400) { const w = W[k % W.length], h = hs[k % hs.length]; d += ` C${pt(x + w * .06, base - h * 1.3)} ${pt(x + w * .94, base - h * 1.3)} ${pt(x + w, base)}`; x += w; k++; }
-    return d + (vert ? ` L140 ${x.toFixed(1)} L140 ${-off} Z` : ` L${x.toFixed(1)} 140 L${-off} 140 Z`);
+const obWave = () => { // one sweeping paper-cut contour (high left, V-dip left of centre, rising right) edged with a few big lobes; three parallel, close-toned layers
+  const curve = pts => u => { // smooth (cosine) interpolation through control points [u, depth]
+    for (let i = 0; i < pts.length - 1; i++) { const [a, ya] = pts[i], [b, yb] = pts[i + 1]; if (u <= b) { const t = (1 - Math.cos(Math.PI * Math.max(0, (u - a) / (b - a)))) / 2; return ya + (yb - ya) * t; } }
+    return pts[pts.length - 1][1];
   };
-  const layers = vert => [[50, [30, 40, 26, 42, 34, 28, 38], 40, '#6A3460'], [78, [26, 34, 22, 36, 30, 24], 96, '#47223F'], [104, [22, 30, 20, 32, 26], 18, '#2B1A2B']]
-    .map(([b, hs, o, c]) => `<path d="${domes(b, hs, o, vert)}" fill="${c}"/><path d="${domes(b, hs, o, vert).split(vert ? ' L140' : ' L' )[0]}" fill="none" stroke="#fff" stroke-opacity=".07" stroke-width="1.5"/>`).join('');
-  return `<svg class="ob-edge h" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">${layers(false)}</svg>
-  <svg class="ob-edge v" viewBox="0 0 120 400" preserveAspectRatio="none" aria-hidden="true">${layers(true)}</svg>`;
+  const LW = [74, 66, 82, 62, 76, 70], LH = [17, 14, 19, 13, 16, 15];
+  const path = (base, vert, L, sx) => {
+    const P = (u, v) => vert ? `${v.toFixed(1)} ${u.toFixed(1)}` : `${u.toFixed(1)} ${v.toFixed(1)}`;
+    let u = -30 + sx, k = 0, d = `M${P(u, base(u))}`;
+    while (u < L + 20) { const w = LW[k % LW.length], h = LH[k % LH.length], u1 = u + w; d += ` C${P(u + w * .1, base(u) - h * 1.35)} ${P(u1 - w * .1, base(u1) - h * 1.35)} ${P(u1, base(u1))}`; u = u1; k++; }
+    return d + (vert ? ` L400 ${u.toFixed(1)} L400 -40 Z` : ` L${u.toFixed(1)} 400 L-40 400 Z`);
+  };
+  const H = curve([[-40, 18], [0, 34], [80, 74], [170, 128], [250, 104], [330, 92], [440, 84]]);
+  const V = curve([[-40, 16], [0, 22], [110, 50], [210, 92], [290, 74], [360, 66], [440, 62]]);
+  const set = (f, vert, L) => [[-22, -8, '#5B3A55'], [-11, -4, '#432840'], [0, 0, '#2B1A2B']]
+    .map(([dy, sx, c]) => `<path d="${path(u => f(u) + dy, vert, L, sx)}" fill="${c}"/>`).join('');
+  return `<svg class="ob-edge h" viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true">${set(H, false, 400)}</svg>
+  <svg class="ob-edge v" viewBox="0 0 110 400" preserveAspectRatio="none" aria-hidden="true">${set(V, true, 400)}</svg>`;
 };
 const obPage = (kind, top, panel) => `<div class="ob ob-${kind}">${obScene(kind)}<div class="ob-tbar">${ART.logo(26, '', '#fff')}${top || ''}</div><section class="ob-panel">${obWave()}<div class="ob-in">${panel}</div></section></div>`;
 
