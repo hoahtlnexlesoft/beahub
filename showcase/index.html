@@ -149,7 +149,6 @@ aside .lbl{font-size:11px;padding:8px 6px 0}
   <section class="panel" aria-label="Viewer settings">
     <h3>App</h3><div id="apps" class="col"></div>
     <h3>Device</h3><div id="devs"></div>
-    <span class="dim" id="dim"></span>
     <h3>View</h3><div class="seg" id="viewSeg"><button data-view="single" class="on">Single</button><button data-view="grid">Grid</button></div>
     <button class="pbtn" id="reload" style="margin-top:8px">Reload screen</button>
     <a class="pbtn pri" id="open" href="/" target="_blank" rel="noopener">Open live ↗</a>
@@ -172,10 +171,11 @@ const DEV = {
 };
 const APPS = { customer: { src: (id, k) => DEV[k || st.dk].duo ? `/?duo=1#${id}` : `/#${id}`, live: '/', first: 'c09' }, staff: { src: id => `/staff?frame=0#${id}`, live: '/staff', first: 's02' } };
 let st = { app: 'customer', dk: 'tablet-land', view: 'single', id: null };
-const DLIST = [['tablet-land', 'iPad Pro 11″ · Landscape'], ['tablet-port', 'iPad Pro 11″ · Portrait'], ['i16', 'iPhone 16 Pro Max'], ['duo-closed', 'iPhone Duo · Folded'], ['duo-open', 'iPhone Duo · Open'], ['duo-half', 'iPhone Duo · Half-folded']];
+const DLIST = [['tablet-land', 'iPad Pro 11″ · Landscape'], ['tablet-port', 'iPad Pro 11″ · Portrait'], ['i16', 'iPhone 16 Pro Max'], ['duo-closed', 'iPhone Duo · Folded'], ['duo-open', 'iPhone Duo · Open']];
 const isPhone = k => /^(i16|duo)/.test(k);
 try { Object.assign(st, JSON.parse(localStorage.getItem('bh-show2') || '{}')); } catch (e) {}
 if (!DEV[st.dk] || st.dk === 'web') st.dk = 'tablet-land';
+if (st.dk === 'duo-half') st.dk = 'duo-open';
 const save = () => { try { localStorage.setItem('bh-show2', JSON.stringify(st)); } catch (e) {} };
 const devKey = () => st.dk;
 const $ = id => document.getElementById(id);
@@ -276,7 +276,6 @@ function ui() {
   $('devs').innerHTML = DLIST.map(([k, l]) => { const off = st.app === 'staff' && isPhone(k); return `<button class="opt${st.dk === k ? ' on' : ''}" data-dk="${k}" style="margin-bottom:8px"${off ? ' disabled title="The staff app is built for the front-desk tablet"' : ''}>${l}</button>`; }).join('');
   document.querySelectorAll('#viewSeg button').forEach(b => b.classList.toggle('on', b.dataset.view === st.view));
   document.body.classList.toggle('grid', st.view === 'grid');
-  $('dim').textContent = 'BeaHub prototype · ' + DEV[st.dk].label.split('· ').pop().replace(/( pt)?$/, ' pt');
   const L = LISTS[st.app] || [], r = L.find(x => x[0] === st.id) || [st.id, '', ''];
   $('capT').textContent = r[2] || ''; $('capS').textContent = `${(r[0] || '').toUpperCase()} · ${r[1]} · ${L.findIndex(x => x[0] === st.id) + 1} of ${L.length}`;
   $('cnt').textContent = `screen: ${L.length}`;
