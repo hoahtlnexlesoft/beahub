@@ -31,7 +31,7 @@ screen('c01', G1, 'Splash', {
   render: () => `<div class="spl2" data-go="c02" role="button" tabindex="0" aria-label="Continue">
       <svg class="spl2-lines" preserveAspectRatio="none" aria-hidden="true"></svg>
       <div class="spl2-c">
-        <div class="spl2-mark">${ART.mark(96, '#D6377A')}</div>
+        <div class="spl2-mark">${ART.mark(96, '#E8559A')}</div>
         <div class="spl2-word">BeaHub</div>
         <p class="spl2-tag">Beauty, on your time.</p>
       </div>

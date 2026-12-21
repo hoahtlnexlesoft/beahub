@@ -878,3 +878,9 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 @media (min-aspect-ratio:5/4){.ob-edge.v{width:min(calc(100vh * .275),230px);right:calc(100% - 2px)}.ob-glass{bottom:40px;left:calc(50% - 60px)}}
 .ob-glass{bottom:calc(var(--eh) + 6px)}
 .ob-shade{background:linear-gradient(180deg,rgb(27 15 27/.5) 0%,rgb(27 15 27/0) 26%)}
+/* Splash on the onboarding's deep plum, so the first two screens flow into each other */
+.spl2{color:#fff;background:radial-gradient(50% 32% at 50% 47%,rgb(214 55 122/.22) 0%,rgb(214 55 122/0) 100%),radial-gradient(120% 90% at 50% 40%,#3E2440 0%,#2B1A2B 55%,#1A0E19 100%)}
+.spl2-lines{color:#E06BA0;opacity:.42}
+.spl2-mark{filter:drop-shadow(0 14px 30px rgb(214 55 122/.45))}
+.spl2-word{color:#fff}
+.spl2-tag{color:#CDBAC7}
