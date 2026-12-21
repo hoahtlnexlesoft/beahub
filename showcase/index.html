@@ -133,7 +133,7 @@ aside .lbl{font-size:11px;padding:8px 6px 0}
 .half .fold-l,.half .fold-r{opacity:1}.half .fold-line{opacity:1;width:40px;margin-left:-20px}
 .f-hw.half{transform:perspective(2400px) rotateX(9deg);transition:transform .6s}
 .f-hw.duo-hw{transition:transform .6s}
-.d3{position:relative;will-change:transform}
+.d3{position:relative}
 .leaf{position:absolute;right:50%;top:0;transform-origin:100% 50%;transform-style:preserve-3d;pointer-events:none;z-index:6}
 .leaf .lb{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#0c0c0e;border-radius:14px 46px 46px 14px;box-shadow:0 0 0 2.5px #d8d1c4,0 0 0 3.5px #a9a194;padding:11px}
 .leaf .lg{position:relative;width:100%;height:100%;border-radius:5px 36px 36px 5px;background:linear-gradient(135deg,#1b1a20 0%,#0a0a0c 45%,#15141a 60%,#050506 100%);overflow:hidden}
@@ -208,7 +208,9 @@ function morphDuo(k) {
   hw.style.width = d.w + d.bz * 2 + 'px'; hw.style.height = d.h + d.bz * 2 + 'px';
   hw.style.borderRadius = closed ? `14px ${d.r}px ${d.r}px 14px` : d.r + 'px';
   hw.classList.toggle('closed', closed); hw.classList.toggle('half', d.duo === 'half');
-  Object.assign(scr.style, { left: d.bz + 'px', top: d.bz + 'px', width: d.w + 'px', height: d.h + 'px', borderRadius: closed ? `5px ${d.ir}px ${d.ir}px 5px` : d.ir + 'px' });
+  const ir = closed ? `5px ${d.ir}px ${d.ir}px 5px` : d.ir + 'px';
+  // clip-path as well as border-radius: Safari/Chrome on Mac don't always clip a composited iframe to border-radius alone after a 3D transform
+  Object.assign(scr.style, { left: d.bz + 'px', top: d.bz + 'px', width: d.w + 'px', height: d.h + 'px', borderRadius: ir, clipPath: `inset(0 round ${ir})` });
   hw.querySelectorAll(':scope>i,.crease,.scr>.hole').forEach(e => e.remove());
   // titanium hardware: two volume buttons on the top edge, Touch ID side button on the right
   let hwi = `<i class="tbtn" style="right:132px;width:58px"></i><i class="tbtn" style="right:200px;width:58px"></i><i class="sbtn" style="top:${closed ? 206 : 180}px"></i>`;
@@ -252,7 +254,7 @@ function fold(dir, k) {
     setTimeout(() => { if (!animating) fold(dir, k); }, 190); return;
   }
   if (dir === 'open') { morphDuo(openKey); ifr.style.transition = 'none'; ifr.style.opacity = '1'; }
-  const hw = $('dev').querySelector('.f-hw'), wrap = $('dev').querySelector('.d3');
+  const hw = $('dev').querySelector('.f-hw'), wrap = $('dev').querySelector('.d3'); wrap.style.willChange = 'transform';
   const leaf = document.createElement('div'); leaf.className = 'leaf';
   leaf.innerHTML = `<div class="lb"><div class="lg"><i class="hole" style="top:15px;right:35px;left:auto;transform:none;width:13px;height:13px"></i></div></div>`;
   leaf.style.cssText = `width:${OW / 2}px;height:${OH}px`; wrap.appendChild(leaf);
@@ -274,7 +276,9 @@ function fold(dir, k) {
     if (p < 1) requestAnimationFrame(step);
     else {
       animating = false;
-      leaf.remove(); wrap.style.transform = ''; hw.style.clipPath = '';
+      leaf.remove(); wrap.style.transform = ''; wrap.style.willChange = ''; hw.style.clipPath = '';
+      // drop the 3D layers and repaint once, so no stale tile of the folding leaf (grey corner / edge line) stays on screen
+      hw.style.transform = 'translateZ(0)'; requestAnimationFrame(() => requestAnimationFrame(() => { hw.style.transform = ''; }));
       morphDuo(k); fit();
       if (dir === 'close') { ifr.style.transition = 'none'; ifr.style.opacity = '0'; ifr.offsetWidth; ifr.style.transition = 'opacity .3s'; ifr.style.opacity = '1'; } // outer screen lights up
       ui();
