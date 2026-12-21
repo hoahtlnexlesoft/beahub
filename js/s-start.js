@@ -3,7 +3,7 @@ const G1 = 'Getting started';
 function pane(o = {}) {
   return `<aside class="pane">
     <div class="between" style="position:relative;z-index:2">${ART.logo(30)}${o.top || ''}</div>
-    <div style="position:absolute;top:84px;right:0;width:min(100%,520px);height:min(56%,420px);opacity:.95" class="art">${o.art || ART.scene()}</div>
+    ${o.art && !o.bg ? `<div style="position:absolute;top:84px;right:0;width:min(100%,520px);height:min(56%,420px);opacity:.95" class="art">${o.art}</div>` : `<div class="pane-bg">${o.bg || ART.scene()}</div>`}
     <div class="marq">calm · glow · ritual · calm · glow · ritual · calm · glow · ritual ·</div>
     <div style="position:relative;z-index:2;display:grid;gap:14px;max-width:440px">${o.body || `<p class="big">Beauty, on your time.</p><p style="color:#D9C6D3;font-size:17px">Book, shop and earn rewards at the salon you love.</p>`}</div>
   </aside>`;
@@ -33,8 +33,8 @@ screen('c02', G1, 'Onboarding', {
   render: () => {
     const i = S.cur.slide || 0, [eb, t, d, kind] = SLIDES[i];
     const art = kind === 'team' ? `<div style="display:grid;grid-template-columns:repeat(2,160px);gap:18px;padding:40px" class="float">${D.staff.map((s, k) => `<div style="border-radius:28px;overflow:hidden;transform:translateY(${k % 2 ? 30 : 0}px);box-shadow:var(--sh2)">${ART.portrait(s.p)}</div>`).join('')}</div>`
-      : kind === 'rewards' ? `<div style="display:grid;place-items:center;height:100%"><div class="gc float" style="width:320px;transform:rotate(-6deg)"><b>${ART.logo(22, '', '#fff')}</b><div><div class="big-num">1,240</div><span style="opacity:.8">points · Downtown</span></div></div></div>` : ART.scene();
-    return auth(pane({ art, top: `<button class="btn lite sm" data-go="c03">Skip</button>`, body: `<div class="dots">${SLIDES.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div><p class="big">${t}</p>` }),
+      : kind === 'rewards' ? `<div style="display:grid;place-items:center;height:100%"><div class="gc float" style="width:320px;transform:rotate(-6deg)"><b>${ART.logo(22, '', '#fff')}</b><div><div class="big-num">1,240</div><span style="opacity:.8">points · Downtown</span></div></div></div>` : null;
+    return auth(pane({ art, bg: art ? null : ART.scene(), top: `<button class="btn lite sm" data-go="c03">Skip</button>`, body: `<div class="dots">${SLIDES.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div><p class="big">${t}</p>` }),
       `<span class="eyebrow">${eb}</span><h1>${t}</h1><p class="lead">${d}</p>
        <div class="row" style="margin-top:12px">${i > 0 ? btn('Back', { k: 'ghost', act: 'slide:-1' }) : ''}${btn(i < 2 ? 'Next' : 'Get started', { act: 'slide:1', ar: true, cls: 'grow' })}</div>
        <p class="sm mut">Already a member? <button class="link" data-go="c04">Sign in</button></p>`);
@@ -142,7 +142,7 @@ ACT.reset = a => { if (a === 'done') { S.tab.reset = 1; go('c04'); toast('Passwo
 
 screen('c08', G1, 'Make it yours', {
   layout: 'bare',
-  render: () => auth(pane({ art: `<div style="height:100%">${ART.storefront()}</div>`, body: `<p class="big">Your salon, your way.</p>` }),
+  render: () => auth(pane({ bg: ART.storefront(), body: `<p class="big">Your salon, your way.</p>` }),
     `${authHead('Make it yours', 'Choose your usual salon. You can switch anytime.')}
     <div class="col"><span class="flabel">Preferred salon</span>${D.salons.map(s => opt(S.salon === s.id, s.name, s.addr, `salon:${s.id}`, s.open ? tag('Open now', 'ok') : tag('Opens 9:00 AM', 'warn'))).join('')}</div>
     <div class="field"><span class="flabel">Language</span>${chips(['English', 'Français', 'Tiếng Việt'], 'lang', 'English')}<span class="hint">Your preference is saved. This version's screens stay in English.</span></div>
