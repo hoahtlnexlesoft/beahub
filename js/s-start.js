@@ -26,70 +26,24 @@ screen('c01', G1, 'Splash', {
 });
 
 // ---------- Onboarding & Welcome: illustrated scene, wavy edge, dark panel (game-like, premium) ----------
-const OB_COIN = (icon, x, y, sz, c1, c2, d = 0, txt) => `<i class="ob-coin" style="left:${x}%;top:${y}%;--s:${sz}px;--c1:${c1};--c2:${c2};animation-delay:${d}s">${txt ? `<b>${txt}</b>` : ic(icon)}</i>`;
-const OB_SPARK = (x, y, s, d) => `<svg class="ob-spark" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;animation-delay:${d}s" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10z" fill="#fff"/></svg>`;
-function obBea(pose) { // "Bea": a lotus-bud mascot on a golden coin pedestal
-  const arm = pose === 'wave' ? `<g class="ob-wave-arm"><path d="M156 128c14-10 22-26 20-40 9 3 12 16 6 28-5 10-14 15-26 12z" fill="#7BB441"/><path d="M162 110c6-6 10-14 10-22" stroke="#5E9A2E" stroke-width="2" fill="none"/></g>`
-    : `<path d="M156 138c16 2 26 12 26 24-10 2-22-4-28-14z" fill="#7BB441"/>`;
-  const prop = pose === 'gift' ? `<g transform="translate(128 150) rotate(8)"><rect x="0" y="8" width="44" height="34" rx="6" fill="url(#obGift)"/><rect x="-3" y="0" width="50" height="12" rx="4" fill="#F7C548"/><rect x="18" y="0" width="8" height="42" fill="#fff" opacity=".85"/><path d="M22 0c-10-14-24-6-14 0zm0 0c10-14 24-6 14 0z" fill="#fff"/></g>` : '';
-  return `<svg class="ob-bea" viewBox="0 0 220 262" aria-hidden="true"><defs>
-    <radialGradient id="obBody" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#FFD3E3"/><stop offset=".45" stop-color="#F48FB5"/><stop offset="1" stop-color="#D6377A"/></radialGradient>
-    <radialGradient id="obPet" cx=".5" cy=".2" r=".9"><stop offset="0" stop-color="#FFE3EE"/><stop offset="1" stop-color="#EE7DA8"/></radialGradient>
-    <linearGradient id="obGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#F2B437"/></linearGradient>
-    <linearGradient id="obGift" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B79CFF"/><stop offset="1" stop-color="#7A57E8"/></linearGradient>
-  </defs>
-    <ellipse cx="110" cy="250" rx="84" ry="10" fill="#2B1A2B" opacity=".18"/>
-    <ellipse cx="110" cy="236" rx="76" ry="18" fill="#D99A27"/><rect x="34" y="222" width="152" height="14" fill="#D99A27"/>
-    <ellipse cx="110" cy="222" rx="76" ry="18" fill="url(#obGold)"/><ellipse cx="110" cy="222" rx="58" ry="12" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
-    <g class="ob-bob">
-      <path d="M110 30c-22 10-30 34-24 52 10-6 18-8 24-8s14 2 24 8c6-18-2-42-24-52z" fill="url(#obPet)"/>
-      <path d="M62 60c-14 18-12 42 2 54 6-12 14-18 24-22-2-14-12-26-26-32z" fill="url(#obPet)"/>
-      <path d="M158 60c14 18 12 42-2 54-6-12-14-18-24-22 2-14 12-26 26-32z" fill="url(#obPet)"/>
-      <path d="M110 22c-4-8-2-16 6-20 2 8 0 15-6 20z" fill="#7BB441"/><path d="M112 22c8-6 16-6 22-1-7 5-15 5-22 1z" fill="#8FC85A"/>
-      <path d="M110 74c44 0 60 40 58 82-2 40-26 62-58 62s-56-22-58-62c-2-42 14-82 58-82z" fill="url(#obBody)"/>
-      <ellipse cx="86" cy="100" rx="18" ry="10" fill="#fff" opacity=".35" transform="rotate(-28 86 100)"/>
-      <ellipse cx="110" cy="150" rx="40" ry="34" fill="#FFF6F3"/>
-      <g class="ob-blink"><ellipse cx="94" cy="146" rx="6.5" ry="8.5" fill="#2B1A2B"/><ellipse cx="126" cy="146" rx="6.5" ry="8.5" fill="#2B1A2B"/>
-      <circle cx="96.5" cy="142.5" r="2.4" fill="#fff"/><circle cx="128.5" cy="142.5" r="2.4" fill="#fff"/></g>
-      <ellipse cx="81" cy="162" rx="8" ry="5" fill="#F59CB0" opacity=".8"/><ellipse cx="139" cy="162" rx="8" ry="5" fill="#F59CB0" opacity=".8"/>
-      <path d="M102 163q8 8 16 0" stroke="#2B1A2B" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <path d="M64 138c-16 2-26 12-26 24 10 2 22-4 28-14z" fill="#7BB441"/>${arm}${prop}
-      <ellipse cx="90" cy="216" rx="16" ry="8" fill="#C42C6D"/><ellipse cx="130" cy="216" rx="16" ry="8" fill="#C42C6D"/>
-    </g>
-  </svg>`;
-}
-function obScene(kind) {
-  const bg = `<svg class="ob-bg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>
-    <linearGradient id="obSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F9D6E4"/><stop offset=".6" stop-color="#FCEBEF"/><stop offset="1" stop-color="#FFF4EC"/></linearGradient>
-    <linearGradient id="obHillA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCCBEA"/><stop offset="1" stop-color="#E9DDF0"/></linearGradient>
-    <linearGradient id="obHillB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFDC9F"/><stop offset="1" stop-color="#9CC870"/></linearGradient>
-    <linearGradient id="obHillC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A6D177"/><stop offset="1" stop-color="#7BB441"/></linearGradient></defs>
-    <rect width="400" height="300" fill="url(#obSky)"/><circle cx="300" cy="96" r="26" fill="#FFD6DE"/><circle cx="300" cy="96" r="40" fill="#FFD6DE" opacity=".35"/>
-    <g class="ob-cloud" fill="#fff"><ellipse cx="70" cy="64" rx="38" ry="15"/><ellipse cx="96" cy="54" rx="24" ry="17"/><ellipse cx="50" cy="58" rx="18" ry="12"/></g>
-    <g class="ob-cloud b" fill="#fff" opacity=".9"><ellipse cx="330" cy="40" rx="30" ry="11"/><ellipse cx="350" cy="32" rx="18" ry="13"/></g>
-    <path d="M0 180c60-40 110-44 170-18s120 14 160-12 60-10 70-4v154H0z" fill="url(#obHillA)"/>
-    <path d="M0 214c50-28 110-30 160-10s120 18 170-6 60-6 70 0v102H0z" fill="url(#obHillB)"/>
-    ${[[34, 196, 18], [58, 190, 13], [352, 186, 17], [374, 194, 12], [312, 196, 10]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#86BE52"/><circle cx="${x - r / 3}" cy="${y - r / 3}" r="${r / 2.4}" fill="#B6DC8A" opacity=".7"/>`).join('')}
-    <path d="M0 246c70-20 140-22 200-12s140 10 200-6v72H0z" fill="url(#obHillC)"/>
-    ${[[200, 292, 26, 6], [186, 276, 20, 5], [212, 264, 16, 4], [196, 254, 12, 3]].map(([x, y, rx, ry]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#F6E7C8"/>`).join('')}
-    ${[[96, 262], [302, 258], [130, 280], [270, 284]].map(([x, y]) => `<g transform="translate(${x} ${y})">${[0, 72, 144, 216, 288].map(a => `<ellipse rx="2.4" ry="5" transform="rotate(${a}) translate(0 -3.5)" fill="#fff"/>`).join('')}<circle r="1.8" fill="#F7C548"/></g>`).join('')}
-  </svg>`;
-  const C = {
-    book: OB_COIN('scissors', 6, 16, 64, '#B79CFF', '#7A57E8', 0) + OB_COIN('cal', 78, 8, 58, '#FFD36B', '#F2A91E', .6) + OB_COIN('drop', 2, 56, 52, '#7FD3F7', '#3A9BE0', 1.1) + OB_COIN('leaf', 82, 50, 56, '#8FE0C0', '#2FB38A', .3) + OB_COIN('heart', 64, 0, 44, '#FF9EC4', '#E0457F', .9),
-    team: OB_COIN('star', 4, 12, 58, '#FFD36B', '#F2A91E', 0) + OB_COIN('chat', 80, 10, 54, '#B79CFF', '#7A57E8', .5) + OB_COIN('clock', 84, 46, 48, '#7FD3F7', '#3A9BE0', 1),
-    rewards: OB_COIN('', 4, 14, 62, '#FFD36B', '#F2A91E', 0, '+10') + OB_COIN('crown', 78, 6, 58, '#B79CFF', '#7A57E8', .5) + OB_COIN('star', 0, 54, 50, '#FF9EC4', '#E0457F', 1) + OB_COIN('tag', 82, 48, 54, '#8FE0C0', '#2FB38A', .3),
-    welcome: OB_COIN('scissors', 4, 14, 58, '#B79CFF', '#7A57E8', 0) + OB_COIN('gift', 80, 8, 56, '#FFD36B', '#F2A91E', .6) + OB_COIN('leaf', 0, 56, 48, '#8FE0C0', '#2FB38A', 1.1) + OB_COIN('star', 84, 50, 50, '#FF9EC4', '#E0457F', .3)
+function obScene(kind) { // real photography, slow Ken Burns drift, one quiet glass card with real data
+  const P = { book: 'photo-1600334129128-685c5582fd35', team: 'photo-1562322140-8baeececf3df', rewards: 'photo-1570172619644-dfd03ed5d881', welcome: 'photo-1626383137804-ff908d2753a2' };
+  const mas = D.services.find(x => x.id === 'mas'), st = D.staff[0];
+  const glass = {
+    book: `<span class="ob-gi">${ic('cal', 18)}</span><div><b>${mas.name}</b><small>${mas.min} min · ${money(mas.price)} · Today, 2:30 PM</small></div><span class="ob-gk">${ic('star', 13)}${mas.rate}</span>`,
+    team: `<span class="ob-ga">${ART.portrait(st.p)}</span><div><b>${st.name}</b><small>${st.role} · Next ${st.next}</small></div><span class="ob-gk">${ic('star', 13)}${st.rate}</span>`,
+    rewards: `<span class="ob-gi gold">${ic('crown', 18)}</span><div><b>${D.user.points.toLocaleString('en-US')} points</b><small>Gold member · 260 to your next facial</small></div><span class="ob-gk">+10</span>`,
+    welcome: ''
   }[kind];
-  const peek = kind === 'team' || kind === 'welcome' ? `<div class="ob-peek">${D.staff.slice(0, kind === 'team' ? 4 : 3).map((s, k) => `<span style="--k:${k}">${ART.portrait(s.p)}</span>`).join('')}</div>` : '';
-  return `<div class="ob-top">${bg}<div class="ob-stage">${C}${OB_SPARK(30, 6, 14, 0)}${OB_SPARK(70, 30, 10, .8)}${OB_SPARK(14, 42, 9, 1.4)}${obBea(kind === 'rewards' ? 'gift' : kind === 'welcome' || kind === 'book' ? 'wave' : '')}${peek}</div></div>`;
+  return `<div class="ob-top"><div class="ob-photo">${PH(P[kind], 1400)}</div><div class="ob-shade"></div>${glass ? `<div class="ob-glass">${glass}</div>` : ''}</div>`;
 }
-const obWave = () => {
-  const sc = (y, w, h) => { let d = `M0 ${y + h}`; for (let x = 0; x < 400; x += w) d += ` q${w / 2} ${-h * 2} ${w} 0`; return d + ` V200 H0Z`; };
-  const sv = (x, w, h) => { let d = `M${x + h} 0`; for (let y = 0; y < 400; y += w) d += ` q${-h * 2} ${w / 2} 0 ${w}`; return d + ` H200 V0Z`; };
-  return `<svg class="ob-edge h" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="${sc(6, 50, 9)}" fill="#7B3E68"/><path d="${sc(20, 64, 10).replace('M0', 'M-20')}" fill="#4E2647" transform="translate(-14 0)"/><path d="${sc(36, 44, 8)}" fill="#2B1A2B"/></svg>
-  <svg class="ob-edge v" viewBox="0 0 60 400" preserveAspectRatio="none" aria-hidden="true"><path d="${sv(6, 50, 9)}" fill="#7B3E68"/><path d="${sv(20, 64, 10)}" fill="#4E2647" transform="translate(0 -14)"/><path d="${sv(36, 44, 8)}" fill="#2B1A2B"/></svg>`;
+const obWave = () => { // layered pointed (triangle) edge into the panel
+  const zz = (y, w, h, ph = 0) => { let d = `M0 ${y}`; for (let x = -ph; x < 400 + w; x += w) d += ` L${(x + w / 2).toFixed(1)} ${y - h} L${(x + w).toFixed(1)} ${y}`; return d + ' V200 H0Z'; };
+  const zv = (x0, w, h, ph = 0) => { let d = `M${x0} 0`; for (let y = -ph; y < 400 + w; y += w) d += ` L${x0 - h} ${(y + w / 2).toFixed(1)} L${x0} ${(y + w).toFixed(1)}`; return d + ' H200 V0Z'; };
+  return `<svg class="ob-edge h" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="${zz(30, 46, 26, 10)}" fill="#7B3E68" opacity=".55"/><path d="${zz(44, 34, 22, 22)}" fill="#4E2647"/><path d="${zz(56, 26, 16, 4)}" fill="#2B1A2B"/></svg>
+  <svg class="ob-edge v" viewBox="0 0 60 400" preserveAspectRatio="none" aria-hidden="true"><path d="${zv(30, 46, 26, 10)}" fill="#7B3E68" opacity=".55"/><path d="${zv(44, 34, 22, 22)}" fill="#4E2647"/><path d="${zv(56, 26, 16, 4)}" fill="#2B1A2B"/></svg>`;
 };
-const obPage = (kind, top, panel) => `<div class="ob ob-${kind}">${obScene(kind)}<div class="ob-tbar">${ART.logo(26)}${top || ''}</div><section class="ob-panel">${obWave()}<div class="ob-in">${panel}</div></section></div>`;
+const obPage = (kind, top, panel) => `<div class="ob ob-${kind}">${obScene(kind)}<div class="ob-tbar">${ART.logo(26, '', '#fff')}${top || ''}</div><section class="ob-panel">${obWave()}<div class="ob-in">${panel}</div></section></div>`;
 
 const SLIDES = [
   ['book', 'Beauty, booked<br>in seconds.', 'Pick a service, choose a time that suits you, and you’re in. No calls, no waiting.'],
