@@ -18,10 +18,10 @@ const D = {
   ],
   combo: { id: 'combo', name: 'Cut, colour & glow', cat: 'Combo', min: 135, price: 145, was: 155, rate: 4.9, n: 64 },
   staff: [
-    { id: 'er', name: 'Emily R.', role: 'Senior Stylist', rate: 4.9, n: 128, next: 'Today, 2:30 PM', skills: ['Hair', 'Color'], p: { bg: '#F4DCCF', hair: '#4A2C22', skin: '#EBC3A4', top: '#2B1A2B', style: 'long' } },
-    { id: 'ml', name: 'Marcus L.', role: 'Colour Specialist', rate: 4.8, n: 96, next: 'Tomorrow, 10:00 AM', skills: ['Color', 'Hair'], p: { bg: '#E3DCEB', hair: '#1E1A1F', skin: '#B98563', top: '#5A3A57', style: 'short' } },
-    { id: 'ps', name: 'Priya S.', role: 'Skin Therapist', rate: 4.9, n: 74, next: 'Today, 4:00 PM', skills: ['Skin', 'Massage'], p: { bg: '#DCEBD6', hair: '#20141A', skin: '#A86F4F', top: '#B4245F', style: 'bun' } },
-    { id: 'dk', name: 'Daniel K.', role: 'Barber', rate: 4.8, n: 57, next: 'Fri, 9:30 AM', skills: ['Grooming', 'Hair'], p: { bg: '#EEE3D0', hair: '#5B3B24', skin: '#E2B08E', top: '#3D2540', style: 'short' } }
+    { id: 'er', name: 'Emily R.', role: 'Senior Stylist', rate: 4.9, n: 128, next: 'Today, 2:30 PM', skills: ['Hair', 'Color'], p: { img: 'photo-1494790108377-be9c29b29330', bg: '#F4DCCF', hair: '#4A2C22', skin: '#EBC3A4', top: '#2B1A2B', style: 'long' } },
+    { id: 'ml', name: 'Marcus L.', role: 'Colour Specialist', rate: 4.8, n: 96, next: 'Tomorrow, 10:00 AM', skills: ['Color', 'Hair'], p: { img: 'photo-1500648767791-00dcc994a43e', bg: '#E3DCEB', hair: '#1E1A1F', skin: '#B98563', top: '#5A3A57', style: 'short' } },
+    { id: 'ps', name: 'Priya S.', role: 'Skin Therapist', rate: 4.9, n: 74, next: 'Today, 4:00 PM', skills: ['Skin', 'Massage'], p: { img: 'photo-1580489944761-15a19d654956', bg: '#DCEBD6', hair: '#20141A', skin: '#A86F4F', top: '#B4245F', style: 'bun' } },
+    { id: 'dk', name: 'Daniel K.', role: 'Barber', rate: 4.8, n: 57, next: 'Fri, 9:30 AM', skills: ['Grooming', 'Hair'], p: { img: 'photo-1506794778202-cad84cf45f1d', bg: '#EEE3D0', hair: '#5B3B24', skin: '#E2B08E', top: '#3D2540', style: 'short' } }
   ],
   products: [
     { id: 'sh', name: 'Silk Repair Shampoo', price: 32, rate: 4.8, n: 42, size: '250 ml', kind: 'shampoo', cat: 'Hair', desc: 'A salon-favourite formula for hair that feels soft without weight. Sulfate-free, colour-safe and made for daily use.' },
