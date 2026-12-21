@@ -73,11 +73,13 @@
     try { def.mount && def.mount(app); } catch (e) { console.error(e); }
     drawDrawer();
   }
+  const idOf = h => { const m = String(h || '').match(/^([cs]\d+[a-z]?)/i); return m ? m[1].toLowerCase() : ''; };
+  const hashFor = id => '#' + id + '-' + SC[id].n.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   function go(id, push = true) {
     if (!SC[id]) return;
     clearTimers();
     if (push) H.push(id);
-    if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
+    if (location.hash !== hashFor(id)) history.replaceState(null, '', hashFor(id));
     render(id);
   }
   window.go = go;
@@ -117,8 +119,9 @@
   ACT.drawer = () => drawer.classList.toggle('open');
   document.getElementById('dev').addEventListener('click', () => drawer.classList.toggle('open'));
 
-  window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (id !== current && SC[id]) { H.push(id); render(id); } });
-  const start = location.hash.slice(1);
+  window.addEventListener('hashchange', () => { const id = idOf(location.hash.slice(1)); if (SC[id] && location.hash !== hashFor(id)) history.replaceState(null, '', hashFor(id)); if (id !== current && SC[id]) { H.push(id); render(id); } });
+  const start = idOf(location.hash.slice(1));
   H.push(SC[start] ? start : 'c01');
+  history.replaceState(null, '', hashFor(H[0]));
   render(H[0]);
 }

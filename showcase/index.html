@@ -331,9 +331,14 @@ function onLoad() {
   } catch (e) {}
 }
 // follow navigation that happens inside the app
-setInterval(() => { try { const h = iframe && iframe.contentWindow.location.hash.slice(1); if (h && h !== st.id && (LISTS[st.app] || []).some(r => r[0] === h)) { st.id = h; save(); list(); ui(); history.replaceState(null, '', '#' + h); } } catch (e) {} }, 500);
+setInterval(() => { try { const h = iframe && idOf(iframe.contentWindow.location.hash.slice(1)); if (h && h !== st.id && (LISTS[st.app] || []).some(r => r[0] === h)) { st.id = h; save(); list(); ui(); history.replaceState(null, '', hashFor(h)); } } catch (e) {} }, 500);
 
 // ---------- controls ----------
+// readable URLs: #c02-onboarding (the id alone still works)
+const idOf = h => { const m = String(h || '').match(/^([cs]\d+[a-z]?)/i); return m ? m[1].toLowerCase() : ''; };
+const slug = t => String(t).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const nameOf = id => ((LISTS[st.app] || []).find(r => r[0] === id) || [])[2];
+const hashFor = id => { const n = nameOf(id); return '#' + id + (n ? '-' + slug(n) : ''); };
 const DARK_SCREENS = new Set([]);
 // light status-bar text when the top of the app is dark (splash, photo header of the sign-in screens)
 function sbarTone() {
@@ -346,6 +351,7 @@ function sbarTone() {
 setInterval(sbarTone, 150);
 function ui() {
   sbarTone();
+  { const want = hashFor(st.id); if (location.hash !== want) history.replaceState(null, '', want); const n = nameOf(st.id); document.title = (n ? n + ' · ' : '') + 'BeaHub · Screens'; }
   $('apps').innerHTML = [['customer', 'Customer app', '74'], ['staff', 'Staff app', '18']].map(([k, l, n]) => `<button class="opt${st.app === k ? ' on' : ''}" data-app="${k}" style="margin-bottom:8px">${l}<small>${(LISTS[k] || []).length || n} screens</small></button>`).join('');
   $('devs').innerHTML = DLIST.map(([k, l]) => { const off = st.app === 'staff' && isPhone(k); return `<button class="opt${st.dk === k ? ' on' : ''}" data-dk="${k}" style="margin-bottom:8px"${off ? ' disabled title="The staff app is built for the front-desk tablet"' : ''}>${l}</button>`; }).join('');
   document.querySelectorAll('#viewSeg button').forEach(b => b.classList.toggle('on', b.dataset.view === st.view));
@@ -356,7 +362,7 @@ function ui() {
 }
 document.querySelector('.panel').addEventListener('click', e => {
   const a = e.target.closest('[data-app]'), d = e.target.closest('[data-dk]');
-  if (a && st.app !== a.dataset.app) { st.app = a.dataset.app; st.id = APPS[st.app].first; $('q').value = ''; if (st.app === 'staff' && isPhone(st.dk)) st.dk = 'tablet-land'; save(); history.replaceState(null, '', '#' + st.id); mount(true); list(); if (st.view === 'grid') grid(); }
+  if (a && st.app !== a.dataset.app) { st.app = a.dataset.app; st.id = APPS[st.app].first; $('q').value = ''; if (st.app === 'staff' && isPhone(st.dk)) st.dk = 'tablet-land'; save(); history.replaceState(null, '', hashFor(st.id)); mount(true); list(); if (st.view === 'grid') grid(); }
   if (d && !d.disabled) { st.dk = d.dataset.dk; save(); go(); }
 });
 function list() {
@@ -368,7 +374,7 @@ function list() {
 }
 $('list').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) pick(b.dataset.id); });
 $('q').addEventListener('input', list);
-function pick(id) { st.id = id; save(); history.replaceState(null, '', '#' + id); if (st.view === 'grid') { st.view = 'single'; } go(); list(); }
+function pick(id) { st.id = id; save(); history.replaceState(null, '', hashFor(id)); if (st.view === 'grid') { st.view = 'single'; } go(); list(); }
 function go() { if (st.app === 'staff' && isPhone(st.dk)) st.dk = 'tablet-land'; mount(); if (st.view === 'grid') grid(); }
 function step(d) { const L = LISTS[st.app] || []; const i = L.findIndex(x => x[0] === st.id); if (L.length) pick(L[(i + d + L.length) % L.length][0]); }
 
@@ -389,7 +395,12 @@ function grid() {
 }
 
 // ---------- start ----------
-const h = location.hash.slice(1);
+addEventListener('hashchange', () => { // URL edited by hand
+  const id = idOf(location.hash.slice(1)); if (!id || id === st.id) { ui(); return; }
+  const app = id[0] === 's' ? 'staff' : 'customer';
+  if (app !== st.app) { st.app = app; if (app === 'staff' && isPhone(st.dk)) st.dk = 'tablet-land'; st.id = id; save(); mount(true); list(); } else pick(id);
+});
+const h = idOf(location.hash.slice(1));
 if (/^s\d/.test(h)) st.app = 'staff'; else if (/^c\d/.test(h)) st.app = 'customer';
 st.id = /^[cs]\d/.test(h) ? h : (st.id && st.id[0] === (st.app === 'staff' ? 's' : 'c') ? st.id : APPS[st.app].first);
 if (st.app === 'staff' && isPhone(st.dk)) st.dk = 'tablet-land';
