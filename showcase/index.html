@@ -127,10 +127,10 @@ const DEV = {
 };
 const APPS = { customer: { src: id => `/#${id}`, live: '/', first: 'c09' }, staff: { src: id => `/staff?frame=0#${id}`, live: '/staff', first: 's02' } };
 let st = { app: 'customer', dk: 'tablet-land', view: 'single', id: null };
-const DLIST = [['web', 'Web · Desktop browser'], ['tablet-land', 'iPad Pro 11″ · Landscape'], ['tablet-port', 'iPad Pro 11″ · Portrait'], ['i16', 'iPhone 16 Pro Max'], ['duo-closed', 'iPhone Duo · Folded'], ['duo-open', 'iPhone Duo · Open'], ['duo-half', 'iPhone Duo · Half-folded']];
+const DLIST = [['tablet-land', 'iPad Pro 11″ · Landscape'], ['tablet-port', 'iPad Pro 11″ · Portrait'], ['i16', 'iPhone 16 Pro Max'], ['duo-closed', 'iPhone Duo · Folded'], ['duo-open', 'iPhone Duo · Open'], ['duo-half', 'iPhone Duo · Half-folded']];
 const isPhone = k => /^(i16|duo)/.test(k);
 try { Object.assign(st, JSON.parse(localStorage.getItem('bh-show2') || '{}')); } catch (e) {}
-if (!DEV[st.dk]) st.dk = 'tablet-land';
+if (!DEV[st.dk] || st.dk === 'web') st.dk = 'tablet-land';
 const save = () => { try { localStorage.setItem('bh-show2', JSON.stringify(st)); } catch (e) {} };
 const devKey = () => st.dk;
 const $ = id => document.getElementById(id);
