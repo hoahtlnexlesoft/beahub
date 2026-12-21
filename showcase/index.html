@@ -352,9 +352,9 @@ const DARK_SCREENS = new Set([]);
 function sbarTone() {
   const sb = $('dev').querySelector('.sbar'); if (!sb) return;
   let dark = st.app === 'customer' && DARK_SCREENS.has(st.id);
-  if (sb.classList.contains('ovl')) { try { dark = !!iframe.contentDocument.querySelector('.auth .pane'); } catch (e) {} }
+  if (sb.classList.contains('ovl')) { try { dark = !!iframe.contentDocument.querySelector('.auth .pane,.sph'); } catch (e) {} }
   sb.classList.toggle('dark', dark);
-  sb.classList.toggle('light', !sb.classList.contains('ovl') && st.app === 'customer' && st.id === 'c01');
+  sb.classList.toggle('light', false);
 }
 setInterval(sbarTone, 150);
 function ui() {

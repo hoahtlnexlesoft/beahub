@@ -13,20 +13,16 @@ const authHead = (t, d, backTo) => `${backTo ? `<button class="row link" data-go
 
 screen('c01', G1, 'Splash', {
   layout: 'bare',
-  render: () => `<div class="splash3d">
-    <div class="s3-bg" aria-hidden="true"></div>
-    <canvas class="s3-canvas" aria-hidden="true"></canvas>
-    <div class="s3-copy">
-      <p class="s3-eyebrow">Welcome to</p>
-      <h1 class="s3-word" aria-label="BeaHub">${'BEAHUB'.split('').map((c, i) => `<span style="--i:${i}">${c}</span>`).join('')}</h1>
-      <p class="s3-sub">Book your rituals, reschedule anytime and earn rewards at the salon and spa you love.</p>
-      <div class="s3-cta"><button class="s3-btn gold" data-go="c02">Get started</button><button class="s3-btn glass" data-go="c04">Sign in</button></div>
+  // real photography + the real BeaHub logo (no drawn/sample art)
+  render: () => `<div class="sph">
+    <div class="sph-photo">${ART.scene()}</div><i class="sph-shade"></i>
+    <div class="sph-copy">
+      <div class="sph-logo">${ART.logo(46).replace(/stroke-width="3"/g, 'stroke-width="6"')}</div>
+      <p class="sph-tag">Beauty, on your time.</p>
+      <p class="sph-sub">Book your rituals, reschedule anytime and earn rewards at the salon and spa you love.</p>
+      <div class="sph-cta"><button class="sph-btn gold" data-go="c02">Get started</button><button class="sph-btn glass" data-go="c04">Sign in</button></div>
     </div>
-  </div>`,
-  mount: app => {
-    const cv = app.querySelector('.s3-canvas');
-    import('/js/splash3d.js').then(m => m.start(cv)).catch(() => app.querySelector('.splash3d')?.classList.add('nogl'));
-  }
+  </div>`
 });
 
 // ---------- Onboarding & Welcome: illustrated scene, wavy edge, dark panel (game-like, premium) ----------
