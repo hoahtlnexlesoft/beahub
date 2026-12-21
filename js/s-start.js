@@ -15,16 +15,17 @@ screen('c01', G1, 'Splash', {
   layout: 'bare',
   // brand-colour splash: fine guilloche lines, white BeaHub logo, tagline
   render: () => {
-    const W = Math.max(320, innerWidth), H = Math.max(480, innerHeight), cx = W / 2, lines = [], n = 15, gap = W / 2 / (n + 4);
+    // guilloche: two families of arcs that interlace into a fine lattice at the sides and leave a clean lens in the middle
+    const W = Math.max(320, innerWidth), H = Math.max(480, innerHeight), cx = W / 2, B = Math.min(W * .5, H * .3), step = B / 15, n = Math.ceil((cx + B) / step), lines = [];
     for (let i = 0; i < n; i++) {
-      const a = gap * 1.4 + i * gap;
-      for (const sgn of [-1, 1]) {
-        lines.push(`M${cx + sgn * a} -20 Q${cx + sgn * a * 2.35} ${H / 2} ${cx + sgn * a} ${H + 20}`);
-        lines.push(`M${cx + sgn * a * 1.55} -20 Q${cx + sgn * a * 1.05} ${H / 2} ${cx + sgn * a * 1.55} ${H + 20}`);
+      const a = i * step;
+      for (const s of [-1, 1]) {
+        lines.push(`M${cx + s * a} 0 Q${cx + s * (a + B)} ${H / 2} ${cx + s * a} ${H}`);
+        lines.push(`M${cx + s * (a + B)} 0 Q${cx + s * a} ${H / 2} ${cx + s * (a + B)} ${H}`);
       }
     }
     return `<div class="spl2" data-go="c02" role="button" tabindex="0" aria-label="Continue">
-      <svg class="spl2-lines" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width=".7">${lines.map(d => `<path d="${d}"/>`).join('')}</g></svg>
+      <svg class="spl2-lines" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width=".8" vector-effect="non-scaling-stroke">${lines.map(d => `<path d="${d}"/>`).join('')}</g></svg>
       <div class="spl2-c">
         <div class="spl2-mark">${ART.mark(96, '#fff')}</div>
         <div class="spl2-word">BeaHub</div>
