@@ -36,7 +36,33 @@
       ['user', 'Profile', 'Code, points and activity', 'c60'], ['user', 'Personal info', 'Name, email, phone', 'c61'], ['bell', 'Notifications', 'Reminders and offers', 'c63'],
       ['shield', 'Security', 'Password, devices', 'c64'], ['globe', 'Language & region', 'English · CAD', 'c65'], ['help', 'Help & support', 'FAQs and contact', 'c66'], ['doc', 'About & legal', 'Terms, privacy', 'c67']] })
   };
+  // Collections on Duo open behave like Mail: the leading page lists the items, the trailing page shows the selected one
+  const ITEMS = {
+    svc: { ids: ['c13', 'c14', 'c15'], list: 'c13', key: 'svc', t: 'Services', s: () => `${D.services.length + 1} at ${salon().name}`,
+      rows: () => [D.combo, ...D.services].map(x => ({ id: x.id, th: ART.service(x.cat), t: x.name, sub: `${x.cat} · ${x.min} min`, meta: money(x.price), go: x.id === 'combo' ? 'c15' : 'c14' })),
+      sel: id => id === 'c15' ? 'combo' : id === 'c14' ? (S.cur.svc || 'col') : null },
+    staff: { ids: ['c16', 'c17'], list: 'c16', key: 'staff', t: 'Our team', s: () => `${D.staff.length} specialists · ${salon().name}`,
+      rows: () => D.staff.map(x => ({ id: x.id, th: ART.portrait(x.p), t: x.name, sub: x.role, meta: 'Next ' + x.next, go: 'c17' })), sel: id => id === 'c17' ? (S.cur.staff || D.staff[0].id) : null },
+    offer: { ids: ['c19', 'c20'], list: 'c19', key: 'offer', t: 'Offers', s: () => `${D.offers.length} for you this month`,
+      rows: () => D.offers.map(x => ({ id: x.id, ic: 'tag', t: x.title, sub: x.badge, go: 'c20' })), sel: id => id === 'c20' ? (S.cur.offer || D.offers[0].id) : null },
+    prod: { ids: ['c37', 'c38'], list: 'c37', key: 'prod', t: 'All products', s: () => `${D.products.length} products · ships free over $60`,
+      rows: () => D.products.map(x => ({ id: x.id, th: ART.product(x.kind), t: x.name, sub: `${x.size} · ★ ${x.rate}`, meta: money(x.price), go: 'c38' })), sel: id => id === 'c38' ? (S.cur.prod || D.products[0].id) : null }
+  };
+  const itemsFor = id => Object.values(ITEMS).find(c => c.ids.includes(id));
+  // opening a list on Duo open shows its first item, like Mail opens the top message
+  function duoAutoOpen(id) {
+    const c = itemsFor(id); if (!isDuoOpen() || !c || c.list !== id) return id;
+    const first = c.rows()[0]; S.cur[c.key] = first.id; return first.go;
+  }
   function masterPane(def) {
+    const col = itemsFor(def.id);
+    if (col) {
+      const sel = col.sel(def.id);
+      return `<div class="mp-top"><button class="mp-b" data-act="back" aria-label="Back">${ic('left', 20)}</button><span class="mp-pill"><button class="mp-b" data-go="c11" aria-label="Search">${ic('search', 18)}</button><button class="mp-b" data-go="c39" aria-label="Bag">${ic('bag', 18)}</button></span></div>
+        <div class="mp-h"><h2>${col.t}</h2><p>${col.s()}</p></div>
+        <div class="mp-list">${col.rows().map(r => `<button class="mp-row${r.id === sel ? ' on' : ''}" data-go="${r.go}" data-set="${col.key}=${r.id}"><span class="mp-ic${r.th ? ' th' : ''}">${r.th || ic(r.ic, 19)}</span><span class="mp-t"><b>${r.t}</b><span>${r.sub}</span></span>${r.meta ? `<em>${r.meta}</em>` : ic('right', 16)}</button>`).join('')}</div>
+        <label class="mp-search">${ic('search', 17)}<input placeholder="Search ${col.t.toLowerCase()}" data-go-focus="c11" aria-label="Search"></label>`;
+    }
     if (FLOW.includes(def.id)) {
       const steps = [['c21', 'Services', 'Color Treatment'], ['c22', 'Specialist', 'Emily R.'], ['c23', 'Time', 'Sat 4 Apr · 10:00 AM'], ['c24', 'Details', 'For me · reminders on'], ['c25', 'Review', 'Total $135.60']];
       const at = Math.max(0, steps.findIndex(x => x[0] === (def.id === 'c25a' ? 'c25' : def.id)));
@@ -84,6 +110,7 @@
   }
 
   function render(id, anim = true) {
+    { const o = duoAutoOpen(id); if (o !== id) { id = o; history.replaceState(null, '', hashFor(id)); } }
     const def = SC[id] || SC.c09;
     const keepScroll = !anim && document.getElementById('view')?.scrollTop;
     current = def.id;
