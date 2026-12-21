@@ -1,7 +1,7 @@
 // Router, shell and event wiring
 {
   const app = document.getElementById('app');
-  const devLink = () => { const d = document.getElementById('devices'); if (d) d.href = '/showcase#' + (location.hash.slice(1) || 'c09'); };
+  const devLink = () => { const d = document.getElementById('devices'); if (d) d.href = '/#' + (location.hash.slice(1) || 'c09'); };
   window.addEventListener('hashchange', devLink); setInterval(devLink, 600);
   if (window.top !== window) document.body.classList.add('embed');
   const H = [];

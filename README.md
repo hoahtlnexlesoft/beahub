@@ -18,9 +18,9 @@ Clickable tablet (iPad landscape) prototype of the BeaHub customer app: 74 scree
 
 ## Screens showcase
 
-`/showcase` — browse every screen of both apps, grouped like the spec, in one viewer:
+`/` (the app itself is at `/app`) — browse every screen of both apps, grouped like the spec, in one viewer:
 
 - Switch app: Customer app (74 screens) or Staff app (18 screens).
 - Switch device: Website (1440 × 900 browser), Tablet (iPad Pro 11″, landscape or portrait), Mobile (iPhone 16 Pro Max 440 × 956, or iPhone Duo: Closed 466 × 678, Open 669 × 951, Half-folded 951 × 669).
 - Single view with ← / → to step through screens, or Grid view (key G) for the whole group.
-- Links can point straight at a screen, e.g. `/showcase#c25` or `/showcase#s06`.
+- Links can point straight at a screen, e.g. `/#c25` or `/#s06`.
