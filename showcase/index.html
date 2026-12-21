@@ -214,7 +214,7 @@ function morphDuo(k) {
   let hwi = `<i class="tbtn" style="right:132px;width:58px"></i><i class="tbtn" style="right:200px;width:58px"></i><i class="sbtn" style="top:${closed ? 206 : 180}px"></i>`;
   hwi += closed ? '<i class="spine"></i>' : '<i class="hingeb"></i>';
   hw.insertAdjacentHTML('afterbegin', hwi);
-  if (closed) scr.insertAdjacentHTML('beforeend', `<i class="hole" style="top:15px;right:18px;left:auto;transform:none;width:13px;height:13px;z-index:5"></i>`);
+  if (closed) scr.insertAdjacentHTML('beforeend', `<i class="hole" style="top:15px;right:35px;left:auto;transform:none;width:13px;height:13px;z-index:5"></i>`);
   else scr.insertAdjacentHTML('beforeend', `<i class="crease fold-line"></i><i class="crease fold-l"></i><i class="crease fold-r"></i>`);
   $('dev').dataset.k = k;
 }
@@ -254,7 +254,7 @@ function fold(dir, k) {
   if (dir === 'open') { morphDuo(openKey); ifr.style.transition = 'none'; ifr.style.opacity = '1'; }
   const hw = $('dev').querySelector('.f-hw'), wrap = $('dev').querySelector('.d3');
   const leaf = document.createElement('div'); leaf.className = 'leaf';
-  leaf.innerHTML = `<div class="lb"><div class="lg"><i class="hole" style="top:15px;right:18px;left:auto;transform:none;width:13px;height:13px"></i></div></div>`;
+  leaf.innerHTML = `<div class="lb"><div class="lg"><i class="hole" style="top:15px;right:35px;left:auto;transform:none;width:13px;height:13px"></i></div></div>`;
   leaf.style.cssText = `width:${OW / 2}px;height:${OH}px`; wrap.appendChild(leaf);
   const so = Math.min(($('stage').clientWidth - 40) / OW, ($('stage').clientHeight - 24) / OH, 1);
   $('dev').style.transform = `scale(${so})`; $('holder').style.width = OW * so + 'px'; $('holder').style.height = OH * so + 'px';
