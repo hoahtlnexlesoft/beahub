@@ -1786,3 +1786,11 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.9),rgb(44 36 48/.9
   .hm4-act .btn{width:100%;padding:0 12px;justify-content:center}
 }
 .hm4-in{max-width:none}.hm4-main,.hm4-who,.hm4-act{max-width:600px}
+/* Inline field errors (prototype error states) */
+.ferr{display:flex;align-items:center;gap:6px;color:var(--bad);font-size:13px;font-weight:500;margin-top:2px}
+.ferr svg{flex:none}
+.field.bad .inp,.field.bad .pre{border-color:var(--bad)!important;box-shadow:0 0 0 3px light-dark(#FBE3E3,#4A2222)}
+.check.bad{flex-wrap:wrap}.check.bad>.ferr{flex-basis:100%;padding-left:30px}
+.otp.bad input{border-color:var(--bad)}
+[hidden]{display:none!important}
+.otp{max-width:100%}.otp input{min-width:0;flex:0 1 56px}

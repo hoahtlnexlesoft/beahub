@@ -15,10 +15,10 @@ screen('c50', G5, 'Rewards', {
     <div class="gc float" style="transform:rotate(-5deg);max-width:340px;justify-self:center;width:100%"><div class="between">${ART.logo(22, '', '#fff')}${ic('crown', 22)}</div><div><div class="serif" style="font-size:28px">Sarah Johnson</div><span style="opacity:.8;font-size:13px">${D.user.code}</span></div></div></section>
   <div class="g2"><div class="card col"><div class="between"><b>Visit reward</b>${tag('3 of 5 visits', 'ok')}</div><div class="bar"><i style="width:60%"></i></div><p class="mut sm">Two more visits unlock a free trim.</p></div>
     <div class="card col"><div class="between"><b>Birthday reward</b><span class="ico" style="width:40px;height:40px">${ic('gift', 18)}</span></div><p class="mut sm">Add your birthday to unlock a treat.</p>${btn('Add birthday', { sm: true, k: 'ink', go: 'c61' })}</div></div>
-  <section class="sec">${sech('Available rewards', 'c51')}<div class="g3">${D.rewards.slice(0, 3).map(rwCard).join('')}</div></section>
+  <section class="sec">${sech('Available rewards', 'c51')}<div class="g3">${['r1', 'r2', 'r4'].map(id => rwCard(D.rewards.find(r => r.id === id))).join('')}</div></section>
   <section class="split"><div class="sec">${sech('Your vouchers', 'c54')}<div class="col">${D.vouchers.filter(v => !v.offer).slice(0, 2).map(v => vch(v)).join('')}</div></div>
     <div class="sec">${sech('Points activity', 'c56')}<div class="card" style="padding:6px 18px"><div class="list">${D.points.flatMap(g => g.rows).slice(0, 3).map(([t, d, p]) => li(p > 0 ? 'spark' : 'ticket', t, d, `<b style="color:${p > 0 ? 'var(--link)' : 'var(--rink)'}">${p > 0 ? '+' : '−'}${Math.abs(p)}</b>`, { tone: p > 0 ? 'leaf' : 'rose' })).join('')}</div></div></div></section>
-  <div class="card tint"><h3 style="margin-bottom:6px">How points work</h3><p class="mut">Points are per salon. Earn 1 point for every $10 you spend after tax and discounts. Points expire 24 months after they are earned, and are deducted only when you confirm a redemption.</p></div>`,
+  <div class="card tint"><h3 style="margin-bottom:6px">How points work</h3><p class="mut">Points are per salon, and the earn rate comes from salon settings — here, 1 point for every $10 you spend after tax and discounts. Points expire 24 months after they are earned, and are deducted only when you confirm a redemption.</p></div>`,
   mount: () => countUp(document.getElementById('pts'), D.user.points)
 });
 
@@ -52,7 +52,7 @@ screen('c53', G5, 'Redeem reward', {
       ${succ()}<h1>Reward unlocked</h1><p class="lead">A voucher for ${r.title.toLowerCase()} is in your wallet.</p>
       <div style="width:min(420px,100%)">${vch({ code: 'REWARD10', title: r.title, val: r.title.match(/\$\d+/)?.[0] ? r.title.match(/\$\d+/)[0] + ' off' : 'Free', exp: 'Expires in 90 days' })}</div>
       <div class="row">${btn('View my vouchers', { go: 'c54' })}${btn('Use in booking', { k: 'ghost', go: 'c21' })}</div></section>`;
-    return `<div class="split"><div class="sec"><h1>Redeem reward</h1><div class="card row"><span class="ico gold" style="width:56px;height:56px">${ic('crown', 26)}</span><span style="display:grid"><b style="font-size:18px">${r.title}</b><span class="mut">${r.cost} points</span></span></div>
+    return `<div class="split"><div class="sec"><h1>Redeem reward</h1><div class="card row"><span class="ico gold" style="width:56px;height:56px">${ic('crown', 26)}</span><span style="display:grid"><b style="font-size:18px">${r.title}</b><span class="mut">${r.title.match(/\$\d+/)?.[0] ? r.title.match(/\$\d+/)[0] + '.00 · ' : ''}${r.cost} points</span></span></div>
       <div class="card">${pr('Current balance', D.user.points.toLocaleString('en-US') + ' points')}${pr('Points cost', '–' + r.cost + ' points')}${pr('Balance after', after.toLocaleString('en-US') + ' points', 'tot')}</div>
       ${note('Points are deducted once, atomically. If anything fails, your balance stays unchanged.', 'shield')}</div>
     <aside class="side"><div class="card col">${btn(`Redeem for ${r.cost} points`, { full: true, act: 'redeem' })}${btn('Not now', { full: true, k: 'ghost', act: 'back' })}</div></aside></div>`;
@@ -77,7 +77,7 @@ screen('c55', G5, 'Voucher', {
     const v = D.vouchers.find(x => x.code === S.cur.voucher) || D.vouchers[0];
     return `<div class="split"><div class="sec"><div class="vch" style="grid-template-columns:180px 1fr;box-shadow:var(--sh2)"><span class="l" style="font-size:40px">${v.val.replace(' off', '<br><small style="font-size:16px;font-family:var(--sans)">off</small>')}</span><span class="r" style="padding:26px;gap:8px">${tag('Active', 'ok')}<h2>${v.title}</h2><span class="mut">${v.exp} · Ready to use</span></span></div>
       <div class="card row"><div style="flex:1;display:grid;gap:4px"><span class="flabel">Voucher code</span><span class="serif" style="font-size:32px;letter-spacing:.08em">${v.code}</span></div>${btn('Copy', { k: 'ghost', ic: 'copy', act: `copy:${v.code}` })}</div>
-      <div class="card flat"><h3 style="margin-bottom:6px">Terms</h3><p class="mut">One voucher per booking or order. Cannot be exchanged for cash. Valid at all BeaHub salons on eligible services.</p><div class="row" style="margin-top:12px">${tag('All services', 'rose')}${tag('Colour', 'rose')}</div></div></div>
+      <div class="card flat"><h3 style="margin-bottom:6px">Terms</h3><p class="mut">One voucher per booking or order. ${v.title} cannot be exchanged for cash. Valid at all BeaHub salons on eligible services.</p><span class="flabel" style="display:block;margin-top:14px">Applies to</span><div class="row" style="margin-top:8px">${tag('All services')}${tag('Colour')}</div></div></div>
     <aside class="side"><div class="card col">${btn('Use in booking', { full: true, act: `useV:${v.code}` })}${btn('Shop now', { full: true, k: 'ghost', go: 'c36' })}</div></aside></div>`;
   }
 });
@@ -100,7 +100,7 @@ const giftVis = (amt, code, st, exp, rot = 0) => `<div class="gc" style="transfo
 screen('c57', G5, 'Gift cards', {
   nav: 'rewards', title: 'Gift cards',
   render: () => `<div class="between"><p class="mut">Gift cards can be used at the salon or online at checkout.</p>${btn('Buy a gift card', { ic: 'gift', go: 'c59' })}</div>
-    <div class="g3"><button class="hov" style="text-align:left;border-radius:22px" data-go="c58" data-set="gift=0">${giftVis('$75.00', 'GC-8842-0192', 'Active', 'Exp 12 Feb 2027')}</button><button class="hov" style="text-align:left;border-radius:22px" data-go="c58" data-set="gift=1">${giftVis('$25.00', 'GC-1120-4471', 'Partly used', 'Exp 1 Jan 2027').replace('class="gc"', 'class="gc" style="background:#5A3A57"')}</button>
+    <div class="g3"><button class="hov" style="text-align:left;border-radius:22px" data-go="c58" data-set="gift=0">${giftVis('$75.00', 'GC-8842-0192', 'Active', 'Expires 12 Feb 2027')}</button><button class="hov" style="text-align:left;border-radius:22px" data-go="c58" data-set="gift=1">${giftVis('$25.00', 'GC-1120-4471', 'Partly used', 'Expires 1 Jan 2027').replace('class="gc"', 'class="gc" style="background:#5A3A57"')}</button>
     <button class="card flat hov" style="display:grid;place-items:center;gap:8px;border-style:dashed;aspect-ratio:1.6" data-go="c59"><span class="ico rose">${ic('plus')}</span><b>Give a little glow</b></button></div>`
 });
 screen('c58', G5, 'Gift card', {
@@ -110,7 +110,7 @@ screen('c58', G5, 'Gift card', {
     return `<div class="split"><div class="sec"><div style="max-width:460px">${giftVis(g[0], g[1], g[2], 'Exp ' + g[3])}</div>
       <div class="card row"><div style="flex:1;display:grid;gap:4px"><span class="flabel">Code</span><span class="serif" style="font-size:28px;letter-spacing:.06em">${g[1]}</span><span class="mut sm">Show this at the salon or use the code at checkout.</span></div>${btn('Copy', { k: 'ghost', ic: 'copy', act: `copy:${g[1]}` })}</div>
       <div class="card"><h3 style="margin-bottom:6px">Transactions</h3><div class="list">${li('gift', 'Gift card purchased', '1 Feb 2026', '<b style="color:var(--link)">+$75.00</b>', { tone: 'leaf' })}${li('scissors', 'Haircut & Blowdry', '24 Jan 2026 · Downtown', '<b>−$0.00</b>')}</div></div></div>
-    <aside class="side"><div class="card col"><span class="mut sm">Balance</span><span class="big-num">${g[0]}</span>${btn('Add to Apple Wallet', { full: true, k: 'ink', ic: 'wallet', act: 'toast:Added to Wallet|' + g[1] + '|wallet' })}<p class="xs mut">Expires ${g[3]}. Treat this code like cash.</p></div></aside></div>`;
+    <aside class="side"><div class="card col"><span class="mut sm">Balance</span><span class="big-num">${g[0]}</span><span class="mut sm">Gift card ${g[1]}</span>${btn('Add to Apple Wallet', { full: true, k: 'ink', ic: 'wallet', act: 'toast:Added to Wallet|' + g[1] + '|wallet' })}<p class="xs mut">Expires ${g[3]}. Treat this code like cash.</p></div></aside></div>`;
   }
 });
 
@@ -120,15 +120,15 @@ screen('c59', G5, 'Buy a gift card', {
     const amt = curF('gamt', '$50');
     return `<div class="split wide"><div class="sec"><div class="col" style="gap:6px"><h1>Give a little glow.</h1><p class="lead">They choose the service. You choose the amount.</p></div>
       <div class="field"><span class="flabel">Amount</span>${chips(['$25', '$50', '$100', '$150', 'Custom'], 'gamt', '$50')}${amt === 'Custom' ? `<div class="pre" style="max-width:220px;margin-top:8px"><span>$</span><input class="inp" id="g-cust" type="number" min="10" max="500" value="75" aria-label="Custom amount"></div>` : ''}</div>
-      <div class="g2">${field('Recipient name', '', { id: 'g-name', ph: 'Alex' })}${field('Recipient email', '', { id: 'g-mail', type: 'email', ph: 'alex@email.com' })}</div>
-      ${field('Message (120 characters)', '', { id: 'g-msg', area: true, max: 120, ph: 'Happy birthday! Treat yourself.' })}
+      <div class="g2">${field('Recipient name', '', { id: 'g-name', ph: 'Alex Morgan' })}${field('Recipient email', '', { id: 'g-mail', type: 'email', ph: 'alex@email.com' })}</div>
+      ${field('Message (120 characters)', '', { id: 'g-msg', area: true, max: 120, ph: 'A little treat, just because.' })}
       <div class="g2">${field('Delivery date', '', { id: 'g-date', type: 'date' })}<div class="field"><span class="flabel">Pay with</span><div class="opt on" style="cursor:default"><span class="ico">${ic('card')}</span><span style="display:grid"><b>Visa ending 4242</b><span class="mut sm">Default card</span></span></div></div></div>
     </div><aside class="side"><div class="gc" id="g-prev"><div class="between">${ART.logo(22, '', '#fff')}<span class="xs">BEAHUB GIFT CARD</span></div><div><div class="serif" style="font-size:46px;line-height:1" id="g-amt">${amt === 'Custom' ? '$75' : amt}</div><div style="opacity:.9;font-size:14px" id="g-to">For someone lovely</div><div style="opacity:.8;font-size:13px;font-style:italic" id="g-m"></div></div></div>
-      <div class="card col">${btn('Pay & send', { full: true, act: 'giftBuy', ic: 'gift' })}<p class="xs mut">The recipient gets an email with the code. Gift cards don't expire for 12 months.</p></div></aside></div>`;
+      <div class="card col"><p class="ferr" id="g-sum" hidden>${ic('info', 14)}Add a recipient name and email to continue.</p>${btn('Pay & send', { full: true, act: 'giftBuy', ic: 'gift' })}<p class="xs mut">The recipient gets an email with the code. Gift cards don't expire for 12 months.</p></div></aside></div>`;
   },
   mount: () => {
     const u = () => { const c = document.getElementById('g-cust'); if (c) document.getElementById('g-amt').textContent = '$' + (c.value || 0); const n = document.getElementById('g-name').value; document.getElementById('g-to').textContent = n ? 'For ' + n : 'For someone lovely'; document.getElementById('g-m').textContent = document.getElementById('g-msg').value; };
     document.querySelector('.view').addEventListener('input', u);
   }
 });
-ACT.giftBuy = (_, el) => { const m = document.getElementById('g-mail'); if (!m.value.includes('@')) { m.focus(); m.style.borderColor = 'var(--bad)'; toast('Add the recipient email', 'We send the code there', 'mail'); return; } el.innerHTML = '<span class="spin"></span>Sending…'; later(() => { go('c57'); toast('Gift card sent', 'To ' + m.value, 'gift'); }, 1100); };
+ACT.giftBuy = (_, el) => { const m = document.getElementById('g-mail'); if (!validate([['g-name', document.getElementById('g-name').value.trim(), 'Enter the recipient name.'], ['g-mail', /^\S+@\S+\.\S+$/.test(m.value.trim()), 'Enter a valid email address.']], 'g-sum')) return; el.innerHTML = '<span class="spin"></span>Sending…'; later(() => { go('c57'); toast('Gift card sent', 'To ' + m.value, 'gift'); }, 1100); };

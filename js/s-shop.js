@@ -12,6 +12,7 @@ screen('c35', G4, 'Bookings', {
       <article class="card bk-next" style="display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center">${dateBlock(4, 'APR', true)}
         <div class="col" style="gap:6px"><div class="row">${tag(S.checkedIn ? 'Checked in' : 'Confirmed', 'ok')}${tag('Pay at the salon')}</div><h2>Color Treatment</h2><p class="mut">10:00 AM – 11:30 AM · Emily R. · ${salon().name}</p><p class="sm">Estimated total <b>$135.60</b> · no charge now</p></div>
         <div class="col">${btn('View', { go: 'c31' })}${btn('Check in', { k: 'ghost', ic: 'qr', go: 'c32' })}</div></article>
+      <div>${btn('Book another visit', { k: 'ghost', ic: 'plus', go: 'c21' })}</div>
       ${note('Check-in opens 2 hours before your visit.', 'clock')}` : `<div class="card">${empty('cal', 'No upcoming visits', 'Book your next appointment and it will appear here.', btn('Book now', { go: 'c21' }))}</div>`)
         : `<div class="card" style="padding:6px 20px"><div class="list">${hist.map(([d, m, s, w, p]) => `<div class="li">${dateBlock(d, m)}<span class="t"><b style="font-size:16px">${s}</b><span>${w} · ${p} · Completed</span></span><div class="row">${btn('Receipt', { k: 'ghost', sm: true, go: 'c33' })}${btn('Review', { k: 'ghost', sm: true, go: 'c34' })}${btn('Book again', { k: 'soft', sm: true, act: `bookSvc:${D.services.find(x => x.name === s).id}` })}</div></div>`).join('')}</div></div>`}`;
   }
@@ -26,6 +27,7 @@ screen('c36', G4, 'Shop', {
       <div class="sh-ht">${tag('Members only', 'gold')}<h1>Your birthday, your glow.</h1><p>A complimentary blowdry during your birthday month — plus 10% off the shop.</p>
         <div class="row" style="gap:10px;flex-wrap:wrap">${btn('Shop gifts', { k: 'ink', act: 'filter:shop:Gifts' })}${btn('Orders', { k: 'lite', ic: 'truck', go: 'c43' })}</div></div>
       <div class="sh-trio" aria-hidden="true">${['shampoo', 'oil', 'cream'].map((k, i) => `<span class="art float" style="animation-delay:${i * .6}s">${ART.product(k)}</span>`).join('')}</div></section>
+    <label class="sbox" style="display:flex;width:100%">${ic('search', 18)}<input placeholder="Search products" data-go-focus="c37" aria-label="Search products"></label>
     <div class="between sh-bar">${chips(['All', 'Hair', 'Skin', 'Body', 'Tools', 'Gifts'], 'shop', 'All')}<button class="see" data-go="c37">All products${ic('right', 16)}</button></div>
     <section class="sec">${sech(cat === 'All' ? 'Bestsellers' : cat, 'c37')}<div class="g4">${list.slice(0, 4).map(prodCard).join('') || '<p class="mut">Nothing in this category yet.</p>'}</div></section>
     <section class="sec">${sech('New arrivals', 'c37')}<div class="g4">${D.products.slice(2, 6).map(prodCard).join('')}</div></section>
@@ -40,7 +42,7 @@ screen('c37', G4, 'All products', {
     const cat = curF('all', 'All'), sort = curF('psort', 'Popular');
     let list = D.products.filter(p => cat === 'All' || p.cat === cat);
     if (sort === 'Price') list = [...list].sort((a, b) => a.price - b.price);
-    return `<div class="between"><label class="sbox" style="display:flex;width:min(420px,100%)">${ic('search', 18)}<input placeholder="Search products" aria-label="Search products"></label>${chips(['Popular', 'Price'], 'psort', 'Popular')}</div>
+    return `<div class="between"><label class="sbox" style="display:flex;width:min(420px,100%)">${ic('search', 18)}<input placeholder="Search products" aria-label="Search products"></label><div class="row" style="gap:10px"><span class="flabel row" style="gap:6px;margin:0">${ic('sort', 16)}Sort</span>${chips(['Popular', 'Price'], 'psort', 'Popular')}</div></div>
     ${chips(['All', 'Hair', 'Skin', 'Body', 'Tools', 'Gifts'], 'all', 'All')}<p class="mut sm">${list.length} products</p>
     <div class="g4">${list.map(prodCard).join('')}</div><div id="more" style="display:grid;justify-items:center">${btn('Load more', { k: 'ghost', act: 'more' })}</div>`;
   }
@@ -70,7 +72,7 @@ ACT.addq = id => { S.bag[id] = (S.bag[id] || 0) + (S.cur.q || 1); S.cur.q = 1; t
 
 function bagAside(cta, act, o = {}) {
   const T = bagTotals();
-  return `<aside class="side"><div class="card col">${o.top || ''}${pr('Subtotal', money(T.sub))}${T.disc ? pr(`Voucher ${S.shopVoucher}`, money(-T.disc)) : ''}${pr(S.mode === 'pickup' ? 'Pickup' : 'Shipping', T.ship ? money(T.ship) : 'Free')}${pr('Estimated tax (13%)', money(T.tax))}${pr('Total', money(T.total), 'tot')}
+  return `<aside class="side"><div class="card col">${o.top || ''}${pr('Subtotal', money(T.sub))}${T.disc ? pr(`Voucher ${S.shopVoucher}`, money(-T.disc)) : ''}${pr(o.est ? 'Estimated shipping' : S.mode === 'pickup' ? 'Pickup' : 'Shipping', T.ship ? money(T.ship) : S.mode === 'pickup' || o.est ? 'Free pickup' : 'Free')}${pr('Estimated tax (13%)', money(T.tax))}${pr('Total', money(T.total), 'tot')}
     <div class="banner ok" style="padding:10px 14px;font-size:13px">${ic('crown', 18)}<span>You'll earn ${T.pts} points after payment.</span></div>${o.mid || ''}
     ${btn(cta, { full: true, act, ar: true, dis: !T.count, id: 'cta' })}${o.foot ? `<p class="xs mut">${o.foot}</p>` : ''}</div></aside>`;
 }
@@ -81,9 +83,9 @@ screen('c39', G4, 'Your bag', {
     if (!T.count) return `<div class="card">${empty('bag', 'Your bag is empty', 'Salon-favourite care, ready for pickup or delivery.', btn('Go to the shop', { go: 'c36' }))}</div>`;
     return `<div class="split"><div class="sec"><h1>Your bag <span class="mut serif" style="font-size:24px">· ${T.count} item${T.count > 1 ? 's' : ''}</span></h1>
       <div class="card" style="padding:6px 20px"><div class="list">${T.rows.map(({ p, q }) => `<div class="li v v3 vq"><span class="art" style="width:88px;height:88px;flex:none">${ART.product(p.kind)}</span><span class="t"><b style="font-size:16px">${p.name}</b><span>${p.size} · In stock</span><button class="link sm" style="justify-self:start" data-act="rm:${p.id}">Remove</button></span><div class="qty"><button data-act="bq:${p.id}:-1" aria-label="Fewer">${ic('minus', 18)}</button><span>${q}</span><button data-act="bq:${p.id}:1" aria-label="More">${ic('plus', 18)}</button></div><b class="vp" style="min-width:80px;text-align:right">${money(p.price * q)}</b></div>`).join('')}</div></div>
-      <div class="card flat row"><input class="inp" id="bag-v" placeholder="Promo or voucher code" value="${S.shopVoucher || ''}" aria-label="Promo or voucher code">${btn(S.shopVoucher ? 'Remove' : 'Apply', { k: 'ghost', act: 'shopV' })}</div>
+      <div class="card flat row"><input class="inp" id="bag-v" placeholder="Promo code" value="${S.shopVoucher || ''}" aria-label="Promo or voucher code">${btn(S.shopVoucher ? 'Remove' : 'Apply', { k: 'ghost', act: 'shopV' })}</div>
       ${note('Quantity is limited by stock. Shipping and tax are estimates until checkout.')}
-    </div>${bagAside('Checkout', 'next:c40')}</div>`;
+    </div>${bagAside('Checkout', 'next:c40', { est: 1 })}</div>`;
   }
 });
 ACT.rm = id => { delete S.bag[id]; rerender(); toast('Removed from bag', prd(id).name, 'trash'); };
@@ -97,12 +99,14 @@ screen('c40', G4, 'Checkout', {
     ${S.mode === 'pickup' ? `<div class="card row"><span class="ico rose">${ic('store')}</span><span style="flex:1;display:grid"><b>Pick up at ${salon().name}</b><span class="mut sm">${salon().addr} · ready in 2 hours</span></span>${tag('Free', 'ok')}</div>`
       : `<div class="card row"><span class="ico rose">${ic('pin')}</span><span style="flex:1;display:grid"><span class="eyebrow">Ship to</span><b>Sarah Johnson · Home</b><span class="mut sm">88 Pacific Blvd, Vancouver, BC V6B 5A3</span></span>${btn('Edit', { k: 'ghost', sm: true, go: 'c47' })}</div>
       <div class="col"><span class="flabel">Shipping</span><div class="g2">${opt(S.ship === 'std', 'Standard', '2–4 business days · Free', 'ship:std')}${opt(S.ship === 'exp', 'Express', 'Next business day · $12.00', 'ship:exp')}</div></div>`}
-    <button class="card flat hov row" data-go="c40a" style="text-align:left"><span class="ico">${ic('card')}</span><span style="flex:1;display:grid"><span class="eyebrow">Payment</span><b>${cardLabel[S.card || 'visa']}</b></span><span class="link sm">Change</span></button>
+    <button class="card flat hov row" data-go="c40a" style="text-align:left"><span class="ico">${ic('card')}</span><span style="flex:1;display:grid"><span class="eyebrow">Payment</span><b>${S.card === 'gift' ? 'Gift card' : 'Credit or debit card'}</b><span class="mut sm">${cardLabel[S.card || 'visa']}</span></span><span class="link sm">Change</span></button>
+    <div class="card flat col" style="gap:12px"><span class="eyebrow">Offers</span><div class="row" style="gap:10px"><input class="inp" id="bag-v" placeholder="Promo or voucher" value="${S.shopVoucher || ''}" aria-label="Promo or voucher" style="flex:1">${btn(S.shopVoucher ? 'Remove' : 'Apply', { k: 'ghost', act: 'shopV' })}</div>${S.shopVoucher ? '' : `<button class="chip" data-act="shopQ:WELCOME10" style="justify-self:start">${ic('tag', 16)}WELCOME10 · 10% off</button>`}</div>
     ${check('terms', true, 'I agree to the terms of sale and return policy.')}
-    ${note('Charged in CAD. Your order stays pending until the salon confirms it.')}
+    ${note('Charged in CAD. Payment does not advance your order. It stays pending until the salon confirms.')}
   </div>${bagAside('Place order & pay', 'place', { foot: 'Payment does not advance your order. It stays pending until the salon confirms.' })}</div>`,
   mount: () => document.getElementById('terms').addEventListener('change', e => document.getElementById('cta').disabled = !e.target.checked)
 });
+ACT.shopQ = c => { S.shopVoucher = c; rerender(); toast('Voucher applied', `${c} · 10% off`, 'tag'); };
 ACT.ship = v => { S.ship = v; rerender(); };
 ACT.place = (_, el) => { el.innerHTML = '<span class="spin"></span>Placing order…'; el.disabled = true; later(() => { S.lastOrder = bagTotals(); S.bag = {}; go('c41'); }, 1300); };
 
@@ -143,7 +147,7 @@ screen('c43', G4, 'Orders', {
     const t = curT('ord', 'All');
     const rows = D.orders.filter(o => t === 'All' || (t === 'Active' && o.st === 'Pending') || o.st === t);
     return `${seg(['All', 'Active', 'Completed', 'Cancelled'], 'ord', 'All')}
-    ${rows.length ? `<div class="card" style="padding:6px 20px"><div class="list">${rows.map(o => `<button class="li v v3" data-go="c42">${dateBlock(o.date[0], o.date[1])}<span class="t"><b style="font-size:16px">${o.id} · ${o.n} items</b><span>${o.items}</span></span><b class="vp">${money(o.total)}</b>${tag(o.st, o.st === 'Pending' ? 'warn' : 'ok')}${ic('right', 18)}</button>`).join('')}</div></div>`
+    ${rows.length ? [['APR', 'April 2026'], ['FEB', 'February 2026']].map(([m, ml]) => { const r2 = rows.filter(o => o.date[1] === m); return r2.length ? `<section class="sec"><span class="eyebrow">${ml}</span><div class="card" style="padding:6px 20px"><div class="list">${r2.map(o => `<button class="li v v3" data-go="c42">${dateBlock(o.date[0], o.date[1])}<span class="t"><b style="font-size:16px">${o.id} · ${o.n} items</b><span>Silk Repair Shampoo${o.n > 2 ? ' +1' : ''} · ${o.st === 'Completed' ? 'Delivered' : o.st}</span></span><b class="vp">${money(o.total)}</b>${tag(o.st, o.st === 'Pending' ? 'warn' : o.st === 'Cancelled' ? 'bad' : 'ok')}${ic('right', 18)}</button>`).join('')}</div></div></section>` : ''; }).join('')
         : `<div class="card">${empty('bag', 'No ' + t.toLowerCase() + ' orders', 'Orders you place in the shop will show here.', btn('Go to the shop', { k: 'soft', go: 'c36' }))}</div>`}`;
   }
 });
@@ -153,7 +157,7 @@ screen('c44', G4, 'Cancel order', {
   nav: 'shop', title: 'Cancel order', crumb: 'Orders',
   render: () => `<div class="split"><div class="sec"><h1>Cancel this order?</h1>${orderMini}
     <div class="col"><span class="flabel">Reason</span><div class="g2">${['Changed my mind', 'Ordered by mistake', 'Found better price', 'Other'].map(r => opt(curF('oc', 'Changed my mind') === r, r, '', `filter:oc:${r}`)).join('')}</div></div>
-    ${field('Note (optional)', '', { id: 'oc-n', area: true })}${note("If you've already paid, the salon will process your refund after the order is cancelled.")}</div>
+    ${field('Note (optional)', '', { id: 'oc-n', area: true, ph: 'Anything the salon should know?' })}${note("If you've already paid, the salon will process your refund after the order is cancelled.")}</div>
     <aside class="side"><div class="card col">${btn('Keep order', { full: true, k: 'ghost', act: 'back' })}${btn('Cancel order', { full: true, k: 'danger', act: 'ocDo' })}</div></aside></div>`
 });
 ACT.ocDo = () => { D.orders[0].st = 'Cancelled'; S.tab.ord = 'Cancelled'; go('c43'); toast('Order cancelled', 'ORD-003 · refund in 3–5 days', 'check'); };
@@ -162,7 +166,7 @@ screen('c45', G4, 'Refunds', {
   nav: 'shop', title: 'Request a refund', crumb: 'Orders',
   render: () => `<div class="split"><div class="sec"><div class="row">${tag('Eligible', 'ok')}<span class="mut">ORD-001 · delivered 14 Feb</span></div><h1>Request a refund</h1><p class="lead">Tell us what went wrong. The salon reviews the request and processes the refund if approved.</p>
     <div class="col"><span class="flabel">Reason</span><div class="g2">${['Product damaged', 'Not as described', 'Wrong item received', 'Other'].map(r => opt(curF('rf', 'Product damaged') === r, r, '', `filter:rf:${r}`)).join('')}</div></div>
-    ${field('Tell us more', '', { id: 'rf-t', area: true })}${photos()}</div>
+    ${field('Tell us more', '', { id: 'rf-t', area: true, ph: 'A short note helps the salon resolve this faster.' })}${photos('Add photos (optional)')}</div>
     <aside class="side"><div class="card col">${note('The app creates the request; the salon executes the refund. The method follows the salon\'s policy.')}${btn('Submit request', { full: true, act: 'rfDo' })}</div></aside></div>`
 });
 ACT.rfDo = () => { go('c43'); toast('Refund requested', 'The salon will reply within 2 business days', 'refresh'); };
@@ -170,7 +174,7 @@ ACT.rfDo = () => { go('c43'); toast('Refund requested', 'The salon will reply wi
 screen('c46', G4, 'Review product', {
   nav: 'shop', title: 'Review product', crumb: 'Orders',
   render: () => `<div class="split"><div class="sec"><div class="row"><span class="art" style="width:96px;height:96px;flex:none">${ART.product('shampoo')}</span><div class="col" style="gap:4px"><h1>Silk Repair Shampoo</h1><p class="mut">Delivered 14 Feb · ORD-001</p></div></div>
-    <div class="card col" style="gap:20px">${rateBlock('prod')}<div class="field"><span class="flabel">What stood out?</span>${multi(['Great quality', 'As described', 'Fast delivery', 'Good value', 'Would buy again'], 'pr')}</div>${field('Tell us more (optional)', '', { id: 'pr-t', area: true })}</div></div>
+    <div class="card col" style="gap:20px">${rateBlock('prod')}<div class="field"><span class="flabel">What stood out?</span>${multi(['Great quality', 'As described', 'Fast delivery', 'Good value', 'Would buy again'], 'pr')}</div>${field('Tell us more (optional)', '', { id: 'pr-t', area: true, ph: 'How does it feel? Would you buy it again?' })}</div></div>
     <aside class="side"><div class="card col">${btn('Post review', { full: true, act: 'postP', dis: !S.rating.prod })}</div></aside></div>`
 });
 ACT.postP = () => { go('c43'); toast('Review posted', 'Thank you for your feedback.', 'star'); };
@@ -190,7 +194,7 @@ const cardVis = (brand, last, exp, bg, def) => `<div class="gc" style="backgroun
 screen('c48', G4, 'Payment methods', {
   nav: 'profile', title: 'Payment methods', crumb: 'Profile',
   render: () => `<div class="between"><p class="mut">Only one default card. Removing it will ask you to choose another.</p>${btn('Add card', { ic: 'plus', act: 'addCard' })}</div>
-    <div class="g3">${cardVis('VISA', '4242', '08/28', 'var(--plum)', 1)}${cardVis('Mastercard', '1881', '02/27', '#5A3A57')}<button class="card flat hov" style="display:grid;place-items:center;gap:8px;border-style:dashed;aspect-ratio:1.6" data-act="addCard"><span class="ico rose">${ic('plus')}</span><b>Add card</b></button></div>
+    <div class="g3">${[['VISA', '4242', '08/28', 'var(--plum)', 1, 'Visa ending 4242', 'Expires 08/28 · default'], ['Mastercard', '1881', '02/27', '#5A3A57', 0, 'Mastercard ending 1881', 'Expires 02/27']].map(([b, l, e, bg, d, t, x]) => `<div class="col" style="gap:10px">${cardVis(b, l, e, bg, d)}<div class="between"><span style="display:grid"><b class="sm">${t}</b><span class="mut xs">${x}</span></span>${ibtn('edit', { act: 'toast:Card options|Make default or remove|card', aria: 'Card options' })}</div></div>`).join('')}<button class="card flat hov" style="display:grid;place-items:center;gap:8px;border-style:dashed;aspect-ratio:1.6" data-act="addCard"><span class="ico rose">${ic('plus')}</span><b>Add card</b></button></div>
     <div class="card" style="padding:6px 20px">${li('gift', 'Gift cards', 'Use a gift card at checkout · 2 active', ic('right', 18), { go: 'c57', tone: 'gold' })}</div>`
 });
 ACT.addCard = () => dialog(`<span class="ico rose" style="width:56px;height:56px;border-radius:18px">${ic('lock', 26)}</span><h2>Add a card</h2><p class="mut">Cards are entered in our payment partner's secure form, so BeaHub never sees your full number. This prototype does not open that form.</p><div class="row">${btn('Close', { k: 'ghost' }).replace('<button', '<button data-close')}</div>`);

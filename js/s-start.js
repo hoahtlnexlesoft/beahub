@@ -101,7 +101,9 @@ screen('c03', G1, 'Welcome', {
      <button class="obx-cta full" data-go="c04"><span>Continue with mobile or email</span><i>${ic('right', 18)}</i></button>
      <div class="obx-row"><button class="obx-glass" data-act="apple">${ic('apple')}Apple</button><button class="obx-glass" data-go="c09">${G_LOGO}Google</button></div>
      <p class="obx-foot"><button data-go="c09">Continue without an account</button></p>
-     <p class="obx-legal">By continuing you agree to our <a href="#c67">Terms</a> and <a href="#c67">Privacy Policy</a>.</p>`)
+     <p class="obx-legal" style="margin-top:-6px">Browsing only — points, vouchers and visit history need a customer account.</p>
+     <p class="obx-legal">By continuing you agree to our <a href="#c67">Terms</a> and <a href="#c67">Privacy Policy</a>.</p>
+     <p class="obx-foot"><button data-go="c02">See the 30-second intro</button></p>`)
 });
 ACT.apple = () => { go('c09'); toast('Signed in with Apple', 'Welcome back, Sarah', 'spark'); };
 
@@ -109,6 +111,7 @@ screen('c04', G1, 'Sign in', {
   layout: 'bare',
   render: () => auth(pane({ body: `<p class="big">Welcome back.</p><p style="color:#D9C6D3;font-size:17px">Your next visit, rewards and saved services are waiting.</p>` }),
     `${authHead('Sign in', 'Sign in to see your next visit, rewards and saved services.', 'c03')}
+    <div class="banner bad" id="si-err" hidden>${ic('info')}<span>Mobile number or password doesn't match. Try again.</span></div>
     <form class="col" style="gap:16px" id="f-signin">
       ${field('Mobile number', '(604) 555-0101', { id: 'si-phone', pre: '+1', type: 'tel', ac: 'tel', hint: 'Your mobile number is your BeaHub ID. Email also works.' })}
       <div class="field"><label for="si-pw">Password</label><div class="pre" style="padding-right:4px"><input class="inp" id="si-pw" type="password" autocomplete="current-password" placeholder="Your password"><button type="button" class="ibtn" style="border:0" data-act="peek:si-pw" aria-label="Show password">${ic('eye')}</button></div></div>
@@ -120,22 +123,27 @@ screen('c04', G1, 'Sign in', {
     <p class="sm mut">New to BeaHub? <button class="link" data-go="c05">Create an account</button></p>`)
 });
 ACT.peek = id => { const i = document.getElementById(id); i.type = i.type === 'password' ? 'text' : 'password'; };
-ACT.signin = (_, el, e) => { e.preventDefault(); el.innerHTML = '<span class="spin"></span>Signing in…'; el.disabled = true; later(() => { go('c09'); toast('Welcome back, Sarah', 'Your next visit is Sat, 4 Apr', 'spark'); }, 1100); };
+ACT.signin = (_, el, e) => { e.preventDefault();
+  const ph = document.getElementById('si-phone').value.trim(), pw = document.getElementById('si-pw').value;
+  if (!validate([['si-phone', ph, 'Enter your mobile number or email.'], ['si-pw', pw, 'Enter your password.']])) return;
+  const bad = pw.length < 4; document.getElementById('si-err').hidden = !bad; if (bad) return;
+  el.innerHTML = '<span class="spin"></span>Signing in…'; el.disabled = true; later(() => { go('c09'); toast('Welcome back, Sarah', 'Your next visit is Sat, 4 Apr', 'spark'); }, 1100); };
 
 screen('c05', G1, 'Create account', {
   layout: 'bare',
   render: () => auth(pane({ body: `<p class="big">A birthday treat is waiting.</p><p style="color:#D9C6D3;font-size:17px">It takes a minute. Your mobile number becomes your customer ID.</p>` }),
     `${authHead('Make an account', 'It takes a minute. Your mobile number is your customer ID and a birthday reward is waiting.', 'c03')}
+    <div class="banner bad" id="ca-sum" hidden>${ic('info')}<span>Check the highlighted fields and try again.</span></div>
     <form class="col" style="gap:16px" onsubmit="return false">
       <div class="g2">${field('First name', '', { id: 'ca-f', ac: 'given-name', ph: 'Sarah' })}${field('Last name', '', { id: 'ca-l', ac: 'family-name', ph: 'Johnson' })}</div>
       ${field('Mobile number', '', { id: 'ca-p', pre: '+1', type: 'tel', ac: 'tel', ph: '(604) 555-0101', hint: 'This is your BeaHub ID. We use it for reminders and sign-in.' })}
-      ${field('Email (optional)', '', { id: 'ca-e', type: 'email', ac: 'email', ph: 'you@email.com', hint: 'For receipts and confirmations. You can add it later.' })}
-      <div class="field"><label for="ca-pw">Password</label><input class="inp" id="ca-pw" type="password" autocomplete="new-password" placeholder="At least 8 characters"><div class="steps" id="pw-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="hint" id="pw-hint">At least 8 characters with one letter and one number.</span></div>
+      ${field('Email (optional)', '', { id: 'ca-e', type: 'email', ac: 'email', ph: 'sarah@email.com', hint: 'For receipts and confirmations. You can add it later.' })}
+      <div class="field"><label for="ca-pw">Password</label><input class="inp" id="ca-pw" type="password" autocomplete="new-password" placeholder="8+ characters, letters and numbers"><div class="steps" id="pw-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="hint" id="pw-hint">At least 8 characters with one letter and one number.</span></div>
       ${field('Date of birth (optional)', '', { id: 'ca-dob', type: 'date', hint: 'We use this for your birthday reward.' })}
       <div class="field"><span class="flabel">Preferred location</span>${chips(D.salons.map(s => s.name), 'loc', 'Downtown')}</div>
       ${check('ca-t', false, 'I agree to the <a href="#c67">Terms</a> and <a href="#c67">Privacy Policy</a>.')}
       ${check('ca-o', true, 'Send me offers and salon news. You can change this anytime.')}
-      ${btn('Create account', { full: true, go: 'c06' })}
+      ${btn('Create account', { full: true, act: 'signup' })}
     </form>
     <p class="sm mut">Already have an account? <button class="link" data-go="c04">Sign in</button></p>`),
   mount: () => {
@@ -173,13 +181,21 @@ screen('c06', G1, 'Verify email', {
     ${note('Codes expire after 10 minutes. We sent this one by SMS.', 'clock')}`),
   mount: () => { otpMount(() => ACT.verify()); resend('rs'); }
 });
-ACT.verify = () => { const b = document.getElementById('v-btn'); if (b) { b.innerHTML = '<span class="spin"></span>Verifying…'; } later(() => { go('c08'); toast('Phone verified', 'Your BeaHub ID is ready', 'shield'); }, 900); };
+function otpOk() {
+  const ins = [...document.querySelectorAll('.otp input')], code = ins.map(x => x.value).join(''), o = document.querySelector('.otp');
+  o?.parentElement.querySelector('.ferr')?.remove(); o?.classList.remove('bad');
+  if (code.length < 6 || code === '000000') { o?.classList.add('bad'); o?.insertAdjacentHTML('afterend', `<span class="ferr" role="alert" style="justify-content:center">${ic('info', 14)}That code doesn't match. Try again.</span>`); ins.forEach(x => x.value = ''); ins[0]?.focus(); return false; }
+  return true;
+}
+ACT.verify = () => {
+  if (!otpOk()) return;
+  const b = document.getElementById('v-btn'); if (b) { b.innerHTML = '<span class="spin"></span>Verifying…'; } later(() => { go('c08'); toast('Phone verified', 'Your BeaHub ID is ready', 'shield'); }, 900); };
 
 screen('c07', G1, 'Reset password', {
   layout: 'bare',
   render: () => {
     const st = +(S.tab.reset || 1);
-    const body = st === 1 ? `${field('Mobile number or email', '', { id: 'rp-id', ph: '(604) 555-0101 or you@email.com', ac: 'username' })}${btn('Send code', { full: true, act: 'reset:2' })}<div class="banner ok" style="font-weight:500">${ic('shield')}<span>If an account exists, we'll send a code. For your security, this message stays the same either way.</span></div>`
+    const body = st === 1 ? `${field('Mobile number or email', '', { id: 'rp-id', ph: '(604) 555-0101 or you@email.com', ac: 'username' })}${btn('Send code', { full: true, act: 'reset:2' })}<div class="banner ok" style="font-weight:500">${ic('shield')}<span>If an account exists, we've sent a code. For your security, this message stays the same either way.</span></div>`
       : st === 2 ? `${otp()}<p class="sm mut">Didn't get it? <span id="rs"></span></p>${btn('Continue', { full: true, act: 'reset:3' })}`
         : `${field('New password', '', { id: 'rp-n', type: 'password', ac: 'new-password', hint: 'At least 8 characters with one letter and one number.' })}${field('Confirm password', '', { id: 'rp-c', type: 'password', ac: 'new-password' })}${btn('Save new password', { full: true, act: 'reset:done' })}`;
     return auth(pane({ body: `<p class="big">Let's get you back in.</p>` }), `${authHead(['Find your account', 'Enter the code', 'Choose a new password'][st - 1], ["We'll send a code if an account exists. We never reveal whether a number or email is registered.", 'We sent a 6-digit code to the number or email you entered.', 'Use something you have not used here before.'][st - 1], 'c04')}
@@ -193,10 +209,17 @@ screen('c08', G1, 'Make it yours', {
   layout: 'bare',
   render: () => auth(pane({ bg: ART.storefront(), body: `<p class="big">Your salon, your way.</p>` }),
     `${authHead('Make it yours', 'Choose your usual salon. You can switch anytime.')}
-    <div class="col"><span class="flabel">Preferred salon</span>${D.salons.map(s => opt(S.salon === s.id, s.name, s.addr, `salon:${s.id}`, s.open ? tag('Open now', 'ok') : tag('Opens 9:00 AM', 'warn'))).join('')}</div>
+    <div class="col"><span class="flabel">Preferred salon</span>${D.salons.map(s => opt(S.salon === s.id, s.name, s.addr, `salon:${s.id}`, s.open ? tag('Open now', 'ok') : tag('Closed · opens 9:00 AM', 'warn'))).join('')}</div>
     <div class="field"><span class="flabel">Language</span>${chips(['English', 'Français', 'Tiếng Việt'], 'lang', 'English')}<span class="hint">Your preference is saved. This version's screens stay in English.</span></div>
-    <div class="card tint" style="padding:16px;display:grid;gap:10px">${li('wallet', 'Currency · CAD', 'Prices are charged in Canadian dollars', '')}${li('clock', 'Timezone · America/Vancouver', 'Appointment times use 12-hour format', '')}</div>
+    <div class="card tint" style="padding:16px;display:grid;gap:10px">${li('wallet', 'Currency · CAD', 'Prices are charged in Canadian dollars', '')}${li('clock', 'Timezone · America/Vancouver', 'Appointment times are shown in America/Vancouver · 12-hour', '')}</div>
     <div class="row">${btn('Continue', { go: 'c72', ar: true })}${btn('Skip for now', { k: 'ghost', go: 'c09' })}</div>
     ${note("We'll ask about notifications once, so you never miss a visit.", 'bell')}`)
 });
 ACT.salon = id => { S.salon = id; rerender(); toast('Salon changed', `${salon().name} is now your salon.`, 'store'); };
+
+ACT.signup = () => {
+  const v = id => (document.getElementById(id)?.value || '').trim(), pw = v('ca-pw'), em = v('ca-e');
+  if (validate([['ca-f', v('ca-f'), 'Enter your first name.'], ['ca-l', v('ca-l'), 'Enter your last name.'], ['ca-p', v('ca-p').replace(/\D/g, '').length >= 10, 'Enter your mobile number.'],
+    ['ca-e', !em || /^\S+@\S+\.\S+$/.test(em), 'Enter a valid email address.'], ['ca-pw', pw.length >= 8 && /[a-z]/i.test(pw) && /\d/.test(pw), 'Use 8+ characters with a letter and a number.'],
+    ['ca-t', document.getElementById('ca-t').checked, 'Please agree to the terms to continue.']], 'ca-sum')) go('c06');
+};

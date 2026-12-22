@@ -14,7 +14,7 @@ screen('c60', G6, 'Profile', {
   nav: 'profile', back: false, title: 'Profile',
   render: () => {
     const u = D.user;
-    const tiles = [['Points', u.points.toLocaleString('en-US'), 'c56', 'crown', 'gold'], ['Bookings', String(u.bookings).padStart(2, '0'), 'c35', 'cal', 'rose'], ['Vouchers', '03', 'c51', 'ticket', 'sky'], ['Spent', '$' + u.spent, 'c49', 'wallet', 'coral']];
+    const tiles = [['Points', u.points.toLocaleString('en-US'), 'c56', 'crown', 'gold'], ['Bookings', String(u.bookings).padStart(2, '0'), 'c35', 'cal', 'rose'], ['Vouchers', '03', 'c51', 'ticket', 'sky'], ['Total spent', '$' + u.spent, 'c49', 'wallet', 'coral']];
     const group = (t, rows) => `<div class="pl-card"><span class="pl-eb">${t}</span>${rows.map(([i, l, d, g]) => `<button class="pl-row" data-go="${g}"><span class="pl-ic">${ic(i, 19)}</span><span class="pl-t"><b>${l}</b><span>${d}</span></span>${ic('right', 18)}</button>`).join('')}</div>`;
     return `<div class="prof">
       <section class="pf-hero">
@@ -28,14 +28,15 @@ screen('c60', G6, 'Profile', {
       </section>
       <div class="pf-cols">
         <div class="col" style="gap:18px">
-          <button class="pl-card pf-code" data-go="c60" aria-label="Customer code"><div class="between"><span class="pl-eb" style="padding:0">Customer code</span><span class="xs mut">Show at reception</span></div>${barcode(u.code)}<span class="serif" style="font-size:19px;letter-spacing:.12em;text-align:center">${u.code}</span></button>
+          <button class="pl-card pf-code" data-go="c60" aria-label="Customer code"><div class="between"><span class="pl-eb" style="padding:0">Customer code</span><span class="xs mut">Show at reception to check in</span></div>${barcode(u.code)}<span class="serif" style="font-size:19px;letter-spacing:.12em;text-align:center">${u.code}</span></button>
           ${group('Account', [['user', 'Personal info', 'Name, email, phone, birthday', 'c61'], ['pin', 'Addresses', 'Delivery addresses', 'c47'], ['card', 'Payment methods', 'Visa ending 4242', 'c48']])}
-          ${group('Activity', [['cal', 'Appointments', 'Active and history', 'c35'], ['bag', 'Orders', 'Shop orders and refunds', 'c43'], ['gift', 'Gift cards', '2 active cards', 'c57'], ['receipt', 'Payments & receipts', 'All transactions', 'c49']])}
+          ${group('Activity', [['cal', 'Appointments', 'Active and history', 'c35'], ['bag', 'Orders', 'Shop orders and refunds', 'c43'], ['crown', 'Rewards', `${u.points.toLocaleString('en-US')} points · 3 vouchers`, 'c50'], ['gift', 'Gift cards', '2 active cards', 'c57'], ['receipt', 'Payments & receipts', 'All transactions', 'c49']])}
         </div>
         <div class="col" style="gap:18px">
           ${group('Preferences', [['bell', 'Notifications', 'Reminders and offers', 'c63'], ['globe', 'Language & region', 'English · CAD · 12-hour', 'c65'], ['shield', 'Security', 'Password, devices', 'c64']])}
           ${group('Support', [['help', 'Help & support', 'FAQs and contact', 'c66'], ['doc', 'About & legal', 'Version, terms, privacy', 'c67']])}
           ${btn('Sign out', { k: 'ghost', ic: 'out', full: true, act: 'signout' })}
+          <p class="xs mut" style="text-align:center">BeaHub 1.0.0 · build 742</p>
         </div>
       </div></div>`;
   }
@@ -49,7 +50,7 @@ screen('c61', G6, 'Personal info', {
   render: () => `${subNav('c61')}<div class="split"><div class="sec">
     <div class="row"><span class="av" style="width:84px;height:84px;background:var(--rose);display:grid;place-items:center;font-family:var(--serif);font-size:32px;color:#fff">SJ</span><label class="btn ghost sm" style="cursor:pointer">${ic('camera', 18)}Change photo<input type="file" accept="image/*" hidden></label></div>
     <div class="card col" style="gap:16px"><div class="g2">${field('First name', D.user.first, { id: 'p-f', ac: 'given-name' })}${field('Last name', D.user.last, { id: 'p-l', ac: 'family-name' })}</div>
-      <div class="g2"><div class="field"><label for="p-e">Email</label><div class="pre" style="padding-right:6px"><input class="inp" id="p-e" type="email" value="${D.user.email}">${tag('Verified', 'ok')}</div></div><div class="field"><label for="p-p">Phone</label><div class="pre" style="padding-right:6px"><input class="inp" id="p-p" type="tel" value="${D.user.phone}"><button class="link sm" style="white-space:nowrap;padding:0 8px" data-go="c62">Verify</button></div></div></div>
+      <div class="g2"><div class="field"><label for="p-e">Email</label><div class="pre" style="padding-right:6px"><input class="inp" id="p-e" type="email" value="${D.user.email}"><button class="link sm" style="white-space:nowrap;padding:0 8px" data-go="c62">Verify email</button></div></div><div class="field"><label for="p-p">Phone</label><div class="pre" style="padding-right:6px"><input class="inp" id="p-p" type="tel" value="${D.user.phone}"><button class="link sm" style="white-space:nowrap;padding:0 8px" data-go="c62">Verify phone</button></div></div></div>
       ${field('Date of birth', '', { id: 'p-dob', type: 'date', hint: 'Unlocks your birthday reward. You can only change this once a year.' })}
       <div class="field"><span class="flabel">Gender (optional)</span>${chips(['Prefer not to say', 'Woman', 'Man', 'Non-binary'], 'gen', 'Prefer not to say')}</div>
       <div class="g2"><div class="field"><span class="flabel">Preferred location</span>${chips(D.salons.map(s => s.name), 'ploc', 'Downtown')}</div><div class="field"><span class="flabel">Preferred language</span>${chips(['English', 'Français', 'Tiếng Việt'], 'lang', 'English')}</div></div></div>
@@ -62,7 +63,7 @@ screen('c62', G6, 'Verify contact', {
     <div class="row">${btn('Verify', { act: 'vc' })}${btn('Use a different contact', { k: 'ghost', go: 'c61' })}</div></section>`,
   mount: () => { otpMount(() => ACT.vc()); resend('rs', 24); }
 });
-ACT.vc = () => { go('c61'); toast('Contact verified', 'You can use it to sign in', 'shield'); };
+ACT.vc = () => { if (!otpOk()) return; go('c61'); toast('Contact verified', 'You can use it to sign in', 'shield'); };
 
 screen('c63', G6, 'Notifications settings', {
   nav: 'profile', title: 'Notifications', crumb: 'Profile',
@@ -78,7 +79,7 @@ screen('c64', G6, 'Security', {
   render: () => `${subNav('c64')}<div class="split"><div class="sec">
     <div class="card"><div class="list">${li('lock', 'Change password', 'Last changed 3 months ago', ic('right', 18), { act: 'pw' })}${li('face', 'Biometric unlock', 'Use Face ID on this device', sw('bio', true, 'Biometric unlock'))}</div></div>
     <div class="card"><h3 style="margin-bottom:6px">Active devices</h3><div class="list">${li('device', 'iPad Air · this device', 'Vancouver, BC · now', tag('Current', 'ok'))}${(S.devs ?? 1) ? li('laptop', 'MacBook Air', 'Vancouver, BC · 2 days ago', btn('Sign out', { k: 'ghost', sm: true, act: 'devOut' })) : ''}</div></div>
-    ${btn('Sign out all other devices', { k: 'ghost', ic: 'out', act: 'devOut' })}
+    ${btn('Sign out all devices', { k: 'ghost', ic: 'out', act: 'devOut' })}
   </div><aside class="side"><div class="card col" style="border-color:var(--bsoft)"><span class="eyebrow" style="color:var(--bad)">Danger zone</span><b>Delete account</b><p class="mut sm">Permanently remove your account and data.</p>${btn('Delete account', { k: 'ghost', full: true, go: 'c68' })}</div></aside></div>`
 });
 ACT.devOut = () => { S.devs = 0; rerender(); toast('Signed out', 'MacBook Air', 'out'); };
@@ -89,7 +90,7 @@ screen('c65', G6, 'Language & region', {
   nav: 'profile', title: 'Language & region', crumb: 'Profile',
   render: () => `${subNav('c65')}<div class="split"><div class="sec">
     <div class="card col"><span class="flabel">Language</span><div class="g3">${['English', 'Français', 'Tiếng Việt'].map(l => opt(curF('lang', 'English') === l, l, '', `filter:lang:${l}`)).join('')}</div><span class="hint">Your preference is saved. This version's screens stay in English.</span></div>
-    <div class="card"><div class="list">${li('wallet', 'Currency · CAD · Canadian dollars', 'Downtown charges in Canadian dollars. Prices are never converted at checkout.', '')}${li('clock', 'Salon timezone · America/Vancouver', 'Appointment times are always shown in the salon\'s timezone, so 10:00 AM means 10:00 AM at Downtown.', '')}${li('sun', 'Time format · 12-hour', 'Times use the salon\'s 12-hour format, e.g. 10:00 AM.', '')}</div></div>
+    <div class="card"><div class="list">${li('wallet', 'Currency · CAD · Canadian dollars', 'Prices and charges. Downtown charges in Canadian dollars. Prices are never converted at checkout.', '')}${li('clock', 'Salon timezone · America/Vancouver', 'Appointment times are always shown in the salon\'s timezone, so a 10:00 AM slot means 10:00 AM at Downtown.', '')}${li('sun', 'Time format · 12-hour · 10:00 AM', 'Displayed format. Times use the salon\'s 12-hour format.', '')}</div></div>
   </div><aside class="side"><div class="card col">${btn('Save', { full: true, act: 'toast:Saved|Language & region updated|globe' })}</div></aside></div>`
 });
 
@@ -110,12 +111,15 @@ screen('c67', G6, 'About & legal', {
 screen('c68', G6, 'Delete account', {
   nav: 'profile', title: 'Delete account', crumb: 'Profile · Security',
   render: () => `<div class="split"><div class="sec"><div class="col" style="gap:6px"><h1>Delete account</h1><p class="lead">This can't be undone. Deleting your account removes your profile and access to BeaHub.</p></div>
-    <div class="card"><h3 style="margin-bottom:10px">What happens</h3><ul class="dl-list">${[['cal', 'Active bookings are cancelled.'], ['crown', 'Points and vouchers are lost.'], ['receipt', 'Order history becomes unavailable.'], ['gift', 'Gift cards may be forfeited.']].map(([i, t]) => `<li><span class="ico">${ic(i, 20)}</span><span>${t}</span></li>`).join('')}</ul><p class="dl-note">${ic('info', 16)}<span>Transaction records may be kept where the law requires it.</span></p></div>
+    <div class="card"><h3 style="margin-bottom:10px">What happens</h3><ul class="dl-list">${[['cal', 'Active bookings are cancelled.'], ['crown', 'Points and vouchers are lost.'], ['receipt', 'Order history becomes unavailable.'], ['gift', 'Gift cards may be forfeited.']].map(([i, t]) => `<li><span class="ico">${ic(i, 20)}</span><span>${t}</span></li>`).join('')}</ul><p class="dl-note">${ic('info', 16)}<span>Transaction records may be retained where the law requires it.</span></p></div>
 
     <div class="col"><span class="flabel">Reason</span><div class="g2">${["I don't use it anymore", 'Privacy concerns', 'Too many emails', 'Other'].map(r => opt(curF('del', "I don't use it anymore") === r, r, '', `filter:del:${r}`)).join('')}</div></div>
-    <div class="field"><label for="del-pw">Password</label><input class="inp" id="del-pw" type="password" autocomplete="current-password" placeholder="Confirm with your password"></div>
-  </div><aside class="side">${S.booked ? `<div class="banner bad dl-block"><span class="ico">${ic('lock', 20)}</span><span>You have an active booking. Deletion is blocked — cancel it or contact support first.</span></div>` : ''}<div class="card col">${btn('Delete my account', { full: true, k: 'danger', dis: S.booked, act: 'toast:Request received|We will email you to confirm|trash' })}${btn('Keep my account', { full: true, k: 'ghost', act: 'back' })}</div></aside></div>`
+    <div class="field"><label for="del-pw">Password</label><input class="inp" id="del-pw" type="password" autocomplete="current-password" placeholder="Re-enter your password"><span class="hint">Enter your password to continue.</span></div>
+    ${note('If you have active bookings or orders, deletion is blocked. Contact support first.', 'lock')}
+  </div><aside class="side">${S.booked ? `<div class="banner bad dl-block"><span class="ico">${ic('lock', 20)}</span><span>You have an active booking. Deletion is blocked — cancel it or contact support first.</span></div>` : ''}<div class="card col">${btn('Delete my account', { full: true, k: 'danger', dis: S.booked, act: 'delAcc' })}${btn('Keep my account', { full: true, k: 'ghost', act: 'back' })}</div></aside></div>`
 });
+
+ACT.delAcc = () => { if (!validate([['del-pw', document.getElementById('del-pw').value, 'Enter your password to continue.']])) return; toast('Request received', 'We will email you to confirm', 'trash'); };
 
 // ---------- states ----------
 screen('c69', G7, 'Offline', {
@@ -123,7 +127,7 @@ screen('c69', G7, 'Offline', {
   render: () => `<div class="banner" style="justify-content:space-between">${ic('wifioff')}<span style="flex:1"><b>You're offline.</b> Some features are unavailable.</span>${btn('Retry', { sm: true, k: 'ink', act: 'retry', ic: 'refresh' })}</div>
     <p class="mut">Cached appointments, orders and vouchers stay readable. Booking, payment, reviews and redemption are paused.</p>
     <div class="col" style="gap:6px"><h1>Good morning, Sarah</h1><p class="lead">Your saved visit is still here.</p></div>
-    <div class="g2"><div class="card row"><span style="filter:grayscale(.6)">${dateBlock(4, 'APR', true)}</span><span style="display:grid;gap:2px"><b>Color Treatment · Emily R.</b><span class="mut sm">Sat, 4 Apr · 10:00–11:30 · Downtown</span>${tag('Available offline', 'ok')}</span></div>
+    <div class="g2"><div class="card row"><span style="filter:grayscale(.6)">${dateBlock(4, 'APR', true)}</span><span style="display:grid;gap:2px"><span class="row" style="gap:8px"><span class="eyebrow">Next appointment</span>${tag('Confirmed', 'ok')}</span><b>Color Treatment · Emily R.</b><span class="mut sm">Sat, 4 Apr · 10:00–11:30 · Downtown</span><span class="row xs mut" style="gap:6px">${ic('doc', 14)}Your booking details · ${tag('Available offline', 'ok')}</span></span></div>
     <div class="card row"><span class="ico rose">${ic('ticket')}</span><span style="display:grid"><b>WELCOME10</b><span class="mut sm">Voucher · available offline</span></span></div></div>
     <div>${btn('Book now · offline', { dis: true, ic: 'wifioff' })}</div>${note("We won't retry payments automatically. Reconnect and try again.", 'card')}`
 });
@@ -148,9 +152,9 @@ screen('c72', G7, 'Permission', {
         <div class="pq-n back"><span class="pq-app">${ART.mark(16, '#fff')}</span><span class="pq-tx"><b>Order ready</b><span>Silk Repair Shampoo is waiting at Downtown.</span></span><i>2h</i></div>
         <div class="pq-n front"><span class="pq-app">${ART.mark(16, '#fff')}</span><span class="pq-tx"><b>See you tomorrow, Sarah</b><span>Color Treatment with Emily R. · 10:00 AM</span></span><i>now</i></div>
       </div>
-      <p class="pq-eye">Notifications</p>
+      <p class="pq-eye">Notifications · Reminders and updates <span class="tag ok" style="margin-left:6px;text-transform:none;letter-spacing:0">Suggested</span></p>
       <h1 id="pqT" class="pq-t">Never miss a visit</h1>
-      <p class="pq-d">We'll only send what matters to you.</p>
+      <p class="pq-d">Get appointment reminders, order updates and reward alerts. We'll only send what matters.</p>
       <ul class="pq-list">
         <li><span class="ico">${ic('cal', 20)}</span><div><b>Appointment reminders</b><small>A day before and two hours before</small></div></li>
         <li><span class="ico">${ic('bag', 20)}</span><div><b>Order updates</b><small>When your products are ready</small></div></li>
@@ -158,7 +162,7 @@ screen('c72', G7, 'Permission', {
       </ul>
       <button class="pq-cta" data-act="perm:1">Allow notifications</button>
       <button class="pq-no" data-act="perm:0">Not now</button>
-      <p class="pq-f">You can change this anytime in Profile › Notifications.</p>
+      <p class="pq-f">You can change this anytime in Profile → Notifications. If you decline, we'll show a shortcut to settings instead of asking again.</p>
     </section></div>`
 });
 ACT.perm = v => { go('c09'); toast(+v ? 'Notifications on' : 'No problem', +v ? "We'll remind you before each visit" : 'You can turn them on in Profile', +v ? 'bell' : 'info'); };
@@ -174,7 +178,7 @@ ACT.loadDemo = (_, el) => { const t = el.innerHTML; el.innerHTML = '<span class=
 
 screen('c74', G7, 'Success & toast', {
   nav: 'home', title: 'Success & toast',
-  render: () => `<p class="lead">One clear next step, a quiet check and a short confirmation. Errors appear inline when you need to fix something, not as toasts.</p>
+  render: () => `<h1>Success patterns</h1><p class="lead">One clear next step, a quiet check and a short confirmation. Errors appear inline when you need to fix something, not as toasts.</p>
     <div class="g2" style="align-items:start"><section class="sec"><span class="eyebrow">Toasts · tap to preview</span><div class="col">${[['store', 'Salon changed', 'Downtown is now your salon.'], ['tag', 'Voucher applied', 'WELCOME10 · 10% off'], ['cal', 'Booking moved', 'Sat, 4 Apr · 2:00 PM'], ['star', 'Review posted', 'Thank you for your feedback.']].map(([i, t, d]) => `<button class="card flat hov row" style="text-align:left" data-act="toast:${t}|${d}|${i}"><span class="ico rose">${ic(i)}</span><span style="flex:1;display:grid"><b>${t}</b><span class="mut sm">${d}</span></span>${ic('bolt', 18)}</button>`).join('')}</div></section>
     <section class="sec"><span class="eyebrow">Success screen</span><div class="card" style="position:relative;overflow:hidden;display:grid;justify-items:center;text-align:center;gap:12px;padding:40px 24px">${succ()}<h2>Reward unlocked</h2><p class="mut">A voucher is in your wallet.</p>${btn('View', { go: 'c54' })}${btn('Replay animation', { k: 'ghost', sm: true, act: 'replay' })}</div></section></div>`
 });

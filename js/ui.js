@@ -146,3 +146,18 @@ const succ = () => `<svg class="succ" viewBox="0 0 140 140" aria-hidden="true"><
   <path d="M56 71l10 10 19-21" class="ck"/>
   <g class="cf"><circle cx="18" cy="52" r="2.6" class="g"/><circle cx="122" cy="40" r="2.2" class="b"/><circle cx="116" cy="104" r="2.8" class="r"/><circle cx="28" cy="108" r="1.8" class="b"/><circle cx="70" cy="6" r="1.8" class="g"/>
   <path d="M30 22v8M26 26h8M112 70v7M108.5 73.5h7M48 128v6M45 131h6" class="sp"/></g></svg>`;
+
+/* Inline validation, matching the prototype's error states: each rule is [inputId, isValid, message]. */
+function validate(rules, summaryId) {
+  let ok = true;
+  rules.forEach(([id, valid, msg]) => {
+    const el = document.getElementById(id); if (!el) return;
+    const f = el.closest('.field') || el.closest('.check') || el.parentElement;
+    f.querySelector(':scope > .ferr')?.remove();
+    f.classList.toggle('bad', !valid); el.setAttribute('aria-invalid', !valid);
+    if (!valid) { ok = false; f.insertAdjacentHTML('beforeend', `<span class="ferr" role="alert">${ic('info', 14)}${msg}</span>`); }
+  });
+  if (summaryId) { const s = document.getElementById(summaryId); if (s) s.hidden = ok; }
+  if (!ok) document.querySelector('.bad .inp, .bad input')?.focus();
+  return ok;
+}
