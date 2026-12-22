@@ -1905,3 +1905,15 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.9),rgb(44 36 48/.9
 .hm5-go{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;font-family:var(--serif);font-size:15px;color:#fff;background:linear-gradient(180deg,#3A2338,#26152A);box-shadow:0 12px 22px -12px rgb(43 26 43/.85),inset 0 1px 0 rgb(255 255 255/.12)}
 @media (max-width:760px){.hm5-pts{padding:var(--sp)}.hm5-num b{font-size:44px}}
 .hm5-msg,.hm5-id{font-family:var(--serif)}.hm5-msg{font-size:15px}.hm5-id{font-size:13.5px}
+/* rewards v3.1 — closer to the reference: soft blurred satin, pinker ivory, bright rim, sans name, short divider */
+.hm5-pts{background:#EFE3D3;box-shadow:0 22px 44px -28px rgb(120 90 40/.55),inset 0 0 0 1.5px rgb(255 255 255/.85),0 0 0 1px rgb(201 168 119/.25)}
+.hm5-ey{font-size:11px;letter-spacing:.16em;font-weight:600;color:#4A3A22}
+.hm5-num b{font-weight:600;color:#2A1D10}
+.hm5-num span{font-weight:500;letter-spacing:.18em}
+.hm5-msg{max-width:28ch;font-size:14.5px;color:#3A2C17}
+.hm5-foot{border:0;padding-top:12px;position:relative}
+.hm5-foot::before{content:"";position:absolute;left:0;top:0;width:52%;height:1px;background:linear-gradient(90deg,rgb(140 105 55/.35),rgb(140 105 55/.15) 80%,transparent)}
+.hm5-id{font-family:var(--sans)!important;font-size:12px!important;color:#6E5C42}
+.hm5-gift{background:rgb(255 255 255/.85)}
+.hm5-num b{font-weight:500}
+.hm5-msg{max-width:34ch}

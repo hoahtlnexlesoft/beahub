@@ -57,15 +57,27 @@ screen('c09', G2, 'Home', {
       <div class="g4 hm3-row">${D.staff.slice(0, 4).map(x => staffCard(x)).join('')}</div></section>
 
     <section class="hm5-pts" data-go="c50" role="button" tabindex="0" aria-label="${D.user.points.toLocaleString('en-US')} points. Open rewards">
-      <svg class="hm5-silk" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true"><defs>
-        <linearGradient id="hm5a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF9EE" stop-opacity="0"/><stop offset=".55" stop-color="#FFFFFF" stop-opacity=".85"/><stop offset="1" stop-color="#E8D2AE" stop-opacity=".2"/></linearGradient>
-        <linearGradient id="hm5b" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#C9A877" stop-opacity="0"/><stop offset=".6" stop-color="#C9A877" stop-opacity=".45"/><stop offset="1" stop-color="#B8925E" stop-opacity=".15"/></linearGradient>
-        <linearGradient id="hm5c" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient></defs>
-        <path d="M170 220C230 170 250 95 320 60S400 20 400 0V220Z" fill="url(#hm5b)"/>
-        <path d="M200 220C255 175 270 110 335 80S400 45 400 30V220Z" fill="url(#hm5a)"/>
-        <path d="M150 0C215 40 245 95 300 120S380 150 400 175" fill="none" stroke="url(#hm5c)" stroke-width="2.5"/>
-        <path d="M230 0C275 35 300 80 345 100S395 118 400 125" fill="none" stroke="url(#hm5c)" stroke-width="1.5"/>
-        <path d="M120 220C200 185 245 150 300 150S370 170 400 200" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.2"/></svg>
+      <svg class="hm5-silk" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><defs>
+        <filter id="hm5bl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+        <filter id="hm5bm" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+        <filter id="hm5bs" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.4"/></filter>
+        <linearGradient id="hm5base" x1="0" y1="0" x2="1" y2=".6"><stop offset="0" stop-color="#F3E7D8"/><stop offset=".45" stop-color="#EDDDC8"/><stop offset="1" stop-color="#DCC09C"/></linearGradient>
+        <linearGradient id="hm5cres" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".45" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#FFF4E4" stop-opacity=".5"/></linearGradient>
+        <linearGradient id="hm5shade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B98C58" stop-opacity="0"/><stop offset=".5" stop-color="#B98C58" stop-opacity=".55"/><stop offset="1" stop-color="#A87A45" stop-opacity=".35"/></linearGradient></defs>
+        <rect width="400" height="200" fill="url(#hm5base)"/>
+        <!-- soft top sheen over the eyebrow -->
+        <ellipse cx="150" cy="-6" rx="210" ry="34" fill="#fff" opacity=".55" filter="url(#hm5bl)"/>
+        <!-- golden fold in the top-right corner -->
+        <path d="M300 -10C340 15 380 40 410 70V-10Z" fill="#C29560" opacity=".55" filter="url(#hm5bl)"/>
+        <!-- main glossy crescent: shade under it, bright body, crisp rim -->
+        <path d="M222 -10C290 25 350 70 410 150L410 175C345 100 285 55 205 -10Z" fill="url(#hm5shade)" filter="url(#hm5bm)" transform="translate(4 12)" opacity="1.0"/>
+        <path d="M238 -10C300 22 360 62 410 120L410 150C350 88 292 48 218 -10Z" fill="url(#hm5cres)" filter="url(#hm5bm)"/>
+        <path d="M232 -10C296 22 356 64 410 132" fill="none" stroke="#fff" stroke-width="2.4" stroke-opacity=".95" filter="url(#hm5bs)"/>
+        <!-- lower-right satin fold -->
+        <path d="M410 150C360 155 300 175 250 215H410Z" fill="#C79E6C" opacity=".38" filter="url(#hm5bl)"/>
+        <path d="M410 140C350 148 290 168 238 215" fill="none" stroke="#fff" stroke-width="7" stroke-opacity=".55" filter="url(#hm5bm)"/>
+        <path d="M410 142C352 150 293 170 242 215" fill="none" stroke="#fff" stroke-width="1.6" stroke-opacity=".85" filter="url(#hm5bs)"/>
+        <path d="M410 88C380 100 350 125 330 160" fill="none" stroke="#fff" stroke-width="5" stroke-opacity=".35" filter="url(#hm5bm)"/></svg>
       <div class="hm5-top"><span class="hm5-ey">${ic('crown', 16)}BeaHub Rewards</span><span class="hm5-gift" aria-hidden="true">${ic('gift', 20)}</span></div>
       <div class="hm5-num"><b>${D.user.points.toLocaleString('en-US')}</b><span>Points</span></div>
       <p class="hm5-msg">Enough for a <b>Free Glow Facial</b> – 2 rewards ready to redeem.</p>
