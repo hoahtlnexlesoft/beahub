@@ -2620,3 +2620,14 @@ i.mx{font-style:normal}.cmp i.mx{display:none}
 .dshell.open:has(.mp-top>[data-act="back"]) .detail.nohd .view{padding-top:26px!important}
 /* Rewards: birthday row keeps its text wide, button drops below */
 .cmp .lx-bday{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}.cmp .lx-bday .btn{grid-column:2;justify-self:start;margin-top:8px}.cmp .lx-bday .lx-ic{align-self:start}
+/* next available: one row per day — day on the left, equal time pills on the right */
+.lx-days{display:grid}
+.lx-day{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;padding:12px 0}
+.lx-day+.lx-day{border-top:1px solid var(--line)}
+.lx-dl{display:grid;line-height:1.2}.lx-dl b{font-family:var(--serif);font-size:17px;font-weight:500}.lx-dl small{font-size:12px;color:var(--mut)}
+.lx-dt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lx-dt button{height:40px;border-radius:999px;border:1px solid var(--line);background:var(--surf);font:inherit;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.lx-dt button:hover{background:#2B1A2B;color:#fff;border-color:#2B1A2B}
+.lx-more{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;margin-top:2px;border:0;border-radius:14px;background:var(--bg);font:inherit;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer}
+.lx-more:hover{background:var(--surf2)}
+.lx-live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--mut)}.lx-live i{width:7px;height:7px;border-radius:50%;background:#8CCB4E;box-shadow:0 0 0 3px rgb(140 203 78/.2)}
