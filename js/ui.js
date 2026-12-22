@@ -33,7 +33,7 @@ const check = (id, on, label) => `<label class="check"><input type="checkbox" id
 function svcCard(s, o = {}) {
   return `<article class="card flat hov" style="padding:0;overflow:hidden;display:grid" data-go="${s.id === 'combo' ? 'c15' : 'c14'}" data-set="svc=${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}">
   <span class="art" style="border-radius:0;height:${o.h || 140}px">${ART.service(s.cat)}</span>
-  <div style="padding:16px 18px;display:grid;gap:6px"><div class="between"><span class="tag">${s.cat}</span>${stars(s.rate, s.n)}</div><h3>${s.name}</h3>
+  <div class="svc-b" style="padding:16px;display:grid;gap:6px"><div class="between svc-m"><span class="tag">${s.cat}</span>${stars(s.rate, s.n)}</div><h3>${s.name}</h3>
   <div class="between"><span class="mut sm">${ic('clock', 15)} ${s.min} min</span><b style="font-size:17px">${s.was ? `<s class="mut sm" style="font-weight:500">${money(s.was)}</s> ` : ''}${money(s.price)}</b></div></div></article>`;
 }
 function svcRow(s) {

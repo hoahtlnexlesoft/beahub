@@ -27,10 +27,10 @@ screen('c09', G2, 'Home', {
     </header>
 
     ${S.booked ? `<section class="hm2-next" aria-label="Next appointment">
-      <div class="hm2-date"><span>SAT</span><b>4</b><span>April</span></div>
+      <div class="hm2-date"><span>SAT</span><b>4</b><span>Apr</span></div>
       <div class="hm2-nb">
         <div class="row" style="gap:10px;flex-wrap:wrap"><span class="hm2-over">Next appointment</span>${tag('Confirmed', 'ok')}</div>
-        <h2>Sat, 4 Apr · 10:00 AM–11:30 AM</h2>
+        <h2><span class="hm2-dt">Sat, 4 Apr · </span>10:00 AM–11:30 AM</h2>
         <div class="hm2-meta">
           <span class="row" style="gap:8px">${av(st, 30)}<span><b>Color Treatment</b> · ${st.name}</span></span>
           <span class="row" style="gap:8px">${ic('pin', 17)}${salon().name}</span>
