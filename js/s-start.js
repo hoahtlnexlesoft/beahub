@@ -2,13 +2,13 @@
 const G1 = 'Getting started';
 function pane(o = {}) {
   return `<aside class="pane${o.cls ? ' ' + o.cls : ''}">
-    <div class="between" style="position:relative;z-index:2">${ART.logo(30)}${o.top || ''}</div>
+    <div class="between" style="position:relative;z-index:2;justify-content:flex-end">${o.top || ''}</div>
     ${o.art && !o.bg ? `<div style="position:absolute;top:84px;right:0;width:min(100%,520px);height:min(56%,420px);opacity:.95" class="art">${o.art}</div>` : (o.bg ? `<div class="pane-bg">${o.bg}</div>` : ART.hiwBg() + ART.hiw())}
     <div class="marq">calm · glow · ritual · calm · glow · ritual · calm · glow · ritual ·</div>
     <div style="position:relative;z-index:2;display:grid;gap:14px;max-width:440px">${o.body || `<p class="big">Beauty, on your time.</p><p style="color:#D9C6D3;font-size:17px">Book, shop and earn rewards at the salon you love.</p>`}</div>
   </aside>`;
 }
-const auth = (p, f) => `<div class="auth">${p}<section class="form"><div><span class="auth-logo">${ART.logo(30)}</span>${f}</div></section></div>`;
+const auth = (p, f) => `<div class="auth">${p}<section class="form"><div>${f}</div></section></div>`;
 const authHead = (t, d, backTo) => `${backTo ? `<button class="row link" data-go="${backTo}" style="gap:6px">${ic('left', 18)}Back</button>` : ''}<div class="col" style="gap:8px"><h1>${t}</h1>${d ? `<p class="lead">${d}</p>` : ''}</div>`;
 
 // guilloche: fans of fine lines from the top and bottom centre that sweep out to the sides; where the two fans cross they form a lattice,
@@ -64,7 +64,7 @@ const obWave = () => { // layered pointed (triangle) edge into the panel
   return `<svg class="ob-edge h" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="${zz(30, 46, 26, 10)}" fill="#7B3E68" opacity=".55"/><path d="${zz(44, 34, 22, 22)}" fill="#4E2647"/><path d="${zz(56, 26, 16, 4)}" fill="#2B1A2B"/></svg>
   <svg class="ob-edge v" viewBox="0 0 60 400" preserveAspectRatio="none" aria-hidden="true"><path d="${zv(30, 46, 26, 10)}" fill="#7B3E68" opacity=".55"/><path d="${zv(44, 34, 22, 22)}" fill="#4E2647"/><path d="${zv(56, 26, 16, 4)}" fill="#2B1A2B"/></svg>`;
 };
-const obPage = (kind, top, panel) => `<div class="ob ob-${kind}">${obScene(kind)}<div class="ob-tbar">${ART.logo(26, '', '#fff')}${top || ''}</div><section class="ob-panel">${obWave()}<div class="ob-in">${panel}</div></section></div>`;
+const obPage = (kind, top, panel) => `<div class="ob ob-${kind}">${obScene(kind)}<div class="ob-tbar">${kind === 'welcome' ? ART.logo(26, '', '#fff') : ''}${top || ''}</div><section class="ob-panel">${obWave()}<div class="ob-in">${panel}</div></section></div>`;
 
 const SLIDES = [
   ['book', 'Beauty, booked<br>in seconds.', 'Pick a service, choose a time that suits you, and you’re in. No calls, no waiting.'],
