@@ -38,9 +38,11 @@ function filmLogo() {
   let i = 0;
   const paths = ART.logo(60, '', '#8CCB4E').match(/<path [^>]*\/>/g).map(p => {
     const [vx0, vx1, vyb] = fit[i], [x0, x1, yb] = box[i++], k = (vx1 - vx0) / (x1 - x0);
-    return `<g class="spv-gl" transform="translate(${(vx0 - k * x0).toFixed(2)} ${(vyb - k * yb).toFixed(2)}) scale(${k.toFixed(4)})">${p}</g>`;
+    // a soft plum knock-out under each letter hides the film's blurry letter edges, so only the crisp vector reads
+    const ko = p.replace(/fill="[^"]*"/, 'fill="#2A1626"').replace(/stroke="[^"]*"/, 'stroke="#2A1626"').replace(/stroke-width="[^"]*"/, 'stroke-width="30"').replace('<path ', '<path class="spv-ko" ');
+    return `<g class="spv-gl" transform="translate(${(vx0 - k * x0).toFixed(2)} ${(vyb - k * yb).toFixed(2)}) scale(${k.toFixed(4)})">${ko}${p}</g>`;
   }).join('');
-  return `<svg class="spv-logo" viewBox="0 0 624 1184" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="spv-g">${paths}</g></svg>`;
+  return `<svg class="spv-logo" viewBox="0 0 624 1184" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="spvk" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter></defs><g class="spv-g">${paths}</g></svg>`;
 }
 screen('c01', G1, 'Splash', {
   layout: 'bare',
@@ -57,7 +59,7 @@ screen('c01', G1, 'Splash', {
     fitMode(); new ResizeObserver(fitMode).observe(root);
     // the film builds the logo letter by letter: each sharp vector letter fades in exactly as the film draws it, so the logo is crisp throughout
     lg.classList.add('on');
-    const gl = [...lg.querySelectorAll('.spv-gl')], at = [.5, 1.02, 1.08, 1.28, 1.5, 1.56];
+    const gl = [...lg.querySelectorAll('.spv-gl')], at = [.45, .82, .9, 1.15, 1.32, 1.4];
     const tick = () => { if (!lg.isConnected) return; const t = v.currentTime;
       gl.forEach((g, i) => g.setAttribute('opacity', Math.min(1, Math.max(0, (t - at[i]) / .35)).toFixed(3)));
       // the film also grows the logo from ~82% to full size while it builds (0.4s→1.65s); follow that measured curve
