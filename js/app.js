@@ -115,7 +115,7 @@ function patchNode(x, y) {
   let lastOpen = isDuoOpen();
   addEventListener('resize', () => { const o = isDuoOpen(); if (DUO && o !== lastOpen) { lastOpen = o; render(current, false); } });
   function duoShell(def, body) {
-    const bag = bagTotals().count, back = def.back !== false && (def.back || H.length > 1);
+    const bag = bagTotals().count, back = def.back !== false && (def.back || H.length > 1 || !TAB_ROOTS.includes(def.id));
     const open = isDuoOpen();
     return `<div class="dshell${open ? ' open' : ''}">${open ? `<aside class="pane master" aria-label="${def.g}">${masterPane(def)}</aside>` : ''}<div class="main${open ? ' pane detail' : ''}"><header class="top dtop">${back ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div class="ttl"><div><div class="crumb">${(typeof def.crumb === 'function' ? def.crumb() : def.crumb) || def.g}</div><span>${def.title || def.n}</span></div></div></header><div class="view" id="view">${body}</div></div>
       <nav class="drail" aria-label="Main"><div class="dstat"><b>9:41</b><span><svg viewBox="0 0 18 12" width="15" height="10"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 26 12" width="22" height="10"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/></svg></span></div>
@@ -134,7 +134,7 @@ function patchNode(x, y) {
       ${S.booked ? `<button class="mini" data-go="c31" style="text-align:left"><span class="lbl">Next visit</span><b>Color Treatment</b><span>Sat, 4 Apr · 10:00 AM</span><span class="row" style="gap:8px">${av(stf('er'), 24)}Emily R. · ${salon().name}</span></button>` : `<div class="mini"><span class="lbl">No visit booked</span><b>Treat yourself</b><span>Find a time that suits you.</span></div>`}
       <button class="me" data-go="c60" style="text-align:left"><span class="av" style="width:40px;height:40px;background:var(--rose);display:grid;place-items:center;font-weight:800">SJ</span><span>${u.first} ${u.last}<small>${u.points.toLocaleString('en-US')} points</small></span></button>
     </nav>`;
-    const back = def.back !== false && (def.back || H.length > 1);
+    const back = def.back !== false && (def.back || H.length > 1 || !TAB_ROOTS.includes(def.id));
     const top = `<header class="top">
       <div class="ttl">${back ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div><div class="crumb">${(typeof def.crumb === 'function' ? def.crumb() : def.crumb) || def.g}</div><span>${def.title || def.n}</span></div></div>
       ${def.noSearch ? '' : `<label class="sbox">${ic('search', 18)}<input placeholder="Search services, team, products" data-go-focus="c11" aria-label="Search"></label>`}
@@ -145,6 +145,7 @@ function patchNode(x, y) {
     return `<div class="shell${body.includes('ihero') ? ' imm' : ''}">${rail}<div class="main">${top}<div class="view" id="view">${body}</div>${tabs}</div></div>`;
   }
 
+  const TAB_ROOTS = ['c09', 'c35', 'c36', 'c50', 'c60'];
   function render(id, anim = true) {
     { const o = duoAutoOpen(id); if (o !== id) { id = o; history.replaceState(null, '', hashFor(id)); } }
     const def = SC[id] || SC.c09;
@@ -189,7 +190,8 @@ function patchNode(x, y) {
   window.later = (fn, ms) => timers.push(setTimeout(fn, ms));
   function clearTimers() { timers.splice(0).forEach(t => { clearInterval(t); clearTimeout(t); }); }
 
-  ACT.back = () => { H.pop(); const p = H[H.length - 1] || 'c09'; go(p, false); };
+  // After a reload the history is empty: go up to the screen's tab root instead of leaving the user without a way back
+  ACT.back = () => { H.pop(); const p = H[H.length - 1] || ({ c14: 'c13', c15: 'c13', c17: 'c16', c20: 'c19', c38: 'c37', c42: 'c43', c44: 'c42', c45: 'c42', c46: 'c43', c52: 'c51', c53: 'c52', c55: 'c54', c58: 'c57', c31: 'c35', c32: 'c31', c33: 'c31', c34: 'c31', c29: 'c31', c30: 'c31' }[current]) || ({ home: 'c09', bookings: 'c35', shop: 'c36', rewards: 'c50', profile: 'c60' }[(SC[current] || {}).nav] || 'c09'); go(p === current ? 'c09' : p, false); };
   ACT.filter = (a) => { const [k, ...v] = a.split(':'); S.filter[k] = v.join(':'); rerender(); };
   ACT.tab = (a) => { const [k, ...v] = a.split(':'); S.tab[k] = v.join(':'); rerender(); };
   ACT.add = (id) => { S.bag[id] = (S.bag[id] || 0) + 1; toast('Added to your bag', prd(id).name, 'bag'); S.bagBump = true; rerender(); S.bagBump = false; };
