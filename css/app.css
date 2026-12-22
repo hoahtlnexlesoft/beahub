@@ -2513,3 +2513,34 @@ i.mx{font-style:normal}.cmp i.mx{display:none}
 .lx-bar2 .btn{flex:none;height:48px;padding:0 22px}
 @media (max-width:900px){.shell .lx-bar2{bottom:100px}}
 @media (max-width:760px){.lx-bar2{padding:8px 8px 8px 16px;border-radius:20px;gap:10px}.lx-b2t b{font-size:20px}.lx-bar2 .btn{height:44px;padding:0 16px}}
+/* book bar v2 — frosted glass like the tab bar, docks just above it, eases in (rise + fade + un-blur, then contents follow) */
+.lx-bar2{bottom:16px;padding:0;background:none;box-shadow:none;backdrop-filter:none;border-radius:0;color:var(--ink);
+  opacity:1;transform:none;pointer-events:none;transition:none;display:block}
+.lx-b2in{display:flex;align-items:center;gap:14px;padding:8px 8px 8px 20px;border:1.5px solid var(--gl-edge);border-radius:30px;
+  background:light-dark(rgb(255 255 255/.86),rgb(44 36 48/.88));-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);
+  box-shadow:inset 0 1px 0 light-dark(#fff,rgb(255 255 255/.14)),0 18px 36px -16px rgb(80 30 70/.38);
+  opacity:0;transform:translateY(110%) scale(.94);filter:blur(6px);transform-origin:50% 100%;
+  transition:opacity .45s ease,transform .7s cubic-bezier(.16,1,.3,1),filter .5s ease}
+.lx-bar2.on{pointer-events:auto}
+.lx-bar2.on .lx-b2in{opacity:1;transform:none;filter:none}
+.lx-b2t{flex:1;min-width:0;display:grid;line-height:1.2}
+.lx-b2t small{color:var(--mut)}
+.lx-b2t b{color:var(--ink)}
+.lx-b2t span{color:var(--mut)}
+.lx-b2t>*,.lx-bar2 .btn{opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .5s cubic-bezier(.16,1,.3,1)}
+.lx-bar2.on .lx-b2t>*,.lx-bar2.on .btn{opacity:1;transform:none}
+.lx-bar2.on .lx-b2t small{transition-delay:.12s}.lx-bar2.on .lx-b2t b{transition-delay:.18s}.lx-bar2.on .lx-b2t span{transition-delay:.24s}.lx-bar2.on .btn{transition-delay:.22s}
+.lx-bar2 .btn{height:48px;padding:0 22px;box-shadow:0 10px 22px -12px rgb(214 55 122/.6)}
+@media (max-width:900px){.shell .lx-bar2{bottom:96px}}
+@media (max-width:760px){.lx-b2in{padding:6px 6px 6px 16px;border-radius:26px;gap:10px}.lx-bar2 .btn{height:46px;padding:0 18px}}
+@media (prefers-reduced-motion:reduce){.lx-b2in,.lx-b2t>*,.lx-bar2 .btn{transition:opacity .2s!important;transform:none!important;filter:none!important}}
+@media (max-width:900px){
+  .shell .lx-bar2{position:fixed;left:16px;right:16px;bottom:calc(98px + env(safe-area-inset-bottom,0px));margin:0}
+  .shell .view:has(.lx-bar2){padding-bottom:190px}
+}
+@media (min-width:601px) and (max-width:900px){.shell .lx-bar2{left:50%;right:auto;width:560px;transform:translateX(-50%)}}
+.shell .lx-bar2.dock{position:absolute;z-index:19;left:14px;right:14px;bottom:calc(96px + env(safe-area-inset-bottom,0px));width:auto;transform:none}
+@media (min-width:601px) and (max-width:900px){.shell .lx-bar2.dock{left:50%;right:auto;width:560px;transform:translateX(-50%)}}
+.shell .view.has-bar{padding-bottom:190px}
+/* sideways rows of cards: room above/below so the hover lift and shadow are not clipped */
+.hm3-row{padding-top:8px!important;margin-top:-8px!important;padding-bottom:14px!important;margin-bottom:-14px!important}

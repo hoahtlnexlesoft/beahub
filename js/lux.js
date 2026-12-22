@@ -62,10 +62,13 @@ const lxMap = (label = 'Downtown') => `<div class="lx-map" aria-label="Map showi
 const salonCrumb = (pre = '') => () => `<button class="crumb-loc" data-go="c10" aria-label="Change salon, current ${salon().name}">${ic('pin', 13)}${pre}${salon().name}<span class="hm3-chev">${ic('right', 12)}</span></button>`;
 
 // Sticky book bar: slides in once the hero's buttons scroll out of view, so price + main action stay in reach at the end of a long page.
-const lxBar = (label, price, sub, cta) => `<div class="lx-bar2" aria-hidden="true"><div class="lx-b2t"><small>${label}</small><b>${price}</b>${sub ? `<span>${sub}</span>` : ''}</div>${cta}</div>`;
+const lxBar = (label, price, sub, cta) => `<div class="lx-bar2" aria-hidden="true"><div class="lx-b2in"><div class="lx-b2t"><small>${label}</small><b>${price}</b>${sub ? `<span>${sub}</span>` : ''}</div>${cta}</div></div>`;
 function lxBarMount() {
   const bar = document.querySelector('.view .lx-bar2'), anchor = document.querySelector('.view .lx-hact, .view .lxp-info .btn.grow');
   if (!bar || !anchor || !('IntersectionObserver' in window)) return;
+  // phone: dock next to the floating tab bar (outside the scrolling view, whose entrance animation would trap a fixed child)
+  const tabs = document.querySelector('.shell .tabs');
+  if (tabs && getComputedStyle(tabs).display !== 'none') { tabs.parentElement.appendChild(bar); bar.classList.add('dock'); document.getElementById('view')?.classList.add('has-bar'); }
   const io = new IntersectionObserver(([e]) => { const on = !e.isIntersecting && e.boundingClientRect.top < 0; bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', !on); }, { root: document.getElementById('view'), threshold: 0 });
   io.observe(anchor);
 }
