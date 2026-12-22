@@ -8,7 +8,7 @@ screen('c35', G4, 'Bookings', {
     const t = curT('bk', 'Active');
     const hist = [[28, 'MAR', 'Color Treatment', 'Emily R. · Downtown', '$132.04'], [12, 'FEB', 'Glow Facial', 'Priya S. · Downtown', '$107.35'], [24, 'JAN', 'Haircut & Blowdry', 'Emily R. · Downtown', '$73.45']];
     return `<div class="lx">
-    <div class="between" style="flex-wrap:wrap;gap:12px"><div class="col" style="gap:4px"><span class="lx-ey">${t === 'Active' ? 'Upcoming' : 'Past visits'}</span><h1 style="font-size:34px">${t === 'Active' ? (S.booked ? 'Your next glow.' : 'Nothing booked yet.') : 'Your visit history'}</h1></div>
+    <div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">${t === 'Active' ? 'Upcoming' : 'Past visits'}</span><h1 style="font-size:34px">${t === 'Active' ? (S.booked ? 'Your next glow.' : 'Nothing booked yet.') : 'Your visit history'}</h1></div>
       <div class="row" style="gap:8px">${seg(['Active', 'History'], 'bk', 'Active')}${btn('Book a visit', { ic: 'plus', go: 'c21' })}</div></div>
     ${t === 'Active' ? (S.booked ? `${lxHero({ img: ART.service('Color'), go: 'c31', tall: true, eyebrow: 'April 2026 · In 4 days', pill: lxPill(S.checkedIn ? 'Checked in' : 'Confirmed', 'ok'), title: 'Color Treatment', sub: `Sat, 4 Apr · 10:00 AM – 11:30 AM with Emily R. at ${salon().name}.`,
         meta: `${lxM('wallet', 'Estimated total $135.60 · pay at the salon')}${lxM('shield', 'No charge now')}`,
@@ -61,7 +61,7 @@ screen('c37', G4, 'All products', {
     let list = D.products.filter(p => cat === 'All' || p.cat === cat);
     if (sort === 'Price') list = [...list].sort((a, b) => a.price - b.price);
     return `<div class="lx">
-    <div class="col" style="gap:4px"><span class="lx-ey">The BeaHub shop</span><h1 style="font-size:34px">Salon care, at home.</h1></div>
+    <div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">The BeaHub shop</span><h1 style="font-size:34px">Salon care, at home.</h1></div>
     <div class="between" style="flex-wrap:wrap;gap:10px"><label class="sbox" style="display:flex;width:min(420px,100%)">${ic('search', 18)}<input placeholder="Search products" aria-label="Search products"></label><div class="row" style="gap:10px"><span class="flabel row" style="gap:6px;margin:0">${ic('sort', 16)}Sort</span>${chips(['Popular', 'Price'], 'psort', 'Popular')}</div></div>
     <div class="between" style="flex-wrap:wrap;gap:10px">${chips(['All', 'Hair', 'Skin', 'Body', 'Tools', 'Gifts'], 'all', 'All')}<span class="mut sm">${list.length} products</span></div>
     <div class="lxp-grid">${list.map(p => lxProd(p)).join('')}</div><div id="more" style="display:grid;justify-items:center">${btn('Load more', { k: 'ghost', act: 'more' })}</div></div>`;
@@ -104,7 +104,7 @@ screen('c39', G4, 'Your bag', {
   render: () => {
     const T = bagTotals();
     if (!T.count) return lxCard('', empty('bag', 'Your bag is empty', 'Salon-favourite care, ready for pickup or delivery.', btn('Go to the shop', { go: 'c36' })));
-    return `<div class="split"><div class="lx"><div class="col" style="gap:4px"><span class="lx-ey">${T.count} item${T.count > 1 ? 's' : ''}</span><h1 style="font-size:34px">Your bag</h1></div>
+    return `<div class="split"><div class="lx"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">${T.count} item${T.count > 1 ? 's' : ''}</span><h1 style="font-size:34px">Your bag</h1></div>
       ${lxCard('', `<div class="lx-list">${T.rows.map(({ p, q }) => lxRow({ cls: 'lxb-row', lead: lxTile(p.kind), t: p.name, d: `${p.size} · In stock · <button class="link sm" data-act="rm:${p.id}">Remove</button>`, r: `<span class="row" style="gap:14px"><div class="qty"><button data-act="bq:${p.id}:-1" aria-label="Fewer">${ic('minus', 18)}</button><span>${q}</span><button data-act="bq:${p.id}:1" aria-label="More">${ic('plus', 18)}</button></div><b style="min-width:72px;text-align:right">${money(p.price * q)}</b></span>` })).join('')}</div>`)}
       ${lxCard('Promo code', `<div class="row" style="gap:10px"><input class="inp" id="bag-v" placeholder="Promo code" value="${S.shopVoucher || ''}" aria-label="Promo code" style="flex:1">${btn(S.shopVoucher ? 'Remove' : 'Apply', { k: 'ghost', act: 'shopV' })}</div>`)}
       ${note('Quantity is limited by stock. Shipping and tax are estimates until checkout.')}
@@ -118,7 +118,7 @@ ACT.shopV = () => { if (S.shopVoucher) { S.shopVoucher = null; rerender(); retur
 const cardLabel = { visa: 'Visa ending 4242 · default', mc: 'Mastercard ending 1881', gift: 'Gift card GC-8842-0192' };
 screen('c40', G4, 'Checkout', {
   nav: 'shop', title: 'Checkout',
-  render: () => (S.mode = curT('mode', 'Delivery') === 'Pickup' ? 'pickup' : 'delivery', '') + `<div class="split"><div class="lx lx-co"><div class="col" style="gap:4px"><span class="lx-ey">Secure checkout</span><h1 style="font-size:34px">Checkout</h1></div>${seg(['Delivery', 'Pickup'], 'mode', S.mode === 'pickup' ? 'Pickup' : 'Delivery')}
+  render: () => (S.mode = curT('mode', 'Delivery') === 'Pickup' ? 'pickup' : 'delivery', '') + `<div class="split"><div class="lx lx-co"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Secure checkout</span><h1 style="font-size:34px">Checkout</h1></div>${seg(['Delivery', 'Pickup'], 'mode', S.mode === 'pickup' ? 'Pickup' : 'Delivery')}
     ${S.mode === 'pickup' ? `<div class="card row"><span class="ico rose">${ic('store')}</span><span style="flex:1;display:grid"><b>Pick up at ${salon().name}</b><span class="mut sm">${salon().addr} · ready in 2 hours</span></span>${tag('Free', 'ok')}</div>`
       : `<div class="card row"><span class="ico rose">${ic('pin')}</span><span style="flex:1;display:grid"><span class="eyebrow">Ship to</span><b>Sarah Johnson · Home</b><span class="mut sm">88 Pacific Blvd, Vancouver, BC V6B 5A3</span></span>${btn('Edit', { k: 'ghost', sm: true, go: 'c47' })}</div>
       <div class="col"><span class="flabel">Shipping</span><div class="g2">${opt(S.ship === 'std', 'Standard', '2–4 business days · Free', 'ship:std')}${opt(S.ship === 'exp', 'Express', 'Next business day · $12.00', 'ship:exp')}</div></div>`}
@@ -135,7 +135,7 @@ ACT.place = (_, el) => { el.innerHTML = '<span class="spin"></span>Placing order
 
 screen('c40a', G4, 'Choose payment method · shop', {
   nav: 'shop', title: 'Payment method',
-  render: () => `<div class="split"><div class="lx"><div class="col" style="gap:4px"><span class="lx-ey">Payment</span><h1 style="font-size:34px">Choose payment method</h1></div>
+  render: () => `<div class="split"><div class="lx"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Payment</span><h1 style="font-size:34px">Choose payment method</h1></div>
     <div class="lx-g2">${[['visa', 'VISA', '4242', '08/28', 'linear-gradient(135deg,#3A2338,#1E121F)', 1], ['mc', 'Mastercard', '1881', '02/27', 'linear-gradient(135deg,#B89A6E,#7A5E3A)', 0]].map(([k, b, l, e, bg, d]) => `<button class="lx-ccpick${(S.card || 'visa') === k ? ' on' : ''}" data-act="card:${k}">${cardVis(b, l, e, bg, d)}<span class="row" style="gap:10px"><span class="rd"></span><b class="sm">${b === 'VISA' ? 'Visa' : b} ending ${l}</b><span class="mut xs">Expires ${e}</span></span></button>`).join('')}</div>
     <div class="col">${opt(S.card === 'gift', 'Gift card', 'GC-8842-0192 · $75.00 balance', 'card:gift', lxIc('gift'))}</div>
     ${btn('Add a new card', { k: 'ghost', ic: 'plus', go: 'c48' })}</div>
@@ -173,7 +173,7 @@ screen('c43', G4, 'Orders', {
   render: () => {
     const t = curT('ord', 'All');
     const rows = D.orders.filter(o => t === 'All' || (t === 'Active' && o.st === 'Pending') || o.st === t);
-    return `<div class="lx"><div class="between" style="flex-wrap:wrap;gap:12px"><div class="col" style="gap:4px"><span class="lx-ey">Shop</span><h1 style="font-size:34px">Your orders</h1></div>${seg(['All', 'Active', 'Completed', 'Cancelled'], 'ord', 'All')}</div>
+    return `<div class="lx"><div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Shop</span><h1 style="font-size:34px">Your orders</h1></div>${seg(['All', 'Active', 'Completed', 'Cancelled'], 'ord', 'All')}</div>
     ${rows.length ? [['APR', 'April 2026'], ['FEB', 'February 2026']].map(([m, ml]) => { const r2 = rows.filter(o => o.date[1] === m); return r2.length ? lxCard(ml, `<div class="lx-list">${r2.map(o => lxRow({ go: 'c42', lead: `<span class="bk-svph lxp-tile" style="width:72px;height:72px">${ART.product('shampoo')}<span class="bk-dt"><b>${o.date[0]}</b>${o.date[1]}</span></span>`, t: `${o.id} · ${o.n} items`, d: `Silk Repair Shampoo${o.n > 2 ? ' +1' : ''} · ${o.st === 'Completed' ? 'Delivered' : o.st}`, r: `<span class="row" style="gap:12px"><b>${money(o.total)}</b>${tag(o.st, o.st === 'Pending' ? 'warn' : o.st === 'Cancelled' ? 'bad' : 'ok')}<span class="lx-chev">${ic('right', 16)}</span></span>` })).join('')}</div>`) : ''; }).join('')
       : lxCard('', empty('bag', 'No ' + t.toLowerCase() + ' orders', 'Orders you place in the shop will show here.', btn('Go to the shop', { k: 'soft', go: 'c36' })))}</div>`;
   }
@@ -182,7 +182,7 @@ screen('c43', G4, 'Orders', {
 const orderMiniOld = `<div class="card row"><span class="art" style="width:64px;height:64px;flex:none">${ART.product('shampoo')}</span><span style="flex:1;display:grid"><span class="eyebrow">Order</span><b>ORD-003</b><span class="mut sm">2 × Silk Repair Shampoo · 1 × Calm Hand Cream · $92.66</span></span></div>`;
 screen('c44', G4, 'Cancel order', {
   nav: 'shop', title: 'Cancel order', crumb: 'Orders',
-  render: () => `<div class="split"><div class="lx"><div class="col" style="gap:4px"><span class="lx-ey">Orders</span><h1 style="font-size:34px">Cancel this order?</h1></div>${orderMini}
+  render: () => `<div class="split"><div class="lx"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Orders</span><h1 style="font-size:34px">Cancel this order?</h1></div>${orderMini}
     <div class="col"><span class="flabel">Reason</span><div class="g2">${['Changed my mind', 'Ordered by mistake', 'Found better price', 'Other'].map(r => opt(curF('oc', 'Changed my mind') === r, r, '', `filter:oc:${r}`)).join('')}</div></div>
     ${field('Note (optional)', '', { id: 'oc-n', area: true, ph: 'Anything the salon should know?' })}${note("If you've already paid, the salon will process your refund after the order is cancelled.")}</div>
     <aside class="side"><div class="lx-card">${btn('Keep order', { full: true, k: 'ghost', act: 'back' })}${btn('Cancel order', { full: true, k: 'danger', act: 'ocDo' })}</div></aside></div>`
@@ -208,7 +208,7 @@ ACT.postP = () => { go('c43'); toast('Review posted', 'Thank you for your feedba
 
 screen('c47', G4, 'Addresses', {
   nav: 'profile', title: 'Addresses', crumb: 'Profile',
-  render: () => `<div class="lx"><div class="between" style="flex-wrap:wrap;gap:12px"><div class="col" style="gap:4px"><span class="lx-ey">Delivery</span><h1 style="font-size:34px">Addresses</h1></div>${btn('Add address', { ic: 'plus', act: 'addAddr' })}</div>
+  render: () => `<div class="lx"><div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Delivery</span><h1 style="font-size:34px">Addresses</h1></div>${btn('Add address', { ic: 'plus', act: 'addAddr' })}</div>
     <p class="mut" style="margin:-8px 0 0">At least one address is required for delivery checkout.</p>
     <div class="lx-g2">${S.addrs.map(([n, a, c, d], i) => `<article class="lx-card lx-addr"><div class="lx-addrmap">${lxMap(n)}</div><div class="between">${lxRow({ i: n === 'Home' ? 'home' : 'store', t: n, d: 'Sarah Johnson', r: '' })}${d ? lxPill('Default', 'ok').replace('lx-pill', 'lx-pill lt') : `<button class="link sm" data-act="defAddr:${i}">Make default</button>`}</div><p style="margin:0">${a}<br>${c}</p><div class="row">${btn('Edit', { k: 'ghost', sm: true, ic: 'edit', act: 'addAddr' })}${btn('Delete', { k: 'ghost', sm: true, ic: 'trash', act: d ? 'toast:Choose another default first|Your default address cannot be deleted|alert' : `delAddr:${i}` })}</div></article>`).join('')}</div></div>`
 });
@@ -221,7 +221,7 @@ ACT.saveAddr = () => { const s = document.getElementById('ad-s').value.trim(); i
 const cardVisOld = (brand, last, exp, bg, def) => `<div class="gc" style="background:${bg}"><div class="between"><b>${brand}</b>${def ? '<span class="tag" style="background:rgb(255 255 255/.2);color:#fff">Default</span>' : ''}</div><div><div class="serif" style="font-size:24px;letter-spacing:.12em">•••• ${last}</div><div class="between" style="opacity:.85;font-size:13px"><span>Sarah Johnson</span><span>${exp}</span></div></div></div>`;
 screen('c48', G4, 'Payment methods', {
   nav: 'profile', title: 'Payment methods', crumb: 'Profile',
-  render: () => `<div class="lx"><div class="between" style="flex-wrap:wrap;gap:12px"><div class="col" style="gap:4px"><span class="lx-ey">Wallet</span><h1 style="font-size:34px">Payment methods</h1></div>${btn('Add card', { ic: 'plus', act: 'addCard' })}</div>
+  render: () => `<div class="lx"><div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Wallet</span><h1 style="font-size:34px">Payment methods</h1></div>${btn('Add card', { ic: 'plus', act: 'addCard' })}</div>
     <p class="mut" style="margin:-8px 0 0">Only one default card. Removing it will ask you to choose another.</p>
     <div class="lx-g3">${[['VISA', '4242', '08/28', 'linear-gradient(135deg,#3A2338,#1E121F)', 1, 'Visa ending 4242', 'Expires 08/28 · default'], ['Mastercard', '1881', '02/27', 'linear-gradient(135deg,#B89A6E,#7A5E3A)', 0, 'Mastercard ending 1881', 'Expires 02/27']].map(([b, l, e, bg, d, t, x]) => `<div class="col" style="gap:10px">${cardVis(b, l, e, bg, d)}<div class="between"><span style="display:grid"><b class="sm">${t}</b><span class="mut xs">${x}</span></span>${ibtn('edit', { act: 'toast:Card options|Make default or remove|card', aria: 'Card options' })}</div></div>`).join('')}<button class="lx-addcard" data-act="addCard">${lxIc('plus')}<b>Add card</b><span class="mut xs">Secure form by our payment partner</span></button></div>
     ${lxCard('', lxRow({ i: 'gift', t: 'Gift cards', d: 'Use a gift card at checkout · 2 active', go: 'c57' }))}</div>`
@@ -232,7 +232,7 @@ screen('c49', G4, 'Payments & receipts', {
   nav: 'profile', title: 'Payments & receipts', crumb: 'Profile',
   render: () => {
     const t = curT('pay', 'All');
-    return `<div class="lx"><div class="between" style="flex-wrap:wrap;gap:12px"><div class="col" style="gap:4px"><span class="lx-ey">All transactions</span><h1 style="font-size:34px">Payments & receipts</h1></div>${seg(['All', 'Appointments', 'Orders'], 'pay', 'All')}</div>
+    return `<div class="lx"><div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">All transactions</span><h1 style="font-size:34px">Payments & receipts</h1></div>${seg(['All', 'Appointments', 'Orders'], 'pay', 'All')}</div>
     ${lxFacts([['wallet', 'Spent this year', '$392.00'], ['receipt', 'Receipts', '4 stored'], ['crown', 'Points earned', '+22']])}
     ${D.payments.map(g => { const rows = g.rows.filter(r => t === 'All' || r[5] === t); return rows.length ? lxCard(g.m, `<div class="lx-list">${rows.map(([a, b, st, v, go2]) => lxRow({ go: go2, i: a.includes('ORD') ? 'bag' : a.includes('Gift') ? 'gift' : 'receipt', t: a, d: b, r: `<span class="row" style="gap:12px">${tag(st, st === 'Paid' ? 'ok' : 'warn')}<b style="min-width:76px;text-align:right">${money(v)}</b><span class="lx-chev">${ic('right', 16)}</span></span>` })).join('')}</div>`) : ''; }).join('')}
     ${note('Receipts are stored snapshots. Taxes are never recalculated.')}</div>`;

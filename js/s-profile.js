@@ -36,7 +36,7 @@ screen('c60', G6, 'Profile', {
 ACT.signout = () => dialog(`<h2>Sign out?</h2><p class="mut">You can sign back in with your mobile number.</p><div class="row">${btn('Stay', { k: 'ghost' }).replace('<button', '<button data-close')}${btn('Sign out', { act: 'signoutDo' })}</div>`);
 ACT.signoutDo = () => { document.querySelector('.scrim')?.remove(); go('c03'); toast('Signed out', 'See you soon', 'out'); };
 
-const pfHead = (ey, t) => `<div class="col" style="gap:4px"><span class="lx-ey">${ey}</span><h1 style="font-size:34px">${t}</h1></div>`;
+const pfHead = (ey, t) => `<div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">${ey}</span><h1 style="font-size:34px">${t}</h1></div>`;
 const subNav = cur => `<nav class="seg" style="flex-wrap:wrap" aria-label="Profile sections">${[['c61', 'Personal info'], ['c63', 'Notifications'], ['c64', 'Security'], ['c65', 'Language & region'], ['c66', 'Help'], ['c67', 'About & legal']].map(([g, l]) => `<button class="${g === cur ? 'on' : ''}" data-go="${g}">${l}</button>`).join('')}</nav>`;
 screen('c61', G6, 'Personal info', {
   nav: 'profile', title: 'Personal info', crumb: 'Profile',

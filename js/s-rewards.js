@@ -26,7 +26,7 @@ const satin = (o = {}) => `<section class="hm5-pts lx-satin"${o.go ? ` data-go="
 screen('c50', G5, 'Rewards', {
   nav: 'rewards', back: false, title: 'Rewards',
   render: () => `<div class="lx">
-    <div class="col" style="gap:4px"><span class="lx-ey">Member since ${D.user.since}</span><h1 style="font-size:34px">Every visit glows a little more.</h1></div>
+    <div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Member since ${D.user.since}</span><h1 style="font-size:34px">Every visit glows a little more.</h1></div>
     <div class="lx-rwtop">${satin({ msg: 'Enough for a <b>Free Glow Facial</b> — 2 rewards ready to redeem.', cta: `<span class="row" style="gap:8px"><button class="hm5-go" data-go="c51">Browse rewards ${ic('arrow', 16)}</button></span>` })}
       <div class="lx-card lx-prog"><div class="lx-ring" style="--p:60"><span><b>3</b><small>of 5 visits</small></span></div><div class="lx-rt" style="gap:6px"><span class="lx-ey">Visit reward</span><b style="font-family:var(--serif);font-size:22px;font-weight:500">Two more visits unlock a free trim.</b>${btn('Points history', { k: 'ghost', sm: true, go: 'c56' })}</div></div></div>
     <div class="lx-card lx-bday">${lxIc('gift', { tone: 'dark' })}<div class="lx-rt"><b>Birthday reward</b><span>Add your birthday to unlock a treat.</span></div>${btn('Add birthday', { sm: true, k: 'ink', go: 'c61' })}</div>
@@ -42,7 +42,7 @@ screen('c51', G5, 'Rewards catalog', {
   nav: 'rewards', title: 'Rewards catalog',
   render: () => {
     const f = curF('rw', 'All');
-    return `<div class="lx"><div class="between" style="flex-wrap:wrap;gap:12px"><div class="col" style="gap:4px"><span class="lx-ey">${D.user.points.toLocaleString('en-US')} points available</span><h1 style="font-size:34px">Choose your treat.</h1></div>${chips(['All', 'Points', 'Visits', 'Birthday'], 'rw', 'All')}</div>
+    return `<div class="lx"><div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">${D.user.points.toLocaleString('en-US')} points available</span><h1 style="font-size:34px">Choose your treat.</h1></div>${chips(['All', 'Points', 'Visits', 'Birthday'], 'rw', 'All')}</div>
     <div class="lx-grid">${D.rewards.filter(r => f === 'All' || r.type === f).map(rwCard).join('')}</div>${note('Vouchers and gift cards are issued instantly where eligible.', 'bolt')}</div>`;
   }
 });
@@ -67,7 +67,7 @@ screen('c53', G5, 'Redeem reward', {
     if (S.cur.redeemed) return `<div class="lx"><section class="bk-done">
       <div class="bk-dl">${succ()}<span class="lx-ey">Reward unlocked</span><h1 class="bk-t">It's in your wallet.</h1><p class="lead" style="margin:0">A voucher for ${r.title.toLowerCase()} is ready to use.</p><div class="row" style="gap:10px;flex-wrap:wrap;justify-content:center">${btn('View my vouchers', { go: 'c54', ar: true })}${btn('Use in booking', { k: 'ghost', go: 'c21' })}</div></div>
       <div>${lxVch({ code: 'REWARD10', title: r.title, val: val ? val + ' off' : 'Free', exp: 'Expires in 90 days' })}</div></section></div>`;
-    return `<div class="split"><div class="lx"><div class="col" style="gap:4px"><span class="lx-ey">Confirm redemption</span><h1 style="font-size:34px">Redeem reward</h1></div>
+    return `<div class="split"><div class="lx"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Confirm redemption</span><h1 style="font-size:34px">Redeem reward</h1></div>
       <div class="lx-card bk-mini"><span class="bk-svph" style="width:96px;height:96px">${ART.service(rwArt[r.id] || 'Hair')}</span><div class="lx-rt" style="gap:4px"><span class="lx-ey">${val ? val + '.00' : 'Free'} · ${r.cost} points</span><b style="font-family:var(--serif);font-size:24px;font-weight:500">${r.title}</b><span>${r.note}</span></div></div>
       <div class="lx-math"><span><small>Current balance</small><b>${D.user.points.toLocaleString('en-US')}</b></span><i>−</i><span><small>Points cost</small><b>${r.cost}</b></span><i>=</i><span class="tot"><small>Balance after</small><b>${after.toLocaleString('en-US')}</b></span></div>
       ${note('Points are deducted once, atomically. If anything fails, your balance stays unchanged.', 'shield')}</div>
@@ -81,7 +81,7 @@ screen('c54', G5, 'My vouchers', {
   nav: 'rewards', title: 'My vouchers',
   render: () => {
     const t = curT('vc', 'Available');
-    return `<div class="lx"><div class="between" style="flex-wrap:wrap;gap:12px"><div class="col" style="gap:4px"><span class="lx-ey">Wallet</span><h1 style="font-size:34px">My vouchers</h1></div>${seg(['Available', 'Used', 'Expired'], 'vc', 'Available')}</div>
+    return `<div class="lx"><div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Wallet</span><h1 style="font-size:34px">My vouchers</h1></div>${seg(['Available', 'Used', 'Expired'], 'vc', 'Available')}</div>
     <label class="sbox" style="display:flex;width:100%">${ic('search', 18)}<input placeholder="Search vouchers" aria-label="Search vouchers"></label>
     ${t === 'Available' ? `<div class="lx-g2">${D.vouchers.filter(v => !v.offer).map(v => lxVch(v)).join('')}</div>` : t === 'Used' ? `<div class="lx-g2" style="opacity:.6">${lxVch({ code: 'REWARD10', title: '$10 off any service', val: '$10 off', exp: 'Used 28 Mar 2026' })}</div>` : lxCard('', empty('ticket', 'No expired vouchers', 'We remind you 3 days before a voucher expires.'))}
     ${note("One voucher per booking or order. Vouchers are validated before they're applied.")}</div>`;
@@ -118,7 +118,7 @@ screen('c56', G5, 'Points history', {
 const giftVis = (amt, code, st, exp, rot = 0) => `<div class="gc lx-gift" style="transform:rotate(${rot}deg)"><div class="between">${ART.logo(22, '', '#fff')}${st ? `<span class="tag" style="background:rgb(255 255 255/.2);color:#fff">${st}</span>` : ''}</div><div><div class="serif" style="font-size:42px;line-height:1">${amt}</div><div class="between" style="opacity:.85;font-size:13px"><span>${code}</span><span>${exp}</span></div></div></div>`;
 screen('c57', G5, 'Gift cards', {
   nav: 'rewards', title: 'Gift cards',
-  render: () => `<div class="lx"><div class="between" style="flex-wrap:wrap;gap:12px"><div class="col" style="gap:4px"><span class="lx-ey">2 active cards</span><h1 style="font-size:34px">Gift cards</h1></div>${btn('Buy a gift card', { ic: 'gift', go: 'c59' })}</div>
+  render: () => `<div class="lx"><div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">2 active cards</span><h1 style="font-size:34px">Gift cards</h1></div>${btn('Buy a gift card', { ic: 'gift', go: 'c59' })}</div>
     <p class="mut" style="margin:-8px 0 0">Gift cards can be used at the salon or online at checkout.</p>
     <div class="lx-g3"><button class="lx-gbtn" data-go="c58" data-set="gift=0">${giftVis('$75.00', 'GC-8842-0192', 'Active', 'Expires 12 Feb 2027')}</button><button class="lx-gbtn" data-go="c58" data-set="gift=1">${giftVis('$25.00', 'GC-1120-4471', 'Partly used', 'Expires 1 Jan 2027').replace('class="gc lx-gift"', 'class="gc lx-gift champ"')}</button>
     <button class="lx-addcard" data-go="c59">${lxIc('plus')}<b>Give a little glow</b><span class="mut xs">They choose the service</span></button></div></div>`
@@ -138,7 +138,7 @@ screen('c59', G5, 'Buy a gift card', {
   nav: 'rewards', title: 'Buy a gift card',
   render: () => {
     const amt = curF('gamt', '$50');
-    return `<div class="split wide"><div class="lx"><div class="col" style="gap:4px"><span class="lx-ey">BeaHub gift card</span><h1 style="font-size:34px">Give a little glow.</h1><p class="lead" style="margin:0">They choose the service. You choose the amount.</p></div>
+    return `<div class="split wide"><div class="lx"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">BeaHub gift card</span><h1 style="font-size:34px">Give a little glow.</h1><p class="lead" style="margin:0">They choose the service. You choose the amount.</p></div>
       <div class="field"><span class="flabel">Amount</span>${chips(['$25', '$50', '$100', '$150', 'Custom'], 'gamt', '$50')}${amt === 'Custom' ? `<div class="pre" style="max-width:220px;margin-top:8px"><span>$</span><input class="inp" id="g-cust" type="number" min="10" max="500" value="75" aria-label="Custom amount"></div>` : ''}</div>
       <div class="g2">${field('Recipient name', '', { id: 'g-name', ph: 'Alex Morgan' })}${field('Recipient email', '', { id: 'g-mail', type: 'email', ph: 'alex@email.com' })}</div>
       ${field('Message (120 characters)', '', { id: 'g-msg', area: true, max: 120, ph: 'A little treat, just because.' })}

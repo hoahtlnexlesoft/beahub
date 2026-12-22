@@ -144,7 +144,7 @@ screen('c13', G2, 'Services', {
     if (sort === 'Price') list = [...list].sort((a, b) => a.price - b.price);
     const [first, ...rest] = list;
     return `<div class="lx">
-    <div class="between" style="flex-wrap:wrap;gap:12px"><div class="col" style="gap:4px"><span class="lx-ey">Downtown · ${D.services.length} services</span><h1 style="font-size:34px">Treatments, made calm.</h1></div>
+    <div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Downtown · ${D.services.length} services</span><h1 style="font-size:34px">Treatments, made calm.</h1></div>
       <div class="row" style="gap:8px">${seg(['Services', 'Combos'], 'svc', 'Services')}</div></div>
     ${t === 'Services' ? `<label class="sbox" style="display:flex;width:100%">${ic('search', 18)}<input placeholder="Search services" data-go-focus="c11" aria-label="Search services"></label>
       <div class="lx-scroll">${chips(['All', ...D.cats], 'svc', 'All')}</div>
@@ -201,7 +201,7 @@ screen('c16', G2, 'Our team', {
     const t = curT('team', 'Our team'), cat = curF('team', 'All');
     const list = D.staff.filter(s => (t === 'Our team' || ['er', 'ps'].includes(s.id)) && (cat === 'All' || s.skills.includes(cat)));
     return `<div class="lx">
-    <div class="between" style="flex-wrap:wrap;gap:12px"><div class="col" style="gap:4px"><span class="lx-ey">${t === 'Our team' ? 'Everyone at Downtown' : 'People who know you'}</span><h1 style="font-size:34px">${t === 'Our team' ? 'The hands you trust.' : 'Your team'}</h1></div>${seg(['Your team', 'Our team'], 'team', 'Our team')}</div>
+    <div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">${t === 'Our team' ? 'Everyone at Downtown' : 'People who know you'}</span><h1 style="font-size:34px">${t === 'Our team' ? 'The hands you trust.' : 'Your team'}</h1></div>${seg(['Your team', 'Our team'], 'team', 'Our team')}</div>
     <p class="mut" style="margin:-8px 0 0">${t === 'Our team' ? 'Everyone at this salon. Choose one, or let us match you with the best available.' : 'People who know you — specialists from your past visits.'}</p>
     <div class="between" style="flex-wrap:wrap;gap:10px">${chips(['All', 'Hair', 'Color', 'Skin', 'Nails', 'Grooming'], 'team', 'All')}<label class="sbox" style="display:flex">${ic('search', 18)}<input placeholder="Search the team" aria-label="Search the team"></label></div>
     <div class="g4 hm3-row tm-grid"><button class="tm-card tm-any" data-act="anyStaff"><span class="tm-ai">${ic('spark', 26)}</span><span class="tm-b"><b>Any staff</b><span>We'll match you with the best available specialist.</span></span></button>${list.map(s => staffCard(s)).join('')}</div>
@@ -253,7 +253,7 @@ screen('c19', G2, 'Offers', {
   render: () => {
     const t = curT('offers', 'Available');
     return `<div class="lx">
-    <div class="between" style="flex-wrap:wrap;gap:12px"><div class="col" style="gap:4px"><span class="lx-ey">Members · Downtown</span><h1 style="font-size:34px">Little luxuries, on us.</h1></div>${seg(['Available', 'Used', 'Expired'], 'offers', 'Available')}</div>
+    <div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Members · Downtown</span><h1 style="font-size:34px">Little luxuries, on us.</h1></div>${seg(['Available', 'Used', 'Expired'], 'offers', 'Available')}</div>
     ${t === 'Available' ? `<div class="lx-grid lx-off">${D.offers.map((o, i) => `<article class="lx-svc${i === 0 ? ' wide' : ''}" data-go="c20" data-set="offer=${o.id}" tabindex="0" role="button" aria-label="${esc(o.title)}">
         <span class="lx-sph" aria-hidden="true">${ART.service(offerArt[i])}</span>
         <span class="lx-stop"><span class="lx-glass">${o.badge}</span></span>

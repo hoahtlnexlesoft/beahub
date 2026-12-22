@@ -2480,3 +2480,20 @@ i.mx{font-style:normal}.cmp i.mx{display:none}
 }
 .lx-sortrow{flex-wrap:nowrap!important}.lx-sortrow>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:760px){.lx-grid>.lx-card{grid-column:1/-1}}
+/* the top bar already carries the page title — no second heading under it; tab switches take the full width */
+.lx-pagehead{display:none!important}
+.lx>.between:has(>.lx-pagehead){flex-wrap:nowrap}
+.lx>.between:has(>.lx-pagehead)>:not(.lx-pagehead){flex:1 1 auto}
+.lx>.between:has(>.lx-pagehead)>.row:has(>.seg){flex:1}
+.lx .between:has(>.lx-pagehead) .seg,.lx .between:has(>.lx-pagehead)>.seg{display:flex;flex:1}
+.lx .between:has(>.lx-pagehead) .seg>button{flex:1}
+.lx>.between:has(>.lx-pagehead)>.btn,.lx>.between:has(>.lx-pagehead) .row>.btn{flex:none}
+.lx>.between:has(>.lx-pagehead)>.chips{flex:1;min-width:0}
+@media (max-width:760px){
+  .lx-row:has(>span.row){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;row-gap:8px}
+  .lx-row:has(>span.row)>span.row{grid-column:2;justify-content:flex-start;flex-wrap:wrap}
+  .lx-row:has(>span.row)>span.row .lx-chev{margin-left:auto}
+}
+@media (max-width:760px){.lx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lx-grid>*{min-width:0}}
+.lx{grid-template-columns:minmax(0,1fr)}.lx>*{min-width:0}
+.lx-grid>*,.bk-staff>*{width:100%;max-width:100%}
