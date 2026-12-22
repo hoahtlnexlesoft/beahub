@@ -2631,3 +2631,6 @@ i.mx{font-style:normal}.cmp i.mx{display:none}
 .lx-more{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;margin-top:2px;border:0;border-radius:14px;background:var(--bg);font:inherit;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer}
 .lx-more:hover{background:var(--surf2)}
 .lx-live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--mut)}.lx-live i{width:7px;height:7px;border-radius:50%;background:#8CCB4E;box-shadow:0 0 0 3px rgb(140 203 78/.2)}
+/* Duo is a touch device: no visible scrollbars, and pages never slide sideways */
+.duo .view,.duo .pq,.duo .auth,.duo .auth .pane{overflow-x:hidden;scrollbar-width:none}
+.duo .view::-webkit-scrollbar,.duo .pq::-webkit-scrollbar,.duo .auth::-webkit-scrollbar,.duo .auth .pane::-webkit-scrollbar{display:none}
