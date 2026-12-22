@@ -1507,3 +1507,9 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.9),rgb(44 36 48/.9
 .duo .pq-no{margin-top:4px}
 .duo .pq-f{margin-top:0}
 .duo .pq-n{left:3%;right:3%}
+/* one icon family: every icon circle is neutral, the tint lives in the duotone icon itself */
+.ico.leaf,.ico.gold{background:var(--surf2);color:var(--ink);--t1:light-dark(#F8BDD6,#8E3A60);--t2:light-dark(#C3E3A0,#4F7430)}
+.card.dark .ico,.hero .ico{background:rgb(255 255 255/.1);color:#fff}
+/* banners: the icon's fills follow the banner's own tone */
+.banner>.i{--t1:color-mix(in srgb,currentColor 22%,transparent);--t2:color-mix(in srgb,currentColor 12%,transparent)}
+.es-dlg{display:grid;place-items:center}.es-dlg .es-art{width:132px;overflow:visible;--es-line:light-dark(#A497AA,#8B7F92);--es-fill:light-dark(#FFFFFF,#231E26);--es-soft:light-dark(#F5EEF3,#2D2630);--es-acc:light-dark(#F7D7E5,#4A2638)}

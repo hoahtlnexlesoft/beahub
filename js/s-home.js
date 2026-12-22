@@ -172,7 +172,7 @@ screen('c16', G2, 'Our team', {
     return `<div class="between">${seg(['Your team', 'Our team'], 'team', 'Our team')}<label class="sbox" style="display:flex">${ic('search', 18)}<input placeholder="Search the team" aria-label="Search the team"></label></div>
     <p class="mut">${t === 'Our team' ? 'Everyone at this salon. Choose one, or let us match you with the best available.' : 'People who know you — specialists from your past visits.'}</p>
     ${chips(['All', 'Hair', 'Color', 'Skin', 'Nails', 'Grooming'], 'team', 'All')}
-    <div class="g4"><button class="card hov" style="display:grid;gap:12px;justify-items:start;text-align:left;background:var(--rsoft);border-color:transparent" data-act="anyStaff"><span class="ico rose" style="width:64px;height:64px;border-radius:50%;background:var(--surf)">${ic('spark', 28)}</span><h3>Any staff</h3><p class="mut sm">We'll match you with the best available specialist.</p></button>${list.map(s => staffCard(s)).join('')}</div>
+    <div class="g4"><button class="card hov" style="display:grid;gap:12px;justify-items:start;text-align:left" data-act="anyStaff"><span class="ico" style="width:64px;height:64px">${ic('spark', 28)}</span><h3>Any staff</h3><p class="mut sm">We'll match you with the best available specialist.</p></button>${list.map(s => staffCard(s)).join('')}</div>
     ${list.length ? '' : empty('user', 'No one with that skill', 'Try another category, or choose Any staff.')}`;
   }
 });

@@ -181,7 +181,7 @@ screen('c30', G3, 'Cancel appointment', {
   </div><aside class="side"><div class="card col">${tip('Want a different time instead?', 'Rescheduling keeps your specialist and your points.')}${btn('Reschedule instead', { full: true, k: 'soft', go: 'c29' })}${btn('Keep booking', { full: true, k: 'ghost', act: 'back' })}${btn('Cancel appointment', { full: true, k: 'danger', act: 'cancelAsk' })}</div></aside></div>`
 });
 function tip(t, d) { return `<div class="col" style="gap:4px"><b>${t}</b><p class="mut sm">${d}</p></div>`; }
-ACT.cancelAsk = () => dialog(`<span class="ico" style="background:var(--bsoft);color:var(--bad);width:56px;height:56px;border-radius:18px">${ic('alert', 26)}</span><h2>Cancel this visit?</h2><p class="mut">Color Treatment with Emily R. on Sat, 4 Apr at 10:00 AM will be cancelled.</p><div class="row">${btn('Keep it', { k: 'ghost', cls: 'x' }).replace('<button', '<button data-close')}${btn('Yes, cancel', { k: 'danger', act: 'cancelDo' })}</div>`);
+ACT.cancelAsk = () => dialog(`<div class="es-dlg">${esArt('cal', 'bad', 'bang')}</div><h2>Cancel this visit?</h2><p class="mut">Color Treatment with Emily R. on Sat, 4 Apr at 10:00 AM will be cancelled.</p><div class="row">${btn('Keep it', { k: 'ghost', cls: 'x' }).replace('<button', '<button data-close')}${btn('Yes, cancel', { k: 'danger', act: 'cancelDo' })}</div>`);
 ACT.cancelDo = () => { document.querySelector('.scrim')?.remove(); S.booked = false; go('c35'); toast('Appointment cancelled', 'No fee applies', 'check'); };
 
 screen('c31', G3, 'Booking detail', {
@@ -209,8 +209,8 @@ screen('c32', G3, 'Check-in', {
       Ready: `<div style="position:relative;width:220px;height:220px;display:grid;place-items:center"><svg class="ring" width="220" height="220" viewBox="0 0 220 220" style="position:absolute;inset:0"><circle cx="110" cy="110" r="100" stroke="var(--line)"/><circle id="ci-r" cx="110" cy="110" r="100" stroke="var(--rose)" stroke-dasharray="628" stroke-linecap="round" style="transition:stroke-dashoffset 1s linear"/></svg><div class="col" style="justify-items:center;gap:4px"><span class="code" id="ci-code">5708</span><span class="xs mut" id="ci-t">refreshes in 60s</span></div></div>
         <p class="mut sm">One-time code · refreshes every 60 seconds</p>${btn("I'm at reception", { act: 'checkin', ic: 'check' })}`,
       'Checked in': `${succ()}<h2>You're checked in</h2><p class="mut">Take a seat — Emily will be with you shortly.</p>`,
-      Expired: `<span class="ico" style="width:88px;height:88px;border-radius:50%;background:var(--wsoft);color:var(--warn)">${ic('clock', 38)}</span><h2>This code has expired</h2><p class="mut">Codes last 60 seconds. Get a fresh one.</p>${btn('Get a new code', { act: 'tab:ci:Ready', ic: 'refresh' })}`,
-      'Too early': `<span class="ico" style="width:88px;height:88px;border-radius:50%;background:var(--surf2)">${ic('moon', 38)}</span><h2>Check-in opens 2 hours before</h2><p class="mut">Come back on Sat, 4 Apr from 8:00 AM.</p>`
+      Expired: `<div class="es-dlg">${esArt('qr')}</div><h2>This code has expired</h2><p class="mut">Codes last 60 seconds. Get a fresh one.</p>${btn('Get a new code', { act: 'tab:ci:Ready', ic: 'refresh' })}`,
+      'Too early': `<div class="es-dlg">${esArt('sun')}</div><h2>Check-in opens 2 hours before</h2><p class="mut">Come back on Sat, 4 Apr from 8:00 AM.</p>`
     }[mode];
     return `<div class="split"><section class="card" style="display:grid;justify-items:center;text-align:center;gap:16px;padding:40px 24px">
       <div class="col" style="gap:6px"><h1>Check in at reception</h1><p class="lead">Show this screen at the front desk. Check-in is open.</p></div>${view}</section>
