@@ -2673,3 +2673,8 @@ body:has(.cta-dock.on) #devices,body:has(.cta-dock.on) #dev{bottom:176px}
 .bk-wi{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--surf);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 .bk-wi.dark{background:#2B1A2B;color:#fff;box-shadow:none}
 .bk-ph{font-family:var(--serif);font-style:italic;font-weight:500!important;color:var(--mut)}
+/* Booking stepper: chevrons between steps, dark for steps already passed */
+.bk-steps li+li::before,.cmp .bk-steps li+li::before{display:block;content:"";position:absolute;left:0;top:50%;width:7px;height:7px;background:none;border:solid color-mix(in srgb,var(--ink) 22%,transparent);border-width:1.8px 1.8px 0 0;transform:translate(-60%,-50%) rotate(45deg)}
+.bk-steps li.done+li::before{border-color:var(--ink)}
+.cmp .bk-steps{gap:14px;padding:5px 8px}
+.cmp .bk-steps li+li::before{left:-7px;transform:translate(-50%,-50%) rotate(45deg)}
