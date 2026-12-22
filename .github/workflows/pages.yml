@@ -1,0 +1,36 @@
+name: GitHub Pages preview
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build site under /beahub/
+        run: |
+          mkdir _site
+          cp -r index.html app staff js css assets favicon.* apple-touch-icon.png icon-192.png _site/
+          cd _site
+          find . -type f \( -name '*.html' -o -name '*.js' -o -name '*.css' \) -print0 | xargs -0 sed -i -E \
+            -e "s#([\"'\`(])/(app|staff)([?#\"'\`])#\1/beahub/\2/\3#g" \
+            -e "s#([\"'\`(])/(app|js|css|assets|staff|favicon|apple-touch-icon|icon-192)#\1/beahub/\2#g" \
+            -e "s#href=\"/\"#href=\"/beahub/\"#g"
+          touch .nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
