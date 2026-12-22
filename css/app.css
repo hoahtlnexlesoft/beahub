@@ -1490,3 +1490,4 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.9),rgb(44 36 48/.9
   .spv-v{-webkit-mask:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%)!important;mask:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%)!important}
   .spv-amb{filter:blur(56px) saturate(1.15) brightness(.42)}
 }
+.pq-list li>span.ico{width:40px;height:40px;background:var(--surf2);color:var(--ink)}

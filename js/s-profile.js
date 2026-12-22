@@ -152,9 +152,9 @@ screen('c72', G7, 'Permission', {
       <h1 id="pqT" class="pq-t">Never miss a visit</h1>
       <p class="pq-d">We'll only send what matters to you.</p>
       <ul class="pq-list">
-        <li><span>${ic('cal', 18)}</span><div><b>Appointment reminders</b><small>A day before and two hours before</small></div></li>
-        <li><span>${ic('bag', 18)}</span><div><b>Order updates</b><small>When your products are ready</small></div></li>
-        <li><span>${ic('crown', 18)}</span><div><b>Rewards</b><small>When you unlock a voucher</small></div></li>
+        <li><span class="ico">${ic('cal', 20)}</span><div><b>Appointment reminders</b><small>A day before and two hours before</small></div></li>
+        <li><span class="ico">${ic('bag', 20)}</span><div><b>Order updates</b><small>When your products are ready</small></div></li>
+        <li><span class="ico">${ic('crown', 20)}</span><div><b>Rewards</b><small>When you unlock a voucher</small></div></li>
       </ul>
       <button class="pq-cta" data-act="perm:1">Allow notifications</button>
       <button class="pq-no" data-act="perm:0">Not now</button>
