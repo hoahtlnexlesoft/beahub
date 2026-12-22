@@ -2634,3 +2634,7 @@ i.mx{font-style:normal}.cmp i.mx{display:none}
 /* Duo is a touch device: no visible scrollbars, and pages never slide sideways */
 .duo .view,.duo .pq,.duo .auth,.duo .auth .pane{overflow-x:hidden;scrollbar-width:none}
 .duo .view::-webkit-scrollbar,.duo .pq::-webkit-scrollbar,.duo .auth::-webkit-scrollbar,.duo .auth .pane::-webkit-scrollbar{display:none}
+
+/* Next available: at most two times per day, the rest behind '+N more' */
+.lx-plus{justify-self:start;margin-top:4px;padding:0;border:0;background:none;font:inherit;font-size:12px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line);cursor:pointer}
+.lx-plus:hover{text-decoration-color:currentColor}
