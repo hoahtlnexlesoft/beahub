@@ -28,6 +28,22 @@ function patchNode(x, y) {
   const DUO = /[?&]duo=1/.test(location.search);
   { const m = location.search.match(/[?&]sat=(\d+)/); if (m) document.documentElement.style.setProperty('--sat', m[1] + 'px'); }
   if (DUO) document.body.classList.add('duo');
+  // iPhone Duo open: the viewport is wide but the right-hand pane is phone-sized, so every phone rule
+  // (@media max-width) is mirrored for content inside that pane. :where() keeps specificity and cascade order.
+  if (DUO) {
+    const PANE = '.dshell.open .detail', splitSel = t => { const o = []; let d = 0, c = ''; for (const ch of t) { if (/[(\[]/.test(ch)) d++; if (/[)\]]/.test(ch)) d--; if (ch === ',' && !d) { o.push(c.trim()); c = ''; } else c += ch; } return o.concat(c.trim()); };
+    const scope = x => /^(:root|html|body)$/.test(x) ? `:where(${PANE})` : x.replace(/(::[\w-]+(\([^)]*\))?)?$/, `:where(${PANE} *)$1`);
+    const mirror = () => { for (const sh of document.styleSheets) {
+      if (!sh.href || !sh.href.includes('/css/app.css')) continue;
+      for (let i = sh.cssRules.length - 1; i >= 0; i--) {
+        const r = sh.cssRules[i];
+        if (!r.media || !/^\(max-width:\s*\d+px\)$/.test(r.conditionText)) continue;
+        const css = [...r.cssRules].filter(x => x.selectorText).map(x => `${splitSel(x.selectorText).map(scope).join(',')}{${x.style.cssText}}`).join('');
+        if (css) try { sh.insertRule(`@media all{${css}}`, i + 1); } catch (e) { console.warn('pane rules', e); }
+      }
+    } };
+    mirror();
+  }
   const setCmp = () => document.body.classList.toggle('cmp', DUO || innerWidth <= 560); setCmp(); addEventListener('resize', setCmp); // narrow list rows
   // iPhone Duo: status bar, toolbar and tab bar sit in a vertical column on the trailing edge (Apple HIG, Designing for iPhone Duo)
   // iPhone Duo inner display (open, landscape): two panes split at the hinge, like Mail/Notes on Duo
@@ -147,6 +163,7 @@ function patchNode(x, y) {
     if (!anim && keepScroll) document.getElementById('view').scrollTop = keepScroll;
     { const on = document.querySelector('.mp-row.on'); if (on) on.scrollIntoView({ block: 'center' }); }
     document.title = `${def.n} · BeaHub`;
+    document.querySelectorAll('.seg').forEach(g => { const on = g.querySelector('.on'); if (on && g.scrollWidth > g.clientWidth) g.scrollLeft = on.offsetLeft - g.offsetLeft - 16; }); // keep the current tab in view
     try { def.mount && def.mount(app); } catch (e) { console.error(e); }
     drawDrawer();
   }

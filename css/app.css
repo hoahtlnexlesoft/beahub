@@ -1808,3 +1808,25 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.9),rgb(44 36 48/.9
   .hm3-qa button{padding:10px 2px!important;font-size:12px}
   .hm3-qi{width:42px!important;height:42px!important;border-radius:14px!important}
 }
+/* ===== iPhone Duo open: right pane = phone layout (rules mirrored in js/app.js), 16px edges like the phone ===== */
+.dshell.open .detail .view{padding-left:16px;padding-right:16px}
+.dshell.open .detail .dtop{padding-left:16px;padding-right:16px}
+.duo .hm2-search{padding:0 6px 0 14px;gap:10px}.duo .hm2-search input{min-width:0;text-overflow:ellipsis}
+.dshell.open .hm2-search input{font-size:14px}
+/* Next appointment: eyebrow and status always share one line */
+.cmp .hm2-nb>.row:first-child{flex-wrap:nowrap!important;gap:8px!important;justify-content:space-between}
+.cmp .hm2-over{font-size:10px;letter-spacing:.08em;white-space:nowrap}
+/* Shop banner is dark again, so its text goes back to light */
+.sh-hero{color:#fff}.sh-hero .sh-ht p{color:#D9C6D3}
+/* Narrow widths: gift/payment cards one per row, code boxes shrink to fit, sub-tabs scroll sideways, links and tags never break */
+.cmp :is(.g2,.g3,.g4):has(>button>.gc,>.gc,>*>.gc){grid-template-columns:1fr!important;gap:12px!important}
+.cmp .otp{width:100%;gap:8px;justify-content:center}.cmp .otp input{flex:1 1 0;min-width:0;width:0;max-width:52px;height:56px;padding:0}
+.cmp .seg{display:flex;width:fit-content;max-width:100%;overflow-x:auto;scrollbar-width:none;border-radius:22px}.cmp .seg::-webkit-scrollbar{display:none}
+.cmp .seg button{flex:none;white-space:nowrap}
+.cmp .banner .link{white-space:nowrap;flex:none}
+.cmp .pre .tag{white-space:nowrap;flex:none;width:auto}
+.cmp .hero>div[style*="width:150px"]{display:none}
+.cmp .seg{flex-wrap:nowrap!important}
+.cmp .card.row .serif[style*="letter-spacing"]{font-size:21px!important;letter-spacing:.04em!important;white-space:nowrap}
+.cmp .pre>.tag{display:inline-flex!important;align-items:center;align-self:center;height:26px;padding:0 10px;border:0;margin-right:4px}
+.sh-hero .btn:not(.lite):not(.ghost){background:linear-gradient(180deg,#E04887,var(--rose));color:#fff}
