@@ -32,49 +32,21 @@ function wordmark() {
     .replace(/<path [^>]*\/>/, '').replace(/<path /g, () => `<path class="la-w" style="--i:${i++}" `);
 }
 // crisp vector logo laid exactly over the film's logo (each glyph fitted to where the film draws it), faded in once the film settles
-function filmLogo() {
-  const fit = { 0: [100, 199, 611], 1: [213, 267, 610], 2: [281, 335, 607], 3: [345, 399, 607], 4: [409, 459, 608], 5: [468, 525, 610] };
-  const box = [[44, 387, 371], [412, 649, 371], [674, 913, 371], [938, 1160, 365], [1186, 1401, 371], [1428, 1666, 371]];
-  let i = 0;
-  const paths = ART.logo(60, '', '#8CCB4E').match(/<path [^>]*\/>/g).map(p => {
-    const [vx0, vx1, vyb] = fit[i], [x0, x1, yb] = box[i++], k = (vx1 - vx0) / (x1 - x0);
-    // a soft plum knock-out under each letter hides the film's blurry letter edges, so only the crisp vector reads
-    const ko = p.replace(/fill="[^"]*"/, 'fill="#2A1626"').replace(/stroke="[^"]*"/, 'stroke="#2A1626"').replace(/stroke-width="[^"]*"/, 'stroke-width="30"').replace('<path ', '<path class="spv-ko" ');
-    return `<g class="spv-gl" transform="translate(${(vx0 - k * x0).toFixed(2)} ${(vyb - k * yb).toFixed(2)}) scale(${k.toFixed(4)})">${ko}${p}</g>`;
-  }).join('');
-  return `<svg class="spv-logo" viewBox="0 0 624 1184" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="spvk" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter></defs><g class="spv-g">${paths}</g></svg>`;
-}
 screen('c01', G1, 'Splash', {
   layout: 'bare',
   // the client's own logo film, cropped to the screen and with the generator mark removed; a sharp vector logo takes over at the end
   render: () => `<div class="spv" data-go="c02" role="button" tabindex="0" aria-label="Continue">
-      <video class="spv-amb" src="/assets/splash.mp4?v=3" autoplay muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
-      <video class="spv-v" src="/assets/splash.mp4?v=3" poster="/assets/splash-poster.jpg?v=3" autoplay muted playsinline preload="auto" aria-label="BeaHub"></video>
-      ${filmLogo()}
+      <video class="spv-amb" src="/assets/splash.mp4?v=4" autoplay muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+      <video class="spv-v" src="/assets/splash.mp4?v=4" poster="/assets/splash-poster.jpg?v=4" autoplay muted playsinline preload="auto" aria-label="BeaHub"></video>
     </div>`,
   mount: app => {
-    const v = app.querySelector('.spv-v'), lg = app.querySelector('.spv-logo'), root = app.querySelector('.spv'); let done = false;
-    // overlays follow the film's fit: cropped (cover) on tall screens, letter-boxed (contain) on wide ones
-    const fitMode = () => app.querySelectorAll('.spv-logo').forEach(s => s.setAttribute('preserveAspectRatio', 'xMidYMid slice'));
-    fitMode(); new ResizeObserver(fitMode).observe(root);
-    // the film builds the logo letter by letter: each sharp vector letter fades in exactly as the film draws it, so the logo is crisp throughout
-    lg.classList.add('on');
-    const gl = [...lg.querySelectorAll('.spv-gl')], at = [.45, .82, .9, 1.15, 1.32, 1.4];
-    const tick = () => { if (!lg.isConnected) return; const t = v.currentTime;
-      gl.forEach((g, i) => g.setAttribute('opacity', Math.min(1, Math.max(0, (t - at[i]) / .35)).toFixed(3)));
-      // the film also grows the logo from ~82% to full size while it builds (0.4s→1.65s); follow that measured curve
-      const p = Math.min(1, Math.max(0, (t - .4) / 1.25)), e = 1 - Math.pow(1 - p, 1.6), sc = .82 + .18 * e;
-      lg.querySelector('.spv-g').setAttribute('transform', `translate(312.5 ${(562 - 14 * (1 - e)).toFixed(2)}) scale(${sc.toFixed(4)}) translate(-312.5 -562)`);
-      requestAnimationFrame(tick); };
-    gl.forEach(g => g.setAttribute('opacity', 0)); tick();
-    // no freeze at the end: while the last frames are still playing, the splash dissolves into the next screen
+    // the film itself is sharpened (AI upscale of the logo and tagline area), so it plays on its own, no overlays
+    const v = app.querySelector('.spv-v'), root = app.querySelector('.spv'); let done = false;
     const next = () => { if (done) return; done = true; root.classList.add('out'); later(() => go('c02'), 520); };
     v.addEventListener('timeupdate', () => { if (v.duration && v.currentTime > v.duration - .45) next(); });
     v.addEventListener('ended', next);
-    // wide screens: a blurred copy of the film fills the sides so the portrait film melts into the screen (no visible edges)
-    const amb = app.querySelector('.spv-amb'); amb.play().catch(() => {});
-    v.addEventListener('timeupdate', () => { if (Math.abs(amb.currentTime - v.currentTime) > .12) amb.currentTime = v.currentTime; });
-    v.play().catch(() => { lg.classList.add('on'); later(next, 2500); }); later(next, 6500);
+    const amb = app.querySelector('.spv-amb'); if (amb) { amb.play().catch(() => {}); v.addEventListener('timeupdate', () => { if (Math.abs(amb.currentTime - v.currentTime) > .12) amb.currentTime = v.currentTime; }); }
+    v.play().catch(() => later(next, 2500)); later(next, 6500);
   }
 });
 
