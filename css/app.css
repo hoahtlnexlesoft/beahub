@@ -1272,7 +1272,7 @@ svg.i{stroke-width:1.9}
 /* ===== iPhone glass style =====
    Liquid Glass (blur) only on what floats: tab bar, rail pills, round buttons. Content cards are a still, frosted sheet with fine diagonal stripes over a soft aurora. */
 :root{--gl-edge:light-dark(rgb(255 255 255/.95),rgb(255 255 255/.12));--gl-sh:0 1px 1px rgb(43 26 43/.03),0 14px 30px -20px rgb(80 30 70/.32);
---stripe:light-dark(rgb(120 50 100/.075),rgb(255 255 255/.05));--sheet:light-dark(rgb(255 255 255/.94),rgb(32 27 35/.95));--sheet0:light-dark(rgb(255 255 255/0),rgb(32 27 35/0));--sheet-bg:light-dark(rgb(255 255 255/.55),rgb(34 28 37/.7));
+--stripe:light-dark(rgb(120 50 100/.032),rgb(255 255 255/.024));--sheet:light-dark(rgb(255 255 255/.94),rgb(32 27 35/.95));--sheet0:light-dark(rgb(255 255 255/0),rgb(32 27 35/0));--sheet-bg:light-dark(rgb(255 255 255/.55),rgb(34 28 37/.7));
 --glass:linear-gradient(165deg,var(--sheet0) 0%,var(--sheet) 62%),repeating-linear-gradient(135deg,var(--stripe) 0 1.5px,transparent 1.5px 9px);
 --aurora:radial-gradient(58% 34% at 0% 30%,light-dark(rgb(246 176 208/.42),rgb(120 40 85/.35)),transparent 72%),radial-gradient(60% 36% at 104% 54%,light-dark(rgb(196 228 160/.42),rgb(60 95 40/.3)),transparent 72%),radial-gradient(52% 30% at 96% 4%,light-dark(rgb(255 214 184/.5),rgb(110 70 45/.28)),transparent 72%),radial-gradient(56% 32% at 10% 100%,light-dark(rgb(222 200 246/.42),rgb(75 50 105/.32)),transparent 72%)}
 .shell>.main,.dshell:not(.open){background:var(--aurora),var(--bg)}
@@ -1314,7 +1314,7 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.78),rgb(44 36 48/.
 @media (prefers-reduced-transparency:reduce){.shell .tabs,.ibtn,.btn.ghost,.dpill{background:var(--surf)!important;-webkit-backdrop-filter:none;backdrop-filter:none}}
 .card :is(.btn.ghost,.ibtn,.chip:not(.on),.slot:not(.on),.opt:not(.on)):not(.dark *){border-color:var(--line)}
 .shell .view{padding-top:14px}.duo .dshell:not(.open) .view{padding-top:12px}
-.hm2-next{background:linear-gradient(165deg,transparent,light-dark(rgb(253 238 245/.96),rgb(58 31 44/.96)) 62%),repeating-linear-gradient(135deg,color-mix(in srgb,var(--rose) 11%,transparent) 0 1.5px,transparent 1.5px 9px),var(--rsoft);border:1.5px solid var(--gl-edge);box-shadow:var(--gl-sh)}
+.hm2-next{background:linear-gradient(165deg,transparent,light-dark(rgb(253 238 245/.96),rgb(58 31 44/.96)) 62%),repeating-linear-gradient(135deg,color-mix(in srgb,var(--rose) 5%,transparent) 0 1.5px,transparent 1.5px 9px),var(--rsoft);border:1.5px solid var(--gl-edge);box-shadow:var(--gl-sh)}
 .pl-card{background:var(--glass),var(--sheet-bg);border:1.5px solid var(--gl-edge);box-shadow:var(--gl-sh)}
 @media (max-width:560px){.bk-next{grid-template-columns:auto minmax(0,1fr)!important;align-items:start!important}.bk-next>:nth-child(3){grid-column:1/-1;display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:10px}.bk-next .row{flex-wrap:wrap}}
 /* order rows and past visits on phones: text first, price and status under it */
