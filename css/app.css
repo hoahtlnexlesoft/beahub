@@ -1286,14 +1286,11 @@ svg.i{stroke-width:1.9}
 .ibtn,.btn.ghost:not(.dark *){background:light-dark(rgb(255 255 255/.66),rgb(48 40 52/.66));border:1.5px solid var(--gl-edge);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);box-shadow:0 8px 18px -12px rgb(80 30 70/.4)}
 .dark .card,.scrim .card{background:var(--surf)}
 
-/* tab icons */
+/* tab icons: at rest a grey fill, on the active tab the rose and green parts light up */
 .tab-ic{width:28px;height:28px;flex:none;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.tab-ic .tx{stroke-width:1.6}
-.tab-ic .tf,.tab-ic .ts{display:none}
-.tab-ic .tf{stroke:none;fill:var(--tf,light-dark(#F79CC2,#A83A71));transform:translate(2px,2px)}
-.tab-ic .s1{stroke:var(--leaf);stroke-width:1.8}.tab-ic .s2{fill:var(--rose);stroke:none}.tab-ic .s3{fill:var(--leaf);stroke:none}
-.on>.tab-ic .tf,.on>.tb-i .tab-ic .tf,.on>.tab-ic .ts,.on>.tb-i .tab-ic .ts{display:inline}
-.rail .tab-ic{width:23px;height:23px}.nav.on{--tf:rgb(236 92 151/.8)}
+.tab-ic .t1,.tab-ic .t2{display:inline;stroke:none;transition:fill .25s}
+.tab-ic .t1{fill:var(--m1,light-dark(#E6E1E3,#4A424F))}.tab-ic .t2{fill:var(--m2,light-dark(#F4F1F1,#38313D))}
+.rail .tab-ic{width:23px;height:23px}.rail .nav{--m1:rgb(255 255 255/.16);--m2:rgb(255 255 255/.07)}.rail .nav.on{--m1:#E86AA0;--m2:#8FC25A}
 .duo .dtab .tab-ic{width:21px;height:21px}
 .dtab.on{color:var(--ink);background:light-dark(rgb(255 255 255/.9),rgb(70 58 76/.8));box-shadow:0 0 0 1px var(--gl-edge),0 6px 14px -8px rgb(80 30 70/.4)}
 
@@ -1304,8 +1301,7 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.9),rgb(44 36 48/.9
 .shell .tabs button{position:relative;display:grid;justify-items:center;align-content:end;gap:3px;min-width:0;height:58px;padding:6px 2px 7px;border-radius:27px;color:var(--ink);font-size:11px;font-weight:700;line-height:1.3;transition:background .25s}
 .tb-i{display:grid;place-items:center}
 .shell .tabs button.on:not(.mid){background:light-dark(rgb(243 237 233/.95),rgb(80 66 86/.7));box-shadow:0 0 0 1px var(--gl-edge),0 8px 16px -10px rgb(80 30 70/.4)}
-.shell .tabs .mid .tb-i{position:absolute;left:50%;bottom:25px;width:58px;height:58px;border-radius:50%;transform:translateX(-50%);color:#fff;background:linear-gradient(170deg,#4A2E4B,#2B1A2B);box-shadow:0 0 0 5px light-dark(rgb(255 255 255/.95),rgb(80 66 86/.9)),0 12px 20px -8px rgb(43 26 43/.55);--tf:rgb(255 255 255/.32)}
-.shell .tabs .mid .tab-ic .tf{display:inline}.shell .tabs .mid .ts{display:none}
+.shell .tabs .mid .tb-i{position:absolute;left:50%;bottom:25px;width:58px;height:58px;border-radius:50%;transform:translateX(-50%);color:#fff;background:linear-gradient(170deg,#4A2E4B,#2B1A2B);box-shadow:0 0 0 5px light-dark(rgb(255 255 255/.95),rgb(80 66 86/.9)),0 12px 20px -8px rgb(43 26 43/.55)}
 .shell .tabs .mid.on{color:var(--rink)}
 .shell .tabs button:active .tb-i{scale:.94}
 .shell .view{padding-bottom:120px;scroll-padding-bottom:110px}
@@ -1398,16 +1394,17 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.9),rgb(44 36 48/.9
 /* quieter rose: solid rose is for the main action only; labels, links and the raised tab use ink and plum */
 .hm2-next .hm2-over{color:var(--mut)}.see{color:var(--ink)}
 .hm2-por::before{background:linear-gradient(90deg,var(--surf),transparent 45%)}
-.shell .tabs .mid.on{color:var(--ink)}.shell .tabs .mid.on .tb-i{--tf:rgb(236 92 151/.85)}
-/* system icons: light grey fill (header, badges, buttons, tabs). Rose/green tints stay on the six service categories only */
-:root{--ig:light-dark(#DCD7DA,#5A5160)}
-.ico:has(.t1,.t2),.pl-ic,.mp-ic:not(.th),.ibtn,.dbtn,.mp-b,.mp-chip:not(.on),.btn.ghost:not(.dark *),.card.flat.hov:not(.dark *)>.i{--t1:var(--ig);--t2:var(--ig)}
-.toast .ico:has(.t1,.t2),.btn.lite,.nav.on,.sn.on{--t1:rgb(255 255 255/.28);--t2:rgb(255 255 255/.28)}
-.mp-row.on .mp-ic:not(.th){--t1:rgb(255 255 255/.3);--t2:rgb(255 255 255/.3)}
-.tab-ic .tf{fill:var(--tf,var(--ig))}.nav.on{--tf:rgb(255 255 255/.28)}
-.shell .tabs .mid.on .tb-i{--tf:rgb(255 255 255/.42)}
+.shell .tabs .mid.on{color:var(--ink)}
+/* icon circles stay neutral; the colour is in the icon itself */
 .ico.rose,.mp-ic:not(.th){background:var(--surf2)}
 .mp-row.on .mp-ic:not(.th){background:linear-gradient(160deg,#4A2E4B,#2B1A2B);box-shadow:none}
 .toast .ico.rose{background:rgb(255 255 255/.12)}
 
 .spl5 .stardust-back{position:absolute;inset:0;z-index:0;pointer-events:none}
+/* active tab */
+.shell .tabs button:not(.mid):not(.on),.dtab:not(.on){color:var(--mut)}
+.shell .tabs button.on:not(.mid),.dtab.on{--m1:light-dark(#F8BDD6,#A8487A);--m2:light-dark(#C3E3A0,#5E8A3A);color:var(--ink)}
+.shell .tabs button.on:not(.mid) .tab-ic,.dtab.on .tab-ic{animation:tab-pop .35s cubic-bezier(.3,1.5,.5,1)}
+@keyframes tab-pop{from{transform:scale(.82)}}
+.shell .tabs .mid{color:var(--mut)}.shell .tabs .mid .tb-i{--m1:rgb(255 255 255/.26);--m2:rgb(255 255 255/.12);transition:box-shadow .25s}
+.shell .tabs .mid.on .tb-i{--m1:#E86AA0;--m2:#8FC25A;box-shadow:0 0 0 3px light-dark(#fff,#2B2430),0 0 0 5.5px var(--rose),0 12px 20px -8px rgb(43 26 43/.55)}

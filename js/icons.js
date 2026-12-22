@@ -5,7 +5,7 @@ const ICONS = {
   cal:'<path class="t1" d="M3 9.5h18V18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/><path class="t2" d="M3 9.5v-2a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v2z"/><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>',
   bag:'<path class="t1" d="M5 7.5h14l-1.2 12.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3z"/><path class="t2" d="M8.5 7.5V6a3.5 3.5 0 0 1 7 0v1.5z"/><path d="M5 7.5h14l-1.2 12.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M8.5 7.5V6a3.5 3.5 0 0 1 7 0v1.5"/>',
   gift:'<path class="t1" d="M5 12.5h14V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><rect class="t2" x="3" y="8" width="18" height="4.5" rx="1"/><rect x="3" y="8" width="18" height="4.5" rx="1"/><path d="M5 12.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7.5M12 8v13M12 8S10.5 3 7.5 3.5 7 8 12 8zm0 0s1.5-5 4.5-4.5S17 8 12 8z"/>',
-  user:'<circle class="t2" cx="12" cy="8" r="4"/><path class="t1" d="M4 21c1.2-4 4.4-6 8-6s6.8 2 8 6z"/><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.4-6 8-6s6.8 2 8 6"/>',
+  user:'<circle class="t1" cx="12" cy="8" r="4"/><path class="t2" d="M4 21c1.2-4 4.4-6 8-6s6.8 2 8 6z"/><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.4-6 8-6s6.8 2 8 6"/>',
   search:'<circle class="t1" cx="11" cy="11" r="7"/><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/>',
   bell:'<path class="t1" d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path class="t2" d="M9.5 18h5v2a2.5 2.5 0 0 1-5 0z"/><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
   right:'<path d="m9 5 7 7-7 7"/>', left:'<path d="m15 5-7 7 7 7"/>', down:'<path d="m5 9 7 7 7-7"/>',
@@ -82,16 +82,12 @@ const CAT_ICONS = {
 };
 const catIc = c => `<svg class="cat-ic" viewBox="0 0 48 48" aria-hidden="true">${CAT_ICONS[c] || ''}</svg>`;
 
-// Tab bar icons, 28px grid: ink line with a small resting face; the chosen tab adds an offset fill and sparks (.tf/.ts, shown by css)
-const TAB_ICONS = (() => {
-  const face = (y, x = 14) => `<path class="tx" d="M${x - 5} ${y}c.6.8 1.9.8 2.500 0M${x + 2.5} ${y}c.6.8 1.900.8 2.500 0M${x - 1.6} ${y + 3.1}c.9.8 2.300.8 3.200 0"/>`;
-  const mk = (shape, extra, f) => `<g class="tf">${shape}</g>${shape}${extra}${f}`;
-  return {
-    home: mk('<path d="M4.500 12.700a2.500 2.500 0 0 1 .9-1.900l7-5.800a2.500 2.500 0 0 1 3.200 0l7 5.800a2.500 2.500 0 0 1 .9 1.900v8.800a2.500 2.500 0 0 1-2.500 2.500H7a2.500 2.500 0 0 1-2.500-2.500z"/>', '', face(14.8)),
-    bookings: mk('<rect x="4.500" y="6" width="19" height="18" rx="4.500"/>', '<path d="M9.800 3.800v4M18.200 3.800v4"/>', face(14)),
-    shop: mk('<path d="M8 9.500h12a2 2 0 0 1 2 1.800l1 10.200a2.500 2.500 0 0 1-2.500 2.700h-13A2.500 2.500 0 0 1 5 21.500l1-10.200a2 2 0 0 1 2-1.800z"/>', '<path d="M10 9.500V8a4 4 0 0 1 8 0v1.500"/>', face(15.2)),
-    rewards: mk('<path d="M6 13.500h16v8.200a2.500 2.500 0 0 1-2.500 2.500h-11a2.500 2.500 0 0 1-2.500-2.500z"/><rect x="4" y="8.600" width="20" height="4.900" rx="1.700"/>', '<path d="M14 8.500c-1-4-5.500-5-6-2.500-.4 1.800 2.500 2.500 6 2.500zM14 8.500c1-4 5.500-5 6-2.500.4 1.800-2.500 2.500-6 2.500z"/>', face(17)),
-    profile: mk('<circle cx="14" cy="14.300" r="10"/>', '', face(12.8))
-  };
-})();
-const tabIc = k => `<svg class="tab-ic" viewBox="0 0 28 28" aria-hidden="true">${TAB_ICONS[k] || ''}<g class="ts"><path class="s1" d="M25.300 2v4.400M23.100 4.200h4.400"/><circle class="s2" cx="2.600" cy="7.200" r="1.100"/><circle class="s3" cx="1.700" cy="18.500" r=".9"/></g></svg>`;
+// Tab bar icons, 28px grid, same family as the category icons: ink line over a rose part (.t1) and a green part (.t2)
+const TAB_ICONS = {
+  home: '<path class="t1" d="M5.500 12 14 4.600 22.500 12v9.500a2.500 2.500 0 0 1-2.500 2.500H8a2.500 2.500 0 0 1-2.500-2.500z"/><path class="t2" d="M11 24v-5.500a1.500 1.500 0 0 1 1.500-1.500h3a1.500 1.500 0 0 1 1.500 1.500V24z"/><path d="M5.500 11.500v10A2.500 2.500 0 0 0 8 24h12a2.500 2.500 0 0 0 2.500-2.500v-10"/><path d="M3 13.200 12.700 4.700a2 2 0 0 1 2.600 0L25 13.200"/><path d="M11 24v-5.500a1.500 1.500 0 0 1 1.500-1.500h3a1.500 1.500 0 0 1 1.500 1.500V24"/>',
+  bookings: '<path class="t1" d="M4 11.500h20V20a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path class="t2" d="M4 11.500V10a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v1.500z"/><rect x="4" y="6" width="20" height="18" rx="4"/><path d="M4 11.500h20M9.500 3.600v4.400M18.500 3.600v4.400M10.500 17.600l2.500 2.400 4.500-4.600"/>',
+  shop: '<path class="t1" d="M6 9.500h16l1.200 11.800a2.500 2.500 0 0 1-2.500 2.700H7.300a2.500 2.500 0 0 1-2.500-2.700z"/><path class="t2" d="M6 9.500h16l.4 4H5.600z"/><path d="M7.600 9.500h12.800a1.700 1.700 0 0 1 1.700 1.500l1.100 10.300a2.500 2.500 0 0 1-2.500 2.700H7.300a2.500 2.500 0 0 1-2.500-2.700L5.900 11a1.700 1.700 0 0 1 1.700-1.500zM5.600 13.600h16.800"/><path d="M10 9.500V8a4 4 0 0 1 8 0v1.500"/>',
+  rewards: '<path class="t1" d="M6 13.500h16v8a2.500 2.500 0 0 1-2.500 2.500h-11a2.500 2.500 0 0 1-2.500-2.500z"/><rect class="t2" x="3.800" y="8.700" width="20.400" height="4.800" rx="1.500"/><rect x="3.800" y="8.700" width="20.400" height="4.800" rx="1.500"/><path d="M6 13.500v8A2.500 2.500 0 0 0 8.500 24h11a2.500 2.500 0 0 0 2.500-2.500v-8M14 8.700V24"/><path d="M14 8.500c-1-4-5.500-5-6-2.500-.4 1.800 2.500 2.500 6 2.500zM14 8.500c1-4 5.500-5 6-2.500.4 1.800-2.500 2.500-6 2.500z"/>',
+  profile: '<circle class="t1" cx="14" cy="9.300" r="5"/><path class="t2" d="M4.500 24c.6-4.700 4.300-7.200 9.500-7.200s8.900 2.500 9.500 7.200z"/><circle cx="14" cy="9.300" r="5"/><path d="M4.500 24c.6-4.700 4.300-7.200 9.500-7.200s8.900 2.500 9.500 7.200z"/>'
+};
+const tabIc = k => `<svg class="tab-ic" viewBox="0 0 28 28" aria-hidden="true">${TAB_ICONS[k] || ''}</svg>`;
