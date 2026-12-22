@@ -60,19 +60,14 @@ function stardust(host, logoEl, opts = {}) {
     // rose on the heart side, lime-gold on the 'Hub' side (the logo's own colours), with faint rays fanning out
     if (t > BURST - 200) {
       const k = Math.min(1, (t - BURST + 200) / 600), pulse = t < BURST + 1200 ? 1 + .35 * Math.sin(Math.min(1, (t - BURST + 200) / 1400) * Math.PI) : 1;
-      const gh = L.h * .95, gw = L.w * 1.75, x0 = L.x - gw / 2;
-      bx.save(); bx.filter = `blur(${Math.round(L.h * .28)}px)`;
-      const g = bx.createLinearGradient(x0, 0, x0 + gw, 0);
-      g.addColorStop(0, 'rgba(236,80,160,0)'); g.addColorStop(.14, `rgba(236,90,165,${.45 * k * pulse})`); g.addColorStop(.42, `rgba(255,205,225,${.55 * k * pulse})`);
-      g.addColorStop(.62, `rgba(225,240,175,${.48 * k * pulse})`); g.addColorStop(.86, `rgba(160,210,80,${.4 * k * pulse})`); g.addColorStop(1, 'rgba(150,200,70,0)');
-      bx.fillStyle = g; bx.beginPath(); bx.ellipse(L.x, L.y, gw / 2, gh / 2, 0, 0, 6.3); bx.fill();
+      bx.save();
       // faint rays fanning sideways from behind the letters
       bx.filter = `blur(${Math.round(L.h * .18)}px)`;
       for (let i = 0; i < 14; i++) {
         const side = i % 2 ? 1 : -1, ang = (Math.floor(i / 2) - 3) * .07 + Math.sin(now / 1400 + i) * .015, len = L.w * (.75 + (i * 37 % 10) / 22);
-        const ex = L.x + side * len * Math.cos(ang), ey = L.y + len * Math.sin(ang) * .9, sp = L.h * .1;
+        const ex = L.x + side * len * Math.cos(ang), ey = L.y + len * Math.sin(ang) * .9, sp = L.h * .06;
         const rg = bx.createLinearGradient(L.x, L.y, ex, ey); const c = side < 0 ? '240,120,185' : '200,225,120';
-        rg.addColorStop(0, `rgba(${c},${.24 * k * pulse})`); rg.addColorStop(1, `rgba(${c},0)`);
+        rg.addColorStop(0, `rgba(${c},${.2 * k * pulse})`); rg.addColorStop(1, `rgba(${c},0)`);
         bx.fillStyle = rg; bx.beginPath(); bx.moveTo(L.x, L.y - sp); bx.lineTo(ex, ey); bx.lineTo(L.x, L.y + sp); bx.fill();
       }
       bx.restore();
@@ -86,7 +81,6 @@ function stardust(host, logoEl, opts = {}) {
       for (let k = 0; k < 140; k++) { const a = Math.random() * 6.283, s = 40 + Math.random() * 220;
         add(L.x + Math.cos(a) * L.w * .15, L.y + Math.sin(a) * L.w * .1, Math.cos(a) * s, Math.sin(a) * s * .8, .8 + Math.random() * 1.4, .5 + Math.random() * 1.8, col[(Math.random() * 4) | 0], 30); } }
     // warm embers drifting up, all the time after the comet arrives
-    if (t > 900 && Math.random() < .9) add(Math.random() * W, H + 6, (Math.random() - .5) * 14, -(18 + Math.random() * 40), 3 + Math.random() * 3, .6 + Math.random() * 1.6, Math.random() < .7 ? '255,190,120' : '255,170,210', -4);
     for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.life -= dt; if (p.life <= 0) { parts.splice(i, 1); continue; }
       p.vx *= .985; p.vy = p.vy * .985 + p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt;
       const a = Math.min(1, p.life / p.max * 1.6) * (.6 + .4 * Math.sin(now / 90 + i));
