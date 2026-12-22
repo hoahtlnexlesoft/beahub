@@ -43,7 +43,11 @@ screen('c01', G1, 'Splash', {
       </div>
       <div class="spl5-foot"><span class="spl5-bar" aria-hidden="true"><i></i></span><span class="spl5-cap">Hair · Colour · Skin · Nails</span></div>
     </div>`,
-  mount: () => later(() => go('c02'), 4300)
+  mount: app => {
+    const w = app.querySelector('.lanim2 .wm'), m = app.querySelector('.lanim2 .bm-wrap');
+    if (w && m) m.style.setProperty('--bm-dx', (w.offsetWidth + 2) / 2 + 'px'); // start centred on the screen
+    later(() => go('c02'), 4700);
+  }
 });
 
 // ---------- Onboarding & Welcome: illustrated scene, wavy edge, dark panel (game-like, premium) ----------

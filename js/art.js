@@ -12,7 +12,7 @@ const ART = {
         <clipPath id="bmc"><rect class="bm-rise" x="0" y="0" width="420" height="420"/></clipPath>
         <filter id="bmglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter></defs>
       <g class="bm-body"><path class="bm-fill" d="${all}" fill="url(#bmg)" clip-path="url(#bmc)"/>
-      ${S.map((d, i) => `<path class="bm-line" style="--i:${i}" d="${d}" pathLength="1" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</g>
+      ${S.map((d, i) => `<path class="bm-line" style="--i:${i}" d="${d}" pathLength="1" fill="none" stroke="url(#bmg)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</g>
       <circle class="bm-spark" r="11" fill="#fff" filter="url(#bmglow)"><animateMotion dur="1.3s" begin="1.55s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".5 0 .3 1" path="${S[0]}"/></circle>
       <circle class="bm-spark core" r="5" fill="#fff"><animateMotion dur="1.3s" begin="1.55s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".5 0 .3 1" path="${S[0]}"/></circle>
     </svg>`;

@@ -1152,3 +1152,17 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 @keyframes bm-sp{0%{opacity:0}12%,85%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.bm-line{display:none}.bm-rise{transform:none;animation:none}.bm-spark{display:none}.lanim2 .la-w{opacity:1;animation:none}}
 .ob-skip{margin-left:auto}
+
+/* B mark, refined: hairline rose outlines (no white), drawn while the mark sits centred; it glides left as eaHub arrives */
+.lanim2 .bm-line{stroke-opacity:.9;animation:bm-draw 1.1s calc(.1s + var(--i) * .16s) cubic-bezier(.6,0,.3,1) forwards,bm-off .6s 1.5s ease forwards}
+.lanim2 .bm-rise{animation:bm-rise .9s 1s cubic-bezier(.3,0,.2,1) forwards}
+.lanim2 .bm-spark{display:none}
+.lanim2 .bm-wrap{transform:translateX(var(--bm-dx,70px));animation:bm-slide .8s 1.75s cubic-bezier(.6,0,.2,1) forwards}
+.lanim2 .wm{opacity:1}
+@keyframes bm-slide{to{transform:none}}
+@media (prefers-reduced-motion:reduce){.lanim2 .bm-wrap{transform:none;animation:none}}
+.lanim2 .bm-wrap{animation:bm-slide .75s 1.85s cubic-bezier(.6,0,.2,1) forwards}
+.lanim2 .la-w{animation:la-rise .55s calc(2.3s + var(--i) * .07s) cubic-bezier(.2,.8,.2,1.2) forwards}
+.lanim2 .bm-body{animation:bm-beat .8s 3s ease-in-out}
+.lanim2 .la-ring{animation-delay:3.05s}.lanim2 .la-ring.r2{animation-delay:3.3s}
+.spl5 .spl5-tag{animation:up 1s 2.7s cubic-bezier(.2,.7,.2,1) both}
