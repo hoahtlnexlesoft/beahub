@@ -164,6 +164,12 @@ function patchNode(x, y) {
     { const on = document.querySelector('.mp-row.on'); if (on) on.scrollIntoView({ block: 'center' }); }
     document.title = `${def.n} · BeaHub`;
     document.querySelectorAll('.seg').forEach(g => { const on = g.querySelector('.on'); if (on && g.scrollWidth > g.clientWidth) g.scrollLeft = on.offsetLeft - g.offsetLeft - 16; }); // keep the current tab in view
+    // Duo open: the left page (or the page's own headline) already names the screen, so don't print the title twice
+    { const d = document.querySelector('.dshell.open .detail'); if (d) {
+      const n = e => (e ? e.textContent : '').trim().toLowerCase().replace(/[^a-z ]/g, ''), t = n(d.querySelector('.dtop .ttl span'));
+      const h = n(d.querySelector('.view h1')).replace(' this ', ' '), m = n(document.querySelector('.dshell.open .mp-h h2'));
+      d.classList.toggle('nohd', id === 'c09' || id === 'c69' || t === m || (!!h && (h.startsWith(t) || h.endsWith(t))));
+    } }
     try { def.mount && def.mount(app); } catch (e) { console.error(e); }
     drawDrawer();
   }

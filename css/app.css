@@ -2160,3 +2160,63 @@ button.lx-row:hover{background:color-mix(in srgb,var(--bg) 70%,transparent)}
 .bk-staff{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
 @media (max-width:1400px){.bk-steps li:not(.cur) b{display:none}}
 @media (max-width:760px){.lx-hact .btn{flex:1 1 140px;min-width:0}}
+/* ===== iPhone Duo open: no panel frames. Both pages sit straight on one continuous surface; only the gutter at the hinge separates them ===== */
+.dshell.open{background:var(--aurora),var(--bg);padding:0}
+.dshell.open .pane.master,.dshell.open .pane.detail{margin:0;border-radius:0;background:none;box-shadow:none}
+.dshell.open .pane.master{padding:22px 26px 0 24px}
+.dshell.open .detail .dtop{padding:24px 14px 6px 26px;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.dshell.open .detail .view{padding-left:26px;padding-right:14px}
+.dshell.open .hm3-row{margin-inline:-26px -14px;padding-inline:26px 14px;scroll-padding-inline:26px}
+.dshell.open .drail{margin:0}
+/* room for the selected row's soft shadow, and the list melts away before the search field */
+.dshell.open .mp-list{margin:0 -18px;padding:4px 18px 92px;scrollbar-width:none;-webkit-mask:linear-gradient(#000 calc(100% - 92px),transparent calc(100% - 40px));mask:linear-gradient(#000 calc(100% - 92px),transparent calc(100% - 40px))}
+.dshell.open .mp-list::-webkit-scrollbar{display:none}
+.dshell.open .mp-search{left:24px;right:26px}
+
+/* ===== Duo open: nothing said twice. Search, bell and bag live in the side rail; one title per page ===== */
+.dshell.open .mp-pill,.dshell.open .mp-top:has(>[data-go="c09"]){display:none}
+.dshell.open .mp-top:has(>[data-go="c09"])+.mp-h{padding-top:2px}
+.dshell.open .detail.nohd .dtop{display:none}
+.dshell.open .detail.nohd .view{padding-top:26px}
+
+/* ===== Narrow layout clean-up (Duo, phones) ===== */
+/* a summary box that only holds buttons and a footnote doesn't need its own white card */
+.cmp .side>.card:not(:has(>:not(.btn,p,.note))){background:none!important;border:0!important;box-shadow:none!important;padding:4px 0!important;backdrop-filter:none;-webkit-backdrop-filter:none}
+.cmp .side>.card:not(:has(>:not(.btn,p,.note)))>p{text-align:center}
+/* last card alone in a two-up grid takes the full row */
+.cmp :is([data-sc="c50"],[data-sc="c51"],[data-sc="c65"]) .g3>:last-child:nth-child(odd){grid-column:1/-1}
+/* contact tiles: one per line, nothing wraps or spills */
+.cmp [data-sc="c18"] .g3:has([data-act^="toast:Call"]){grid-template-columns:1fr!important}
+/* how-to steps read as a list: number beside its text */
+.cmp [data-sc="c20"] .card .g3,.cmp [data-sc="c19"] .card .g3{grid-template-columns:1fr!important;gap:14px!important}
+.cmp :is([data-sc="c20"],[data-sc="c19"]) .card .g3>.col{display:grid;grid-template-columns:36px minmax(0,1fr);gap:0 12px!important}
+.cmp :is([data-sc="c20"],[data-sc="c19"]) .card .g3>.col>.ico{grid-row:1/3}
+/* "add" tiles become a slim row instead of an empty card */
+.cmp .g3>.card[style*="aspect-ratio"]{aspect-ratio:auto!important;display:flex!important;align-items:center;justify-content:center;gap:12px!important;padding:12px!important;border:1.5px dashed var(--line)!important;background:none!important;box-shadow:none!important}
+/* tags never break inside */
+.cmp .tag{white-space:nowrap!important}
+.cmp [data-sc="c26"] .row:has(>.tag){flex-wrap:wrap;gap:6px}
+/* booking card: small date, text gets the width, tags on one line */
+.cmp .bk-next{gap:12px!important}.cmp .bk-next .row:has(>.tag){gap:6px;flex-wrap:nowrap}.cmp .bk-next .tag{font-size:11px;padding:4px 8px}
+/* order status: tag drops under the text */
+.cmp [data-sc="c42"] .card.dark.row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 12px;align-items:start}
+.cmp [data-sc="c42"] .card.dark.row>.tag{grid-column:2;justify-self:start}
+/* offline visit card */
+.cmp [data-sc="c69"] .card.row .row{flex-wrap:wrap}.cmp [data-sc="c69"] .card.row{align-items:flex-start}.cmp [data-sc="c69"] .eyebrow{white-space:nowrap;letter-spacing:.08em;font-size:10px}
+/* a total without rows above it has no rule on top */
+.cmp .side>.card>.tot:first-child{border-top:0!important;padding-top:0}
+
+/* ===== One hover and one press state for every tappable tile and row ===== */
+@media (hover:hover){
+  .cat:hover,button.li:hover,.mp-row:not(.on):hover,.hm3-qa button:hover{background:color-mix(in srgb,var(--rose) 6%,var(--surf))}
+  .cat:hover{border-color:transparent}
+}
+.cat:active,button.li:active,.mp-row:not(.on):active{background:color-mix(in srgb,var(--rose) 11%,var(--surf));transform:none}
+/* keep the way back: with a back arrow the bar stays, only the repeated title goes */
+.dshell.open .detail.nohd:has(.dtop [data-act="back"]) .dtop{display:flex}
+.dshell.open .detail.nohd .dtop .ttl{display:none}
+.dshell.open .detail.nohd:has(.dtop [data-act="back"]) .view{padding-top:10px}
+/* voucher detail: value stub narrower, text gets the room */
+.cmp [data-sc="c55"] .vch{grid-template-columns:116px minmax(0,1fr)!important}
+.cmp [data-sc="c55"] .vch .r{padding:20px!important}.cmp [data-sc="c55"] .vch .l{font-size:32px!important}
+.cmp [data-sc="c18"] .card>.g4{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}.cmp [data-sc="c18"] .card>.g4 b{font-size:11.5px}
