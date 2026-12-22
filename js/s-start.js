@@ -8,7 +8,10 @@ function pane(o = {}) {
     <div style="position:relative;z-index:2;display:grid;gap:14px;max-width:440px">${o.body || `<p class="big">Beauty, on your time.</p><p style="color:#D9C6D3;font-size:17px">Book, shop and earn rewards at the salon you love.</p>`}</div>
   </aside>`;
 }
-const auth = (p, f) => `<div class="auth">${p}<section class="form"><div>${f}</div></section></div>`;
+// phones: a photo header that fades into a sheet holding the form (same language as Onboarding); tablets keep the split pane
+const AUTH_P = { c04: 'photo-1626383137804-ff908d2753a2', c05: 'photo-1562322140-8baeececf3df', c06: 'photo-1600334129128-685c5582fd35', c07: 'photo-1570172619644-dfd03ed5d881', c08: 'photo-1604654894610-df63bc536371' };
+const auth = (p, f) => { const id = (location.hash.match(/c0\d/) || ['c04'])[0];
+  return `<div class="auth">${p}<div class="auth-hero">${PH(AUTH_P[id] || AUTH_P.c04, 1200)}<span></span></div><section class="form"><div>${f}</div></section></div>`; };
 const authHead = (t, d, backTo) => `${backTo ? `<button class="row link" data-go="${backTo}" style="gap:6px">${ic('left', 18)}Back</button>` : ''}<div class="col" style="gap:8px"><h1>${t}</h1>${d ? `<p class="lead">${d}</p>` : ''}</div>`;
 
 // guilloche: fans of fine lines from the top and bottom centre that sweep out to the sides; where the two fans cross they form a lattice,
