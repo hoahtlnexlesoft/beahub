@@ -2601,3 +2601,11 @@ i.mx{font-style:normal}.cmp i.mx{display:none}
 .sech h2{font-size:24px;letter-spacing:-.01em}
 .lx-ch h3{font-size:19px}
 @media (max-width:760px){.sech h2{font-size:20px}.lx-ch h3{font-size:18px}.sech .see{font-size:13px}}
+/* C22: "any specialist" as a selectable card, then the named specialists */
+.bk-any{outline:2px solid transparent;outline-offset:3px;transition:outline-color .2s,transform .25s}
+.bk-any.sel{outline-color:#2B1A2B}
+.bk-radio{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 2px rgb(255 255 255/.5);color:#fff}
+.bk-any.sel .bk-radio{background:var(--rose);box-shadow:none}
+.bk-info{display:flex;align-items:flex-start;gap:14px;padding:16px;border-radius:20px;background:var(--surf);border:1px solid var(--line)}
+@media (max-width:760px){.bk-any .bk-radio{position:absolute;top:var(--sp);right:var(--sp)}}
+.crumb-loc{white-space:nowrap;text-align:left}
