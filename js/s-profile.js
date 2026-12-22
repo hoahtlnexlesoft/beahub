@@ -135,7 +135,7 @@ screen('c70', G7, 'Error', {
 });
 screen('c71', G7, 'Salon closed', {
   nav: 'home', title: 'Waterfront',
-  render: () => stateCard('moon', 'w', 'This salon is closed right now.', 'Waterfront opens tomorrow at 9:00 AM. You can still book for a future date.', `<div class="card tint" style="width:min(420px,100%)">${D.hours.map(([d, h]) => pr(d, `<b>${h}</b>`)).join('')}</div><div class="row">${btn('Book for later', { go: 'c23' })}${btn('Switch location', { k: 'ghost', go: 'c10' })}</div>`)
+  render: () => stateCard('moon', 'w', 'Closed right now', 'Waterfront opens tomorrow at 9:00 AM. You can still book for a future date.', `<div class="card tint" style="width:min(420px,100%)">${D.hours.map(([d, h]) => pr(d, `<b>${h}</b>`)).join('')}</div><div class="row">${btn('Book for later', { go: 'c23' })}${btn('Switch location', { k: 'ghost', go: 'c10' })}</div>`)
 });
 screen('c72', G7, 'Permission', {
   layout: 'bare',
