@@ -356,7 +356,7 @@ const DARK_SCREENS = new Set(['c01']);
 function sbarTone() {
   const sb = $('dev').querySelector('.sbar'); if (!sb) return;
   let dark = st.app === 'customer' && DARK_SCREENS.has(st.id);
-  if (sb.classList.contains('ovl')) { try { dark = [...iframe.contentDocument.querySelectorAll('.auth .pane,.sph,.spl2,.spl3,.spl5,.spv')].some(e => { const r = e.getBoundingClientRect(); return e.offsetParent !== null && r.width > 0 && r.top <= 8 && r.left <= 8; }); } catch (e) {} }
+  if (sb.classList.contains('ovl')) { try { dark = [...iframe.contentDocument.querySelectorAll('.obx,.auth .pane,.sph,.spl2,.spl3,.spl5,.spv')].some(e => { const r = e.getBoundingClientRect(); return e.offsetParent !== null && r.width > 0 && r.top <= 8 && r.left <= 8; }); } catch (e) {} }
   sb.classList.toggle('dark', dark);
   sb.classList.toggle('light', false);
 }
