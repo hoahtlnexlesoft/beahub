@@ -174,7 +174,8 @@ screen('c14', G2, 'Service detail', {
     ${lxFacts([['clock', 'Duration', s.min + ' min'], ['star', 'Rating', `${s.rate} (${s.n})`], ['user', 'Specialists', specialistsFor(s).length + ' available'], ['shield', 'Cancel', 'Free until 24 h']])}
     <div class="lx-g2">${lxCard("What's included", lxChecks(['Consultation with your specialist', 'Shampoo, treatment and finish', 'Styling advice for home']))}
       ${lxCard('Good to know', `<div class="lx-list">${lxRow({ i: 'clock', t: 'Arrive 10 minutes early', d: 'Time for a calm consultation' })}${lxRow({ i: 'alert', t: s.cat === 'Color' ? 'Patch test required for colour' : 'Tell us about any sensitivities', d: 'We check before we start' })}${lxRow({ i: 'shield', t: 'Free cancellation up to 24 hours before', d: 'Later changes may incur a fee' })}</div>`)}</div>
-    <section class="sec">${sech('Your specialist', 'c16')}<div class="g4 hm3-row">${specialistsFor(s).map(x => staffCard(x)).join('') || '<p class="mut">Any available specialist.</p>'}</div></section>
+    ${(() => { const all = D.staff.filter(x => x.skills.includes(s.cat) || s.cat === 'Combo'), shown = all.slice(0, 3);
+      return `<section class="sec">${sech(shown.length > 1 ? 'Your specialists' : 'Your specialist', all.length > shown.length ? 'c16' : null)}<div class="${shown.length <= 2 ? 'lx-sp2' : 'g4 hm3-row'}">${shown.map(x => staffCard(x)).join('') || '<p class="mut">Any available specialist.</p>'}</div></section>`; })()}
     <section class="sec">${sech('Reviews', null)}${lxQuote('Always leave feeling amazing. Emily listened to what I wanted and the colour still looks good six weeks later.', 'Sarah J. · verified visit')}</section>
     ${note('Pay at the salon. Free cancellation up to 24 hours before. You can add a guest in the next step.', 'shield')}${lxBar('Price', money(s.price), `${s.min} min · pay at the salon`, btn('Book now', { act: `bookSvc:${s.id}`, ar: true }))}</div>`;
   }

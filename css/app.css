@@ -2577,3 +2577,9 @@ i.mx{font-style:normal}.cmp i.mx{display:none}
 .lx-hero .lx-glassbox .xs{order:4;flex-basis:100%;color:#D8C4D2!important;font-size:12.5px;display:none}
 .lx-hero .lx-glassbox .lx-over::after{content:attr(data-sub)}
 @media (max-width:760px){.lx-hero .lx-glassbox .lx-big{font-size:34px}}
+/* two specialists: share the width instead of a half-empty scrolling row */
+.lx-sp2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lx-sp2>.tm-card{aspect-ratio:4/5;width:100%}
+@media (min-width:761px){.lx-sp2{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* sideways card rows: enough room for the whole shadow */
+.hm3-row{padding-bottom:30px!important;margin-bottom:-30px!important}
