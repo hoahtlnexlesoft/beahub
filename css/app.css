@@ -2614,3 +2614,7 @@ i.mx{font-style:normal}.cmp i.mx{display:none}
 .tm-all>.tm-card{width:100%;aspect-ratio:4/5}
 @media (max-width:1100px){.tm-all{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){.tm-all{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-s)}}
+/* Duo open: one Back only. When the left page carries it, the right page doesn't repeat it */
+.dshell.open:has(.mp-top>[data-act="back"]) .detail .dtop>[data-act="back"]{display:none}
+.dshell.open:has(.mp-top>[data-act="back"]) .detail.nohd .dtop{display:none!important}
+.dshell.open:has(.mp-top>[data-act="back"]) .detail.nohd .view{padding-top:26px!important}
