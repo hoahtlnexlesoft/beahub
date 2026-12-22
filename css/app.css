@@ -1600,3 +1600,20 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.9),rgb(44 36 48/.9
   .auth .form h1{font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
 }
 @keyframes obsheet{from{transform:translateY(24px);opacity:.6}}
+
+/* ---------- Detail screens on phones: the photo runs edge to edge under the status bar (same language as Onboarding);
+   the header floats over it as glass buttons ---------- */
+@media (max-width:860px){
+  .shell.imm .main{position:relative}
+  .shell.imm .top{position:absolute;left:0;right:0;top:0;z-index:6;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
+  .shell.imm .top>*{pointer-events:auto}
+  .shell.imm .top .ttl>div{opacity:0;pointer-events:none}
+  .shell.imm .top .ibtn{background:rgb(255 255 255/.72);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 6px 18px -10px rgb(0 0 0/.45),inset 0 0 0 1px rgb(255 255 255/.5)}
+  .shell.imm .view{padding-top:0}
+  .shell.imm .ihero{position:relative;height:calc(320px + var(--sat,0px))!important;aspect-ratio:auto!important;margin:0 calc(-1 * clamp(18px,3vw,40px));border-radius:0 0 32px 32px!important;overflow:hidden;box-shadow:0 18px 40px -26px rgb(43 26 43/.55)}
+  .shell.imm .ihero.sq{height:calc(380px + var(--sat,0px))!important}
+  .shell.imm .ihero img{width:100%;height:100%;object-fit:cover;animation:obkb 22s ease-in-out infinite alternate}
+  .shell.imm .ihero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgb(20 10 20/.42) 0%,rgb(20 10 20/0) 30%,rgb(20 10 20/0) 70%,rgb(20 10 20/.18) 100%)}
+  .shell.imm .ihero~.col h1,.shell.imm .split .sec>.col:nth-child(2) h1{font-size:34px;line-height:1.05}
+  .shell.imm .g2:has(>.ihero){display:grid;grid-template-columns:1fr;gap:20px}
+}

@@ -142,7 +142,7 @@ screen('c14', G2, 'Service detail', {
   render: () => {
     const s = svc(S.cur.svc) || svc('col');
     return `<div class="split"><div class="sec">
-      <div class="art" style="height:300px;border-radius:28px">${ART.service(s.cat)}</div>
+      <div class="art ihero" style="height:300px;border-radius:28px">${ART.service(s.cat)}</div>
       <div class="col" style="gap:10px"><span class="eyebrow">${s.cat} · ${s.min} min</span><h1>${s.name}</h1><div class="row">${stars(s.rate, s.n)}${tag(salon().name)}</div><p class="lead">${s.desc}</p></div>
       <div class="g2"><div class="card flat"><h3 style="margin-bottom:10px">What's included</h3>${['Consultation with your specialist', 'Shampoo, treatment and finish', 'Styling advice for home'].map(x => `<p class="row" style="padding:6px 0">${`<span class="ico leaf" style="width:28px;height:28px">${ic('check', 14)}</span>`}${x}</p>`).join('')}</div>
       <div class="card flat"><h3 style="margin-bottom:10px">Good to know</h3>${[['clock', 'Arrive 10 minutes early'], ['alert', s.cat === 'Color' ? 'Patch test required for colour' : 'Tell us about any sensitivities'], ['shield', 'Free cancellation up to 24 hours before']].map(([i, x]) => `<p class="row" style="padding:6px 0"><span class="ico" style="width:28px;height:28px">${ic(i, 14)}</span>${x}</p>`).join('')}</div></div>
@@ -156,7 +156,7 @@ screen('c15', G2, 'Combo detail', {
   render: () => {
     const c = D.combo;
     return `<div class="split"><div class="sec">
-      <div class="art" style="height:300px;border-radius:28px">${ART.service('Combo')}</div>
+      <div class="art ihero" style="height:300px;border-radius:28px">${ART.service('Combo')}</div>
       <div class="col" style="gap:10px"><span class="eyebrow">Combo · 135 min</span><h1>${c.name}</h1><div class="row">${stars(c.rate, c.n)}${tag('Save $10', 'ok')}</div><p class="lead">A haircut, full colour and a finishing gloss with one specialist for the full appointment. Booked as a single visit so you never move chairs.</p></div>
       <div class="card"><h3 style="margin-bottom:8px">Included services</h3><div class="list">${[['cut', 65], ['col', 90]].map(([id, p]) => `<div class="li v"><span class="art" style="width:64px;height:54px;flex:none">${ART.service(svc(id).cat)}</span><span class="t"><b>${svc(id).name}</b><span>${svc(id).min} min</span></span><b class="vp">${money(p)}</b></div>`).join('')}</div>${pr('Combo price', `<b>${money(c.price)}</b>`, 'tot')}</div>
       ${note('Booked with one specialist for the full 135 minutes. Only specialists with both skills are shown.', 'user')}
@@ -200,7 +200,7 @@ screen('c18', G2, 'Location', {
   nav: 'home', title: salon().name,
   render: () => {
     const s = salon(), today = 1;
-    return `<div class="art" style="height:240px;border-radius:28px">${ART.storefront()}</div>
+    return `<div class="art ihero" style="height:240px;border-radius:28px">${ART.storefront()}</div>
     <div class="split"><div class="sec">
       <div class="between"><div class="col" style="gap:6px"><h1>${s.name}</h1><p class="lead">${s.addr}</p></div>${s.open ? tag(s.until, 'ok') : tag(s.until, 'warn')}</div>
       <div class="g3">${[['phone', 'Call the salon', D.user.phone], ['nav', 'Get directions', s.km + ' from you'], ['mail', 'Email', 'hello@beahub.ca']].map(([i, t, d]) => `<button class="card flat hov row" data-act="toast:${t}|${d}|${i}" style="text-align:left"><span class="ico rose">${ic(i)}</span><span style="display:grid"><b>${t}</b><span class="mut sm">${d}</span></span></button>`).join('')}</div>

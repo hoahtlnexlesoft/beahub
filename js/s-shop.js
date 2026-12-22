@@ -52,7 +52,7 @@ screen('c38', G4, 'Product', {
   render: () => {
     const p = prd(S.cur.prod) || D.products[0], q = S.cur.q || 1, refill = S.cur.refill;
     return `<div class="split"><div class="sec">
-      <div class="g2" style="align-items:center"><div class="art" style="aspect-ratio:1;border-radius:28px">${ART.product(p.kind)}</div>
+      <div class="g2" style="align-items:center"><div class="art ihero sq" style="aspect-ratio:1;border-radius:28px">${ART.product(p.kind)}</div>
       <div class="col" style="gap:12px">${tag('In stock', 'ok')}<h1>${p.name}</h1><div class="row">${stars(p.rate, p.n + ' reviews')}<span class="mut">${p.size}</span></div><p class="lead">${p.desc}</p>
       <div class="field"><span class="flabel">Size</span><div class="chips"><button class="chip${!refill ? ' on' : ''}" data-act="refill:0">${p.size} · ${money(p.price)}</button>${p.kind === 'shampoo' ? `<button class="chip${refill ? ' on' : ''}" data-act="refill:1">Refill · $26.00</button>` : ''}</div></div></div></div>
       <div class="g2"><div class="card flat"><h3 style="margin-bottom:6px">How to use</h3><p class="mut">Massage into wet hair, leave for one minute, rinse. Follow with conditioner on the ends.</p></div>
