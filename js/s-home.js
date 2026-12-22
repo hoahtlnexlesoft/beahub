@@ -133,10 +133,23 @@ screen('c11', G2, 'Search', {
   }
 });
 
+// ---------- C12–C20 · rebuilt with the Lux kit (references: Dribbble/Behance salon & spa apps) ----------
 screen('c12', G2, 'Notifications', {
   nav: 'home', title: 'Notifications',
-  render: () => `<div class="between">${seg(['All', 'Unread'], 'notif', 'All')}<div class="row">${btn('Mark all read', { k: 'ghost', sm: true, act: 'readall', ic: 'check' })}${btn('Notification settings', { k: 'ghost', sm: true, go: 'c63', ic: 'sliders' })}</div></div>
-    ${['Today', 'Earlier'].map(g => { const rows = D.notifs.filter(n => n.g === g && (curT('notif', 'All') === 'All' || n.unread)); return rows.length ? `<section class="card"><h3 style="margin-bottom:6px">${g}</h3><div class="list">${rows.map(n => `<button class="li vn" data-go="${n.go}">${`<span class="ico ${n.unread ? 'rose' : ''}">${ic(n.ic)}</span>`}<span class="t"><b>${n.t}</b><span>${n.d}</span></span><span class="col" style="justify-items:end;gap:6px"><span class="xs mut">${n.at}</span>${n.unread ? '<i style="width:9px;height:9px;border-radius:50%;background:var(--rose)"></i>' : ''}</span></button>`).join('')}</div></section>` : ''; }).join('') || `<div class="card">${empty('bell', "You're all caught up", 'New reminders, order updates and rewards will show here.')}</div>`}`
+  render: () => {
+    const f = curT('notif', 'All'), unread = D.notifs.filter(n => n.unread).length;
+    const rows = g => D.notifs.filter(n => n.g === g && (f === 'All' || n.unread));
+    const feat = D.notifs[0];
+    return `<div class="lx">
+    <div class="between" style="flex-wrap:wrap;gap:12px"><div class="col" style="gap:4px"><span class="lx-ey">Inbox</span><h1 style="font-size:34px">${unread ? `${unread} new update${unread > 1 ? 's' : ''}` : "You're all caught up"}</h1></div>
+      <div class="row" style="gap:8px">${seg(['All', 'Unread'], 'notif', 'All')}${btn('Mark all read', { k: 'ghost', sm: true, act: 'readall', ic: 'check' })}</div></div>
+    ${feat.unread && f !== 'Unread' || feat.unread ? lxHero({ img: ART.service('Color'), eyebrow: 'Reminder · ' + feat.at, pill: lxPill('Tomorrow', 'ok'), title: 'See you tomorrow, Sarah', sub: 'Color Treatment with Emily R. at 10:00 AM, Downtown. Arrive 10 minutes early for your patch test.', meta: `${lxM('cal', 'Sat, 4 Apr · 10:00 AM')}${lxM('pin', 'Downtown')}`, actions: `${btn('View booking', { go: 'c31', ar: true })}${btn('Add to calendar', { k: 'lite', ic: 'cal', act: 'toast:Added to calendar|Sat, 4 Apr · 10:00 AM|cal' })}` }) : ''}
+    <div class="lx-split"><div class="lx">
+      ${['Today', 'Earlier'].map(g => { const r = rows(g).filter(n => !(g === 'Today' && n === feat && feat.unread)); return r.length ? lxCard(g, `<div class="lx-list">${r.map(n => lxRow({ i: n.ic, dot: n.unread, t: n.t, d: n.d, go: n.go, r: `<span class="lx-time">${n.at}</span>` })).join('')}</div>`) : ''; }).join('') || lxCard('', empty('bell', "You're all caught up", 'New reminders, order updates and rewards will show here.'))}
+    </div><aside>
+      ${lxCard('What we send', `<div class="lx-list">${lxRow({ i: 'cal', t: 'Appointment reminders', d: '24 hours and 2 hours before' })}${lxRow({ i: 'truck', t: 'Order updates', d: 'Processing and delivery' })}${lxRow({ i: 'crown', t: 'Rewards', d: 'Points and vouchers' })}</div>${btn('Notification settings', { k: 'ghost', full: true, ic: 'sliders', go: 'c63' })}`)}
+    </aside></div></div>`;
+  }
 });
 ACT.readall = () => { D.notifs.forEach(n => n.unread = false); rerender(); toast('All caught up', 'Notifications marked as read', 'check'); };
 
@@ -146,57 +159,55 @@ screen('c13', G2, 'Services', {
     const t = curT('svc', 'Services'), cat = curF('svc', 'All'), sort = curF('svcsort', 'Recommended');
     let list = D.services.filter(s => cat === 'All' || s.cat === cat);
     if (sort === 'Price') list = [...list].sort((a, b) => a.price - b.price);
-    return `<div class="between">${seg(['Services', 'Combos'], 'svc', 'Services')}<div class="row">${chips(['Recommended', 'Price'], 'svcsort', 'Recommended')}</div></div>
-    ${t === 'Services' ? `${chips(['All', ...D.cats], 'svc', 'All')}<p class="mut sm">Sorted by ${sort === 'Price' ? 'price, low to high' : 'your visits and rating'} · ${list.length} services</p><div class="g3">${list.map(s => svcCard(s)).join('')}</div>`
-        : `<div class="g2">${svcCard(D.combo, { h: 180 })}<div class="card tint" style="display:grid;gap:10px;align-content:center">${ic('spark', 28)}<h3>Why book a combo?</h3><p class="mut">One specialist for the whole appointment, so you never move chairs, and a combo price that is lower than booking each service.</p></div></div>`}
-    ${note('All prices in CAD. Pay at the salon. Combos are listed separately.')}`;
+    const [first, ...rest] = list;
+    return `<div class="lx">
+    <div class="between" style="flex-wrap:wrap;gap:12px"><div class="col" style="gap:4px"><span class="lx-ey">Downtown · ${D.services.length} services</span><h1 style="font-size:34px">Treatments, made calm.</h1></div>
+      <div class="row" style="gap:8px">${seg(['Services', 'Combos'], 'svc', 'Services')}</div></div>
+    ${t === 'Services' ? `<label class="sbox" style="display:flex;width:100%">${ic('search', 18)}<input placeholder="Search services" data-go-focus="c11" aria-label="Search services"></label>
+      <div class="between" style="flex-wrap:wrap;gap:10px">${chips(['All', ...D.cats], 'svc', 'All')}${chips(['Recommended', 'Price'], 'svcsort', 'Recommended')}</div>
+      <p class="mut sm" style="margin:-8px 0 0">Sorted by ${sort === 'Price' ? 'price, low to high' : 'your visits and rating'} · ${list.length} services</p>
+      ${first ? `<div class="lx-grid">${lxSvc(first, { wide: true })}${rest.map(s => lxSvc(s)).join('')}</div>` : empty('spark', 'Nothing here yet', 'Try another category.')}`
+      : `<div class="lx-grid">${lxSvc(D.combo, { wide: true })}${lxCard('Why book a combo?', lxChecks(['One specialist for the whole appointment', 'You never move chairs', 'A combo price lower than booking each service']))}</div>`}
+    ${note('All prices in CAD. Pay at the salon. Combos are listed separately.')}</div>`;
   }
 });
+D.combo.desc = 'A haircut, full colour and a finishing gloss with one specialist for the full appointment.';
 
-function detailAside(s, isCombo) {
-  const inc = isCombo ? ['Signature Haircut & Blowdry', 'Full Colour', 'Finishing gloss', 'One specialist, one chair'] : ['Consultation before we start', 'Products matched to you', 'Free cancellation up to 24 h'];
-  return `<aside class="side"><div class="plan">
-    <div class="plan-hd">${KW.sparks(10, 5)}<span>${isCombo ? 'Combo price' : 'Price'}</span></div>
-    <div class="plan-bd">
-      <div class="col" style="gap:4px"><h3 class="plan-t">${s.name}</h3><p class="mut">${s.min} min · CAD · pay at the salon</p></div>
-      <div class="plan-price">
-        ${ART.globe({ cls: 'g-plan', dome: 1, r: 2.4 })}<div class="between">${isCombo ? '<span class="plan-pop">Popular</span>' : '<span></span>'}${ic('crown', 26)}</div>
-        ${isCombo ? `<s class="plan-was">${money(s.was)}</s>` : ''}
-        <div class="row" style="align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:8px"><span><span class="plan-big">${money(s.price)}</span><span class="plan-per">/visit</span></span>${isCombo ? `<span class="plan-off">Save ${money(s.was - s.price)}</span>` : ''}</div>
-        <button class="plan-cta" data-act="bookSvc:${s.id}">${isCombo ? 'Book combo' : 'Book now'}${ic('arrow', 18)}</button>
-      </div>
-      ${isCombo ? '' : btn('Add to an existing booking', { full: true, k: 'ghost', act: `addSvc:${s.id}` })}
-      <ul class="plan-list">${inc.map(t => `<li><span class="plan-ck">${ic('check', 13)}</span>${t}</li>`).join('')}</ul>
-    </div></div></aside>`;
-}
 ACT.bookSvc = id => { S.book.items = [id]; if (id === 'combo') S.book.staff = 'er'; go('c22'); };
 ACT.addSvc = id => { if (!S.book.items.includes(id)) S.book.items.push(id); toast('Added to your booking', svc(id).name, 'plus'); go('c21'); };
+const specialistsFor = s => D.staff.filter(x => x.skills.includes(s.cat) || s.cat === 'Combo').slice(0, 3);
+
 screen('c14', G2, 'Service detail', {
   nav: 'home', title: 'Service',
   render: () => {
     const s = svc(S.cur.svc) || svc('col');
-    return `<div class="split"><div class="sec">
-      <div class="art ihero" style="height:300px;border-radius:28px">${ART.service(s.cat)}</div>
-      <div class="col" style="gap:10px"><span class="eyebrow">${s.cat} · ${s.min} min</span><h1>${s.name}</h1><div class="row">${stars(s.rate, s.n)}${tag(salon().name)}</div><p class="lead">${s.desc}</p></div>
-      <div class="g2"><div class="card flat"><h3 style="margin-bottom:10px">What's included</h3>${['Consultation with your specialist', 'Shampoo, treatment and finish', 'Styling advice for home'].map(x => `<p class="row" style="padding:6px 0">${`<span class="ico leaf" style="width:28px;height:28px">${ic('check', 14)}</span>`}${x}</p>`).join('')}</div>
-      <div class="card flat"><h3 style="margin-bottom:10px">Good to know</h3>${[['clock', 'Arrive 10 minutes early'], ['alert', s.cat === 'Color' ? 'Patch test required for colour' : 'Tell us about any sensitivities'], ['shield', 'Free cancellation up to 24 hours before']].map(([i, x]) => `<p class="row" style="padding:6px 0"><span class="ico" style="width:28px;height:28px">${ic(i, 14)}</span>${x}</p>`).join('')}</div></div>
-      <div class="sec">${sech('Your specialist', 'c16')}<div class="g3">${D.staff.filter(x => x.skills.includes(s.cat) || s.cat === 'Combo').slice(0, 3).map(x => `<button class="card flat hov row" data-go="c17" data-set="staff=${x.id}" style="text-align:left">${av(x, 48)}<span class="t" style="display:grid"><b>${x.name}</b><span class="mut sm">${x.role}</span></span></button>`).join('') || '<p class="mut">Any available specialist.</p>'}</div></div>
-      <div class="sec">${sech('Reviews', null)}<blockquote class="card tint" style="margin:0;display:grid;gap:10px">${stars('5.0')}<p class="serif" style="font-size:20px;line-height:1.35">“Always leave feeling amazing. Emily listened to what I wanted and the colour still looks good six weeks later.”</p><span class="mut sm">Sarah J. · verified visit</span></blockquote></div>
-      ${note('Pay at the salon. Free cancellation up to 24 hours before. You can add a guest in the next step.', 'shield')}
-    </div>${detailAside(s)}</div>`;
+    return `<div class="lx">
+    ${lxHero({ img: ART.service(s.cat), tall: true, eyebrow: `${s.cat} · ${s.min} min`, pill: lxPill(salon().name), title: s.name, sub: s.desc,
+      meta: `${lxM('star', `${s.rate} · ${s.n} reviews`)}${lxM('clock', s.min + ' min')}${lxM('shield', 'Free cancellation 24 h')}`,
+      actions: `${btn('Book now', { act: `bookSvc:${s.id}`, ar: true })}${btn('Add to a booking', { k: 'lite', ic: 'plus', act: `addSvc:${s.id}` })}`,
+      side: `<div class="lx-glassbox"><span class="lx-over">From</span><span class="lx-big">${money(s.price)}</span><span class="xs" style="color:#D8C4D2">CAD · pay at the salon</span></div>` })}
+    ${lxFacts([['clock', 'Duration', s.min + ' min'], ['star', 'Rating', `${s.rate} (${s.n})`], ['wallet', 'Price', money(s.price)], ['shield', 'Cancel', 'Free until 24 h']])}
+    <div class="lx-g2">${lxCard("What's included", lxChecks(['Consultation with your specialist', 'Shampoo, treatment and finish', 'Styling advice for home']))}
+      ${lxCard('Good to know', `<div class="lx-list">${lxRow({ i: 'clock', t: 'Arrive 10 minutes early', d: 'Time for a calm consultation' })}${lxRow({ i: 'alert', t: s.cat === 'Color' ? 'Patch test required for colour' : 'Tell us about any sensitivities', d: 'We check before we start' })}${lxRow({ i: 'shield', t: 'Free cancellation up to 24 hours before', d: 'Later changes may incur a fee' })}</div>`)}</div>
+    <section class="sec">${sech('Your specialist', 'c16')}<div class="g4 hm3-row">${specialistsFor(s).map(x => staffCard(x)).join('') || '<p class="mut">Any available specialist.</p>'}</div></section>
+    <section class="sec">${sech('Reviews', null)}${lxQuote('Always leave feeling amazing. Emily listened to what I wanted and the colour still looks good six weeks later.', 'Sarah J. · verified visit')}</section>
+    ${note('Pay at the salon. Free cancellation up to 24 hours before. You can add a guest in the next step.', 'shield')}</div>`;
   }
 });
+
 screen('c15', G2, 'Combo detail', {
   nav: 'home', title: 'Combo',
   render: () => {
     const c = D.combo;
-    return `<div class="split"><div class="sec">
-      <div class="art ihero" style="height:300px;border-radius:28px">${ART.service('Combo')}</div>
-      <div class="col" style="gap:10px"><span class="eyebrow">Combo · 135 min</span><h1>${c.name}</h1><div class="row">${stars(c.rate, c.n)}${tag('Save $10', 'ok')}</div><p class="lead">A haircut, full colour and a finishing gloss with one specialist for the full appointment. Booked as a single visit so you never move chairs.</p></div>
-      <div class="card"><h3 style="margin-bottom:8px">Included services</h3><div class="list">${[['cut', 65], ['col', 90]].map(([id, p]) => `<div class="li v"><span class="art" style="width:64px;height:54px;flex:none">${ART.service(svc(id).cat)}</span><span class="t"><b>${svc(id).name}</b><span>${svc(id).min} min</span></span><b class="vp">${money(p)}</b></div>`).join('')}</div>${pr('Combo price', `<b>${money(c.price)}</b>`, 'tot')}</div>
+    return `<div class="lx">
+    ${lxHero({ img: ART.service('Combo'), tall: true, eyebrow: 'Combo · 135 min', pill: lxPill('Save $10', 'gold'), title: c.name, sub: 'A haircut, full colour and a finishing gloss with one specialist for the full appointment. Booked as a single visit so you never move chairs.',
+      meta: `${lxM('star', `${c.rate} · ${c.n} reviews`)}${lxM('user', 'One specialist')}${lxM('clock', '135 min')}`,
+      actions: `${btn('Book combo', { act: 'bookSvc:combo', ar: true })}`,
+      side: `<div class="lx-glassbox"><span class="lx-over">Combo price</span><s>${money(c.was)}</s><span class="lx-big">${money(c.price)}</span><span class="xs" style="color:#D8C4D2">CAD · pay at the salon</span></div>` })}
+    <div class="lx-split"><div class="lx">
+      ${lxCard('Included services', `<div class="lx-list">${[['cut', 65], ['col', 90]].map(([id, p], k) => lxRow({ lead: `<span class="art" style="width:72px;height:60px;flex:none;border-radius:14px;overflow:hidden">${ART.service(svc(id).cat)}</span>`, t: `${String(k + 1).padStart(2, '0')} · ${svc(id).name}`, d: `${svc(id).min} min · then straight into the next step`, r: `<b>${money(p)}</b>` })).join('')}</div>${pr('Combo price', `<b>${money(c.price)}</b>`, 'tot')}`)}
       ${note('Booked with one specialist for the full 135 minutes. Only specialists with both skills are shown.', 'user')}
-      ${note('Free cancellation up to 24 hours before. Pay at the salon.', 'shield')}
-    </div>${detailAside(c, true)}</div>`;
+    </div><aside>${lxCard('Why a combo', lxChecks(['Signature haircut & blowdry', 'Full colour and finishing gloss', 'One specialist, one chair', 'Free cancellation up to 24 hours before. Pay at the salon.']))}</aside></div></div>`;
   }
 });
 
@@ -205,11 +216,12 @@ screen('c16', G2, 'Our team', {
   render: () => {
     const t = curT('team', 'Our team'), cat = curF('team', 'All');
     const list = D.staff.filter(s => (t === 'Our team' || ['er', 'ps'].includes(s.id)) && (cat === 'All' || s.skills.includes(cat)));
-    return `<div class="between">${seg(['Your team', 'Our team'], 'team', 'Our team')}<label class="sbox" style="display:flex">${ic('search', 18)}<input placeholder="Search the team" aria-label="Search the team"></label></div>
-    <p class="mut">${t === 'Our team' ? 'Everyone at this salon. Choose one, or let us match you with the best available.' : 'People who know you — specialists from your past visits.'}</p>
-    ${chips(['All', 'Hair', 'Color', 'Skin', 'Nails', 'Grooming'], 'team', 'All')}
-    <div class="g4"><button class="tm-card tm-any" data-act="anyStaff"><span class="tm-ai">${ic('spark', 26)}</span><span class="tm-b"><b>Any staff</b><span>We'll match you with the best available specialist.</span></span></button>${list.map(s => staffCard(s)).join('')}</div>
-    ${list.length ? '' : empty('user', 'No one with that skill', 'Try another category, or choose Any staff.')}`;
+    return `<div class="lx">
+    <div class="between" style="flex-wrap:wrap;gap:12px"><div class="col" style="gap:4px"><span class="lx-ey">${t === 'Our team' ? 'Everyone at Downtown' : 'People who know you'}</span><h1 style="font-size:34px">${t === 'Our team' ? 'The hands you trust.' : 'Your team'}</h1></div>${seg(['Your team', 'Our team'], 'team', 'Our team')}</div>
+    <p class="mut" style="margin:-8px 0 0">${t === 'Our team' ? 'Everyone at this salon. Choose one, or let us match you with the best available.' : 'People who know you — specialists from your past visits.'}</p>
+    <div class="between" style="flex-wrap:wrap;gap:10px">${chips(['All', 'Hair', 'Color', 'Skin', 'Nails', 'Grooming'], 'team', 'All')}<label class="sbox" style="display:flex">${ic('search', 18)}<input placeholder="Search the team" aria-label="Search the team"></label></div>
+    <div class="g4 hm3-row tm-grid"><button class="tm-card tm-any" data-act="anyStaff"><span class="tm-ai">${ic('spark', 26)}</span><span class="tm-b"><b>Any staff</b><span>We'll match you with the best available specialist.</span></span></button>${list.map(s => staffCard(s)).join('')}</div>
+    ${list.length ? '' : empty('user', 'No one with that skill', 'Try another category, or choose Any staff.')}</div>`;
   }
 });
 ACT.anyStaff = () => { S.book.staff = 'any'; go('c21'); };
@@ -217,16 +229,17 @@ ACT.anyStaff = () => { S.book.staff = 'any'; go('c21'); };
 screen('c17', G2, 'Specialist', {
   nav: 'home', title: 'Specialist',
   render: () => {
-    const s = stf(S.cur.staff) || stf('er');
-    return `<section class="hero" style="grid-template-columns:220px 1fr;align-items:center"><div style="border-radius:28px;overflow:hidden;aspect-ratio:1">${ART.portrait(s.p)}</div>
-      <div class="col" style="gap:12px"><span style="color:#E8A3C0;font-weight:700;font-size:13px">${s.role}</span><h1>${s.name}</h1><div class="row" style="flex-wrap:wrap;gap:10px">${stars(s.rate, s.n)}${tag(salon().name)}${tag('Next ' + s.next, 'ok')}<span class="row mut sm" style="gap:6px">${ic('phone', 15)}${D.user.phone}</span></div>
-      <div class="row">${btn('Book with ' + s.name.split(' ')[0], { act: `bookStaff:${s.id}`, ar: true })}${btn('Call salon', { k: 'lite', ic: 'phone', go: 'c18' })}</div></div></section>
-    <div class="split"><div class="sec">
-      <div class="card flat"><h3 style="margin-bottom:8px">About</h3><p class="lead">${s.name.split(' ')[0]} has spent eleven years shaping easy, wearable looks — known for work that grows out gracefully and for keeping appointments calm and unhurried.</p>
-      <span class="flabel" style="display:block;margin-top:14px">Specialties</span><div class="row" style="margin-top:8px;flex-wrap:wrap">${s.skills.map(k => tag(k, 'rose')).join('')}<span class="mut sm">Languages: English, French</span></div></div>
-      <h3 style="margin-bottom:-8px">Reviews</h3><div class="card tint"><div class="between" style="margin-bottom:8px">${stars('5.0')}<span class="mut sm">Maya T. · verified visit</span></div><p class="serif" style="font-size:20px;line-height:1.35">“${s.name.split(' ')[0]} is calm, quick and genuinely good at what they do. I've been coming back for two years.”</p></div>
-    </div><aside class="side"><div class="card"><div class="between"><h3>Next available</h3><button class="see" data-act="bookStaff:${s.id}">See all times</button></div>
-      <div class="col" style="margin-top:12px">${[['Today', 4, '2:30 PM'], ['Today', 4, '4:00 PM'], ['Sat', 4, '10:00 AM'], ['Mon', 6, '2:00 PM']].map(([d, n, t]) => `<button class="opt" data-act="pickSlot:${s.id}:${n}:${t}"><span class="ico rose">${ic('clock', 18)}</span><span style="flex:1;display:grid"><b>${t}</b><span class="mut sm">${d}</span></span>${ic('right', 18)}</button>`).join('')}</div></div></aside></div>`;
+    const s = stf(S.cur.staff) || stf('er'), first = s.name.split(' ')[0];
+    return `<div class="lx">
+    ${lxHero({ img: ART.portrait(s.p), cls: 'lx-person', tall: true, eyebrow: s.role, pill: lxPill('Next ' + s.next, 'ok'), title: s.name, sub: `${first} has spent eleven years shaping easy, wearable looks — known for colour that grows out gracefully and for keeping appointments calm and unhurried.`,
+      meta: `${lxM('star', `${s.rate} · ${s.n} reviews`)}${lxM('pin', salon().name)}${lxM('phone', D.user.phone)}`,
+      actions: `${btn('Book with ' + first, { act: `bookStaff:${s.id}`, ar: true })}${btn('Call salon', { k: 'lite', ic: 'phone', act: `toast:Calling Downtown|${D.user.phone}|phone` })}` })}
+    ${lxFacts([['star', 'Rating', `${s.rate} / 5`], ['chat', 'Reviews', s.n], ['spark', 'Experience', '11 years'], ['globe', 'Languages', 'English, French']])}
+    <div class="lx-split"><div class="lx">
+      ${lxCard('Specialties', `<div class="row" style="flex-wrap:wrap;gap:8px">${s.skills.map(k => `<span class="lx-glass lx-chip">${k}</span>`).join('')}</div><p class="mut sm" style="margin:0">Languages: English, French</p>`)}
+      <section class="sec">${sech('Recent work', null)}<div class="lx-strip">${[...s.skills, 'Combo', s.skills[0]].slice(0, 4).map(c => `<span>${ART.service(c)}</span>`).join('')}</div></section>
+      <section class="sec">${sech('Reviews', null)}${lxQuote(`${first} is calm, quick and genuinely good at what they do. I've been coming back for two years.`, 'Maya T. · verified visit')}</section>
+    </div><aside>${lxCard('Next available', `<div class="lx-slots">${[['Today', 4, '2:30 PM'], ['Today', 4, '4:00 PM'], ['Sat', 4, '10:00 AM'], ['Mon', 6, '2:00 PM']].map(([d, n, tm]) => `<button class="lx-slot" data-act="pickSlot:${s.id}:${n}:${tm}"><small>${d}</small><b>${tm}</b></button>`).join('')}</div>${btn('See all times', { k: 'ghost', full: true, act: `bookStaff:${s.id}` })}`)}</aside></div></div>`;
   }
 });
 ACT.bookStaff = id => { S.book.staff = id; go('c21'); };
@@ -236,36 +249,49 @@ screen('c18', G2, 'Location', {
   nav: 'home', title: salon().name,
   render: () => {
     const s = salon(), today = 1;
-    return `<div class="art ihero" style="height:240px;border-radius:28px">${ART.storefront()}</div>
-    <div class="split"><div class="sec">
-      <div class="between"><div class="col" style="gap:6px"><h1>${s.name}</h1><p class="lead">${s.addr}</p></div><div class="col" style="gap:6px;justify-items:end">${s.open ? `${tag('Open now', 'ok')}<span class="mut sm">${s.until}</span>` : tag(s.until, 'warn')}</div></div>
-      <div class="g3">${[['phone', 'Call the salon', D.user.phone], ['nav', 'Get directions', s.km + ' from you'], ['mail', 'Email', 'hello@beahub.ca']].map(([i, t, d]) => `<button class="card flat hov row" data-act="toast:${t}|${d}|${i}" style="text-align:left"><span class="ico rose">${ic(i)}</span><span style="display:grid"><b>${t}</b><span class="mut sm">${d}</span></span></button>`).join('')}</div>
-      <div class="card"><h3 style="margin-bottom:10px">Amenities</h3><div class="g4">${[['parking', 'Parking'], ['access', 'Accessible'], ['wifi', 'Wi-Fi'], ['cup', 'Refreshments']].map(([i, t]) => `<div class="col" style="justify-items:center;gap:8px;padding:10px"><span class="ico leaf">${ic(i)}</span><span class="sm b">${t}</span></div>`).join('')}</div></div>
-      <div class="sec">${sech('Services here', 'c13')}<div class="card" style="padding:8px 18px"><div class="list">${[svc('cut'), svc('fac'), svc('col')].map(svcRow).join('')}</div></div></div>
-    </div><aside class="side"><div class="card"><h3 style="margin-bottom:8px">Hours</h3>${D.hours.map(([d, h], k) => `<div class="pr" style="padding:10px 0;${k === today ? 'font-weight:800;color:var(--rink)' : ''}"><span>${d}</span><span>${h}</span></div>`).join('')}<hr class="hr" style="margin:10px 0">${btn('Book at this location', { full: true, go: 'c21' })}</div></aside></div>`;
+    return `<div class="lx">
+    ${lxHero({ img: ART.storefront(), tall: true, eyebrow: 'BeaHub salon', pill: s.open ? lxPill('Open now', 'ok') : lxPill(s.until), title: s.name, sub: s.addr,
+      meta: `${lxM('clock', s.until)}${lxM('nav', s.km + ' from you')}`,
+      actions: `${btn('Get directions', { ic: 'nav', act: `toast:Opening Maps|${s.addr}|nav` })}${btn('Call the salon', { k: 'lite', ic: 'phone', act: `toast:Calling ${s.name}|${D.user.phone}|phone` })}` })}
+    ${lxFacts([['nav', 'Distance', s.km], ['clock', 'Today', s.open ? 'Until 8:00 PM' : 'Opens 9:00 AM'], ['phone', 'Phone', D.user.phone], ['mail', 'Email', 'hello@beahub.ca']])}
+    <div class="lx-split"><div class="lx">
+      ${lxMap(s.name)}
+      ${lxCard('Amenities', `<div class="lx-g2" style="grid-template-columns:repeat(4,minmax(0,1fr))">${[['parking', 'Parking'], ['access', 'Accessible'], ['wifi', 'Wi-Fi'], ['cup', 'Refreshments']].map(([i, t]) => `<div class="col" style="justify-items:center;gap:8px">${lxIc(i)}<span class="sm b">${t}</span></div>`).join('')}</div>`)}
+      <section class="sec">${sech('Services here', 'c13')}<div class="lx-grid">${['cut', 'fac', 'col'].map(id => lxSvc(svc(id))).join('')}</div></section>
+    </div><aside>${lxCard('Hours', `<div class="lx-hours">${D.hours.map(([d, h], k) => `<div class="${k === today ? 'today' : ''}"><span>${d}</span><span>${h}</span></div>`).join('')}</div>${btn('Book at this location', { full: true, go: 'c21', ar: true })}`)}</aside></div></div>`;
   }
 });
 
+const offerArt = ['Color', 'Hair', 'Combo'];
+const offerBig = ['20%', 'Free', '$15'];
 screen('c19', G2, 'Offers', {
   nav: 'home', title: 'Offers', crumb: 'Downtown',
   render: () => {
     const t = curT('offers', 'Available');
-    return `${seg(['Available', 'Used', 'Expired'], 'offers', 'Available')}
-    ${t === 'Available' ? `<div class="g3">${D.offers.map((o, i) => `<article class="card flat" style="padding:0;overflow:hidden;display:grid"><span class="art" style="height:150px;border-radius:0">${ART.service(['Color', 'Hair', 'Combo'][i])}</span><div style="padding:18px;display:grid;gap:8px">${tag(o.badge, o.tone)}<h3>${o.title}</h3><p class="mut sm">${o.desc}</p>${btn(i ? 'Details' : 'View offer', { k: i ? 'ghost' : '', sm: true, go: 'c20', set: `offer=${o.id}` })}</div></article>`).join('')}</div>`
-        : t === 'Used' ? `<div class="card" style="padding:8px 18px"><div class="list">${li('ticket', 'REWARD10 · $10 off', 'Used 20 Mar 2026 · Color Treatment', tag('Used'))}</div></div>`
-          : `<div class="card">${empty('ticket', 'No expired offers', 'Offers you did not use in time will show here.')}</div>`}
-    ${note('One voucher per booking or order.')}`;
+    return `<div class="lx">
+    <div class="between" style="flex-wrap:wrap;gap:12px"><div class="col" style="gap:4px"><span class="lx-ey">Members · Downtown</span><h1 style="font-size:34px">Little luxuries, on us.</h1></div>${seg(['Available', 'Used', 'Expired'], 'offers', 'Available')}</div>
+    ${t === 'Available' ? `<div class="lx-grid lx-off">${D.offers.map((o, i) => `<article class="lx-svc${i === 0 ? ' wide' : ''}" data-go="c20" data-set="offer=${o.id}" tabindex="0" role="button" aria-label="${esc(o.title)}">
+        <span class="lx-sph" aria-hidden="true">${ART.service(offerArt[i])}</span>
+        <span class="lx-stop"><span class="lx-glass">${o.badge}</span></span>
+        <span class="lx-sb"><span class="lx-offbig">${offerBig[i]}</span><b>${o.title}</b><span class="lx-sdesc">${o.desc}</span><span class="lx-smeta"><span>${i ? 'Details' : 'View offer'}</span><span class="lx-price">${ic('right', 16)}</span></span></span></article>`).join('')}</div>`
+      : t === 'Used' ? lxCard('', `<div class="lx-list">${lxRow({ i: 'ticket', t: 'REWARD10 · $10 off', d: 'Used 20 Mar 2026 · Color Treatment', r: tag('Used') })}</div>`)
+        : lxCard('', empty('ticket', 'No expired offers', 'Offers you did not use in time will show here.'))}
+    ${note('One voucher per booking or order.')}</div>`;
   }
 });
 screen('c20', G2, 'Offer detail', {
   nav: 'home', title: 'Offer',
   render: () => {
-    const o = D.offers.find(x => x.id === S.cur.offer) || D.offers[0];
-    return `<section class="hero"><div class="col" style="gap:14px;align-content:center">${tag(o.state, o.tone || 'rose')}<h1>${o.title}</h1><p style="color:#D9C6D3;font-size:17px">${o.desc}</p><div>${btn('Use in booking', { act: 'useOffer', ar: true })}</div></div><div class="art" style="margin:-32px -32px -32px 0;border-radius:0">${ART.service('Color')}</div></section>
-    <div class="split"><div class="sec">
-      <div class="card"><h3 style="margin-bottom:12px">How to use</h3><div class="g3">${[['Book a service', 'Choose an eligible colour service.'], ['Apply the offer', 'Use it at review or show the code at the salon.'], ['Enjoy your visit', 'The discount appears on your receipt.']].map(([t, d], k) => `<div class="col" style="gap:8px"><span class="ico rose serif" style="font-size:18px">${k + 1}</span><b>${t}</b><p class="mut sm">${d}</p></div>`).join('')}</div></div>
-      <div class="card flat"><h3 style="margin-bottom:8px">Terms</h3><p class="mut">One voucher per booking. Cannot be combined with another voucher. Valid for colour services over $60. Not exchangeable for cash.</p></div>
-    </div><aside class="side"><div class="card">${[['Validity', 'Valid until 30 Apr'], ['Applies to', 'Colour services'], ['Locations', 'All BeaHub salons']].map(([a, b]) => pr(`<span class="mut">${a}</span>`, `<b>${b}</b>`)).join('')}</div></aside></div>`;
+    const o = D.offers.find(x => x.id === S.cur.offer) || D.offers[0], i = Math.max(0, D.offers.indexOf(o));
+    return `<div class="lx">
+    ${lxHero({ img: ART.service(offerArt[i]), tall: true, eyebrow: 'Member offer', pill: lxPill(o.state, o.tone === 'ok' ? 'ok' : 'gold'), title: o.title, sub: o.desc,
+      meta: `${lxM('cal', 'Valid until 30 Apr')}${lxM('pin', 'All BeaHub salons')}`, actions: btn('Use in booking', { act: 'useOffer', ar: true }),
+      side: `<div class="lx-glassbox"><span class="lx-over">You save</span><span class="lx-big">${offerBig[i]}</span><span class="xs" style="color:#D8C4D2">${i === 0 ? 'off the full service' : i === 1 ? 'blowdry in your birthday month' : 'off your next service'}</span></div>` })}
+    ${lxFacts([['cal', 'Validity', 'Valid until 30 Apr'], ['spark', 'Applies to', 'Colour services'], ['pin', 'Locations', 'All BeaHub salons']])}
+    <div class="lx-split"><div class="lx">
+      ${lxCard('How to use', lxSteps([['Book a service', 'Choose an eligible colour service.'], ['Apply the offer', 'Use it at review or show the code at the salon.'], ['Enjoy your visit', 'The discount appears on your receipt.']]))}
+      ${lxCard('Terms', '<p class="mut" style="margin:0">One voucher per booking. Cannot be combined with another voucher. Valid for colour services over $60. Not exchangeable for cash.</p>')}
+    </div><aside><div class="lx-ticket">${lxIc('ticket', { tone: 'dark' })}<span style="flex:1;display:grid"><span class="lx-ey">Offer code</span><span class="lx-code">COLOR20</span></span>${btn('Copy', { k: 'ghost', sm: true, ic: 'copy', act: 'copy:COLOR20' })}</div>${btn('Use in booking', { full: true, act: 'useOffer', ar: true })}</aside></div></div>`;
   }
 });
 ACT.useOffer = () => { S.book.items = ['col']; S.book.voucher = 'COLOR20'; toast('Offer added', '20% off any colour will apply at review', 'tag'); go('c21'); };

@@ -1,0 +1,59 @@
+// LUX KIT — shared premium building blocks for the screens from Notifications (C12) onward.
+// Same language as the Home hero: plum photo cards with a faint diagonal stripe, serif display type,
+// white primary + glass secondary on dark, white cards with hairline borders on light, pink only for the main CTA.
+
+const lxPill = (t, tone = '') => `<span class="lx-pill ${tone}"><i></i>${t}</span>`;
+
+// Photo hero. o: { img, eyebrow, pill, title, sub, meta, actions, side, go, cls, tall }
+function lxHero(o) {
+  return `<section class="lx-hero${o.cls ? ' ' + o.cls : ''}${o.tall ? ' tall' : ''}"${o.go ? ` data-go="${o.go}" role="button" tabindex="0"` : ''}>
+    ${o.img ? `<div class="lx-hph" aria-hidden="true">${o.img}</div>` : ''}
+    <div class="lx-hin">
+      ${o.eyebrow || o.pill ? `<div class="lx-htop"><span class="lx-over">${o.eyebrow || ''}</span>${o.pill || ''}</div>` : ''}
+      <div class="lx-hmain"><h1 class="lx-ht">${o.title}</h1>${o.sub ? `<p class="lx-hs">${o.sub}</p>` : ''}</div>
+      ${o.meta ? `<div class="lx-hmeta">${o.meta}</div>` : ''}
+      ${o.actions ? `<div class="lx-hact">${o.actions}</div>` : ''}
+    </div>${o.side ? `<div class="lx-hside">${o.side}</div>` : ''}</section>`;
+}
+const lxM = (icn, t) => `<span class="lx-m">${ic(icn, 15)}${t}</span>`;
+
+// White strip of key facts separated by hairlines (like the Home quick actions).
+const lxFacts = items => `<div class="lx-facts">${items.map(([i, l, v, go]) => `<${go ? 'button' : 'div'} class="lx-fact"${go ? ` data-go="${go}"` : ''}><span class="lx-fi">${ic(i, 19)}</span><span class="lx-ft"><small>${l}</small><b>${v}</b></span></${go ? 'button' : 'div'}>`).join('')}</div>`;
+
+// Card with a quiet header line.
+const lxCard = (title, body, o = {}) => `<section class="lx-card${o.cls ? ' ' + o.cls : ''}">${title ? `<div class="lx-ch"><h3>${title}</h3>${o.right || ''}</div>` : ''}${body}</section>`;
+
+// Neutral icon tile.
+const lxIc = (icn, o = {}) => `<span class="lx-ic${o.dot ? ' dot' : ''}${o.tone ? ' ' + o.tone : ''}">${ic(icn, o.s || 19)}</span>`;
+
+// List row: icon tile / avatar / photo, title, sub, right.
+function lxRow(o) {
+  const tagN = o.go || o.act ? 'button' : 'div';
+  const lead = o.lead || (o.i ? lxIc(o.i, { dot: o.dot, tone: o.tone }) : '');
+  return `<${tagN} class="lx-row${o.cls ? ' ' + o.cls : ''}"${at({ 'data-go': o.go, 'data-act': o.act, 'data-set': o.set })}>${lead}<span class="lx-rt"><b>${o.t}</b>${o.d ? `<span>${o.d}</span>` : ''}</span>${o.r ?? (tagN === 'button' ? `<span class="lx-chev">${ic('right', 16)}</span>` : '')}</${tagN}>`;
+}
+
+// Numbered steps.
+const lxSteps = list => `<ol class="lx-steps">${list.map(([t, d], k) => `<li><span class="lx-sn">${String(k + 1).padStart(2, '0')}</span><div><b>${t}</b><p>${d}</p></div></li>`).join('')}</ol>`;
+
+// Check list.
+const lxChecks = list => `<ul class="lx-checks">${list.map(t => `<li><span>${ic('check', 13)}</span>${t}</li>`).join('')}</ul>`;
+
+// Editorial quote.
+const lxQuote = (q, who, r = '5.0') => `<figure class="lx-quote"><div class="lx-qtop">${stars(r)}<span>${who}</span></div><blockquote>“${q}”</blockquote></figure>`;
+
+// Photo tile for a service (image-led, caption on a fade).
+function lxSvc(s, o = {}) {
+  const go = s.id === 'combo' ? 'c15' : 'c14';
+  return `<article class="lx-svc${o.wide ? ' wide' : ''}" data-go="${go}" data-set="svc=${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}">
+    <span class="lx-sph" aria-hidden="true">${ART.service(s.cat)}</span>
+    <span class="lx-stop"><span class="lx-glass">${s.cat}</span><span class="lx-glass">${ic('star', 12)}${s.rate}</span></span>
+    <span class="lx-sb"><b>${s.name}</b><span class="lx-smeta"><span>${ic('clock', 14)}${s.min} min</span><span class="lx-price">${s.was ? `<s>${money(s.was)}</s>` : ''}${money(s.price)}</span></span>${o.wide && s.desc ? `<span class="lx-sdesc">${s.desc}</span>` : ''}</span></article>`;
+}
+
+// Stylised map (no external tiles): streets, a park and a pin.
+const lxMap = (label = 'Downtown') => `<div class="lx-map" aria-label="Map showing ${esc(label)}"><svg viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="600" height="260" class="m-bg"/><path class="m-park" d="M380 20h150v90H380z"/><path class="m-water" d="M0 210c90-30 180 20 300-10s220-40 300-20v80H0z"/>
+  <g class="m-rd"><path d="M-10 70h620M-10 150h620M90-10v280M250-10v280M440-10v280"/><path class="m-main" d="M-10 110L610 40M160 270L330-10"/></g>
+  <g class="m-blk">${[[20, 85, 55, 50], [110, 80, 120, 55], [270, 85, 150, 50], [460, 125, 120, 15], [20, 165, 55, 30], [270, 160, 150, 30]].map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>`).join('')}</g></svg>
+  <span class="lx-pin"><i>${ic('pin', 18)}</i><b>${esc(label)}</b></span></div>`;
