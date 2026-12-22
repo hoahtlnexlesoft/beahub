@@ -1043,3 +1043,9 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 .ob-edge.h{height:44px;bottom:calc(100% - 2px)}
 .ob-glass{bottom:62px}
 @media (min-aspect-ratio:5/4){.ob-edge.v{width:40px}.ob-glass{bottom:40px;left:calc(50% - 20px)}}
+/* chunky buttons: lighter bottom lip */
+.b3d{margin-bottom:3px;box-shadow:0 3px 0 rgb(156 31 86/.55),0 10px 22px -14px rgb(214 55 122/.8),inset 0 1px 0 rgb(255 255 255/.25)}
+.b3d:active{transform:translateY(2px);box-shadow:0 1px 0 rgb(156 31 86/.55),0 6px 14px -12px rgb(214 55 122/.8),inset 0 1px 0 rgb(255 255 255/.25)}
+.b3d.white{box-shadow:0 3px 0 rgb(185 169 183/.6),0 10px 20px -16px rgb(0 0 0/.6)}
+.b3d.white:active{box-shadow:0 1px 0 rgb(185 169 183/.6)}
+.b3d.dark{box-shadow:0 3px 0 rgb(20 10 19/.6),0 10px 20px -16px rgb(0 0 0/.6)}
