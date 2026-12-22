@@ -97,7 +97,7 @@ screen('c25', G3, 'Review booking', {
   render: () => {
     const T = bookTotals();
     return `<div class="split wide"><div class="sec">${bookHead(5, 'Review booking', '')}
-      <div class="card dark hold" style="background:var(--plum2)"><svg class="ring" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" stroke="rgb(255 255 255/.12)"/><circle id="hold-c" cx="32" cy="32" r="27" stroke="#D9B47E" stroke-dasharray="170" stroke-dashoffset="0" stroke-linecap="round" style="transition:stroke-dashoffset 1s linear"/></svg>
+      <div class="card dark hold" style="background:var(--plum2)"><svg class="ring" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" stroke="rgb(255 255 255/.12)"/><circle id="hold-c" cx="32" cy="32" r="27" stroke="#EC5C97" stroke-dasharray="170" stroke-dashoffset="0" stroke-linecap="round" style="transition:stroke-dashoffset 1s linear"/></svg>
         <div style="flex:1"><b>Slot held for you</b><p class="mut sm">This time is reserved while you review. It releases when the timer ends.</p></div><span class="serif" style="font-size:34px" id="hold">5:00</span></div>
       <div class="card"><div class="between"><div class="col" style="gap:4px"><span class="eyebrow">${salon().name}</span><h2>${when()}</h2><p class="mut">${staffLabel()} · For ${S.book.forWho === 'me' ? D.user.first + ' ' + D.user.last : 'your guest'}</p></div><div class="row">${btn('Change time', { k: 'ghost', sm: true, go: 'c23' })}${btn('Change specialist', { k: 'ghost', sm: true, go: 'c22' })}</div></div></div>
       <div class="card"><h3 style="margin-bottom:12px">Offers and points</h3>
