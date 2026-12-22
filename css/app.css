@@ -1016,3 +1016,25 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 .spl4{display:grid;justify-items:center;gap:18px}
 .spl4 .spl3-tag{position:static}
 .spl3{background:radial-gradient(60% 34% at 50% 48%,#43263F 0%,#2B1A2B 60%,#1A0E19 100%)}
+
+/* ---------- Splash logo animation ---------- */
+.lanim{position:relative;animation:none!important;filter:drop-shadow(0 10px 30px rgb(0 0 0/.45))}
+.lanim svg{overflow:visible;display:block}
+.lanim .la-mark{stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0;transform-box:fill-box;transform-origin:50% 60%;
+  animation:la-draw .9s .15s cubic-bezier(.6,0,.3,1) forwards,la-fill .5s .85s ease-out forwards,la-beat .7s 1.75s ease-in-out}
+.lanim .la-w{opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:la-rise .55s calc(1s + var(--i) * .08s) cubic-bezier(.2,.8,.2,1.2) forwards}
+.la-ring{position:absolute;left:12%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:2px solid #E8559A;opacity:0;pointer-events:none;animation:la-ring 1.2s 1.8s ease-out forwards}
+.la-ring.r2{animation-delay:2.05s;border-color:#F07AB0}
+.la-shine{position:absolute;inset:-10% -6%;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgb(255 255 255/.55) 50%,transparent 65%);mix-blend-mode:overlay;transform:translateX(-120%);animation:la-shine 1s 2.2s ease-in-out forwards;
+  -webkit-mask:linear-gradient(#000,#000);border-radius:12px}
+.spl4 .spl3-tag{animation:fade .9s 1.7s both}
+@keyframes la-draw{to{stroke-dashoffset:0}}
+@keyframes la-fill{to{fill-opacity:1}}
+@keyframes la-beat{0%,100%{transform:scale(1)}30%{transform:scale(1.12)}55%{transform:scale(.97)}75%{transform:scale(1.05)}}
+@keyframes la-rise{from{opacity:0;transform:translateY(40%) scale(.9)}to{opacity:1;transform:none}}
+@keyframes la-ring{0%{opacity:.7;transform:scale(.6)}100%{opacity:0;transform:scale(2.6)}}
+@keyframes la-shine{to{transform:translateX(120%)}}
+@media (prefers-reduced-motion:reduce){.lanim .la-mark{stroke-dashoffset:0;fill-opacity:1;animation:none}.lanim .la-w{opacity:1;animation:none}.la-ring,.la-shine{display:none}}
+/* soft glow swell after the heartbeat instead of a sheen */
+.lanim{animation:la-glow 1.4s 1.8s ease-in-out!important}
+@keyframes la-glow{50%{filter:drop-shadow(0 10px 30px rgb(0 0 0/.45)) drop-shadow(0 0 22px rgb(232 85 154/.55))}}

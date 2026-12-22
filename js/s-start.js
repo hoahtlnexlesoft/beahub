@@ -25,16 +25,22 @@ function guilloche(svg) {
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.innerHTML = `<g fill="none" stroke="currentColor" stroke-width=".9">${lines.map(p => `<path d="${p}"/>`).join('')}</g>`;
 }
+// logo with an entrance: the heart draws itself and fills, "eaHub" rises in letter by letter, then a heartbeat, a ripple and a sheen
+function animLogo() {
+  let i = 0;
+  return ART.logo(60, '', '#8CCB4E').replace(/stroke-width="3"/g, 'stroke-width="5"')
+    .replace(/<path /g, () => i++ === 0 ? '<path class="la-mark" pathLength="1" ' : `<path class="la-w" style="--i:${i - 2}" `);
+}
 screen('c01', G1, 'Splash', {
   layout: 'bare',
   // calm and simple: deep plum, the real full-colour logo, one line of copy
   render: () => `<div class="spl3" data-go="c02" role="button" tabindex="0" aria-label="Continue">
       <div class="spl4">
-        <div class="spl3-logo">${ART.logo(60, '', '#8CCB4E').replace(/stroke-width="3"/g, 'stroke-width="5"')}</div>
+        <div class="spl3-logo lanim"><i class="la-ring"></i><i class="la-ring r2"></i>${animLogo()}</div>
         <p class="spl3-tag">Beauty, on your time.</p>
       </div>
     </div>`,
-  mount: () => later(() => go('c02'), 2800)
+  mount: () => later(() => go('c02'), 3600)
 });
 
 // ---------- Onboarding & Welcome: illustrated scene, wavy edge, dark panel (game-like, premium) ----------
