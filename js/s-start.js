@@ -40,7 +40,7 @@ function filmLogo() {
     const [vx0, vx1, vyb] = fit[i], [x0, x1, yb] = box[i++], k = (vx1 - vx0) / (x1 - x0);
     return `<g transform="translate(${(vx0 - k * x0).toFixed(2)} ${(vyb - k * yb).toFixed(2)}) scale(${k.toFixed(4)})">${p}</g>`;
   }).join('');
-  return `<svg class="spv-logo" viewBox="0 0 624 1184" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${paths}</svg>`;
+  return `<svg class="spv-logo" viewBox="0 0 624 1184" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="spv-g">${paths}</g></svg>`;
 }
 screen('c01', G1, 'Splash', {
   layout: 'bare',
@@ -54,9 +54,16 @@ screen('c01', G1, 'Splash', {
     // overlays follow the film's fit: cropped (cover) on tall screens, letter-boxed (contain) on wide ones
     const fitMode = () => app.querySelectorAll('.spv-logo').forEach(s => s.setAttribute('preserveAspectRatio', root.clientWidth / root.clientHeight >= .75 ? 'xMidYMid meet' : 'xMidYMid slice'));
     fitMode(); new ResizeObserver(fitMode).observe(root);
+    lg.classList.add('on'); // sharp logo from the very first frame
+    // the film starts with the logo a little smaller and zooms it to full size (0.7s→2.3s, easing out); follow it frame by frame
+    const g = lg.querySelector('.spv-g'), ez = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+    const track = () => { if (!g.isConnected) return; const p = Math.min(1, Math.max(0, (v.currentTime - .7) / 1.6)), e = 1 - Math.pow(1 - p, 2.2); // fitted to the film's zoom
+      g.setAttribute('transform', `translate(${(369 - 7.5 * (1 - e)).toFixed(2)} ${(574 - 14 * (1 - e)).toFixed(2)}) scale(${(.847 + .153 * e).toFixed(4)}) translate(-369 -574)`);
+      requestAnimationFrame(track); };
+    track();
     // no freeze at the end: while the last frames are still playing, the splash dissolves into the next screen
     const next = () => { if (done) return; done = true; root.classList.add('out'); later(() => go('c02'), 520); };
-    v.addEventListener('timeupdate', () => { if (v.currentTime > 2.9) lg.classList.add('on'); if (v.duration && v.currentTime > v.duration - .45) next(); });
+    v.addEventListener('timeupdate', () => { if (v.duration && v.currentTime > v.duration - .45) next(); });
     v.addEventListener('ended', next);
     v.play().catch(() => { lg.classList.add('on'); later(next, 2500); }); later(next, 6500);
   }
