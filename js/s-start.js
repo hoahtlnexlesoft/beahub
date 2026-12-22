@@ -33,14 +33,17 @@ function animLogo() {
 }
 screen('c01', G1, 'Splash', {
   layout: 'bare',
-  // calm and simple: deep plum, the real full-colour logo, one line of copy
-  render: () => `<div class="spl3" data-go="c02" role="button" tabindex="0" aria-label="Continue">
-      <div class="spl4">
+  // Premium salon splash: deep plum, slow ripple rings, the animated full-colour logo
+  // (heart draws, letters rise, heartbeat), serif tagline, then a thin 40% progress line after 1.5s
+  render: () => `<div class="spl5" data-go="c02" role="button" tabindex="0" aria-label="Continue">
+      <div class="spl5-rings" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="spl5-c">
         <div class="spl3-logo lanim"><i class="la-ring"></i><i class="la-ring r2"></i>${animLogo()}</div>
-        <p class="spl3-tag">Beauty, on your time.</p>
+        <p class="spl5-tag">Beauty, on your time.</p>
       </div>
+      <div class="spl5-foot"><span class="spl5-bar" aria-hidden="true"><i></i></span><span class="spl5-cap">Hair · Colour · Skin · Nails</span></div>
     </div>`,
-  mount: () => later(() => go('c02'), 3600)
+  mount: () => later(() => go('c02'), 3800)
 });
 
 // ---------- Onboarding & Welcome: illustrated scene, wavy edge, dark panel (game-like, premium) ----------

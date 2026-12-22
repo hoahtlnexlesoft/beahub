@@ -101,7 +101,7 @@
     const back = def.back !== false && (def.back || H.length > 1);
     const top = `<header class="top">
       <div class="ttl">${back ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div><div class="crumb">${def.crumb || def.g}</div><span>${def.title || def.n}</span></div></div>
-      <label class="sbox">${ic('search', 18)}<input placeholder="Search services, team, products" data-go-focus="c11" aria-label="Search"></label>
+      ${def.noSearch ? '' : `<label class="sbox">${ic('search', 18)}<input placeholder="Search services, team, products" data-go-focus="c11" aria-label="Search"></label>`}
       ${ibtn('bell', { go: 'c12', dot: true, aria: 'Notifications' })}
       <button class="ibtn" data-go="c39" aria-label="Your bag">${ic('bag')}${bag ? '<i class="dot"></i>' : ''}</button>
     </header>`;
