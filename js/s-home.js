@@ -56,12 +56,20 @@ screen('c09', G2, 'Home', {
       <p class="mut sm" style="margin:-6px 0 2px">Everyone at ${salon().name}. “Your team” is the specialists you've visited.</p>
       <div class="g4 hm3-row">${D.staff.slice(0, 4).map(x => staffCard(x)).join('')}</div></section>
 
-    <section class="hm4-pts" data-go="c50" role="button" tabindex="0" aria-label="${D.user.points.toLocaleString('en-US')} points. Open rewards">
-      <span class="hm4-sheen" aria-hidden="true"></span>
-      <div class="hm4-pt-top"><span class="hm4-pt-ey">BeaHub Rewards</span><span class="hm4-crown" aria-hidden="true">${ic('crown', 20)}</span></div>
-      <div class="hm4-pt-num"><b>${D.user.points.toLocaleString('en-US')}</b><span>points</span></div>
-      <p class="hm4-pt-msg">Enough for a <b>Free Glow Facial</b> — 2 rewards ready to redeem.</p>
-      <div class="hm4-pt-foot"><span class="hm4-pt-id">${D.user.first} ${D.user.last[0]}. · ${D.user.code}</span><span class="hm4-pt-go">Redeem ${ic('arrow', 16)}</span></div>
+    <section class="hm5-pts" data-go="c50" role="button" tabindex="0" aria-label="${D.user.points.toLocaleString('en-US')} points. Open rewards">
+      <svg class="hm5-silk" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true"><defs>
+        <linearGradient id="hm5a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF9EE" stop-opacity="0"/><stop offset=".55" stop-color="#FFFFFF" stop-opacity=".85"/><stop offset="1" stop-color="#E8D2AE" stop-opacity=".2"/></linearGradient>
+        <linearGradient id="hm5b" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#C9A877" stop-opacity="0"/><stop offset=".6" stop-color="#C9A877" stop-opacity=".45"/><stop offset="1" stop-color="#B8925E" stop-opacity=".15"/></linearGradient>
+        <linearGradient id="hm5c" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient></defs>
+        <path d="M170 220C230 170 250 95 320 60S400 20 400 0V220Z" fill="url(#hm5b)"/>
+        <path d="M200 220C255 175 270 110 335 80S400 45 400 30V220Z" fill="url(#hm5a)"/>
+        <path d="M150 0C215 40 245 95 300 120S380 150 400 175" fill="none" stroke="url(#hm5c)" stroke-width="2.5"/>
+        <path d="M230 0C275 35 300 80 345 100S395 118 400 125" fill="none" stroke="url(#hm5c)" stroke-width="1.5"/>
+        <path d="M120 220C200 185 245 150 300 150S370 170 400 200" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.2"/></svg>
+      <div class="hm5-top"><span class="hm5-ey">${ic('crown', 16)}BeaHub Rewards</span><span class="hm5-gift" aria-hidden="true">${ic('gift', 20)}</span></div>
+      <div class="hm5-num"><b>${D.user.points.toLocaleString('en-US')}</b><span>Points</span></div>
+      <p class="hm5-msg">Enough for a <b>Free Glow Facial</b> – 2 rewards ready to redeem.</p>
+      <div class="hm5-foot"><span class="hm5-id">${D.user.first} ${D.user.last[0]}. · ${D.user.code}</span><span class="hm5-go">Redeem ${ic('arrow', 16)}</span></div>
     </section>
 
     <section class="sec">${sech('Shop bestsellers', 'c36')}<div class="g3 hm3-row hm3-shop">${sellers.map(prodCard).join('')}</div></section>`;
