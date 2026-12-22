@@ -1617,3 +1617,15 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.9),rgb(44 36 48/.9
   .shell.imm .ihero~.col h1,.shell.imm .split .sec>.col:nth-child(2) h1{font-size:34px;line-height:1.05}
   .shell.imm .g2:has(>.ihero){display:grid;grid-template-columns:1fr;gap:20px}
 }
+/* ===== iPhone Duo: buttons hug their label instead of stretching ===== */
+.duo .obx-body{justify-items:start}
+.duo .obx-cta{position:relative;flex:none;height:44px;padding:0 6px 0 20px;gap:16px;font-size:14.5px;box-shadow:0 10px 22px -14px rgb(0 0 0/.6)}
+.duo .obx-cta i{width:32px;height:32px}.duo .obx-cta i .i{width:15px;height:15px}
+.duo .obx-round{width:44px;height:44px}.duo .obx-round .i{width:17px;height:17px}
+.duo .obx-glass{flex:none;height:44px;padding:0 20px;font-size:14px}.duo .obx-glass svg{width:16px;height:16px}
+.duo .obx-foot,.duo .obx-legal{text-align:left}
+.duo .btn.full{width:fit-content;min-width:200px;max-width:100%}
+.duo .card.flat>div>.btn.sm{justify-self:start}
+.duo .pq-cta{width:fit-content;padding:0 28px}
+.duo .pq-no{width:auto;padding:0 24px}
+.duo .plan-cta{width:fit-content;padding:0 26px;margin-inline:0;justify-self:start;align-self:flex-start}
