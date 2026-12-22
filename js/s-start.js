@@ -46,13 +46,14 @@ screen('c01', G1, 'Splash', {
   layout: 'bare',
   // the client's own logo film, cropped to the screen and with the generator mark removed; a sharp vector logo takes over at the end
   render: () => `<div class="spv" data-go="c02" role="button" tabindex="0" aria-label="Continue">
+      <video class="spv-amb" src="/assets/splash.mp4?v=2" autoplay muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
       <video class="spv-v" src="/assets/splash.mp4?v=2" poster="/assets/splash-poster.jpg?v=2" autoplay muted playsinline preload="auto" aria-label="BeaHub"></video>
       ${filmLogo()}
     </div>`,
   mount: app => {
     const v = app.querySelector('.spv-v'), lg = app.querySelector('.spv-logo'), root = app.querySelector('.spv'); let done = false;
     // overlays follow the film's fit: cropped (cover) on tall screens, letter-boxed (contain) on wide ones
-    const fitMode = () => app.querySelectorAll('.spv-logo').forEach(s => s.setAttribute('preserveAspectRatio', root.clientWidth / root.clientHeight >= .75 ? 'xMidYMid meet' : 'xMidYMid slice'));
+    const fitMode = () => app.querySelectorAll('.spv-logo').forEach(s => s.setAttribute('preserveAspectRatio', 'xMidYMid slice'));
     fitMode(); new ResizeObserver(fitMode).observe(root);
     lg.classList.add('on'); // sharp logo from the very first frame
     // the film starts with the logo a little smaller and zooms it to full size (0.7s→2.3s, easing out); follow it frame by frame
@@ -65,6 +66,9 @@ screen('c01', G1, 'Splash', {
     const next = () => { if (done) return; done = true; root.classList.add('out'); later(() => go('c02'), 520); };
     v.addEventListener('timeupdate', () => { if (v.duration && v.currentTime > v.duration - .45) next(); });
     v.addEventListener('ended', next);
+    // wide screens: a blurred copy of the film fills the sides so the portrait film melts into the screen (no visible edges)
+    const amb = app.querySelector('.spv-amb'); amb.play().catch(() => {});
+    v.addEventListener('timeupdate', () => { if (Math.abs(amb.currentTime - v.currentTime) > .12) amb.currentTime = v.currentTime; });
     v.play().catch(() => { lg.classList.add('on'); later(next, 2500); }); later(next, 6500);
   }
 });

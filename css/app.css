@@ -1475,3 +1475,18 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.9),rgb(44 36 48/.9
 .spv-logo{transition:opacity .35s ease}
 .spv-logo.on{animation:spv-flash 1.6s 1.1s ease-in-out}
 @keyframes spv-flash{35%{filter:brightness(1.45) drop-shadow(0 0 6px rgb(255 220 235/.9))}}
+
+/* Splash film on wide screens (iPad landscape, Duo open): ambient blurred fill behind, long soft edge fade on the film */
+.spv-amb{display:none}
+@media (min-aspect-ratio:3/4){
+  .spv-amb{display:block;position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(48px) saturate(1.2) brightness(.55);pointer-events:none}
+  .spv-v{-webkit-mask:linear-gradient(90deg,transparent 0,#000 30%,#000 70%,transparent 100%)!important;mask:linear-gradient(90deg,transparent 0,#000 30%,#000 70%,transparent 100%)!important}
+}
+@media (min-aspect-ratio:3/4){
+  .spv-v,.spv-logo{left:50%!important;right:auto!important;width:auto!important;height:100%!important;aspect-ratio:624/1184;transform:translateX(-50%)}
+  .spv-v{object-fit:cover!important}
+}
+@media (min-aspect-ratio:3/4){
+  .spv-v{-webkit-mask:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%)!important;mask:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%)!important}
+  .spv-amb{filter:blur(56px) saturate(1.15) brightness(.42)}
+}
