@@ -56,7 +56,13 @@ screen('c09', G2, 'Home', {
       <p class="mut sm" style="margin:-6px 0 2px">Everyone at ${salon().name}. “Your team” is the specialists you've visited.</p>
       <div class="g4 hm3-row">${D.staff.slice(0, 4).map(x => staffCard(x)).join('')}</div></section>
 
-    <button class="hm3-pts" data-go="c50"><span><b>${D.user.points.toLocaleString()}</b><small>Points</small></span><span class="mut sm">View rewards and member vouchers</span><span class="hm3-star">${ic('star', 18)}</span></button>
+    <section class="hm4-pts" data-go="c50" role="button" tabindex="0" aria-label="${D.user.points.toLocaleString('en-US')} points. Open rewards">
+      <span class="hm4-sheen" aria-hidden="true"></span>
+      <div class="hm4-pt-top"><span class="hm4-pt-ey">BeaHub Rewards</span><span class="hm4-crown" aria-hidden="true">${ic('crown', 20)}</span></div>
+      <div class="hm4-pt-num"><b>${D.user.points.toLocaleString('en-US')}</b><span>points</span></div>
+      <p class="hm4-pt-msg">Enough for a <b>Free Glow Facial</b> — 2 rewards ready to redeem.</p>
+      <div class="hm4-pt-foot"><span class="hm4-pt-id">${D.user.first} ${D.user.last[0]}. · ${D.user.code}</span><span class="hm4-pt-go">Redeem ${ic('arrow', 16)}</span></div>
+    </section>
 
     <section class="sec">${sech('Shop bestsellers', 'c36')}<div class="g3 hm3-row hm3-shop">${sellers.map(prodCard).join('')}</div></section>`;
   }
