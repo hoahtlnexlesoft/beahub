@@ -1853,3 +1853,4 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.9),rgb(44 36 48/.9
 .tm-any::after{display:none}
 .tm-ai{position:absolute;top:14px;left:14px;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;color:#fff;background:rgb(255 255 255/.12);box-shadow:inset 0 0 0 1px rgb(255 255 255/.18)}
 .tm-any .tm-b>span{white-space:normal!important}
+.cmp .pre>.inp{min-width:0;flex:1 1 0;width:0}.cmp .pre>.link{flex:none;white-space:nowrap;padding:0 8px;font-size:12.5px}
