@@ -1,3 +1,20 @@
+
+function morph(a, b) {
+  const an = [...a.childNodes], bn = [...b.childNodes];
+  bn.forEach((y, i) => { const x = an[i]; if (!x) a.appendChild(y); else patchNode(x, y); });
+  for (let i = bn.length; i < an.length; i++) an[i].remove();
+}
+function patchNode(x, y) {
+  if (x.nodeType !== y.nodeType || x.nodeName !== y.nodeName) { x.replaceWith(y); return; }
+  if (x.nodeType === 3 || x.nodeType === 8) { if (x.nodeValue !== y.nodeValue) x.nodeValue = y.nodeValue; return; }
+  if (x.nodeType !== 1) return;
+  for (const { name } of [...x.attributes]) if (!y.hasAttribute(name)) x.removeAttribute(name);
+  for (const { name, value } of [...y.attributes]) if (x.getAttribute(name) !== value) x.setAttribute(name, value);
+  if (/^(CANVAS|IFRAME|VIDEO)$/.test(x.nodeName)) return;
+  if ((x.nodeName === 'INPUT' || x.nodeName === 'TEXTAREA') && x.type !== 'checkbox' && x.type !== 'radio') return;
+  if (x.nodeName === 'INPUT') x.checked = y.hasAttribute('checked');
+  morph(x, y);
+}
 // Router, shell and event wiring
 {
   const app = document.getElementById('app');
@@ -119,7 +136,12 @@
     current = def.id;
     let body;
     try { body = def.render(); } catch (e) { console.error(e); body = '<p>Could not draw this screen.</p>'; }
-    app.innerHTML = def.layout === 'shell' ? shell(def, `<div class="wrap">${body}</div>`) : body;
+    const html = def.layout === 'shell' ? shell(def, `<div class="wrap">${body}</div>`) : body;
+    // Same screen re-drawn after a tap (radio, chip, tab): patch the DOM in place so nothing jumps,
+    // scroll, images and typed text stay put and entrance animations don't replay. Screens with a mount hook redraw fully.
+    if (!anim && !def.mount && app.firstElementChild && app.dataset.sc === def.id) { const t = document.createElement('div'); t.innerHTML = html; morph(app, t); }
+    else app.innerHTML = html;
+    app.dataset.sc = def.id;
     const v = document.getElementById('view') || app.firstElementChild;
     if (anim && v) { v.classList.add('enter'); if (v.id === 'view') v.scrollTop = 0; }
     if (!anim && keepScroll) document.getElementById('view').scrollTop = keepScroll;
