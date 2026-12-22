@@ -2412,3 +2412,9 @@ i.mx{font-style:normal}.cmp i.mx{display:none}
 .pf2-pass small{font-size:11.5px;color:#6B5532}
 @media (max-width:760px){.pf2-me{gap:12px}.pf2-av{width:64px;height:64px;font-size:24px}.pf2-pass{width:100%}.pf2-hero .lx-hin{padding-top:72px}}
 @media (max-width:760px){.g4.pf-help{grid-template-columns:1fr 1fr!important}}
+/* choose salon: photo fades out with a mask instead of a colour overlay, so no seam line shows at its left edge */
+.lc2-ph::before{display:none}
+.lc2-ph{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 55%);mask-image:linear-gradient(90deg,transparent 0,#000 55%)}
+.lc2-ph img{background:transparent}
+.lc2{grid-template-columns:minmax(0,1fr) 42%}
+.lc2-b{position:relative;z-index:1}
