@@ -175,8 +175,12 @@ screen('c14', G2, 'Service detail', {
     <div class="lx-g2">${lxCard("What's included", lxChecks(['Consultation with your specialist', 'Shampoo, treatment and finish', 'Styling advice for home']))}
       ${lxCard('Good to know', `<div class="lx-list">${lxRow({ i: 'clock', t: 'Arrive 10 minutes early', d: 'Time for a calm consultation' })}${lxRow({ i: 'alert', t: s.cat === 'Color' ? 'Patch test required for colour' : 'Tell us about any sensitivities', d: 'We check before we start' })}${lxRow({ i: 'shield', t: 'Free cancellation up to 24 hours before', d: 'Later changes may incur a fee' })}</div>`)}</div>
     ${(() => { const all = D.staff.filter(x => x.skills.includes(s.cat) || s.cat === 'Combo'), shown = all.slice(0, 3);
-      return `<section class="sec">${sech(shown.length > 1 ? 'Your specialists' : 'Your specialist', all.length > shown.length ? 'c16' : null)}<div class="${shown.length <= 2 ? 'lx-sp2' : 'g4 hm3-row'}">${shown.map(x => staffCard(x)).join('') || '<p class="mut">Any available specialist.</p>'}</div></section>`; })()}
-    <section class="sec">${sech('Reviews', null)}${lxQuote('Always leave feeling amazing. Emily listened to what I wanted and the colour still looks good six weeks later.', 'Sarah J. · verified visit')}</section>
+      if (!shown.length) return `<section class="sec">${sech('Your specialist', null)}<button class="lx-anysp" data-act="bookSvc:${s.id}">
+        <span class="lx-anyav">${D.staff.slice(0, 3).map(x => `<span>${ART.portrait(x.p)}</span>`).join('')}<i>${ic('spark', 16)}</i></span>
+        <span class="lx-rt"><span class="lx-ey" style="color:#D8C4D2">Any available specialist</span><b>We'll match you with the right hands</b><span>Your ${s.cat.toLowerCase()} specialist is confirmed with your booking, based on who's free at your time.</span></span>
+        <span class="lx-anygo">${ic('arrow', 18)}</span></button></section>`;
+      return `<section class="sec">${sech(shown.length > 1 ? 'Your specialists' : 'Your specialist', all.length > shown.length ? 'c16' : null)}<div class="${shown.length <= 2 ? 'lx-sp2' : 'g4 hm3-row'}">${shown.map(x => staffCard(x)).join('')}</div></section>`; })()}
+    <section class="sec">${sech('Reviews', null)}${lxQuote(s.cat === 'Color' ? 'Always leave feeling amazing. Emily listened to what I wanted and the colour still looks good six weeks later.' : `Always leave feeling amazing. They listened to exactly what I wanted for my ${s.name.toLowerCase()} — calm, careful and on time.`, 'Sarah J. · verified visit')}</section>
     ${note('Pay at the salon. Free cancellation up to 24 hours before. You can add a guest in the next step.', 'shield')}${lxBar('Price', money(s.price), `${s.min} min · pay at the salon`, btn('Book now', { act: `bookSvc:${s.id}`, ar: true }))}</div>`;
   }
 });
