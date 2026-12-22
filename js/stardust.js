@@ -25,24 +25,50 @@ function stardust(host, logoEl, opts = {}) {
     if (!alive || !cv.isConnected) { ro.disconnect(); return; }
     const t = now - T0, dt = Math.min(50, now - last) / 1000; last = now;
     ctx.setTransform(D, 0, 0, D, 0, 0); ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = 'lighter';
-    // comet head + ribbon: the tail is sampled straight from the path, so it is smooth at any frame rate
-    const u = (t - CT0) / CT, TAIL = .2;
+    // comet head + silk ribbon: many fine strands spread across a twisting band, so it reads like a flowing veil of light
+    const u = (t - CT0) / CT, TAIL = .3;
     if (u > 0 && u < 1 + TAIL) {
-      const hu = ease(Math.min(1, u)), tu = Math.max(0, ease(Math.min(1, Math.max(0, u - TAIL)))), N = 70, pts = [];
+      const hu = ease(Math.min(1, u)), tu = Math.max(0, ease(Math.min(1, Math.max(0, u - TAIL)))), N = 90, pts = [];
       for (let k = 0; k <= N; k++) pts.push(at(tu + (hu - tu) * k / N));
-      ctx.lineCap = 'round';
-      for (const [wd, a, c, off] of [[28, .07, '255,80,165', 0], [13, .17, '255,110,185', 0], [2.4, .85, '255,236,246', 0], [1.2, .5, '255,170,215', 5], [1, .4, '255,200,150', -5]]) {
-        for (let i = 1; i < pts.length; i++) {
-          const k = i / pts.length, w = Math.sin(i * .25 + now / 160) * off * k;
-          ctx.strokeStyle = `rgba(${c},${(a * k * k).toFixed(3)})`; ctx.lineWidth = wd * k + .3;
-          ctx.beginPath(); ctx.moveTo(pts[i - 1].x + w, pts[i - 1].y - w); ctx.lineTo(pts[i].x + w, pts[i].y - w); ctx.stroke();
+      const fade = u > 1 ? Math.max(0, 1 - (u - 1) / TAIL) : 1;
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      // soft wide glow under the ribbon
+      for (const [wd, a] of [[46, .05], [24, .09]]) { ctx.strokeStyle = `rgba(240,70,170,${a * fade})`; ctx.lineWidth = wd; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.stroke(); }
+      const S = 22;
+      for (let s = 0; s < S; s++) {
+        const f = s / (S - 1) - .5, hue = s % 3 === 0 ? '255,235,248' : s % 3 === 1 ? '255,120,200' : '230,90,220';
+        ctx.beginPath();
+        for (let i = 0; i <= N; i++) {
+          const p = pts[i], q = pts[Math.min(N, i + 1)], r = pts[Math.max(0, i - 1)], dx = q.x - r.x, dy = q.y - r.y, l = Math.hypot(dx, dy) || 1;
+          const k = i / N, width = 52 * Math.sin(Math.PI * Math.min(1, k * 1.15)) * Math.cos(k * 7 - now / 260 + s * .05);
+          const o = f * width + Math.sin(k * 11 + s + now / 200) * 2.5;
+          const x = p.x - dy / l * o, y = p.y + dx / l * o; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
         }
+        ctx.strokeStyle = `rgba(${hue},${((s % 3 === 0 ? .32 : .2) * fade).toFixed(3)})`; ctx.lineWidth = s % 3 === 0 ? 1.1 : .8; ctx.stroke();
       }
       if (u < 1) { const h = pts[N];
-        for (let k = 0; k < 4; k++) add(h.x, h.y, (Math.random() - .5) * 70, (Math.random() - .5) * 70, .5 + Math.random() * .9, .5 + Math.random() * 1.6, col[(Math.random() * 3) | 0], 20);
-        const gr = ctx.createRadialGradient(h.x, h.y, 0, h.x, h.y, 28);
-        gr.addColorStop(0, 'rgba(255,255,255,.95)'); gr.addColorStop(.22, 'rgba(255,205,232,.65)'); gr.addColorStop(1, 'rgba(255,120,190,0)');
-        ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(h.x, h.y, 28, 0, 6.3); ctx.fill(); }
+        for (let k = 0; k < 6; k++) add(h.x + (Math.random() - .5) * 30, h.y + (Math.random() - .5) * 30, (Math.random() - .5) * 60, (Math.random() - .5) * 60, .6 + Math.random() * 1.2, .5 + Math.random() * 1.8, col[(Math.random() * 4) | 0], 16);
+        const gr = ctx.createRadialGradient(h.x, h.y, 0, h.x, h.y, 34);
+        gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.18, 'rgba(255,225,200,.75)'); gr.addColorStop(1, 'rgba(255,120,190,0)');
+        ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(h.x, h.y, 34, 0, 6.3); ctx.fill();
+        // little horizontal flare on the comet head
+        ctx.save(); ctx.translate(h.x, h.y); ctx.scale(1, .06); const hf = ctx.createRadialGradient(0, 0, 0, 0, 0, 90);
+        hf.addColorStop(0, 'rgba(255,240,220,.8)'); hf.addColorStop(1, 'rgba(255,200,160,0)'); ctx.fillStyle = hf; ctx.beginPath(); ctx.arc(0, 0, 90, 0, 6.3); ctx.fill(); ctx.restore(); }
+    }
+    // anamorphic light: a horizontal streak spreading out on both sides of the logo + a soft beam above it
+    if (t > BURST - 200) {
+      const k = Math.min(1, (t - BURST + 200) / 500), pulse = t < BURST + 900 ? 1 + .9 * Math.sin(Math.min(1, (t - BURST + 200) / 1100) * Math.PI) : 1, a = .55 * k * pulse;
+      ctx.save(); ctx.translate(L.x, L.y + L.w * .04); ctx.scale(1, .07);
+      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, L.w * 1.05);
+      g.addColorStop(0, `rgba(255,236,230,${a})`); g.addColorStop(.35, `rgba(255,150,205,${a * .45})`); g.addColorStop(1, 'rgba(255,120,190,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, L.w * 1.05, 0, 6.3); ctx.fill(); ctx.restore();
+      ctx.save(); ctx.translate(L.x, L.y); ctx.scale(1, .32);
+      const g2 = ctx.createRadialGradient(0, 0, 0, 0, 0, L.w * .62);
+      g2.addColorStop(0, `rgba(255,170,215,${.22 * k * pulse})`); g2.addColorStop(1, 'rgba(255,120,190,0)');
+      ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(0, 0, L.w * .62, 0, 6.3); ctx.fill(); ctx.restore();
+      const bm = ctx.createLinearGradient(0, L.y - L.w * .7, 0, L.y);
+      bm.addColorStop(0, 'rgba(255,190,225,0)'); bm.addColorStop(1, `rgba(255,190,225,${.16 * k})`);
+      ctx.save(); ctx.filter = 'blur(16px)'; ctx.fillStyle = bm; ctx.beginPath(); ctx.moveTo(L.x - L.w * .08, L.y - L.w * .7); ctx.lineTo(L.x + L.w * .08, L.y - L.w * .7); ctx.lineTo(L.x + L.w * .3, L.y); ctx.lineTo(L.x - L.w * .3, L.y); ctx.fill(); ctx.restore();
     }
     // burst of light around the logo
     if (!burst && t > BURST) { burst = true;
@@ -54,6 +80,7 @@ function stardust(host, logoEl, opts = {}) {
       p.vx *= .985; p.vy = p.vy * .985 + p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt;
       const a = Math.min(1, p.life / p.max * 1.6) * (.6 + .4 * Math.sin(now / 90 + i));
       ctx.fillStyle = `rgba(${p.c},${a.toFixed(3)})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.3); ctx.fill();
+      if (p.g < 0) { ctx.fillStyle = `rgba(${p.c},${(a * .25).toFixed(3)})`; ctx.beginPath(); ctx.ellipse(p.x, p.y, p.r * 2.6, p.r * 4.2, 0, 0, 6.3); ctx.fill(); }
       if (p.r > 1.6) { ctx.fillStyle = `rgba(${p.c},${(a * .15).toFixed(3)})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, 6.3); ctx.fill(); } }
     requestAnimationFrame(frame);
   }
