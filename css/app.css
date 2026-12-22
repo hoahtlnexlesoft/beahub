@@ -1728,3 +1728,7 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.9),rgb(44 36 48/.9
   .stf-card h3{font-size:17px}
 }
 @media (max-width:760px){.ofc .tag{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;font-size:11px;padding:4px 8px}.ofc{grid-template-columns:104px minmax(0,1fr)}}
+/* Home: salon switcher sits in the header eyebrow instead of its own row */
+.crumb-loc{display:inline-flex;align-items:center;gap:4px;margin:0;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer}
+.crumb-loc svg{color:var(--rose)}
+.crumb-loc:hover{color:var(--ink)}

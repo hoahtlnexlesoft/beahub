@@ -101,7 +101,7 @@ function patchNode(x, y) {
   function duoShell(def, body) {
     const bag = bagTotals().count, back = def.back !== false && (def.back || H.length > 1);
     const open = isDuoOpen();
-    return `<div class="dshell${open ? ' open' : ''}">${open ? `<aside class="pane master" aria-label="${def.g}">${masterPane(def)}</aside>` : ''}<div class="main${open ? ' pane detail' : ''}"><header class="top dtop">${back ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div class="ttl"><div><div class="crumb">${def.crumb || def.g}</div><span>${def.title || def.n}</span></div></div></header><div class="view" id="view">${body}</div></div>
+    return `<div class="dshell${open ? ' open' : ''}">${open ? `<aside class="pane master" aria-label="${def.g}">${masterPane(def)}</aside>` : ''}<div class="main${open ? ' pane detail' : ''}"><header class="top dtop">${back ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div class="ttl"><div><div class="crumb">${(typeof def.crumb === 'function' ? def.crumb() : def.crumb) || def.g}</div><span>${def.title || def.n}</span></div></div></header><div class="view" id="view">${body}</div></div>
       <nav class="drail" aria-label="Main"><div class="dstat"><b>9:41</b><span><svg viewBox="0 0 18 12" width="15" height="10"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 26 12" width="22" height="10"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/></svg></span></div>
       <div class="dpill">${[['search', 'c11', 'Search', 0], ['bell', 'c12', 'Notifications', 1], ['bag', 'c39', 'Bag', 0]].map(([i, g, l, d]) => `<button class="dbtn" data-go="${g}" aria-label="${l}">${ic(i)}${d ? '<i class="dot"></i>' : ''}${i === 'bag' ? bagBadge() : ''}</button>`).join('')}</div>
       <div class="dpill dtabs">${NAV.map(([i, l, go, k]) => `<button class="dtab${def.nav === k ? ' on' : ''}" data-go="${go}" aria-current="${def.nav === k ? 'page' : 'false'}">${tabIc(k)}<span>${l}</span></button>`).join('')}</div></nav></div>`;
@@ -120,7 +120,7 @@ function patchNode(x, y) {
     </nav>`;
     const back = def.back !== false && (def.back || H.length > 1);
     const top = `<header class="top">
-      <div class="ttl">${back ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div><div class="crumb">${def.crumb || def.g}</div><span>${def.title || def.n}</span></div></div>
+      <div class="ttl">${back ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div><div class="crumb">${(typeof def.crumb === 'function' ? def.crumb() : def.crumb) || def.g}</div><span>${def.title || def.n}</span></div></div>
       ${def.noSearch ? '' : `<label class="sbox">${ic('search', 18)}<input placeholder="Search services, team, products" data-go-focus="c11" aria-label="Search"></label>`}
       ${ibtn('bell', { go: 'c12', dot: true, aria: 'Notifications' })}
       <button class="ibtn" data-go="c39" aria-label="Your bag, ${bag} item${bag === 1 ? '' : 's'}">${ic('bag')}${bagBadge()}</button>

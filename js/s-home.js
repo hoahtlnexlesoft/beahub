@@ -10,7 +10,9 @@ const hmGreeting = () => { const h = 9; return h < 12 ? 'Good morning' : h < 18 
 screen('c09', G2, 'Home', {
   // Follows the Nexle Studio prototype order: location + greeting > search > next appointment >
   // quick actions > categories > picked from your visits > offers > our team > points > shop bestsellers
-  nav: 'home', back: false, crumb: 'Tuesday, 31 March', title: 'Home', noSearch: true,
+  nav: 'home', back: false, title: 'Home', noSearch: true,
+  // the salon switcher lives in the header eyebrow, so it takes no row of its own
+  crumb: () => `<button class="crumb-loc" data-go="c10" aria-label="Change salon, current ${salon().name}">${ic('pin', 13)}${salon().name}<span class="hm3-chev">${ic('right', 12)}</span></button>`,
   render: () => {
     const st = stf('er');
     const cat = curF('hmcat', 'All');
@@ -20,7 +22,7 @@ screen('c09', G2, 'Home', {
     return `
     <header class="hm2-head">
       <div class="col" style="gap:8px">
-        <button class="hm3-loc" data-go="c10" aria-label="Change salon, current ${salon().name}">${ic('pin', 16)}<b>${salon().name}</b><span class="hm3-chev">${ic('right', 14)}</span></button>
+        
         <h1 class="hm2-hi">${hmGreeting()}, ${D.user.first}</h1>
         <p class="lead" style="margin:0">Ready for your next glow?</p></div>
       <label class="hm2-search">${ic('search', 20)}<input placeholder="Search services, staff, or products" data-go-focus="c11" aria-label="Search services, staff, or products"><button class="hm3-flt" data-go="c11" aria-label="Filters">${ic('sliders', 18)}</button></label>
