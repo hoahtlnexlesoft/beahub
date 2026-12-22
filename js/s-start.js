@@ -38,7 +38,7 @@ function filmLogo() {
   let i = 0;
   const paths = ART.logo(60, '', '#8CCB4E').match(/<path [^>]*\/>/g).map(p => {
     const [vx0, vx1, vyb] = fit[i], [x0, x1, yb] = box[i++], k = (vx1 - vx0) / (x1 - x0);
-    return `<g transform="translate(${(vx0 - k * x0).toFixed(2)} ${(vyb - k * yb).toFixed(2)}) scale(${k.toFixed(4)})">${p}</g>`;
+    return `<g class="spv-gl" transform="translate(${(vx0 - k * x0).toFixed(2)} ${(vyb - k * yb).toFixed(2)}) scale(${k.toFixed(4)})">${p}</g>`;
   }).join('');
   return `<svg class="spv-logo" viewBox="0 0 624 1184" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="spv-g">${paths}</g></svg>`;
 }
@@ -46,8 +46,8 @@ screen('c01', G1, 'Splash', {
   layout: 'bare',
   // the client's own logo film, cropped to the screen and with the generator mark removed; a sharp vector logo takes over at the end
   render: () => `<div class="spv" data-go="c02" role="button" tabindex="0" aria-label="Continue">
-      <video class="spv-amb" src="/assets/splash.mp4?v=2" autoplay muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
-      <video class="spv-v" src="/assets/splash.mp4?v=2" poster="/assets/splash-poster.jpg?v=2" autoplay muted playsinline preload="auto" aria-label="BeaHub"></video>
+      <video class="spv-amb" src="/assets/splash.mp4?v=3" autoplay muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+      <video class="spv-v" src="/assets/splash.mp4?v=3" poster="/assets/splash-poster.jpg?v=3" autoplay muted playsinline preload="auto" aria-label="BeaHub"></video>
       ${filmLogo()}
     </div>`,
   mount: app => {
@@ -55,13 +55,16 @@ screen('c01', G1, 'Splash', {
     // overlays follow the film's fit: cropped (cover) on tall screens, letter-boxed (contain) on wide ones
     const fitMode = () => app.querySelectorAll('.spv-logo').forEach(s => s.setAttribute('preserveAspectRatio', 'xMidYMid slice'));
     fitMode(); new ResizeObserver(fitMode).observe(root);
-    lg.classList.add('on'); // sharp logo from the very first frame
-    // the film starts with the logo a little smaller and zooms it to full size (0.7s→2.3s, easing out); follow it frame by frame
-    const g = lg.querySelector('.spv-g'), ez = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
-    const track = () => { if (!g.isConnected) return; const p = Math.min(1, Math.max(0, (v.currentTime - .7) / 1.6)), e = 1 - Math.pow(1 - p, 2.2); // fitted to the film's zoom
-      g.setAttribute('transform', `translate(${(369 - 7.5 * (1 - e)).toFixed(2)} ${(574 - 14 * (1 - e)).toFixed(2)}) scale(${(.847 + .153 * e).toFixed(4)}) translate(-369 -574)`);
-      requestAnimationFrame(track); };
-    track();
+    // the film builds the logo letter by letter: each sharp vector letter fades in exactly as the film draws it, so the logo is crisp throughout
+    lg.classList.add('on');
+    const gl = [...lg.querySelectorAll('.spv-gl')], at = [.5, 1.02, 1.08, 1.28, 1.5, 1.56];
+    const tick = () => { if (!lg.isConnected) return; const t = v.currentTime;
+      gl.forEach((g, i) => g.setAttribute('opacity', Math.min(1, Math.max(0, (t - at[i]) / .35)).toFixed(3)));
+      // the film also grows the logo from ~82% to full size while it builds (0.4s→1.65s); follow that measured curve
+      const p = Math.min(1, Math.max(0, (t - .4) / 1.25)), e = 1 - Math.pow(1 - p, 1.6), sc = .82 + .18 * e;
+      lg.querySelector('.spv-g').setAttribute('transform', `translate(312.5 ${(562 - 14 * (1 - e)).toFixed(2)}) scale(${sc.toFixed(4)}) translate(-312.5 -562)`);
+      requestAnimationFrame(tick); };
+    gl.forEach(g => g.setAttribute('opacity', 0)); tick();
     // no freeze at the end: while the last frames are still playing, the splash dissolves into the next screen
     const next = () => { if (done) return; done = true; root.classList.add('out'); later(() => go('c02'), 520); };
     v.addEventListener('timeupdate', () => { if (v.duration && v.currentTime > v.duration - .45) next(); });
