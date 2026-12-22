@@ -1631,3 +1631,37 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.9),rgb(44 36 48/.9
 .duo .pq-cta{width:fit-content;padding:0 28px}
 .duo .pq-no{width:auto;padding:0 24px}
 .duo .plan-cta{width:fit-content;padding:0 26px;margin-inline:0;justify-self:start;align-self:flex-start}
+
+/* ===== C09 Home v3 — prototype order (location, quick actions, categories, picked, offers, team, points, bestsellers) ===== */
+.hm3-loc{justify-self:start;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 10px;border-radius:999px;background:var(--surf);border:1px solid var(--line);font:inherit;font-size:13px;color:var(--ink);cursor:pointer}
+.hm3-loc svg{color:var(--mut)}
+.hm3-chev{display:inline-grid;transform:rotate(90deg);color:var(--mut)}
+.hm3-flt{margin-left:auto;display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:10px;background:transparent;color:var(--mut);cursor:pointer}
+.hm3-flt:hover{background:var(--bg)}
+.hm3-qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.hm3-qa button{display:grid;justify-items:center;gap:8px;padding:14px 6px;border:1px solid var(--line);border-radius:20px;background:var(--surf);font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.hm3-qa button:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.hm3-qi{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--bg);color:var(--ink)}
+.hm3-cats .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.hm3-cats .chips::-webkit-scrollbar{display:none}
+.hm3-cats .chip{flex:none}
+.hm3-pts{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 18px;width:100%;padding:20px 22px;border-radius:22px;border:1px solid #EAD9A8;background:linear-gradient(120deg,#FBF4DF,#F6EBCB);font:inherit;text-align:left;color:#5E4A12;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.hm3-pts:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.hm3-pts b{font-family:var(--serif);font-size:38px;font-weight:500;line-height:1}
+.hm3-pts small{margin-left:8px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.hm3-pts .mut{color:#8A7434!important}
+.hm3-star{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:#8A6A12}
+@media (max-width:760px){
+  .hm3-qa{gap:8px}.hm3-qa button{padding:10px 4px;border-radius:16px;font-size:12px}.hm3-qi{width:42px;height:42px}
+  .hm3-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -18px;padding:0 18px 4px;gap:12px}
+  .hm3-row::-webkit-scrollbar{display:none}
+  .hm3-row>*{flex:0 0 78%;scroll-snap-align:start}
+  .g4.hm3-row>*{flex-basis:44%}
+  .hm3-pts{grid-template-columns:1fr auto}.hm3-pts .mut{grid-column:1}.hm3-star{grid-row:1/3;grid-column:2}
+}
+@media (max-width:760px){
+  .hm3-picked{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px}
+  .hm3-picked .card .art,.hm3-picked .art{height:120px!important}
+  .g3.hm3-shop>*{flex-basis:44%}
+}
+@media (max-width:760px){.hm3-row{scroll-padding-inline:18px}}

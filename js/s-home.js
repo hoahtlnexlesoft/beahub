@@ -8,58 +8,56 @@ const quick = [['spark', 'Services', 'c13'], ['tag', 'Offers', 'c19'], ['user', 
 // C09 Home — final fb2 order: greeting > search > next appointment > promotions > gift cards > services > products > trendings
 const hmGreeting = () => { const h = 9; return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; };
 screen('c09', G2, 'Home', {
+  // Follows the Nexle Studio prototype order: location + greeting > search > next appointment >
+  // quick actions > categories > picked from your visits > offers > our team > points > shop bestsellers
   nav: 'home', back: false, crumb: 'Tuesday, 31 March', title: 'Home', noSearch: true,
   render: () => {
     const st = stf('er');
-    const promos = D.offers;
-    const trending = [D.products[1], D.products[5], D.products[4], D.products[2]];
+    const cat = curF('hmcat', 'All');
+    const picked = cat === 'All' ? ['col', 'fac'].map(svc) : D.services.filter(x => x.cat === cat).slice(0, 4);
+    const best = ['shampoo', 'oil', 'mask'].map(k => D.products.find(p => p.id === k || p.kind === k)).filter(Boolean);
+    const sellers = best.length === 3 ? best : D.products.slice(0, 3);
     return `
     <header class="hm2-head">
-      <div class="col" style="gap:6px"><h1 class="hm2-hi">${hmGreeting()}, ${D.user.first}</h1>
-        <p class="lead">${S.booked ? 'Your colour appointment is in 4 days. Everything is ready.' : 'Find a time that suits you — your salon is open today until 8 PM.'}</p></div>
-      <label class="hm2-search">${ic('search', 20)}<input placeholder="Search services, staff, or products" data-go-focus="c11" aria-label="Search services, staff, or products"></label>
+      <div class="col" style="gap:8px">
+        <button class="hm3-loc" data-go="c10" aria-label="Change salon, current ${salon().name}">${ic('pin', 16)}<b>${salon().name}</b><span class="hm3-chev">${ic('right', 14)}</span></button>
+        <h1 class="hm2-hi">${hmGreeting()}, ${D.user.first}</h1>
+        <p class="lead" style="margin:0">Ready for your next glow?</p></div>
+      <label class="hm2-search">${ic('search', 20)}<input placeholder="Search services, staff, or products" data-go-focus="c11" aria-label="Search services, staff, or products"><button class="hm3-flt" data-go="c11" aria-label="Filters">${ic('sliders', 18)}</button></label>
     </header>
 
     ${S.booked ? `<section class="hm2-next" aria-label="Next appointment">
       <div class="hm2-date"><span>SAT</span><b>4</b><span>April</span></div>
       <div class="hm2-nb">
-        <div class="row" style="gap:10px;flex-wrap:wrap"><span class="hm2-over">Next appointment · in 4 days</span>${tag('Confirmed', 'ok')}</div>
-        <h2>Color Treatment</h2>
+        <div class="row" style="gap:10px;flex-wrap:wrap"><span class="hm2-over">Next appointment</span>${tag('Confirmed', 'ok')}</div>
+        <h2>Sat, 4 Apr · 10:00 AM–11:30 AM</h2>
         <div class="hm2-meta">
-          <span class="row" style="gap:8px">${av(st, 30)}<span><b>${st.name}</b> · ${st.role}</span></span>
-          <span class="row" style="gap:8px">${ic('clock', 17)}10:00 – 11:30 AM</span>
-          <span class="row" style="gap:8px">${ic('pin', 17)}${salon().name} · ${salon().addr.split(',')[0]}</span>
+          <span class="row" style="gap:8px">${av(st, 30)}<span><b>Color Treatment</b> · ${st.name}</span></span>
+          <span class="row" style="gap:8px">${ic('pin', 17)}${salon().name}</span>
         </div>
         <div class="row" style="flex-wrap:wrap;gap:10px;margin-top:4px">${btn('View booking', { go: 'c31', ar: true })}${btn('Directions', { k: 'ghost', ic: 'nav', go: 'c18' })}</div>
       </div>
       <div class="hm2-por" aria-hidden="true">${ART.portrait(st.p)}</div>
     </section>` : `<section class="hm2-next empty"><div class="hm2-nb"><span class="hm2-over">No upcoming visits</span><h2>Treat yourself this week</h2><p class="mut">Book a service and your next appointment will show here.</p><div>${btn('Book a visit', { go: 'c21', ar: true })}</div></div></section>`}
 
-    <section class="sec">${sech('Promotions', 'c19')}
-      <div class="hm2-promos">
-        <article class="hm2-promo main" data-go="c20" data-set="offer=${promos[0].id}" role="button" tabindex="0">
-          <div class="hm2-pt"><span class="hm2-kick">Limited time</span><h3>${promos[0].title}</h3><p>${promos[0].desc}</p><span class="hm2-cta">View offer ${ic('right', 16)}</span></div>
-          <span class="art hm2-pa">${ART.service('Color')}</span></article>
-        ${promos.slice(1).map((o, i) => `<article class="hm2-promo" data-go="c20" data-set="offer=${o.id}" role="button" tabindex="0">
-          <span class="art hm2-pa">${ART.service(['Hair', 'Combo'][i])}</span>
-          <div class="hm2-pt">${tag(o.badge, o.tone || '')}<h3>${o.title}</h3><p>${o.desc}</p></div></article>`).join('')}
-      </div></section>
+    <nav class="hm3-qa" aria-label="Quick actions">${[['refresh', 'Book again', 'c21'], ['grid', 'Services', 'c13'], ['tag', 'Offers', 'c19'], ['user', 'Our team', 'c16']].map(([i, l, g]) =>
+      `<button data-go="${g}"><span class="hm3-qi">${ic(i, 22)}</span><span>${l}</span></button>`).join('')}</nav>
 
-    <section class="sec">${sech('Gift cards', 'c57')}
-      <div class="hm2-gift">
-        <div class="hm2-gt"><span class="hm2-kick">BeaHub gift card</span><h3>Give a little glow.</h3><p>They choose the service, you choose the amount — from $25. Delivered by email or text, today or on the day you pick.</p>
-          <div class="row" style="gap:10px;flex-wrap:wrap">${btn('Buy gift card', { ic: 'gift', go: 'c59' })}${btn('My gift cards', { k: 'lite', go: 'c57' })}</div></div>
-        <div class="hm2-gstack" aria-hidden="true">
-          <div class="gc hm2-g2"></div>
-          <div class="gc hm2-g1"><div class="between"><span class="hm2-gbrand">BEAHUB</span><span class="xs" style="letter-spacing:.16em;opacity:.8">GIFT CARD</span></div><div><div class="serif" style="font-size:46px;line-height:1">$100</div><span style="opacity:.85;font-size:13px">For someone lovely</span></div></div>
-        </div>
-      </div></section>
+    <div class="hm3-cats">${chips(['All', 'Hair', 'Color', 'Skin', 'Nails', 'Grooming', 'Massage'], 'hmcat', 'All')}</div>
 
-    <section class="sec">${sech('Services', 'c13')}<div class="g4">${D.services.slice(0, 4).map(s => svcCard(s, { h: 150 })).join('')}</div></section>
+    <section class="sec">${sech('Picked from your visits', 'c13')}
+      <p class="mut sm" style="margin:-6px 0 2px">${cat === 'All' ? `Across your last two visits at ${salon().name} — not a paid placement.` : `${cat} services at ${salon().name}.`}</p>
+      ${picked.length ? `<div class="${picked.length > 2 ? 'g4' : 'g2'} hm3-picked">${picked.map(x => svcCard(x, { h: 150 })).join('')}</div>` : empty('spark', `No ${cat.toLowerCase()} services here yet`, 'Try another category.')}</section>
 
-    ${D.products.length ? `<section class="sec">${sech('Products', 'c36')}<div class="g4">${D.products.slice(0, 4).map(prodCard).join('')}</div></section>` : ''}
+    <section class="sec">${sech('Offers for you', 'c19')}<div class="g3 hm3-row">${D.offers.slice(0, 3).map(offerCard).join('')}</div></section>
 
-    <section class="sec">${sech('Trendings', 'c37')}<div class="g4 hm2-trend">${trending.map((p, k) => `<div class="hm2-rk"><span class="hm2-rank">#${k + 1}</span>${prodCard(p)}</div>`).join('')}</div></section>`;
+    <section class="sec">${sech('Our team', 'c16')}
+      <p class="mut sm" style="margin:-6px 0 2px">Everyone at ${salon().name}. “Your team” is the specialists you've visited.</p>
+      <div class="g4 hm3-row">${D.staff.slice(0, 4).map(x => staffCard(x)).join('')}</div></section>
+
+    <button class="hm3-pts" data-go="c50"><span><b>${D.user.points.toLocaleString()}</b><small>Points</small></span><span class="mut sm">View rewards and member vouchers</span><span class="hm3-star">${ic('star', 18)}</span></button>
+
+    <section class="sec">${sech('Shop bestsellers', 'c36')}<div class="g3 hm3-row hm3-shop">${sellers.map(prodCard).join('')}</div></section>`;
   }
 });
 
