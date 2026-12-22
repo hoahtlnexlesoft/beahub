@@ -105,7 +105,7 @@ function dialog(html) {
 }
 function confetti(host) {
   const c = document.createElement('div'); c.className = 'conf';
-  const cols = ['#D6377A', '#7BB441', '#F7C9D9', '#C9A27C', '#B4245F'];
+  const cols = ['#3E2443', '#9DBF7A', '#E7D9CC', '#C9A36B', '#8A6A86'];
   c.innerHTML = Array.from({ length: 40 }, (_, i) => `<i style="left:${Math.random() * 100}%;background:${cols[i % 5]};animation-delay:${Math.random() * .6}s;animation-duration:${2 + Math.random() * 1.5}s"></i>`).join('');
   (host || document.body).appendChild(c); setTimeout(() => c.remove(), 4000);
 }
