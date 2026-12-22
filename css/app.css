@@ -1131,3 +1131,23 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 /* splash v5 uses the shared logo animation; tagline waits for the heartbeat */
 .spl5 .spl5-tag{animation:up 1s 1.8s cubic-bezier(.2,.7,.2,1) both}
 .spl5 .lanim svg{height:64px;width:auto}
+
+/* ---------- Splash: animated B mark ---------- */
+.lanim2{display:flex;align-items:center;gap:2px;animation:none!important;filter:drop-shadow(0 10px 30px rgb(0 0 0/.45))}
+.bm-wrap{position:relative;display:block}
+.bm{display:block;overflow:visible}
+.bm-line{stroke-dasharray:1;stroke-dashoffset:1;animation:bm-draw 1s calc(.1s + var(--i) * .18s) cubic-bezier(.6,0,.3,1) forwards,bm-off .5s 1.45s ease forwards}
+.bm-rise{transform:translateY(100%);animation:bm-rise .7s .95s cubic-bezier(.3,0,.2,1) forwards}
+.bm-body{transform-box:fill-box;transform-origin:50% 60%;animation:bm-beat .8s 2.75s ease-in-out}
+.bm-spark{opacity:0;animation:bm-sp 1.3s 1.55s ease-in-out}
+.lanim2 .wm svg{height:44px;width:auto;display:block;overflow:visible}
+.lanim2 .wm{margin-top:12px}
+.lanim2 .la-w{opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:la-rise .55s calc(1.7s + var(--i) * .08s) cubic-bezier(.2,.8,.2,1.2) forwards}
+.lanim2 .la-ring{left:50%;top:55%;animation-delay:2.8s}.lanim2 .la-ring.r2{animation-delay:3.05s}
+.spl4 .spl3-tag{animation:fade .9s 2.4s both}
+@keyframes bm-draw{to{stroke-dashoffset:0}}
+@keyframes bm-off{to{stroke-opacity:0}}
+@keyframes bm-rise{to{transform:none}}
+@keyframes bm-beat{0%,100%{transform:scale(1)}30%{transform:scale(1.12)}55%{transform:scale(.96)}75%{transform:scale(1.05)}}
+@keyframes bm-sp{0%{opacity:0}12%,85%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.bm-line{display:none}.bm-rise{transform:none;animation:none}.bm-spark{display:none}.lanim2 .la-w{opacity:1;animation:none}}

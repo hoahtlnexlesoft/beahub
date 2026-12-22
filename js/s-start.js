@@ -25,11 +25,11 @@ function guilloche(svg) {
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.innerHTML = `<g fill="none" stroke="currentColor" stroke-width=".9">${lines.map(p => `<path d="${p}"/>`).join('')}</g>`;
 }
-// logo with an entrance: the heart draws itself and fills, "eaHub" rises in letter by letter, then a heartbeat, a ripple and a sheen
-function animLogo() {
+// splash logo: the B mark animates on its own, then "eaHub" rises in beside it
+function wordmark() {
   let i = 0;
-  return ART.logo(60, '', '#8CCB4E').replace(/stroke-width="3"/g, 'stroke-width="5"')
-    .replace(/<path /g, () => i++ === 0 ? '<path class="la-mark" pathLength="1" ' : `<path class="la-w" style="--i:${i - 2}" `);
+  return ART.logo(60, '', '#8CCB4E').replace('viewBox="0 0 1694 420"', 'viewBox="400 0 1294 420"')
+    .replace(/<path [^>]*\/>/, '').replace(/<path /g, () => `<path class="la-w" style="--i:${i++}" `);
 }
 screen('c01', G1, 'Splash', {
   layout: 'bare',
@@ -38,12 +38,12 @@ screen('c01', G1, 'Splash', {
   render: () => `<div class="spl5" data-go="c02" role="button" tabindex="0" aria-label="Continue">
       <div class="spl5-rings" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="spl5-c">
-        <div class="spl3-logo lanim"><i class="la-ring"></i><i class="la-ring r2"></i>${animLogo()}</div>
+        <div class="spl3-logo lanim2"><span class="bm-wrap"><i class="la-ring"></i><i class="la-ring r2"></i>${ART.markAnim(62)}</span><span class="wm">${wordmark()}</span></div>
         <p class="spl5-tag">Beauty, on your time.</p>
       </div>
       <div class="spl5-foot"><span class="spl5-bar" aria-hidden="true"><i></i></span><span class="spl5-cap">Hair · Colour · Skin · Nails</span></div>
     </div>`,
-  mount: () => later(() => go('c02'), 3800)
+  mount: () => later(() => go('c02'), 4300)
 });
 
 // ---------- Onboarding & Welcome: illustrated scene, wavy edge, dark panel (game-like, premium) ----------
