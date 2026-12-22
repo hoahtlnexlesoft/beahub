@@ -86,14 +86,14 @@
     return `<div class="dshell${open ? ' open' : ''}">${open ? `<aside class="pane master" aria-label="${def.g}">${masterPane(def)}</aside>` : ''}<div class="main${open ? ' pane detail' : ''}"><header class="top dtop">${back ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div class="ttl"><div><div class="crumb">${def.crumb || def.g}</div><span>${def.title || def.n}</span></div></div></header><div class="view" id="view">${body}</div></div>
       <nav class="drail" aria-label="Main"><div class="dstat"><b>9:41</b><span><svg viewBox="0 0 18 12" width="15" height="10"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 26 12" width="22" height="10"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/></svg></span></div>
       <div class="dpill">${[['search', 'c11', 'Search', 0], ['bell', 'c12', 'Notifications', 1], ['bag', 'c39', 'Bag', bag]].map(([i, g, l, d]) => `<button class="dbtn" data-go="${g}" aria-label="${l}">${ic(i)}${d ? '<i class="dot"></i>' : ''}</button>`).join('')}</div>
-      <div class="dpill dtabs">${NAV.map(([i, l, go, k]) => `<button class="dtab${def.nav === k ? ' on' : ''}" data-go="${go}" aria-current="${def.nav === k ? 'page' : 'false'}">${ic(i)}<span>${l}</span></button>`).join('')}</div></nav></div>`;
+      <div class="dpill dtabs">${NAV.map(([i, l, go, k]) => `<button class="dtab${def.nav === k ? ' on' : ''}" data-go="${go}" aria-current="${def.nav === k ? 'page' : 'false'}">${tabIc(k)}<span>${l}</span></button>`).join('')}</div></nav></div>`;
   }
   function shell(def, body) {
     if (DUO) return duoShell(def, body);
     const u = D.user, bag = bagTotals().count;
     const rail = `<nav class="rail" aria-label="Main">
       <div class="logo">${ART.logo(34)}</div>
-      ${NAV.map(([i, l, go, k]) => `<button class="nav${def.nav === k ? ' on' : ''}" data-go="${go}" aria-current="${def.nav === k ? 'page' : 'false'}">${ic(i)}${l}${k === 'shop' && bag ? `<span class="badge">${bag}</span>` : ''}</button>`).join('')}
+      ${NAV.map(([i, l, go, k]) => `<button class="nav${def.nav === k ? ' on' : ''}" data-go="${go}" aria-current="${def.nav === k ? 'page' : 'false'}">${tabIc(k)}${l}${k === 'shop' && bag ? `<span class="badge">${bag}</span>` : ''}</button>`).join('')}
       ${btn('Book a visit', { ic: 'plus', go: 'c21', cls: 'cta', full: true })}
       ${S.booked ? `<button class="mini" data-go="c31" style="text-align:left"><span class="lbl">Next visit</span><b>Color Treatment</b><span>Sat, 4 Apr · 10:00 AM</span><span class="row" style="gap:8px">${av(stf('er'), 24)}Emily R. · ${salon().name}</span></button>` : `<div class="mini"><span class="lbl">No visit booked</span><b>Treat yourself</b><span>Find a time that suits you.</span></div>`}
       <button class="me" data-go="c60" style="text-align:left"><span class="av" style="width:40px;height:40px;background:var(--rose);display:grid;place-items:center;font-weight:800">SJ</span><span>${u.first} ${u.last}<small>${u.points.toLocaleString('en-US')} points</small></span></button>
@@ -105,7 +105,7 @@
       ${ibtn('bell', { go: 'c12', dot: true, aria: 'Notifications' })}
       <button class="ibtn" data-go="c39" aria-label="Your bag">${ic('bag')}${bag ? '<i class="dot"></i>' : ''}</button>
     </header>`;
-    const tabs = `<nav class="tabs" aria-label="Main">${NAV.map(([i, l, go, k]) => `<button class="${def.nav === k ? 'on' : ''}" data-go="${go}">${ic(i)}${l}</button>`).join('')}</nav>`;
+    const tabs = `<nav class="tabs" aria-label="Main">${NAV.map(([i, l, go, k]) => `<button class="${k === 'shop' ? 'mid' : ''}${def.nav === k ? ' on' : ''}" data-go="${go}"${def.nav === k ? ' aria-current="page"' : ''}><span class="tb-i">${tabIc(k)}</span>${l}</button>`).join('')}</nav>`;
     return `<div class="shell">${rail}<div class="main">${top}<div class="view" id="view">${body}</div>${tabs}</div></div>`;
   }
 

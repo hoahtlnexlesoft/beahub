@@ -9,7 +9,7 @@ screen('c35', G4, 'Bookings', {
     const hist = [[28, 'MAR', 'Color Treatment', 'Emily R. · Downtown', '$132.04'], [12, 'FEB', 'Glow Facial', 'Priya S. · Downtown', '$107.35'], [24, 'JAN', 'Haircut & Blowdry', 'Emily R. · Downtown', '$73.45']];
     return `<div class="between">${seg(['Active', 'History'], 'bk', 'Active')}${btn('Book a visit', { ic: 'plus', go: 'c21' })}</div>
     ${t === 'Active' ? (S.booked ? `<span class="eyebrow">April 2026</span>
-      <article class="card" style="display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center">${dateBlock(4, 'APR', true)}
+      <article class="card bk-next" style="display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center">${dateBlock(4, 'APR', true)}
         <div class="col" style="gap:6px"><div class="row">${tag(S.checkedIn ? 'Checked in' : 'Confirmed', 'ok')}${tag('Pay at the salon')}</div><h2>Color Treatment</h2><p class="mut">10:00 AM – 11:30 AM · Emily R. · ${salon().name}</p><p class="sm">Estimated total <b>$135.60</b> · no charge now</p></div>
         <div class="col">${btn('View', { go: 'c31' })}${btn('Check in', { k: 'ghost', ic: 'qr', go: 'c32' })}</div></article>
       ${note('Check-in opens 2 hours before your visit.', 'clock')}` : `<div class="card">${empty('cal', 'No upcoming visits', 'Book your next appointment and it will appear here.', btn('Book now', { go: 'c21' }))}</div>`)
@@ -141,7 +141,7 @@ screen('c43', G4, 'Orders', {
     const t = curT('ord', 'All');
     const rows = D.orders.filter(o => t === 'All' || (t === 'Active' && o.st === 'Pending') || o.st === t);
     return `${seg(['All', 'Active', 'Completed', 'Cancelled'], 'ord', 'All')}
-    ${rows.length ? `<div class="card" style="padding:6px 20px"><div class="list">${rows.map(o => `<button class="li" data-go="c42">${dateBlock(o.date[0], o.date[1])}<span class="t"><b style="font-size:16px">${o.id} · ${o.n} items</b><span>${o.items}</span></span><b>${money(o.total)}</b>${tag(o.st, o.st === 'Pending' ? 'warn' : 'ok')}${ic('right', 18)}</button>`).join('')}</div></div>`
+    ${rows.length ? `<div class="card" style="padding:6px 20px"><div class="list">${rows.map(o => `<button class="li ord" data-go="c42">${dateBlock(o.date[0], o.date[1])}<span class="t"><b style="font-size:16px">${o.id} · ${o.n} items</b><span>${o.items}</span></span><b>${money(o.total)}</b>${tag(o.st, o.st === 'Pending' ? 'warn' : 'ok')}${ic('right', 18)}</button>`).join('')}</div></div>`
         : `<div class="card">${empty('bag', 'No ' + t.toLowerCase() + ' orders', 'Orders you place in the shop will show here.', btn('Go to the shop', { k: 'soft', go: 'c36' }))}</div>`}`;
   }
 });
