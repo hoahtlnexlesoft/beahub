@@ -82,7 +82,7 @@ screen('c11', G2, 'Search', {
     const q = document.getElementById('q'), res = document.getElementById('res');
     const idle = () => `<div class="split"><div class="sec">
       <div class="col"><span class="flabel">Recent searches</span><div class="chips">${['Balayage', 'Gel nails', 'Emily', 'Facial'].map(x => `<button class="chip" data-act="q:${x}">${ic('history', 16)}${x}</button>`).join('')}</div></div>
-      <div class="col"><span class="flabel">Popular categories</span><div class="g3">${D.cats.map(c => `<button class="card flat hov" style="padding:0;overflow:hidden;text-align:left" data-act="q:${c}"><span class="art" style="height:90px;border-radius:0;display:block">${ART.service(c)}</span><b style="display:block;padding:12px 16px">${c}</b></button>`).join('')}</div></div></div>
+      <div class="col"><span class="flabel">Popular categories</span><div class="cats">${D.cats.map(c => `<button class="cat" data-act="q:${c}">${catIc(c)}<b>${c}</b><span>From ${money(Math.min(...D.services.filter(s => s.cat === c).map(s => s.price))).replace('.00', '')}</span></button>`).join('')}</div></div></div>
       <div class="card"><h3 style="margin-bottom:8px">Trending at Downtown</h3><div class="list">${[svc('col'), svc('fac')].map(svcRow).join('')}<button class="li" data-go="c17" data-set="staff=er">${av(stf('er'), 52)}<span class="t"><b>Emily R.</b><span>Senior Stylist · 4.9 ★ · Next Today, 2:30 PM</span></span>${ic('right', 18)}</button></div></div></div>`;
     const run = () => {
       const t = q.value.trim().toLowerCase();
