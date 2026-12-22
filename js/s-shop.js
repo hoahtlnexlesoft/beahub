@@ -71,6 +71,7 @@ ACT.more = () => { const m = document.getElementById('more'); m.innerHTML = `<di
 
 screen('c38', G4, 'Product', {
   nav: 'shop', title: 'Product',
+  mount: () => lxBarMount(),
   render: () => {
     const p = prd(S.cur.prod) || D.products[0], q = S.cur.q || 1, refill = S.cur.refill, price = refill ? 26 : p.price;
     return `<div class="lx"><div class="lxp-hero">
@@ -86,7 +87,7 @@ screen('c38', G4, 'Product', {
       ${lxFacts([['leaf', 'Formula', 'Sulfate-free'], ['drop', 'Colour', 'Colour-safe'], ['sun', 'Routine', 'Daily use'], ['store', 'Pickup', 'Free at Downtown']])}
       <div class="lx-g2">${lxCard('How to use', lxSteps([['Massage', 'Into wet hair and scalp.'], ['Leave', 'For one minute.'], ['Rinse', 'Follow with conditioner on the ends.']]))}
         <section class="sec">${sech('Reviews', null)}${lxQuote('My hair feels lighter and still soft on day three. The scent is subtle.', 'Maya T. · verified purchase')}</section></div>
-      <section class="sec">${sech('Pairs well with', 'c37')}<div class="lxp-grid">${D.products.filter(x => x.id !== p.id).slice(0, 4).map(x => lxProd(x)).join('')}</div></section></div>`;
+      <section class="sec">${sech('Pairs well with', 'c37')}<div class="lxp-grid">${D.products.filter(x => x.id !== p.id).slice(0, 4).map(x => lxProd(x)).join('')}</div></section>${lxBar(p.name, money(price), `${p.size} · earn ${Math.floor(price / 10)} points`, btn('Add to bag', { ic: 'bag', act: `addq:${p.id}` }))}</div>`;
   }
 });
 ACT.refill = v => { S.cur.refill = +v; rerender(); };

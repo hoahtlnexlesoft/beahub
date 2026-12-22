@@ -163,6 +163,7 @@ const specialistsFor = s => D.staff.filter(x => x.skills.includes(s.cat) || s.ca
 
 screen('c14', G2, 'Service detail', {
   nav: 'home', title: 'Service',
+  mount: () => lxBarMount(),
   render: () => {
     const s = svc(S.cur.svc) || svc('col');
     return `<div class="lx">
@@ -175,12 +176,13 @@ screen('c14', G2, 'Service detail', {
       ${lxCard('Good to know', `<div class="lx-list">${lxRow({ i: 'clock', t: 'Arrive 10 minutes early', d: 'Time for a calm consultation' })}${lxRow({ i: 'alert', t: s.cat === 'Color' ? 'Patch test required for colour' : 'Tell us about any sensitivities', d: 'We check before we start' })}${lxRow({ i: 'shield', t: 'Free cancellation up to 24 hours before', d: 'Later changes may incur a fee' })}</div>`)}</div>
     <section class="sec">${sech('Your specialist', 'c16')}<div class="g4 hm3-row">${specialistsFor(s).map(x => staffCard(x)).join('') || '<p class="mut">Any available specialist.</p>'}</div></section>
     <section class="sec">${sech('Reviews', null)}${lxQuote('Always leave feeling amazing. Emily listened to what I wanted and the colour still looks good six weeks later.', 'Sarah J. · verified visit')}</section>
-    ${note('Pay at the salon. Free cancellation up to 24 hours before. You can add a guest in the next step.', 'shield')}</div>`;
+    ${note('Pay at the salon. Free cancellation up to 24 hours before. You can add a guest in the next step.', 'shield')}${lxBar('Price', money(s.price), `${s.min} min · pay at the salon`, btn('Book now', { act: `bookSvc:${s.id}`, ar: true }))}</div>`;
   }
 });
 
 screen('c15', G2, 'Combo detail', {
   nav: 'home', title: 'Combo',
+  mount: () => lxBarMount(),
   render: () => {
     const c = D.combo;
     return `<div class="lx">
@@ -191,7 +193,7 @@ screen('c15', G2, 'Combo detail', {
     <div class="lx-split"><div class="lx">
       ${lxCard('Included services', `<div class="lx-list">${[['cut', 65], ['col', 90]].map(([id, p], k) => lxRow({ lead: `<span class="art" style="width:72px;height:60px;flex:none;border-radius:14px;overflow:hidden">${ART.service(svc(id).cat)}</span>`, t: `${String(k + 1).padStart(2, '0')} · ${svc(id).name}`, d: `${svc(id).min} min · ${k ? 'to finish' : 'then the next step'}`, r: `<b>${money(p)}</b>` })).join('')}</div>${pr('Combo price', `<b>${money(c.price)}</b>`, 'tot')}`)}
       ${note('Booked with one specialist for the full 135 minutes. Only specialists with both skills are shown.', 'user')}
-    </div><aside>${lxCard('Why a combo', lxChecks(['Signature haircut & blowdry', 'Full colour and finishing gloss', 'One specialist, one chair', 'Free cancellation up to 24 hours before. Pay at the salon.']))}</aside></div></div>`;
+    </div><aside>${lxCard('Why a combo', lxChecks(['Signature haircut & blowdry', 'Full colour and finishing gloss', 'One specialist, one chair', 'Free cancellation up to 24 hours before. Pay at the salon.']))}</aside></div>${lxBar('Combo price', money(c.price), `<s>${money(c.was)}</s> · 135 min`, btn('Book combo', { act: 'bookSvc:combo', ar: true }))}</div>`;
   }
 });
 
@@ -212,6 +214,7 @@ ACT.anyStaff = () => { S.book.staff = 'any'; go('c21'); };
 
 screen('c17', G2, 'Specialist', {
   nav: 'home', title: 'Specialist',
+  mount: () => lxBarMount(),
   render: () => {
     const s = stf(S.cur.staff) || stf('er'), first = s.name.split(' ')[0];
     return `<div class="lx">
@@ -223,7 +226,7 @@ screen('c17', G2, 'Specialist', {
       ${lxCard('Specialties', `<div class="row" style="flex-wrap:wrap;gap:8px">${s.skills.map(k => `<span class="lx-glass lx-chip">${k}</span>`).join('')}</div><p class="mut sm" style="margin:0">Languages: English, French</p>`)}
       <section class="sec">${sech('Recent work', null)}<div class="lx-strip">${[...s.skills, 'Combo', s.skills[0]].slice(0, 4).map(c => `<span>${ART.service(c)}</span>`).join('')}</div></section>
       <section class="sec">${sech('Reviews', null)}${lxQuote(`${first} is calm, quick and genuinely good at what they do. I've been coming back for two years.`, 'Maya T. · verified visit')}</section>
-    </div><aside>${lxCard('Next available', `<div class="lx-slots">${[['Today', 4, '2:30 PM'], ['Today', 4, '4:00 PM'], ['Sat', 4, '10:00 AM'], ['Mon', 6, '2:00 PM']].map(([d, n, tm]) => `<button class="lx-slot" data-act="pickSlot:${s.id}:${n}:${tm}"><small>${d}</small><b>${tm}</b></button>`).join('')}</div>${btn('See all times', { k: 'ghost', full: true, act: `bookStaff:${s.id}` })}`)}</aside></div></div>`;
+    </div><aside>${lxCard('Next available', `<div class="lx-slots">${[['Today', 4, '2:30 PM'], ['Today', 4, '4:00 PM'], ['Sat', 4, '10:00 AM'], ['Mon', 6, '2:00 PM']].map(([d, n, tm]) => `<button class="lx-slot" data-act="pickSlot:${s.id}:${n}:${tm}"><small>${d}</small><b>${tm}</b></button>`).join('')}</div>${btn('See all times', { k: 'ghost', full: true, act: `bookStaff:${s.id}` })}`)}</aside></div>${lxBar('With ' + first, 'Next ' + s.next, s.role + ' · ' + salon().name, btn('Book with ' + first, { act: `bookStaff:${s.id}`, ar: true }))}</div>`;
   }
 });
 ACT.bookStaff = id => { S.book.staff = id; go('c21'); };

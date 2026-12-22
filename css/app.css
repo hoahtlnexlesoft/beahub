@@ -2501,3 +2501,15 @@ i.mx{font-style:normal}.cmp i.mx{display:none}
 .top .ttl>div{display:grid;gap:1px}
 .top .crumb{line-height:1.25}
 .top .ttl span{line-height:1.08}
+
+/* sticky book bar (C14, C15, C17, C38) */
+.lx-bar2{position:sticky;z-index:15;bottom:16px;display:flex;align-items:center;gap:14px;padding:10px 10px 10px 20px;border-radius:24px;color:#fff;background:rgb(30 18 30/.92);backdrop-filter:blur(16px);box-shadow:0 24px 44px -20px rgb(30 18 30/.75),inset 0 0 0 1px rgb(255 255 255/.08);
+  opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.lx-bar2.on{opacity:1;transform:none;pointer-events:auto}
+.lx-b2t{flex:1;min-width:0;display:grid;gap:0;line-height:1.2}
+.lx-b2t small{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#CDB9C7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lx-b2t b{font-family:var(--serif);font-size:24px;font-weight:500;letter-spacing:-.01em;white-space:nowrap}
+.lx-b2t span{font-size:12px;color:#D8C4D2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lx-b2t s{opacity:.75}
+.lx-bar2 .btn{flex:none;height:48px;padding:0 22px}
+@media (max-width:900px){.shell .lx-bar2{bottom:100px}}
+@media (max-width:760px){.lx-bar2{padding:8px 8px 8px 16px;border-radius:20px;gap:10px}.lx-b2t b{font-size:20px}.lx-bar2 .btn{height:44px;padding:0 16px}}
