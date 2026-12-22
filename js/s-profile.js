@@ -14,47 +14,40 @@ screen('c60', G6, 'Profile', {
   nav: 'profile', back: false, title: 'Profile',
   render: () => {
     const u = D.user;
-    const tiles = [['Points', u.points.toLocaleString('en-US'), 'c56', 'crown', 'gold'], ['Bookings', String(u.bookings).padStart(2, '0'), 'c35', 'cal', 'rose'], ['Vouchers', '03', 'c51', 'ticket', 'sky'], ['Total spent', '$' + u.spent, 'c49', 'wallet', 'coral']];
-    const group = (t, rows) => `<div class="pl-card"><span class="pl-eb">${t}</span>${rows.map(([i, l, d, g]) => `<button class="pl-row" data-go="${g}"><span class="pl-ic">${ic(i, 19)}</span><span class="pl-t"><b>${l}</b><span>${d}</span></span>${ic('right', 18)}</button>`).join('')}</div>`;
-    return `<div class="prof">
-      <section class="pf-hero">
-        <i class="pf-sky"></i>
-        <button class="pf-gear" data-go="c63" aria-label="Settings">${ic('sliders', 20)}</button>
-        <div class="pf-orbwrap" aria-hidden="true">${ART.globe({ cls: 'g-prof', dome: 1 })}<i class="pf-pill l2"></i><i class="pf-pill l1"></i><i class="pf-pill r1"></i><i class="pf-pill r2"></i><i class="pf-beam"></i>${Array.from({ length: 7 }, (_, k) => `<i class="pf-spark" style="--x:${[12, 22, 78, 88, 34, 66, 50][k]}%;--y:${[18, 62, 22, 58, 8, 10, 2][k]}%;--d:${k * .4}s"></i>`).join('')}
-          <span class="pf-orb"><span>${u.first[0]}${u.last[0]}</span></span></div>
-        <p class="pf-role">Gold member · since ${u.since}</p>
-        <h1 class="pf-name">${u.first} ${u.last}<button class="pf-edit" data-go="c61" aria-label="Edit profile">${ic('edit', 18)}</button></h1>
-        <div class="pf-tiles">${tiles.map(([l, v, g, art, tone]) => `<button class="pf-tile ${tone}" data-go="${g}"><span class="pf-tl">${l}</span><span class="pf-tv">${v}</span><span class="pf-art">${P3D[art]}</span></button>`).join('')}</div>
-      </section>
-      <div class="pf-cols">
-        <div class="col" style="gap:18px">
-          <button class="pl-card pf-code" data-go="c60" aria-label="Customer code"><div class="between"><span class="pl-eb" style="padding:0">Customer code</span><span class="xs mut">Show at reception to check in</span></div>${barcode(u.code)}<span class="serif" style="font-size:19px;letter-spacing:.12em;text-align:center">${u.code}</span></button>
-          ${group('Account', [['user', 'Personal info', 'Name, email, phone, birthday', 'c61'], ['pin', 'Addresses', 'Delivery addresses', 'c47'], ['card', 'Payment methods', 'Visa ending 4242', 'c48']])}
-          ${group('Activity', [['cal', 'Appointments', 'Active and history', 'c35'], ['bag', 'Orders', 'Shop orders and refunds', 'c43'], ['crown', 'Rewards', `${u.points.toLocaleString('en-US')} points · 3 vouchers`, 'c50'], ['gift', 'Gift cards', '2 active cards', 'c57'], ['receipt', 'Payments & receipts', 'All transactions', 'c49']])}
-        </div>
-        <div class="col" style="gap:18px">
-          ${group('Preferences', [['bell', 'Notifications', 'Reminders and offers', 'c63'], ['globe', 'Language & region', 'English · CAD · 12-hour', 'c65'], ['shield', 'Security', 'Password, devices', 'c64']])}
-          ${group('Support', [['help', 'Help & support', 'FAQs and contact', 'c66'], ['doc', 'About & legal', 'Version, terms, privacy', 'c67']])}
-          ${btn('Sign out', { k: 'ghost', ic: 'out', full: true, act: 'signout' })}
-          <p class="xs mut" style="text-align:center">BeaHub 1.0.0 · build 742</p>
-        </div>
-      </div></div>`;
+    const group = (t, rows) => lxCard(t, `<div class="lx-list">${rows.map(([i, l, d, g]) => lxRow({ i, t: l, d, go: g })).join('')}</div>`);
+    return `<div class="lx">
+    <section class="lx-hero pf2-hero"><div class="lx-hph" aria-hidden="true">${ART.scene()}</div>
+      <div class="lx-hin"><div class="lx-htop"><span class="lx-over">Gold member · since ${u.since}</span><button class="pf2-gear" data-go="c63" aria-label="Settings">${ic('sliders', 18)}</button></div>
+        <div class="pf2-me"><span class="pf2-av">${u.first[0]}${u.last[0]}</span><div class="lx-hmain"><h1 class="lx-ht">${u.first} ${u.last}</h1><p class="lx-hs">${u.phone} · ${u.email}</p></div></div>
+        <div class="lx-hact">${btn('Edit profile', { go: 'c61', ic: 'edit' })}${btn('Rewards', { k: 'lite', ic: 'crown', go: 'c50' })}</div></div>
+      <div class="lx-hside"><button class="pf2-pass" data-go="c60" aria-label="Customer code"><span class="lx-ey" style="color:#7A5A12">Customer code</span>${barcode(u.code)}<b>${u.code}</b><small>Show at reception to check in</small></button></div></section>
+    ${lxFacts([['crown', 'Points', u.points.toLocaleString('en-US'), 'c56'], ['cal', 'Bookings', String(u.bookings).padStart(2, '0'), 'c35'], ['ticket', 'Vouchers', '03', 'c54'], ['wallet', 'Total spent', '$' + u.spent, 'c49']])}
+    <div class="lx-g2"><div class="lx">
+      ${group('Account', [['user', 'Personal info', 'Name, email, phone, birthday', 'c61'], ['pin', 'Addresses', 'Delivery addresses', 'c47'], ['card', 'Payment methods', 'Visa ending 4242', 'c48']])}
+      ${group('Activity', [['cal', 'Appointments', 'Active and history', 'c35'], ['bag', 'Orders', 'Shop orders and refunds', 'c43'], ['crown', 'Rewards', `${u.points.toLocaleString('en-US')} points · 3 vouchers`, 'c50'], ['gift', 'Gift cards', '2 active cards', 'c57'], ['receipt', 'Payments & receipts', 'All transactions', 'c49']])}
+    </div><div class="lx">
+      ${group('Preferences', [['bell', 'Notifications', 'Reminders and offers', 'c63'], ['globe', 'Language & region', 'English · CAD · 12-hour', 'c65'], ['shield', 'Security', 'Password, devices', 'c64']])}
+      ${group('Support', [['help', 'Help & support', 'FAQs and contact', 'c66'], ['doc', 'About & legal', 'Version, terms, privacy', 'c67']])}
+      ${btn('Sign out', { k: 'ghost', ic: 'out', full: true, act: 'signout' })}
+      <p class="xs mut" style="text-align:center;margin:0">BeaHub 1.0.0 · build 742</p>
+    </div></div></div>`;
   }
 });
 ACT.signout = () => dialog(`<h2>Sign out?</h2><p class="mut">You can sign back in with your mobile number.</p><div class="row">${btn('Stay', { k: 'ghost' }).replace('<button', '<button data-close')}${btn('Sign out', { act: 'signoutDo' })}</div>`);
 ACT.signoutDo = () => { document.querySelector('.scrim')?.remove(); go('c03'); toast('Signed out', 'See you soon', 'out'); };
 
+const pfHead = (ey, t) => `<div class="col" style="gap:4px"><span class="lx-ey">${ey}</span><h1 style="font-size:34px">${t}</h1></div>`;
 const subNav = cur => `<nav class="seg" style="flex-wrap:wrap" aria-label="Profile sections">${[['c61', 'Personal info'], ['c63', 'Notifications'], ['c64', 'Security'], ['c65', 'Language & region'], ['c66', 'Help'], ['c67', 'About & legal']].map(([g, l]) => `<button class="${g === cur ? 'on' : ''}" data-go="${g}">${l}</button>`).join('')}</nav>`;
 screen('c61', G6, 'Personal info', {
   nav: 'profile', title: 'Personal info', crumb: 'Profile',
-  render: () => `${subNav('c61')}<div class="split"><div class="sec">
-    <div class="row"><span class="av" style="width:84px;height:84px;background:var(--rose);display:grid;place-items:center;font-family:var(--serif);font-size:32px;color:#fff">SJ</span><label class="btn ghost sm" style="cursor:pointer">${ic('camera', 18)}Change photo<input type="file" accept="image/*" hidden></label></div>
-    <div class="card col" style="gap:16px"><div class="g2">${field('First name', D.user.first, { id: 'p-f', ac: 'given-name' })}${field('Last name', D.user.last, { id: 'p-l', ac: 'family-name' })}</div>
-      <div class="g2"><div class="field"><label for="p-e">Email</label><div class="pre" style="padding-right:6px"><input class="inp" id="p-e" type="email" value="${D.user.email}"><button class="link sm" style="white-space:nowrap;padding:0 8px" data-go="c62">Verify email</button></div></div><div class="field"><label for="p-p">Phone</label><div class="pre" style="padding-right:6px"><input class="inp" id="p-p" type="tel" value="${D.user.phone}"><button class="link sm" style="white-space:nowrap;padding:0 8px" data-go="c62">Verify phone</button></div></div></div>
+  render: () => `${pfHead('Profile', 'Personal info')}${subNav('c61')}<div class="split"><div class="sec">
+    <div class="row"><span class="pf2-av" style="width:84px;height:84px;font-size:32px">SJ</span><label class="btn ghost sm" style="cursor:pointer">${ic('camera', 18)}Change photo<input type="file" accept="image/*" hidden></label></div>
+    <div class="lx-card" style="gap:16px"><div class="g2">${field('First name', D.user.first, { id: 'p-f', ac: 'given-name' })}${field('Last name', D.user.last, { id: 'p-l', ac: 'family-name' })}</div>
+      <div class="col" style="gap:16px"><div class="field"><label for="p-e">Email</label><div class="pre" style="padding-right:6px"><input class="inp" id="p-e" type="email" value="${D.user.email}"><button class="link sm" style="white-space:nowrap;padding:0 8px" data-go="c62">Verify email</button></div></div><div class="field"><label for="p-p">Phone</label><div class="pre" style="padding-right:6px"><input class="inp" id="p-p" type="tel" value="${D.user.phone}"><button class="link sm" style="white-space:nowrap;padding:0 8px" data-go="c62">Verify phone</button></div></div></div>
       ${field('Date of birth', '', { id: 'p-dob', type: 'date', hint: 'Unlocks your birthday reward. You can only change this once a year.' })}
       <div class="field"><span class="flabel">Gender (optional)</span>${chips(['Prefer not to say', 'Woman', 'Man', 'Non-binary'], 'gen', 'Prefer not to say')}</div>
       <div class="g2"><div class="field"><span class="flabel">Preferred location</span>${chips(D.salons.map(s => s.name), 'ploc', 'Downtown')}</div><div class="field"><span class="flabel">Preferred language</span>${chips(['English', 'Français', 'Tiếng Việt'], 'lang', 'English')}</div></div></div>
-  </div><aside class="side"><div class="card col">${btn('Save changes', { full: true, act: 'toast:Profile saved|Your changes are live|check' })}<p class="xs mut">Changing your email or phone requires a quick verification.</p></div></aside></div>`
+  </div><aside class="side"><div class="lx-card">${btn('Save changes', { full: true, act: 'toast:Profile saved|Your changes are live|check' })}<p class="xs mut">Changing your email or phone requires a quick verification.</p></div></aside></div>`
 });
 screen('c62', G6, 'Verify contact', {
   nav: 'profile', title: 'Verify contact', crumb: 'Profile',
@@ -67,20 +60,20 @@ ACT.vc = () => { if (!otpOk()) return; go('c61'); toast('Contact verified', 'You
 
 screen('c63', G6, 'Notifications settings', {
   nav: 'profile', title: 'Notifications', crumb: 'Profile',
-  render: () => `${subNav('c63')}<div class="split"><div class="sec">
-    <div class="card"><h3 style="margin-bottom:6px">Channels</h3><div class="list">${[['bell', 'Push notifications', 'Reminders, order updates and rewards', 1], ['mail', 'Email', 'Booking and order confirmations', 1], ['chat', 'SMS', 'Day-of reminders', 1]].map(([i, t, d, on], k) => li(i, t, d, sw('n-c' + k, on, t))).join('')}</div></div>
-    <div class="card"><h3 style="margin-bottom:6px">Choose what you get</h3><div class="list">${[['cal', 'Appointment reminders', '24 hours and 2 hours before', 1], ['truck', 'Order updates', 'Processing and delivery', 1], ['crown', 'Rewards', 'Points and vouchers', 1], ['tag', 'Offers and promotions', 'Salon news and seasonal offers', 0]].map(([i, t, d, on], k) => li(i, t, d, sw('n-t' + k, on, t))).join('')}</div></div>
+  render: () => `${pfHead('Preferences', 'Notifications')}${subNav('c63')}<div class="split"><div class="sec">
+    <div class="lx-card"><h3 style="margin-bottom:6px">Channels</h3><div class="list">${[['bell', 'Push notifications', 'Reminders, order updates and rewards', 1], ['mail', 'Email', 'Booking and order confirmations', 1], ['chat', 'SMS', 'Day-of reminders', 1]].map(([i, t, d, on], k) => li(i, t, d, sw('n-c' + k, on, t))).join('')}</div></div>
+    <div class="lx-card"><h3 style="margin-bottom:6px">Choose what you get</h3><div class="list">${[['cal', 'Appointment reminders', '24 hours and 2 hours before', 1], ['truck', 'Order updates', 'Processing and delivery', 1], ['crown', 'Rewards', 'Points and vouchers', 1], ['tag', 'Offers and promotions', 'Salon news and seasonal offers', 0]].map(([i, t, d, on], k) => li(i, t, d, sw('n-t' + k, on, t))).join('')}</div></div>
     ${note('Booking confirmations and order updates may still arrive by email even when marketing is off.')}
-  </div><aside class="side"><div class="card col"><div class="row"><span class="ico leaf">${ic('check')}</span><span style="display:grid"><b>System permissions</b><span class="mut sm">Notifications are allowed for BeaHub</span></span></div>${btn('Save preferences', { full: true, act: 'toast:Preferences saved||bell' })}</div></aside></div>`
+  </div><aside class="side"><div class="lx-card"><div class="row"><span class="ico leaf">${ic('check')}</span><span style="display:grid"><b>System permissions</b><span class="mut sm">Notifications are allowed for BeaHub</span></span></div>${btn('Save preferences', { full: true, act: 'toast:Preferences saved||bell' })}</div></aside></div>`
 });
 
 screen('c64', G6, 'Security', {
   nav: 'profile', title: 'Security', crumb: 'Profile',
-  render: () => `${subNav('c64')}<div class="split"><div class="sec">
-    <div class="card"><div class="list">${li('lock', 'Change password', 'Last changed 3 months ago', ic('right', 18), { act: 'pw' })}${li('face', 'Biometric unlock', 'Use Face ID on this device', sw('bio', true, 'Biometric unlock'))}</div></div>
-    <div class="card"><h3 style="margin-bottom:6px">Active devices</h3><div class="list">${li('device', 'iPad Air · this device', 'Vancouver, BC · now', tag('Current', 'ok'))}${(S.devs ?? 1) ? li('laptop', 'MacBook Air', 'Vancouver, BC · 2 days ago', btn('Sign out', { k: 'ghost', sm: true, act: 'devOut' })) : ''}</div></div>
+  render: () => `${pfHead('Preferences', 'Security')}${subNav('c64')}<div class="split"><div class="sec">
+    <div class="lx-card"><div class="list">${li('lock', 'Change password', 'Last changed 3 months ago', ic('right', 18), { act: 'pw' })}${li('face', 'Biometric unlock', 'Use Face ID on this device', sw('bio', true, 'Biometric unlock'))}</div></div>
+    <div class="lx-card"><h3 style="margin-bottom:6px">Active devices</h3><div class="list">${li('device', 'iPad Air · this device', 'Vancouver, BC · now', tag('Current', 'ok'))}${(S.devs ?? 1) ? li('laptop', 'MacBook Air', 'Vancouver, BC · 2 days ago', btn('Sign out', { k: 'ghost', sm: true, act: 'devOut' })) : ''}</div></div>
     ${btn('Sign out all devices', { k: 'ghost', ic: 'out', act: 'devOut' })}
-  </div><aside class="side"><div class="card col" style="border-color:var(--bsoft)"><span class="eyebrow" style="color:var(--bad)">Danger zone</span><b>Delete account</b><p class="mut sm">Permanently remove your account and data.</p>${btn('Delete account', { k: 'ghost', full: true, go: 'c68' })}</div></aside></div>`
+  </div><aside class="side"><div class="lx-card" style="border-color:var(--bsoft)"><span class="eyebrow" style="color:var(--bad)">Danger zone</span><b>Delete account</b><p class="mut sm">Permanently remove your account and data.</p>${btn('Delete account', { k: 'ghost', full: true, go: 'c68' })}</div></aside></div>`
 });
 ACT.devOut = () => { S.devs = 0; rerender(); toast('Signed out', 'MacBook Air', 'out'); };
 ACT.pw = () => dialog(`<h2>Change password</h2><div class="field"><label for="pw-o">Current password</label><input class="inp" id="pw-o" type="password" autocomplete="current-password"></div><div class="field"><label for="pw-n">New password</label><input class="inp" id="pw-n" type="password" autocomplete="new-password"><span class="hint">At least 8 characters with one letter and one number.</span></div><div class="row">${btn('Cancel', { k: 'ghost' }).replace('<button', '<button data-close')}${btn('Update', { act: 'pwDo' })}</div>`);
@@ -88,35 +81,35 @@ ACT.pwDo = () => { document.querySelector('.scrim')?.remove(); toast('Password u
 
 screen('c65', G6, 'Language & region', {
   nav: 'profile', title: 'Language & region', crumb: 'Profile',
-  render: () => `${subNav('c65')}<div class="split"><div class="sec">
-    <div class="card col"><span class="flabel">Language</span><div class="g3">${['English', 'Français', 'Tiếng Việt'].map(l => opt(curF('lang', 'English') === l, l, '', `filter:lang:${l}`)).join('')}</div><span class="hint">Your preference is saved. This version's screens stay in English.</span></div>
-    <div class="card"><div class="list">${li('wallet', 'Currency · CAD · Canadian dollars', 'Prices and charges. Downtown charges in Canadian dollars. Prices are never converted at checkout.', '')}${li('clock', 'Salon timezone · America/Vancouver', 'Appointment times are always shown in the salon\'s timezone, so a 10:00 AM slot means 10:00 AM at Downtown.', '')}${li('sun', 'Time format · 12-hour · 10:00 AM', 'Displayed format. Times use the salon\'s 12-hour format.', '')}</div></div>
-  </div><aside class="side"><div class="card col">${btn('Save', { full: true, act: 'toast:Saved|Language & region updated|globe' })}</div></aside></div>`
+  render: () => `${pfHead('Preferences', 'Language & region')}${subNav('c65')}<div class="split"><div class="sec">
+    <div class="lx-card"><span class="flabel">Language</span><div class="g3">${['English', 'Français', 'Tiếng Việt'].map(l => opt(curF('lang', 'English') === l, l, '', `filter:lang:${l}`)).join('')}</div><span class="hint">Your preference is saved. This version's screens stay in English.</span></div>
+    <div class="lx-card"><div class="list">${li('wallet', 'Currency · CAD · Canadian dollars', 'Prices and charges. Downtown charges in Canadian dollars. Prices are never converted at checkout.', '')}${li('clock', 'Salon timezone · America/Vancouver', 'Appointment times are always shown in the salon\'s timezone, so a 10:00 AM slot means 10:00 AM at Downtown.', '')}${li('sun', 'Time format · 12-hour · 10:00 AM', 'Displayed format. Times use the salon\'s 12-hour format.', '')}</div></div>
+  </div><aside class="side"><div class="lx-card">${btn('Save', { full: true, act: 'toast:Saved|Language & region updated|globe' })}</div></aside></div>`
 });
 
 screen('c66', G6, 'Help & support', {
   nav: 'profile', title: 'Help & support', crumb: 'Profile',
-  render: () => `${subNav('c66')}<label class="sbox" style="width:100%;display:flex;height:56px">${ic('search')}<input placeholder="Search help articles" aria-label="Search help articles"></label>
-    <div class="g4">${[['cal', 'Bookings'], ['card', 'Payments'], ['crown', 'Rewards'], ['user', 'Account']].map(([i, t]) => `<button class="card flat hov" style="display:grid;gap:10px;text-align:left" data-act="toast:${t} articles|Opening the help centre|${i}"><span class="ico rose">${ic(i)}</span><b>${t}</b><span class="mut sm">Browse articles</span></button>`).join('')}</div>
-    <div class="split"><div class="card"><h3 style="margin-bottom:6px">Contact</h3><div class="list">${li('phone', 'Call Downtown', D.user.phone, '')}${li('mail', 'Email the salon', 'hello@beahub.ca', '')}${li('nav', 'Directions', '1188 Robson St', ic('right', 18), { go: 'c18' })}</div></div>
-    <div class="card col">${btn('Chat with support', { full: true, ic: 'chat', act: 'toast:Support chat|A team member will reply in a few minutes|chat' })}${btn('Report a problem', { full: true, k: 'ghost', ic: 'alert', go: 'c70' })}<p class="xs mut" style="text-align:center">BeaHub 1.0.0 · build 742</p></div></div>`
+  render: () => `${pfHead('Support', 'How can we help?')}${subNav('c66')}<label class="sbox" style="width:100%;display:flex;height:56px">${ic('search')}<input placeholder="Search help articles" aria-label="Search help articles"></label>
+    <div class="g4 pf-help">${[['cal', 'Bookings'], ['card', 'Payments'], ['crown', 'Rewards'], ['user', 'Account']].map(([i, t]) => `<button class="card flat hov" style="display:grid;gap:10px;text-align:left" data-act="toast:${t} articles|Opening the help centre|${i}">${lxIc(i)}<b>${t}</b><span class="mut sm">Browse articles</span></button>`).join('')}</div>
+    <div class="split"><div class="lx-card"><h3 style="margin-bottom:6px">Contact</h3><div class="list">${li('phone', 'Call Downtown', D.user.phone, '')}${li('mail', 'Email the salon', 'hello@beahub.ca', '')}${li('nav', 'Directions', '1188 Robson St', ic('right', 18), { go: 'c18' })}</div></div>
+    <div class="lx-card">${btn('Chat with support', { full: true, ic: 'chat', act: 'toast:Support chat|A team member will reply in a few minutes|chat' })}${btn('Report a problem', { full: true, k: 'ghost', ic: 'alert', go: 'c70' })}<p class="xs mut" style="text-align:center">BeaHub 1.0.0 · build 742</p></div></div>`
 });
 
 screen('c67', G6, 'About & legal', {
   nav: 'profile', title: 'About & legal', crumb: 'Profile',
-  render: () => `${subNav('c67')}<div class="split"><div class="card col" style="gap:16px">${ART.logo(44)}<p class="mut">Version 1.0.0 · build 742</p><p class="lead">BeaHub is a salon concierge for booking, shopping and rewards. This prototype uses sample data.</p><div class="list">${['Terms of service', 'Privacy policy', 'Licenses'].map(t => li('doc', t, '', ic('right', 18), { act: `toast:${t}|Opens in your browser|doc` })).join('')}</div></div>
-    <aside class="side"><div class="card col"><b>Contact</b><span class="mut">hello@beahub.ca</span><span class="xs mut">© 2026 BeaHub Salons</span></div></aside></div>`
+  render: () => `${pfHead('BeaHub', 'About & legal')}${subNav('c67')}<div class="split"><div class="lx-card" style="gap:16px">${ART.logo(44)}<p class="mut">Version 1.0.0 · build 742</p><p class="lead">BeaHub is a salon concierge for booking, shopping and rewards. This prototype uses sample data.</p><div class="list">${['Terms of service', 'Privacy policy', 'Licenses'].map(t => li('doc', t, '', ic('right', 18), { act: `toast:${t}|Opens in your browser|doc` })).join('')}</div></div>
+    <aside class="side"><div class="lx-card"><b>Contact</b><span class="mut">hello@beahub.ca</span><span class="xs mut">© 2026 BeaHub Salons</span></div></aside></div>`
 });
 
 screen('c68', G6, 'Delete account', {
   nav: 'profile', title: 'Delete account', crumb: 'Profile · Security',
   render: () => `<div class="split"><div class="sec"><div class="col" style="gap:6px"><h1>Delete account</h1><p class="lead">This can't be undone. Deleting your account removes your profile and access to BeaHub.</p></div>
-    <div class="card"><h3 style="margin-bottom:10px">What happens</h3><ul class="dl-list">${[['cal', 'Active bookings are cancelled.'], ['crown', 'Points and vouchers are lost.'], ['receipt', 'Order history becomes unavailable.'], ['gift', 'Gift cards may be forfeited.']].map(([i, t]) => `<li><span class="ico">${ic(i, 20)}</span><span>${t}</span></li>`).join('')}</ul><p class="dl-note">${ic('info', 16)}<span>Transaction records may be retained where the law requires it.</span></p></div>
+    <div class="lx-card"><h3 style="margin-bottom:10px">What happens</h3><ul class="dl-list">${[['cal', 'Active bookings are cancelled.'], ['crown', 'Points and vouchers are lost.'], ['receipt', 'Order history becomes unavailable.'], ['gift', 'Gift cards may be forfeited.']].map(([i, t]) => `<li><span class="ico">${ic(i, 20)}</span><span>${t}</span></li>`).join('')}</ul><p class="dl-note">${ic('info', 16)}<span>Transaction records may be retained where the law requires it.</span></p></div>
 
     <div class="col"><span class="flabel">Reason</span><div class="g2">${["I don't use it anymore", 'Privacy concerns', 'Too many emails', 'Other'].map(r => opt(curF('del', "I don't use it anymore") === r, r, '', `filter:del:${r}`)).join('')}</div></div>
     <div class="field"><label for="del-pw">Password</label><input class="inp" id="del-pw" type="password" autocomplete="current-password" placeholder="Re-enter your password"><span class="hint">Enter your password to continue.</span></div>
     ${note('If you have active bookings or orders, deletion is blocked. Contact support first.', 'lock')}
-  </div><aside class="side">${S.booked ? `<div class="banner bad dl-block"><span class="ico">${ic('lock', 20)}</span><span>You have an active booking. Deletion is blocked — cancel it or contact support first.</span></div>` : ''}<div class="card col">${btn('Delete my account', { full: true, k: 'danger', dis: S.booked, act: 'delAcc' })}${btn('Keep my account', { full: true, k: 'ghost', act: 'back' })}</div></aside></div>`
+  </div><aside class="side">${S.booked ? `<div class="banner bad dl-block"><span class="ico">${ic('lock', 20)}</span><span>You have an active booking. Deletion is blocked — cancel it or contact support first.</span></div>` : ''}<div class="lx-card">${btn('Delete my account', { full: true, k: 'danger', dis: S.booked, act: 'delAcc' })}${btn('Keep my account', { full: true, k: 'ghost', act: 'back' })}</div></aside></div>`
 });
 
 ACT.delAcc = () => { if (!validate([['del-pw', document.getElementById('del-pw').value, 'Enter your password to continue.']])) return; toast('Request received', 'We will email you to confirm', 'trash'); };
@@ -127,8 +120,8 @@ screen('c69', G7, 'Offline', {
   render: () => `<div class="banner" style="justify-content:space-between">${ic('wifioff')}<span style="flex:1"><b>You're offline.</b> Some features are unavailable.</span>${btn('Retry', { sm: true, k: 'ink', act: 'retry', ic: 'refresh' })}</div>
     <p class="mut">Cached appointments, orders and vouchers stay readable. Booking, payment, reviews and redemption are paused.</p>
     <div class="col" style="gap:6px"><h1>Good morning, Sarah</h1><p class="lead">Your saved visit is still here.</p></div>
-    <div class="g2"><div class="card row"><span style="filter:grayscale(.6)">${dateBlock(4, 'APR', true)}</span><span style="display:grid;gap:2px"><span class="row" style="gap:8px"><span class="eyebrow">Next appointment</span>${tag('Confirmed', 'ok')}</span><b>Color Treatment · Emily R.</b><span class="mut sm">Sat, 4 Apr · 10:00–11:30 · Downtown</span><span class="row xs mut" style="gap:6px">${ic('doc', 14)}Your booking details · ${tag('Available offline', 'ok')}</span></span></div>
-    <div class="card row"><span class="ico rose">${ic('ticket')}</span><span style="display:grid"><b>WELCOME10</b><span class="mut sm">Voucher · available offline</span></span></div></div>
+    <div class="g2"><div class="lx-card bk-mini"><span style="filter:grayscale(.6)">${dateBlock(4, 'APR', true)}</span><span style="display:grid;gap:2px"><span class="row" style="gap:8px"><span class="eyebrow">Next appointment</span>${tag('Confirmed', 'ok')}</span><b>Color Treatment · Emily R.</b><span class="mut sm">Sat, 4 Apr · 10:00–11:30 · Downtown</span><span class="row xs mut" style="gap:6px">${ic('doc', 14)}Your booking details · ${tag('Available offline', 'ok')}</span></span></div>
+    <div class="lx-card bk-mini">${lxIc('ticket')}<span style="display:grid"><b>WELCOME10</b><span class="mut sm">Voucher · available offline</span></span></div></div>
     <div>${btn('Book now · offline', { dis: true, ic: 'wifioff' })}</div>${note("We won't retry payments automatically. Reconnect and try again.", 'card')}`
 });
 ACT.retry = (_, el) => { el.innerHTML = '<span class="spin"></span>Checking…'; later(() => { go('c09'); toast('Back online', 'Everything is synced', 'wifi'); }, 1200); };
@@ -140,7 +133,7 @@ screen('c70', G7, 'Error', {
 });
 screen('c71', G7, 'Salon closed', {
   nav: 'home', title: 'Waterfront',
-  render: () => stateCard('moon', 'w', 'Closed right now', 'Waterfront opens tomorrow at 9:00 AM. You can still book for a future date.', `<div class="card tint" style="width:min(420px,100%)">${D.hours.map(([d, h]) => pr(d, `<b>${h}</b>`)).join('')}</div><div class="row">${btn('Book for later', { go: 'c23' })}${btn('Switch location', { k: 'ghost', go: 'c10' })}</div>`)
+  render: () => stateCard('moon', 'w', 'Closed right now', 'Waterfront opens tomorrow at 9:00 AM. You can still book for a future date.', `<div class="lx-card" style="width:min(420px,100%)">${D.hours.map(([d, h]) => pr(d, `<b>${h}</b>`)).join('')}</div><div class="row">${btn('Book for later', { go: 'c23' })}${btn('Switch location', { k: 'ghost', go: 'c10' })}</div>`)
 });
 screen('c72', G7, 'Permission', {
   layout: 'bare',
