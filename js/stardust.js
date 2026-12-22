@@ -3,11 +3,12 @@
 // on every screen and costs no download.)
 function stardust(host, logoEl, opts = {}) {
   const cv = document.createElement('canvas'); cv.className = 'stardust'; cv.setAttribute('aria-hidden', 'true'); host.prepend(cv);
+  const bk = document.createElement('canvas'); bk.className = 'stardust-back'; bk.setAttribute('aria-hidden', 'true'); host.prepend(bk); const bx = bk.getContext('2d');
   const ctx = cv.getContext('2d'); let W = 0, H = 0, D = 1, L = { x: 0, y: 0, w: 200 };
   const size = () => {
     const r = host.getBoundingClientRect(), lr = logoEl.getBoundingClientRect(); D = Math.min(2, devicePixelRatio || 1);
-    W = r.width; H = r.height; cv.width = W * D; cv.height = H * D; cv.style.width = W + 'px'; cv.style.height = H + 'px';
-    L = { x: lr.left - r.left + lr.width / 2, y: lr.top - r.top + lr.height / 2, w: Math.max(160, lr.width) };
+    W = r.width; H = r.height; for (const c of [cv, bk]) { c.width = W * D; c.height = H * D; c.style.width = W + 'px'; c.style.height = H + 'px'; }
+    L = { x: lr.left - r.left + lr.width / 2, y: lr.top - r.top + lr.height / 2, w: Math.max(160, lr.width), h: Math.max(40, lr.height) };
   };
   size(); const ro = new ResizeObserver(size); ro.observe(host);
   // comet path around the logo (units: logo widths from its centre), Catmull-Rom through these points
@@ -24,7 +25,7 @@ function stardust(host, logoEl, opts = {}) {
   function frame(now) {
     if (!alive || !cv.isConnected) { ro.disconnect(); return; }
     const t = now - T0, dt = Math.min(50, now - last) / 1000; last = now;
-    ctx.setTransform(D, 0, 0, D, 0, 0); ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = 'lighter';
+    ctx.setTransform(D, 0, 0, D, 0, 0); ctx.clearRect(0, 0, W, H); bx.setTransform(D, 0, 0, D, 0, 0); bx.clearRect(0, 0, W, H); bx.globalCompositeOperation = 'lighter'; ctx.globalCompositeOperation = 'lighter';
     // comet head + silk ribbon: many fine strands spread across a twisting band, so it reads like a flowing veil of light
     const u = (t - CT0) / CT, TAIL = .3;
     if (u > 0 && u < 1 + TAIL) {
@@ -55,20 +56,30 @@ function stardust(host, logoEl, opts = {}) {
         ctx.save(); ctx.translate(h.x, h.y); ctx.scale(1, .06); const hf = ctx.createRadialGradient(0, 0, 0, 0, 0, 90);
         hf.addColorStop(0, 'rgba(255,240,220,.8)'); hf.addColorStop(1, 'rgba(255,200,160,0)'); ctx.fillStyle = hf; ctx.beginPath(); ctx.arc(0, 0, 90, 0, 6.3); ctx.fill(); ctx.restore(); }
     }
-    // anamorphic light: a horizontal streak spreading out on both sides of the logo + a soft beam above it
+    // glow behind the wordmark, as tall as the letters, spreading out sideways and feathering away:
+    // rose on the heart side, lime-gold on the 'Hub' side (the logo's own colours), with faint rays fanning out
     if (t > BURST - 200) {
-      const k = Math.min(1, (t - BURST + 200) / 500), pulse = t < BURST + 900 ? 1 + .9 * Math.sin(Math.min(1, (t - BURST + 200) / 1100) * Math.PI) : 1, a = .55 * k * pulse;
-      ctx.save(); ctx.translate(L.x, L.y + L.w * .04); ctx.scale(1, .07);
-      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, L.w * 1.05);
-      g.addColorStop(0, `rgba(255,236,230,${a})`); g.addColorStop(.35, `rgba(255,150,205,${a * .45})`); g.addColorStop(1, 'rgba(255,120,190,0)');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, L.w * 1.05, 0, 6.3); ctx.fill(); ctx.restore();
-      ctx.save(); ctx.translate(L.x, L.y); ctx.scale(1, .32);
-      const g2 = ctx.createRadialGradient(0, 0, 0, 0, 0, L.w * .62);
-      g2.addColorStop(0, `rgba(255,170,215,${.22 * k * pulse})`); g2.addColorStop(1, 'rgba(255,120,190,0)');
-      ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(0, 0, L.w * .62, 0, 6.3); ctx.fill(); ctx.restore();
-      const bm = ctx.createLinearGradient(0, L.y - L.w * .7, 0, L.y);
-      bm.addColorStop(0, 'rgba(255,190,225,0)'); bm.addColorStop(1, `rgba(255,190,225,${.16 * k})`);
-      ctx.save(); ctx.filter = 'blur(16px)'; ctx.fillStyle = bm; ctx.beginPath(); ctx.moveTo(L.x - L.w * .08, L.y - L.w * .7); ctx.lineTo(L.x + L.w * .08, L.y - L.w * .7); ctx.lineTo(L.x + L.w * .3, L.y); ctx.lineTo(L.x - L.w * .3, L.y); ctx.fill(); ctx.restore();
+      const k = Math.min(1, (t - BURST + 200) / 600), pulse = t < BURST + 1200 ? 1 + .35 * Math.sin(Math.min(1, (t - BURST + 200) / 1400) * Math.PI) : 1;
+      const gh = L.h * .95, gw = L.w * 1.75, x0 = L.x - gw / 2;
+      bx.save(); bx.filter = `blur(${Math.round(L.h * .28)}px)`;
+      const g = bx.createLinearGradient(x0, 0, x0 + gw, 0);
+      g.addColorStop(0, 'rgba(236,80,160,0)'); g.addColorStop(.14, `rgba(236,90,165,${.45 * k * pulse})`); g.addColorStop(.42, `rgba(255,205,225,${.55 * k * pulse})`);
+      g.addColorStop(.62, `rgba(225,240,175,${.48 * k * pulse})`); g.addColorStop(.86, `rgba(160,210,80,${.4 * k * pulse})`); g.addColorStop(1, 'rgba(150,200,70,0)');
+      bx.fillStyle = g; bx.beginPath(); bx.ellipse(L.x, L.y, gw / 2, gh / 2, 0, 0, 6.3); bx.fill();
+      // faint rays fanning sideways from behind the letters
+      bx.filter = `blur(${Math.round(L.h * .18)}px)`;
+      for (let i = 0; i < 14; i++) {
+        const side = i % 2 ? 1 : -1, ang = (Math.floor(i / 2) - 3) * .07 + Math.sin(now / 1400 + i) * .015, len = L.w * (.75 + (i * 37 % 10) / 22);
+        const ex = L.x + side * len * Math.cos(ang), ey = L.y + len * Math.sin(ang) * .9, sp = L.h * .1;
+        const rg = bx.createLinearGradient(L.x, L.y, ex, ey); const c = side < 0 ? '240,120,185' : '200,225,120';
+        rg.addColorStop(0, `rgba(${c},${.24 * k * pulse})`); rg.addColorStop(1, `rgba(${c},0)`);
+        bx.fillStyle = rg; bx.beginPath(); bx.moveTo(L.x, L.y - sp); bx.lineTo(ex, ey); bx.lineTo(L.x, L.y + sp); bx.fill();
+      }
+      bx.restore();
+      // soft beam rising above the mark
+      bx.save(); bx.filter = 'blur(18px)'; const bm = bx.createLinearGradient(0, L.y - L.w * .7, 0, L.y);
+      bm.addColorStop(0, 'rgba(255,190,225,0)'); bm.addColorStop(1, `rgba(255,190,225,${.12 * k})`);
+      bx.fillStyle = bm; bx.beginPath(); bx.moveTo(L.x - L.w * .1, L.y - L.w * .7); bx.lineTo(L.x + L.w * .1, L.y - L.w * .7); bx.lineTo(L.x + L.w * .28, L.y); bx.lineTo(L.x - L.w * .28, L.y); bx.fill(); bx.restore();
     }
     // burst of light around the logo
     if (!burst && t > BURST) { burst = true;

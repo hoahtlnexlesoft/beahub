@@ -1409,3 +1409,5 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.9),rgb(44 36 48/.9
 .ico.rose,.mp-ic:not(.th){background:var(--surf2)}
 .mp-row.on .mp-ic:not(.th){background:linear-gradient(160deg,#4A2E4B,#2B1A2B);box-shadow:none}
 .toast .ico.rose{background:rgb(255 255 255/.12)}
+
+.spl5 .stardust-back{position:absolute;inset:0;z-index:0;pointer-events:none}
