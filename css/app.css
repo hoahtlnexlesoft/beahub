@@ -1462,3 +1462,10 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.9),rgb(44 36 48/.9
 @media (min-aspect-ratio:3/4){.spv-logo{display:block}}
 .spv-veil{opacity:0;transition:opacity .9s ease}.spv-veil.on{opacity:1}
 .es-art .bd.warn{fill:var(--rose)}
+/* Delete account (C68): consequence list + blocked banner with duotone icons */
+.dl-list{list-style:none;margin:0;padding:0;display:grid}
+.dl-list li{display:flex;align-items:center;gap:14px;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4}
+.dl-list li:first-child{border-top:0;padding-top:2px}
+.dl-list .ico{width:40px;height:40px}
+.banner.dl-block{align-items:center;gap:14px;font-weight:500;line-height:1.45}
+.banner.dl-block .ico{width:40px;height:40px;background:var(--surf);color:var(--bad);--t1:light-dark(#F6C1BC,#7A2E29);--t2:light-dark(#FBE0DD,#5A2422)}

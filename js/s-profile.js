@@ -110,10 +110,11 @@ screen('c67', G6, 'About & legal', {
 screen('c68', G6, 'Delete account', {
   nav: 'profile', title: 'Delete account', crumb: 'Profile · Security',
   render: () => `<div class="split"><div class="sec"><div class="col" style="gap:6px"><h1>Delete account</h1><p class="lead">This can't be undone. Deleting your account removes your profile and access to BeaHub.</p></div>
-    <div class="card"><h3 style="margin-bottom:8px">What happens</h3>${['Active bookings are cancelled.', 'Points and vouchers are lost.', 'Order history becomes unavailable.', 'Gift cards may be forfeited.', 'Transaction records may be retained where the law requires it.'].map(t => `<p class="row" style="padding:6px 0"><span class="ico" style="width:28px;height:28px;background:var(--bsoft);color:var(--bad)">${ic('x', 14)}</span>${t}</p>`).join('')}</div>
+    <div class="card"><h3 style="margin-bottom:10px">What happens</h3><ul class="dl-list">${[['cal', 'Active bookings are cancelled.'], ['crown', 'Points and vouchers are lost.'], ['receipt', 'Order history becomes unavailable.'], ['gift', 'Gift cards may be forfeited.'], ['doc', 'Transaction records may be retained where the law requires it.']].map(([i, t]) => `<li><span class="ico">${ic(i, 20)}</span><span>${t}</span></li>`).join('')}</ul></div>
+
     <div class="col"><span class="flabel">Reason</span><div class="g2">${["I don't use it anymore", 'Privacy concerns', 'Too many emails', 'Other'].map(r => opt(curF('del', "I don't use it anymore") === r, r, '', `filter:del:${r}`)).join('')}</div></div>
     <div class="field"><label for="del-pw">Password</label><input class="inp" id="del-pw" type="password" autocomplete="current-password" placeholder="Confirm with your password"></div>
-  </div><aside class="side">${S.booked ? `<div class="banner bad">${ic('alert')}<span>You have an active booking. Deletion is blocked — cancel it or contact support first.</span></div>` : ''}<div class="card col">${btn('Delete my account', { full: true, k: 'danger', dis: S.booked, act: 'toast:Request received|We will email you to confirm|trash' })}${btn('Keep my account', { full: true, k: 'ghost', act: 'back' })}</div></aside></div>`
+  </div><aside class="side">${S.booked ? `<div class="banner bad dl-block"><span class="ico">${ic('lock', 20)}</span><span>You have an active booking. Deletion is blocked — cancel it or contact support first.</span></div>` : ''}<div class="card col">${btn('Delete my account', { full: true, k: 'danger', dis: S.booked, act: 'toast:Request received|We will email you to confirm|trash' })}${btn('Keep my account', { full: true, k: 'ghost', act: 'back' })}</div></aside></div>`
 });
 
 // ---------- states ----------
