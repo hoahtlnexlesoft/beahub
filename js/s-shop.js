@@ -80,7 +80,7 @@ screen('c39', G4, 'Your bag', {
     const T = bagTotals();
     if (!T.count) return `<div class="card">${empty('bag', 'Your bag is empty', 'Salon-favourite care, ready for pickup or delivery.', btn('Go to the shop', { go: 'c36' }))}</div>`;
     return `<div class="split"><div class="sec"><h1>Your bag <span class="mut serif" style="font-size:24px">· ${T.count} item${T.count > 1 ? 's' : ''}</span></h1>
-      <div class="card" style="padding:6px 20px"><div class="list">${T.rows.map(({ p, q }) => `<div class="li"><span class="art" style="width:88px;height:88px;flex:none">${ART.product(p.kind)}</span><span class="t"><b style="font-size:16px">${p.name}</b><span>${p.size} · In stock</span><button class="link sm" style="justify-self:start" data-act="rm:${p.id}">Remove</button></span><div class="qty"><button data-act="bq:${p.id}:-1" aria-label="Fewer">${ic('minus', 18)}</button><span>${q}</span><button data-act="bq:${p.id}:1" aria-label="More">${ic('plus', 18)}</button></div><b style="min-width:80px;text-align:right">${money(p.price * q)}</b></div>`).join('')}</div></div>
+      <div class="card" style="padding:6px 20px"><div class="list">${T.rows.map(({ p, q }) => `<div class="li v v3 vq"><span class="art" style="width:88px;height:88px;flex:none">${ART.product(p.kind)}</span><span class="t"><b style="font-size:16px">${p.name}</b><span>${p.size} · In stock</span><button class="link sm" style="justify-self:start" data-act="rm:${p.id}">Remove</button></span><div class="qty"><button data-act="bq:${p.id}:-1" aria-label="Fewer">${ic('minus', 18)}</button><span>${q}</span><button data-act="bq:${p.id}:1" aria-label="More">${ic('plus', 18)}</button></div><b class="vp" style="min-width:80px;text-align:right">${money(p.price * q)}</b></div>`).join('')}</div></div>
       <div class="card flat row"><input class="inp" id="bag-v" placeholder="Promo or voucher code" value="${S.shopVoucher || ''}" aria-label="Promo or voucher code">${btn(S.shopVoucher ? 'Remove' : 'Apply', { k: 'ghost', act: 'shopV' })}</div>
       ${note('Quantity is limited by stock. Shipping and tax are estimates until checkout.')}
     </div>${bagAside('Checkout', 'next:c40')}</div>`;
@@ -130,7 +130,7 @@ screen('c42', G4, 'Order details', {
   nav: 'shop', title: 'ORD-003', crumb: 'Orders',
   render: () => `<div class="split"><div class="sec">
     <div class="card dark row" style="background:var(--plum2)"><span class="ico" style="background:rgb(255 255 255/.1);color:#fff">${ic('clock')}</span><span style="flex:1;display:grid"><b>Waiting for the salon</b><span class="mut sm">The salon will confirm your order shortly. We'll keep you posted.</span></span>${tag('Pending', 'warn')}</div>
-    <div class="card"><h3 style="margin-bottom:6px">Items</h3><div class="list">${[['sh', 2], ['hc', 1]].map(([id, q]) => `<div class="li"><span class="art" style="width:64px;height:64px;flex:none">${ART.product(prd(id).kind)}</span><span class="t"><b>${q} × ${prd(id).name}</b><span>${prd(id).size}</span></span><b>${money(prd(id).price * q)}</b></div>`).join('')}</div>${pr('Total paid', '$92.66', 'tot')}</div>
+    <div class="card"><h3 style="margin-bottom:6px">Items</h3><div class="list">${[['sh', 2], ['hc', 1]].map(([id, q]) => `<div class="li v"><span class="art" style="width:64px;height:64px;flex:none">${ART.product(prd(id).kind)}</span><span class="t"><b>${q} × ${prd(id).name}</b><span>${prd(id).size}</span></span><b class="vp">${money(prd(id).price * q)}</b></div>`).join('')}</div>${pr('Total paid', '$92.66', 'tot')}</div>
     <div class="g2"><div class="card flat"><span class="eyebrow">Delivery</span><p style="margin-top:6px"><b>Sarah Johnson</b><br>88 Pacific Blvd<br>Vancouver, BC V6B 5A3</p>${btn('Track shipment', { k: 'ghost', sm: true, ic: 'truck', act: 'toast:Tracking opens once shipped|You will get a text with the link|truck' })}</div>
     <div class="card flat"><span class="eyebrow">Payment</span><p style="margin-top:6px"><b>Visa ending 4242</b><br>$92.66</p><p class="mut sm" style="margin-top:6px">You'll earn 8 points after delivery.</p></div></div>
     <div class="row" style="flex-wrap:wrap">${btn('Cancel order', { k: 'ghost', go: 'c44' })}${btn('Request refund', { k: 'ghost', go: 'c45' })}${btn('Write a product review', { k: 'soft', go: 'c46' })}</div>
@@ -143,7 +143,7 @@ screen('c43', G4, 'Orders', {
     const t = curT('ord', 'All');
     const rows = D.orders.filter(o => t === 'All' || (t === 'Active' && o.st === 'Pending') || o.st === t);
     return `${seg(['All', 'Active', 'Completed', 'Cancelled'], 'ord', 'All')}
-    ${rows.length ? `<div class="card" style="padding:6px 20px"><div class="list">${rows.map(o => `<button class="li ord" data-go="c42">${dateBlock(o.date[0], o.date[1])}<span class="t"><b style="font-size:16px">${o.id} · ${o.n} items</b><span>${o.items}</span></span><b>${money(o.total)}</b>${tag(o.st, o.st === 'Pending' ? 'warn' : 'ok')}${ic('right', 18)}</button>`).join('')}</div></div>`
+    ${rows.length ? `<div class="card" style="padding:6px 20px"><div class="list">${rows.map(o => `<button class="li v v3" data-go="c42">${dateBlock(o.date[0], o.date[1])}<span class="t"><b style="font-size:16px">${o.id} · ${o.n} items</b><span>${o.items}</span></span><b class="vp">${money(o.total)}</b>${tag(o.st, o.st === 'Pending' ? 'warn' : 'ok')}${ic('right', 18)}</button>`).join('')}</div></div>`
         : `<div class="card">${empty('bag', 'No ' + t.toLowerCase() + ' orders', 'Orders you place in the shop will show here.', btn('Go to the shop', { k: 'soft', go: 'c36' }))}</div>`}`;
   }
 });
@@ -200,7 +200,7 @@ screen('c49', G4, 'Payments & receipts', {
   render: () => {
     const t = curT('pay', 'All');
     return `${seg(['All', 'Appointments', 'Orders'], 'pay', 'All')}
-    ${D.payments.map(g => { const rows = g.rows.filter(r => t === 'All' || r[5] === t); return rows.length ? `<section class="sec"><span class="eyebrow">${g.m}</span><div class="card" style="padding:6px 20px"><div class="list">${rows.map(([a, b, s, v, go2]) => `<button class="li" data-go="${go2}"><span class="ico ${s === 'Paid' ? 'leaf' : ''}">${ic(a.includes('ORD') ? 'bag' : a.includes('Gift') ? 'gift' : 'receipt')}</span><span class="t"><b>${a}</b><span>${b}</span></span>${tag(s, s === 'Paid' ? 'ok' : 'warn')}<b style="min-width:80px;text-align:right">${money(v)}</b>${ic('right', 18)}</button>`).join('')}</div></div></section>` : ''; }).join('')}
+    ${D.payments.map(g => { const rows = g.rows.filter(r => t === 'All' || r[5] === t); return rows.length ? `<section class="sec"><span class="eyebrow">${g.m}</span><div class="card" style="padding:6px 20px"><div class="list">${rows.map(([a, b, s, v, go2]) => `<button class="li v v3" data-go="${go2}"><span class="ico ${s === 'Paid' ? 'leaf' : ''}">${ic(a.includes('ORD') ? 'bag' : a.includes('Gift') ? 'gift' : 'receipt')}</span><span class="t"><b>${a}</b><span>${b}</span></span>${tag(s, s === 'Paid' ? 'ok' : 'warn')}<b class="vp" style="min-width:80px;text-align:right">${money(v)}</b>${ic('right', 18)}</button>`).join('')}</div></div></section>` : ''; }).join('')}
     ${note('Receipts are stored snapshots. Taxes are never recalculated.')}`;
   }
 });

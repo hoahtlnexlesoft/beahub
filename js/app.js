@@ -11,6 +11,7 @@
   const DUO = /[?&]duo=1/.test(location.search);
   { const m = location.search.match(/[?&]sat=(\d+)/); if (m) document.documentElement.style.setProperty('--sat', m[1] + 'px'); }
   if (DUO) document.body.classList.add('duo');
+  const setCmp = () => document.body.classList.toggle('cmp', DUO || innerWidth <= 560); setCmp(); addEventListener('resize', setCmp); // narrow list rows
   // iPhone Duo: status bar, toolbar and tab bar sit in a vertical column on the trailing edge (Apple HIG, Designing for iPhone Duo)
   // iPhone Duo inner display (open, landscape): two panes split at the hinge, like Mail/Notes on Duo
   const isDuoOpen = () => DUO && innerWidth >= 700;

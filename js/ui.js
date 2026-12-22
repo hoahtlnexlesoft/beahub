@@ -37,7 +37,7 @@ function svcCard(s, o = {}) {
   <div class="between"><span class="mut sm">${ic('clock', 15)} ${s.min} min</span><b style="font-size:17px">${s.was ? `<s class="mut sm" style="font-weight:500">${money(s.was)}</s> ` : ''}${money(s.price)}</b></div></div></article>`;
 }
 function svcRow(s) {
-  return `<button class="li" data-go="${s.id === 'combo' ? 'c15' : 'c14'}" data-set="svc=${s.id}"><span class="art" style="width:76px;height:64px;flex:none">${ART.service(s.cat)}</span><span class="t"><b style="font-size:16px">${s.name}</b><span>${s.cat} · ${s.min} min · ★ ${s.rate} (${s.n})</span></span><b style="font-size:16px">${money(s.price)}</b>${ic('right', 18)}</button>`;
+  return `<button class="li v" data-go="${s.id === 'combo' ? 'c15' : 'c14'}" data-set="svc=${s.id}"><span class="art" style="width:76px;height:64px;flex:none">${ART.service(s.cat)}</span><span class="t"><b style="font-size:16px">${s.name}</b><span><i class="mx">${s.cat} · </i>${s.min} min · ★ ${s.rate}<i class="mo"> (${s.n})</i></span></span><b class="vp" style="font-size:16px">${money(s.price)}</b>${ic('right', 18)}</button>`;
 }
 function staffCard(s, o = {}) {
   return `<article class="card flat hov" style="display:grid;gap:12px;justify-items:start" data-go="c17" data-set="staff=${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}">${av(s, o.size || 64)}<div><h3>${s.name}</h3><p class="mut sm">${s.role}</p></div>${stars(s.rate, s.n)}<span class="tag ok">Next ${s.next}</span></article>`;

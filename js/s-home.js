@@ -83,7 +83,7 @@ screen('c11', G2, 'Search', {
     const idle = () => `<div class="split"><div class="sec">
       <div class="col"><span class="flabel">Recent searches</span><div class="chips">${['Balayage', 'Gel nails', 'Emily', 'Facial'].map(x => `<button class="chip" data-act="q:${x}">${ic('history', 16)}${x}</button>`).join('')}</div></div>
       <div class="col"><span class="flabel">Popular categories</span><div class="cats">${D.cats.map(c => `<button class="cat" data-act="q:${c}">${catIc(c)}<b>${c}</b><span>From ${money(Math.min(...D.services.filter(s => s.cat === c).map(s => s.price))).replace('.00', '')}</span></button>`).join('')}</div></div></div>
-      <div class="card"><h3 style="margin-bottom:8px">Trending at Downtown</h3><div class="list">${[svc('col'), svc('fac')].map(svcRow).join('')}<button class="li" data-go="c17" data-set="staff=er">${av(stf('er'), 52)}<span class="t"><b>Emily R.</b><span>Senior Stylist · 4.9 ★ · Next Today, 2:30 PM</span></span>${ic('right', 18)}</button></div></div></div>`;
+      <div class="card"><h3 style="margin-bottom:8px">Trending at Downtown</h3><div class="list">${[svc('col'), svc('fac')].map(svcRow).join('')}<button class="li" data-go="c17" data-set="staff=er">${av(stf('er'), 52)}<span class="t"><b>Emily R.</b><span><i class="mo">Senior Stylist · </i><i class="mx">4.9 ★ · Next </i>Today, 2:30 PM</span></span>${ic('right', 18)}</button></div></div></div>`;
     const run = () => {
       const t = q.value.trim().toLowerCase();
       if (!t) { res.innerHTML = idle(); return; }
@@ -102,7 +102,7 @@ screen('c11', G2, 'Search', {
 screen('c12', G2, 'Notifications', {
   nav: 'home', title: 'Notifications',
   render: () => `<div class="between">${seg(['All', 'Unread'], 'notif', 'All')}<div class="row">${btn('Mark all read', { k: 'ghost', sm: true, act: 'readall', ic: 'check' })}${ibtn('sliders', { go: 'c63', aria: 'Notification settings' })}</div></div>
-    ${['Today', 'Earlier'].map(g => { const rows = D.notifs.filter(n => n.g === g && (curT('notif', 'All') === 'All' || n.unread)); return rows.length ? `<section class="card"><h3 style="margin-bottom:6px">${g}</h3><div class="list">${rows.map(n => `<button class="li" data-go="${n.go}">${`<span class="ico ${n.unread ? 'rose' : ''}">${ic(n.ic)}</span>`}<span class="t"><b>${n.t}</b><span>${n.d}</span></span><span class="col" style="justify-items:end;gap:6px"><span class="xs mut">${n.at}</span>${n.unread ? '<i style="width:9px;height:9px;border-radius:50%;background:var(--rose)"></i>' : ''}</span></button>`).join('')}</div></section>` : ''; }).join('') || `<div class="card">${empty('bell', "You're all caught up", 'New reminders, order updates and rewards will show here.')}</div>`}`
+    ${['Today', 'Earlier'].map(g => { const rows = D.notifs.filter(n => n.g === g && (curT('notif', 'All') === 'All' || n.unread)); return rows.length ? `<section class="card"><h3 style="margin-bottom:6px">${g}</h3><div class="list">${rows.map(n => `<button class="li vn" data-go="${n.go}">${`<span class="ico ${n.unread ? 'rose' : ''}">${ic(n.ic)}</span>`}<span class="t"><b>${n.t}</b><span>${n.d}</span></span><span class="col" style="justify-items:end;gap:6px"><span class="xs mut">${n.at}</span>${n.unread ? '<i style="width:9px;height:9px;border-radius:50%;background:var(--rose)"></i>' : ''}</span></button>`).join('')}</div></section>` : ''; }).join('') || `<div class="card">${empty('bell', "You're all caught up", 'New reminders, order updates and rewards will show here.')}</div>`}`
 });
 ACT.readall = () => { D.notifs.forEach(n => n.unread = false); rerender(); toast('All caught up', 'Notifications marked as read', 'check'); };
 
@@ -158,7 +158,7 @@ screen('c15', G2, 'Combo detail', {
     return `<div class="split"><div class="sec">
       <div class="art" style="height:300px;border-radius:28px">${ART.service('Combo')}</div>
       <div class="col" style="gap:10px"><span class="eyebrow">Combo · 135 min</span><h1>${c.name}</h1><div class="row">${stars(c.rate, c.n)}${tag('Save $10', 'ok')}</div><p class="lead">A haircut, full colour and a finishing gloss with one specialist for the full appointment. Booked as a single visit so you never move chairs.</p></div>
-      <div class="card"><h3 style="margin-bottom:8px">Included services</h3><div class="list">${[['cut', 65], ['col', 90]].map(([id, p]) => `<div class="li"><span class="art" style="width:64px;height:54px;flex:none">${ART.service(svc(id).cat)}</span><span class="t"><b>${svc(id).name}</b><span>${svc(id).min} min</span></span><b>${money(p)}</b></div>`).join('')}</div>${pr('Combo price', `<b>${money(c.price)}</b>`, 'tot')}</div>
+      <div class="card"><h3 style="margin-bottom:8px">Included services</h3><div class="list">${[['cut', 65], ['col', 90]].map(([id, p]) => `<div class="li v"><span class="art" style="width:64px;height:54px;flex:none">${ART.service(svc(id).cat)}</span><span class="t"><b>${svc(id).name}</b><span>${svc(id).min} min</span></span><b class="vp">${money(p)}</b></div>`).join('')}</div>${pr('Combo price', `<b>${money(c.price)}</b>`, 'tot')}</div>
       ${note('Booked with one specialist for the full 135 minutes. Only specialists with both skills are shown.', 'user')}
     </div>${detailAside(c, true)}</div>`;
   }

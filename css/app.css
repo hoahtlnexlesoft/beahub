@@ -1362,3 +1362,34 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.78),rgb(44 36 48/.
   .sh-bar .chip{flex:none}
   .sh-bar .see{flex:none;white-space:nowrap}
 }
+/* ===== Narrow list rows (iPhone Duo, phones): title owns the first line, details + price share the next, no chevron squeeze ===== */
+.li i.mx,.li i.mo{font-style:normal}
+.cmp .li i.mx,.dshell.open .li i.mo{display:none}
+.cmp .li .t{min-width:0}
+.cmp .li.v{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px;row-gap:3px;align-items:center}
+.cmp .li.v>:first-child{grid-column:1;grid-row:1/3}
+.cmp .li.v>.art{width:56px!important;height:56px!important}
+.cmp .li.v .t{display:contents}
+.cmp .li.v .t>b{grid-column:2/-1;grid-row:1;align-self:end;font-size:15px!important;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp .li.v .t>span{grid-column:2;grid-row:2;align-self:start;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp .li.v>.vp{grid-column:3;grid-row:2;align-self:start;min-width:0!important;font-size:14.5px!important;line-height:1.4;font-variant-numeric:tabular-nums}
+.cmp .li.v>svg.i{display:none}
+/* with a button on the right (add a service) */
+.cmp .li.vb{grid-template-columns:auto minmax(0,1fr) auto auto}
+.cmp .li.vb .t>b{grid-column:2/4}
+.cmp .li.vb>.ibtn{grid-column:4;grid-row:1/3}
+/* three lines: title, details, then status or quantity with the amount */
+.cmp .li.v3>:first-child{grid-row:1/4}
+.cmp .li.v3 .t>span{grid-column:2/-1}
+.cmp .li.v3>.tag,.cmp .li.v3>.qty{grid-column:2;grid-row:3;justify-self:start;margin-top:5px}
+.cmp .li.v3>.vp{grid-row:3;align-self:center;margin-top:5px}
+.cmp .li.vq>.art{width:72px!important;height:72px!important}
+.cmp .li.vq .t>span{grid-column:2}
+.cmp .li.vq .t>.link{grid-column:3;grid-row:2;justify-self:end}
+.cmp .li.vq .qty{height:36px;border-radius:12px}.cmp .li.vq .qty button{width:36px;height:36px}
+.dshell.open .li.vn{flex-wrap:wrap;row-gap:4px}
+.dshell.open .li.vn .t{flex:1 1 calc(100% - 60px)}
+.dshell.open .li.vn>.col{display:flex;align-items:center;margin-left:52px}
+.cmp .li.v:not(.v3) .t>span,.cmp .li.v:not(.v3)>.vp{align-self:baseline}
+.dshell.open .li.vb{column-gap:9px}.dshell.open .li.vb>.art{width:48px!important;height:48px!important}
+.dshell.open .li.vb>.vp{font-size:14px!important}.dshell.open .li.vb>.ibtn{width:34px;height:34px}
