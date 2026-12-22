@@ -66,7 +66,7 @@ screen('c38', G4, 'Product', {
 });
 ACT.refill = v => { S.cur.refill = +v; rerender(); };
 ACT.pq = d => { S.cur.q = Math.max(1, Math.min(9, (S.cur.q || 1) + +d)); rerender(); };
-ACT.addq = id => { S.bag[id] = (S.bag[id] || 0) + (S.cur.q || 1); S.cur.q = 1; toast('Added to your bag', prd(id).name, 'bag'); rerender(); };
+ACT.addq = id => { S.bag[id] = (S.bag[id] || 0) + (S.cur.q || 1); S.cur.q = 1; toast('Added to your bag', prd(id).name, 'bag'); S.bagBump = true; rerender(); S.bagBump = false; };
 
 function bagAside(cta, act, o = {}) {
   const T = bagTotals();

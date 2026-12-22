@@ -1427,3 +1427,17 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.9),rgb(44 36 48/.9
 .ofc-b h3{font-size:18px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .ofc-b p{margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ofc.flat{border-color:var(--line)!important}
+/* bag count badge — a number, not the same dot as notifications; pops when something is added */
+.ibtn,.dbtn,.mp-b{position:relative}
+.bcnt{position:absolute;top:2px;right:0;min-width:19px;height:19px;padding:0 5px;border-radius:999px;display:grid;place-items:center;
+  background:var(--rose);color:#fff;font:800 11px/1 var(--sans);font-style:normal;box-shadow:0 0 0 2px var(--surf);pointer-events:none}
+.dbtn .bcnt,.mp-b .bcnt{top:0;right:-2px;min-width:17px;height:17px;font-size:10px}
+.bcnt.bump{animation:bcnt-pop .55s cubic-bezier(.3,1.6,.5,1)}
+.bcnt.bump+*,.ibtn:has(.bcnt.bump) svg,.dbtn:has(.bcnt.bump) svg{animation:bag-wig .5s ease}
+@keyframes bcnt-pop{0%{transform:scale(.3)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes bag-wig{25%{transform:rotate(-12deg)}55%{transform:rotate(9deg)}80%{transform:rotate(-4deg)}}
+/* phone header: tighter under the status bar and above the first block */
+@media (max-width:900px){
+  .shell .top{padding-top:calc(6px + var(--sat,0px));padding-bottom:10px}
+  .shell .view{padding-top:6px}
+}

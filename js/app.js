@@ -59,7 +59,7 @@
     const col = itemsFor(def.id);
     if (col) {
       const sel = col.sel(def.id);
-      return `<div class="mp-top"><button class="mp-b" data-act="back" aria-label="Back">${ic('left', 20)}</button><span class="mp-pill"><button class="mp-b" data-go="c11" aria-label="Search">${ic('search', 18)}</button><button class="mp-b" data-go="c39" aria-label="Bag">${ic('bag', 18)}</button></span></div>
+      return `<div class="mp-top"><button class="mp-b" data-act="back" aria-label="Back">${ic('left', 20)}</button><span class="mp-pill"><button class="mp-b" data-go="c11" aria-label="Search">${ic('search', 18)}</button><button class="mp-b" data-go="c39" aria-label="Bag">${ic('bag', 18)}${bagBadge()}</button></span></div>
         <div class="mp-h"><h2>${col.t}</h2><p>${col.s()}</p></div>
         <div class="mp-list">${col.rows().map(r => `<button class="mp-row${r.id === sel ? ' on' : ''}" data-go="${r.go}" data-set="${col.key}=${r.id}"><span class="mp-ic${r.th ? ' th' : ''}">${r.th || ic(r.ic, 19)}</span><span class="mp-t"><b>${r.t}</b><span>${r.sub}</span></span>${r.meta ? `<em>${r.meta}</em>` : ic('right', 16)}</button>`).join('')}</div>
         <label class="mp-search">${ic('search', 17)}<input placeholder="Search ${col.t.toLowerCase()}" data-go-focus="c11" aria-label="Search"></label>`;
@@ -73,7 +73,7 @@
     }
     const m = MASTER[tabOf(def)]();
     const sel = (m.rows.find(r => r[3] === def.id) || (def.id === NAV.find(n => n[3] === tabOf(def))[2] ? m.rows[0] : null) || [])[3];
-    return `<div class="mp-top"><button class="mp-b" data-go="c09" aria-label="Home">${ic('grid', 19)}</button><span class="mp-pill"><button class="mp-b" data-go="c12" aria-label="Notifications">${ic('bell', 18)}</button><button class="mp-b" data-go="c39" aria-label="Bag">${ic('bag', 18)}</button></span></div>
+    return `<div class="mp-top"><button class="mp-b" data-go="c09" aria-label="Home">${ic('grid', 19)}</button><span class="mp-pill"><button class="mp-b" data-go="c12" aria-label="Notifications">${ic('bell', 18)}</button><button class="mp-b" data-go="c39" aria-label="Bag">${ic('bag', 18)}${bagBadge()}</button></span></div>
       <div class="mp-h"><h2>${m.t}</h2><p>${m.s}</p></div>
       <div class="mp-chips">${m.chips.map(([i, l, g], k) => `<button class="mp-chip${k === 0 ? ' on' : ''}" data-go="${g}">${ic(i, 16)}${k === 0 ? l : ''}</button>`).join('')}</div>
       <div class="mp-list">${m.rows.map(([i, t, sub, g, meta]) => `<button class="mp-row${g === sel ? ' on' : ''}" data-go="${g}"><span class="mp-ic">${ic(i, 19)}</span><span class="mp-t"><b>${t}</b><span>${sub}</span></span>${meta ? `<em>${meta}</em>` : ic('right', 16)}</button>`).join('')}</div>
@@ -86,9 +86,11 @@
     const open = isDuoOpen();
     return `<div class="dshell${open ? ' open' : ''}">${open ? `<aside class="pane master" aria-label="${def.g}">${masterPane(def)}</aside>` : ''}<div class="main${open ? ' pane detail' : ''}"><header class="top dtop">${back ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div class="ttl"><div><div class="crumb">${def.crumb || def.g}</div><span>${def.title || def.n}</span></div></div></header><div class="view" id="view">${body}</div></div>
       <nav class="drail" aria-label="Main"><div class="dstat"><b>9:41</b><span><svg viewBox="0 0 18 12" width="15" height="10"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 26 12" width="22" height="10"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/></svg></span></div>
-      <div class="dpill">${[['search', 'c11', 'Search', 0], ['bell', 'c12', 'Notifications', 1], ['bag', 'c39', 'Bag', bag]].map(([i, g, l, d]) => `<button class="dbtn" data-go="${g}" aria-label="${l}">${ic(i)}${d ? '<i class="dot"></i>' : ''}</button>`).join('')}</div>
+      <div class="dpill">${[['search', 'c11', 'Search', 0], ['bell', 'c12', 'Notifications', 1], ['bag', 'c39', 'Bag', 0]].map(([i, g, l, d]) => `<button class="dbtn" data-go="${g}" aria-label="${l}">${ic(i)}${d ? '<i class="dot"></i>' : ''}${i === 'bag' ? bagBadge() : ''}</button>`).join('')}</div>
       <div class="dpill dtabs">${NAV.map(([i, l, go, k]) => `<button class="dtab${def.nav === k ? ' on' : ''}" data-go="${go}" aria-current="${def.nav === k ? 'page' : 'false'}">${tabIc(k)}<span>${l}</span></button>`).join('')}</div></nav></div>`;
   }
+  const bagBadge = () => { const n = bagTotals().count; return n ? `<i class="bcnt${S.bagBump ? ' bump' : ''}">${n > 9 ? '9+' : n}</i>` : ''; };
+  window.bagBadge = bagBadge;
   function shell(def, body) {
     if (DUO) return duoShell(def, body);
     const u = D.user, bag = bagTotals().count;
@@ -104,7 +106,7 @@
       <div class="ttl">${back ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div><div class="crumb">${def.crumb || def.g}</div><span>${def.title || def.n}</span></div></div>
       ${def.noSearch ? '' : `<label class="sbox">${ic('search', 18)}<input placeholder="Search services, team, products" data-go-focus="c11" aria-label="Search"></label>`}
       ${ibtn('bell', { go: 'c12', dot: true, aria: 'Notifications' })}
-      <button class="ibtn" data-go="c39" aria-label="Your bag">${ic('bag')}${bag ? '<i class="dot"></i>' : ''}</button>
+      <button class="ibtn" data-go="c39" aria-label="Your bag, ${bag} item${bag === 1 ? '' : 's'}">${ic('bag')}${bagBadge()}</button>
     </header>`;
     const tabs = `<nav class="tabs" aria-label="Main">${NAV.map(([i, l, go, k]) => `<button class="${k === 'shop' ? 'mid' : ''}${def.nav === k ? ' on' : ''}" data-go="${go}"${def.nav === k ? ' aria-current="page"' : ''}><span class="tb-i">${tabIc(k)}</span>${l}</button>`).join('')}</nav>`;
     return `<div class="shell">${rail}<div class="main">${top}<div class="view" id="view">${body}</div>${tabs}</div></div>`;
@@ -145,7 +147,7 @@
   ACT.back = () => { H.pop(); const p = H[H.length - 1] || 'c09'; go(p, false); };
   ACT.filter = (a) => { const [k, ...v] = a.split(':'); S.filter[k] = v.join(':'); rerender(); };
   ACT.tab = (a) => { const [k, ...v] = a.split(':'); S.tab[k] = v.join(':'); rerender(); };
-  ACT.add = (id) => { S.bag[id] = (S.bag[id] || 0) + 1; toast('Added to your bag', prd(id).name, 'bag'); rerender(); };
+  ACT.add = (id) => { S.bag[id] = (S.bag[id] || 0) + 1; toast('Added to your bag', prd(id).name, 'bag'); S.bagBump = true; rerender(); S.bagBump = false; };
   ACT.toast = (a) => { const [t, d, i] = a.split('|'); toast(t, d, i || 'check'); };
 
   document.addEventListener('click', e => {
