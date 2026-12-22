@@ -54,7 +54,7 @@ screen('c52', G5, 'Reward detail', {
     const r = rw(), pts = r.unit === 'points', val = r.title.match(/\$\d+/)?.[0];
     return `<div class="lx">${lxHero({ img: ART.service(rwArt[r.id] || 'Hair'), tall: true, eyebrow: r.type + ' reward', pill: lxPill(pts ? `${r.cost} points` : r.unit, 'gold'), title: r.title, sub: r.note,
       actions: pts ? btn(`Redeem for ${r.cost} points`, { go: 'c53', dis: D.user.points < r.cost, ar: true }) : btn(r.unit === 'visits' ? 'Book a visit' : 'Add your birthday', { go: r.unit === 'visits' ? 'c21' : 'c61', ar: true }),
-      side: `<div class="lx-glassbox"><span class="lx-over">Value</span><span class="lx-big">${val ? val : 'Free'}</span><span class="xs" style="color:#D8C4D2">Balance ${D.user.points.toLocaleString('en-US')} pts</span></div>` })}
+      side: `<div class="lx-glassbox"><span class="lx-over">Value<br><span style="text-transform:none;letter-spacing:0;font-weight:500;font-size:12px">Balance ${D.user.points.toLocaleString('en-US')} pts</span></span><span class="lx-big">${val ? val : 'Free'}</span></div>` })}
     ${lxFacts([['wallet', 'Value', val ? val + '.00' : 'One service'], ['clock', 'Validity', '90 days'], ['pin', 'Where', 'All BeaHub salons'], ['user', 'Eligibility', 'Earning at this salon']])}
     <div class="lx-g2">${lxCard('Terms', lxChecks([r.note, 'One reward per redemption', 'Not combinable with other vouchers', 'Valid for 90 days after redemption']))}${lxCard('Good to know', '<p class="mut" style="margin:0">Your points are deducted only after you confirm. If anything fails, your balance stays unchanged.</p>')}</div></div>`;
   }

@@ -12,8 +12,9 @@ function lxHero(o) {
       ${o.eyebrow || o.pill ? `<div class="lx-htop"><span class="lx-over">${o.eyebrow || ''}</span>${o.pill || ''}</div>` : ''}
       <div class="lx-hmain"><h1 class="lx-ht">${o.title}</h1>${o.sub ? `<p class="lx-hs">${o.sub}</p>` : ''}</div>
       ${o.meta ? `<div class="lx-hmeta">${o.meta}</div>` : ''}
+      ${o.side ? `<div class="lx-hside">${o.side}</div>` : ''}
       ${o.actions ? `<div class="lx-hact">${o.actions}</div>` : ''}
-    </div>${o.side ? `<div class="lx-hside">${o.side}</div>` : ''}</section>`;
+    </div></section>`;
 }
 const lxM = (icn, t) => `<span class="lx-m">${ic(icn, 15)}${t}</span>`;
 

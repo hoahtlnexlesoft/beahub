@@ -170,8 +170,8 @@ screen('c14', G2, 'Service detail', {
     ${lxHero({ img: ART.service(s.cat), tall: true, eyebrow: `${s.cat} · ${s.min} min`, pill: lxPill(salon().name), title: s.name, sub: s.desc,
       meta: `${lxM('star', `${s.rate} · ${s.n} reviews`)}${lxM('clock', s.min + ' min')}${lxM('shield', 'Free cancellation 24 h')}`,
       actions: `${btn('Book now', { act: `bookSvc:${s.id}`, ar: true })}${btn('Add to a booking', { k: 'lite', ic: 'plus', act: `addSvc:${s.id}` })}`,
-      side: `<div class="lx-glassbox"><span class="lx-over">From</span><span class="lx-big">${money(s.price)}</span><span class="xs" style="color:#D8C4D2">CAD · pay at the salon</span></div>` })}
-    ${lxFacts([['clock', 'Duration', s.min + ' min'], ['star', 'Rating', `${s.rate} (${s.n})`], ['wallet', 'Price', money(s.price)], ['shield', 'Cancel', 'Free until 24 h']])}
+      side: `<div class="lx-glassbox"><span class="lx-over">From<br><span style="text-transform:none;letter-spacing:0;font-weight:500;font-size:12px">CAD · pay at the salon</span></span><span class="lx-big">${money(s.price)}</span></div>` })}
+    ${lxFacts([['clock', 'Duration', s.min + ' min'], ['star', 'Rating', `${s.rate} (${s.n})`], ['user', 'Specialists', specialistsFor(s).length + ' available'], ['shield', 'Cancel', 'Free until 24 h']])}
     <div class="lx-g2">${lxCard("What's included", lxChecks(['Consultation with your specialist', 'Shampoo, treatment and finish', 'Styling advice for home']))}
       ${lxCard('Good to know', `<div class="lx-list">${lxRow({ i: 'clock', t: 'Arrive 10 minutes early', d: 'Time for a calm consultation' })}${lxRow({ i: 'alert', t: s.cat === 'Color' ? 'Patch test required for colour' : 'Tell us about any sensitivities', d: 'We check before we start' })}${lxRow({ i: 'shield', t: 'Free cancellation up to 24 hours before', d: 'Later changes may incur a fee' })}</div>`)}</div>
     <section class="sec">${sech('Your specialist', 'c16')}<div class="g4 hm3-row">${specialistsFor(s).map(x => staffCard(x)).join('') || '<p class="mut">Any available specialist.</p>'}</div></section>
@@ -189,7 +189,7 @@ screen('c15', G2, 'Combo detail', {
     ${lxHero({ img: ART.service('Combo'), tall: true, eyebrow: 'Combo · 135 min', pill: lxPill('Save $10', 'gold'), title: c.name, sub: 'A haircut, full colour and a finishing gloss with one specialist for the full appointment. Booked as a single visit so you never move chairs.',
       meta: `${lxM('star', `${c.rate} · ${c.n} reviews`)}${lxM('user', 'One specialist')}${lxM('clock', '135 min')}`,
       actions: `${btn('Book combo', { act: 'bookSvc:combo', ar: true })}`,
-      side: `<div class="lx-glassbox"><span class="lx-over">Combo price</span><s>${money(c.was)}</s><span class="lx-big">${money(c.price)}</span><span class="xs" style="color:#D8C4D2">CAD · pay at the salon</span></div>` })}
+      side: `<div class="lx-glassbox"><span class="lx-over">Combo price<br><span style="text-transform:none;letter-spacing:0;font-weight:500;font-size:12px">CAD · pay at the salon</span></span><s>${money(c.was)}</s><span class="lx-big">${money(c.price)}</span></div>` })}
     <div class="lx-split"><div class="lx">
       ${lxCard('Included services', `<div class="lx-list">${[['cut', 65], ['col', 90]].map(([id, p], k) => lxRow({ lead: `<span class="art" style="width:72px;height:60px;flex:none;border-radius:14px;overflow:hidden">${ART.service(svc(id).cat)}</span>`, t: `${String(k + 1).padStart(2, '0')} · ${svc(id).name}`, d: `${svc(id).min} min · ${k ? 'to finish' : 'then the next step'}`, r: `<b>${money(p)}</b>` })).join('')}</div>${pr('Combo price', `<b>${money(c.price)}</b>`, 'tot')}`)}
       ${note('Booked with one specialist for the full 135 minutes. Only specialists with both skills are shown.', 'user')}
@@ -273,7 +273,7 @@ screen('c20', G2, 'Offer detail', {
     return `<div class="lx">
     ${lxHero({ img: ART.service(offerArt[i]), tall: true, eyebrow: 'Member offer', pill: lxPill(o.state, o.tone === 'ok' ? 'ok' : 'gold'), title: o.title, sub: o.desc,
       meta: `${lxM('cal', 'Valid until 30 Apr')}${lxM('pin', 'All BeaHub salons')}`, actions: btn('Use in booking', { act: 'useOffer', ar: true }),
-      side: `<div class="lx-glassbox"><span class="lx-over">You save</span><span class="lx-big">${offerBig[i]}</span><span class="xs" style="color:#D8C4D2">${i === 0 ? 'off the full service' : i === 1 ? 'blowdry in your birthday month' : 'off your next service'}</span></div>` })}
+      side: `<div class="lx-glassbox"><span class="lx-over">You save<br><span style="text-transform:none;letter-spacing:0;font-weight:500;font-size:12px">${i === 0 ? 'off the full service' : i === 1 ? 'blowdry in your birthday month' : 'off your next service'}</span></span><span class="lx-big">${offerBig[i]}</span></div>` })}
     ${lxFacts([['cal', 'Validity', 'Valid until 30 Apr'], ['spark', 'Applies to', 'Colour services'], ['pin', 'Locations', 'All BeaHub salons']])}
     <div class="lx-split"><div class="lx">
       ${lxCard('How to use', lxSteps([['Book a service', 'Choose an eligible colour service.'], ['Apply the offer', 'Use it at review or show the code at the salon.'], ['Enjoy your visit', 'The discount appears on your receipt.']]))}

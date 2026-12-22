@@ -2567,3 +2567,13 @@ i.mx{font-style:normal}.cmp i.mx{display:none}
   .lx-hero .lx-glassbox .lx-big{font-size:24px}
   .lx-hero:has(.lx-hside) .lx-htop{padding-right:0}
 }
+/* hero price v3: part of the text, on one line — big serif price, then a hairline and the small print */
+.lx-hero .lx-hside{position:static;padding:0;margin-top:2px}
+.lx-hero:has(.lx-hside) .lx-htop{padding-right:0}
+.lx-hero .lx-glassbox{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:4px 14px;padding:0;border-radius:0;background:none;box-shadow:none;text-align:left;color:#fff}
+.lx-hero .lx-glassbox .lx-over{order:3;flex-basis:auto;color:#CDB9C7;font-size:10.5px;padding-left:14px;border-left:1px solid rgb(255 255 255/.25);line-height:1.5}
+.lx-hero .lx-glassbox .lx-big{order:1;font-size:40px;color:#fff;justify-self:auto;line-height:1}
+.lx-hero .lx-glassbox s{order:2;display:inline;color:#BFA9B8;font-size:16px}
+.lx-hero .lx-glassbox .xs{order:4;flex-basis:100%;color:#D8C4D2!important;font-size:12.5px;display:none}
+.lx-hero .lx-glassbox .lx-over::after{content:attr(data-sub)}
+@media (max-width:760px){.lx-hero .lx-glassbox .lx-big{font-size:34px}}
