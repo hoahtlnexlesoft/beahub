@@ -31,17 +31,30 @@ function wordmark() {
   return ART.logo(60, '', '#8CCB4E').replace('viewBox="0 0 1694 420"', 'viewBox="400 0 1294 420"')
     .replace(/<path [^>]*\/>/, '').replace(/<path /g, () => `<path class="la-w" style="--i:${i++}" `);
 }
+// crisp vector logo laid exactly over the film's logo (each glyph fitted to where the film draws it), faded in once the film settles
+function filmLogo() {
+  const fit = { 0: [101, 199, 611], 1: [213, 267, 610], 2: [280, 335, 609], 3: [345, 399, 607], 4: [407, 459, 608], 5: [468, 525, 610] };
+  const box = [[44, 387, 371], [412, 649, 371], [674, 913, 371], [938, 1160, 365], [1186, 1401, 371], [1428, 1666, 371]];
+  let i = 0;
+  const paths = ART.logo(60, '', '#8CCB4E').match(/<path [^>]*\/>/g).map(p => {
+    const [vx0, vx1, vyb] = fit[i], [x0, x1, yb] = box[i++], k = (vx1 - vx0) / (x1 - x0);
+    return `<g transform="translate(${(vx0 - k * x0).toFixed(2)} ${(vyb - k * yb).toFixed(2)}) scale(${k.toFixed(4)})">${p}</g>`;
+  }).join('');
+  return `<svg class="spv-logo" viewBox="0 0 624 1184" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${paths}</svg>`;
+}
 screen('c01', G1, 'Splash', {
   layout: 'bare',
-  // the client's own logo film (made with Google Flow), cropped to the screen and with the generator mark removed
+  // the client's own logo film, cropped to the screen and with the generator mark removed; a sharp vector logo takes over at the end
   render: () => `<div class="spv" data-go="c02" role="button" tabindex="0" aria-label="Continue">
       <video class="spv-v" src="/assets/splash.mp4" poster="/assets/splash-poster.jpg" autoplay muted playsinline preload="auto" aria-label="BeaHub"></video>
+      ${filmLogo()}
     </div>`,
   mount: app => {
-    const v = app.querySelector('.spv-v'); let done = false;
+    const v = app.querySelector('.spv-v'), lg = app.querySelector('.spv-logo'); let done = false;
     const next = () => { if (!done) { done = true; go('c02'); } };
-    v.addEventListener('ended', () => later(next, 700)); // hold the final frame a moment
-    v.play().catch(() => {}); later(next, 6500); // safety net if the video can't play
+    v.addEventListener('timeupdate', () => { if (v.currentTime > 2.9) lg.classList.add('on'); });
+    v.addEventListener('ended', () => { lg.classList.add('on'); later(next, 900); });
+    v.play().catch(() => lg.classList.add('on')); later(next, 6500);
   }
 });
 
