@@ -1232,3 +1232,16 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 @keyframes sheen2{to{background-position:-10% 0}}
 .aur{animation:aur-in 1.6s .1s ease-out forwards}@keyframes aur-in{to{opacity:.5}}
 @media (prefers-reduced-motion:reduce){.sheen2{display:none}}
+
+/* ===== Two-colour icons: ink line, rose accent, one small logo-green detail =====
+   On for icons that carry meaning. Arrows, close, check, warnings and icons inside filled buttons stay one colour. */
+.i1{stroke:var(--i1,currentColor)}.i2{stroke:var(--i2,currentColor)}.ix{display:var(--ix,none)}
+.ico:has(.i1,.i2),.pl-ic,.mp-ic:not(.th),.ibtn,.dbtn,.mp-b,.mp-chip:not(.on){--i1:var(--rose);--i2:var(--leaf);--ix:inline;color:var(--ink)}
+.toast .ico:has(.i1,.i2){--i1:#F58DB6;--i2:#A2D46D;color:#fff}
+.mp-row.on .mp-ic:not(.th){--i1:initial;--i2:initial;--ix:none;color:#fff}
+.tabs button.on,.dtab.on{--i2:var(--leaf)}
+.nav.on,.sn.on{--i1:#F58DB6;--i2:#A2D46D}
+.btn.ghost:not(.dark *),.btn.lite:not(.dark *),.card.flat.hov:not(.dark *)>.i{--i1:var(--rose);--i2:var(--leaf);--ix:inline}
+.btn.ghost.bad,.btn:disabled{--i1:initial;--i2:initial;--ix:none}
+.btn.lite{--i1:#F58DB6!important;--i2:#A2D46D!important;--ix:inline!important}
+.tabs button.on,.dtab.on,.nav.on,.sn.on{--ix:inline}
