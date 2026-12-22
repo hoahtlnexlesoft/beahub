@@ -1520,3 +1520,22 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.9),rgb(44 36 48/.9
 /* crisp letters with a clean brand-colour glow (no blurry film halo) */
 .spv-logo .spv-gl:first-of-type path:not(.spv-ko){filter:drop-shadow(0 0 6px rgb(236 72 153/.55))}
 .spv-logo .spv-gl path:not(.spv-ko){paint-order:stroke}
+
+/* ===== Pink only where it leads: one main button per screen, the logo, active nav. Everything else goes quiet ===== */
+/* icons: lighter blush tint inside duotone icons */
+.ico:has(.t1,.t2),.pl-ic,.mp-ic:not(.th),.ibtn,.dbtn,.mp-b,.mp-chip:not(.on),.cat{--t1:light-dark(#F7E1EA,#6E3550)}
+/* illustration badges: dark ink, not pink (errors stay red) */
+.es-art .bd{fill:#2B1A2B}.es-art .bd.warn{fill:#2B1A2B}.es-art .bd.bad{fill:var(--bad)}
+.es-art .ln .a{fill:light-dark(#F1E6EA,#3A2D33)}
+/* selected rows: white with a thin rose edge, no pink fill */
+.opt.on{background:var(--surf)}
+/* secondary buttons and tags: neutral */
+.btn.soft{background:var(--surf2);color:var(--ink);box-shadow:none}
+.tag.rose{background:var(--surf2);color:var(--ink)}
+/* success seal: rose dot only, ring neutral */
+.succ .r2{fill:var(--surf2)}
+/* shop hero: light card, pink only in its button */
+.sh-hero{background:radial-gradient(90% 130% at 100% 0%,#FFFFFF 0%,#F8F1EC 60%,#F2E8E2 100%);color:var(--ink);border:1px solid var(--line)}
+.sh-hero .sh-ht p{color:var(--mut);opacity:1}
+.sh-hero .btn.lite{background:var(--surf);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);backdrop-filter:none}
+.sw input:checked+i{background:var(--ink)}
