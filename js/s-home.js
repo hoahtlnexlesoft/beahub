@@ -28,18 +28,17 @@ screen('c09', G2, 'Home', {
       <label class="hm2-search">${ic('search', 20)}<input placeholder="Search services, staff, or products" data-go-focus="c11" aria-label="Search services, staff, or products"><button class="hm3-flt" data-go="c11" aria-label="Filters">${ic('sliders', 18)}</button></label>
     </header>
 
-    ${S.booked ? `<section class="hm2-next" aria-label="Next appointment">
-      <div class="hm2-date"><span>SAT</span><b>4</b><span>Apr</span></div>
-      <div class="hm2-nb">
-        <div class="row" style="gap:10px;flex-wrap:wrap"><span class="hm2-over">Next appointment</span>${tag('Confirmed', 'ok')}</div>
-        <h2><span class="hm2-dt">Sat, 4 Apr · </span>10:00 AM–11:30 AM</h2>
-        <div class="hm2-meta">
-          <span class="row" style="gap:8px">${av(st, 30)}<span><b>Color Treatment</b> · ${st.name}</span></span>
-          <span class="row" style="gap:8px">${ic('pin', 17)}${salon().name}</span>
+    ${S.booked ? `<section class="hm4-next" data-go="c31" role="button" tabindex="0" aria-label="Next appointment: Color Treatment with ${st.name}, Saturday 4 April, 10:00 to 11:30 AM">
+      <div class="hm4-ph" aria-hidden="true">${ART.service('Color')}</div>
+      <div class="hm4-in">
+        <div class="hm4-top"><span class="hm4-over">Next appointment</span><span class="hm4-pill ok"><i></i>Confirmed</span></div>
+        <div class="hm4-main">
+          <div class="hm4-date"><span>SAT</span><b>4</b><span>APR</span></div>
+          <div class="hm4-when"><span class="hm4-cd">In 4 days</span><b>10:00 – 11:30 AM</b><span class="hm4-svc">Color Treatment</span></div>
         </div>
-        <div class="row" style="flex-wrap:wrap;gap:10px;margin-top:4px">${btn('View booking', { go: 'c31', ar: true })}${btn('Directions', { k: 'ghost', ic: 'nav', go: 'c18' })}</div>
+        <div class="hm4-who"><span class="row" style="gap:8px">${av(st, 28)}<span>${st.name} · ${st.role}</span></span><span class="row" style="gap:6px">${ic('pin', 15)}${salon().name}</span></div>
+        <div class="hm4-act">${btn('View booking', { k: 'hm4-pri', go: 'c31', ar: true })}${btn('Directions', { k: 'lite', ic: 'nav', go: 'c18' })}</div>
       </div>
-      <div class="hm2-por" aria-hidden="true">${ART.portrait(st.p)}</div>
     </section>` : `<section class="hm2-next empty"><div class="hm2-nb"><span class="hm2-over">No upcoming visits</span><h2>Treat yourself this week</h2><p class="mut">Book a service and your next appointment will show here.</p><div>${btn('Book a visit', { go: 'c21', ar: true })}</div></div></section>`}
 
     <nav class="hm3-qa" aria-label="Quick actions">${[['refresh', 'Book again', 'c21'], ['grid', 'Services', 'c13'], ['tag', 'Offers', 'c19'], ['user', 'Our team', 'c16']].map(([i, l, g]) =>
