@@ -1469,3 +1469,4 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.9),rgb(44 36 48/.9
 .dl-list .ico{width:40px;height:40px}
 .banner.dl-block{align-items:center;gap:14px;font-weight:500;line-height:1.45}
 .banner.dl-block .ico{width:40px;height:40px;background:var(--surf);color:var(--bad);--t1:light-dark(#F6C1BC,#7A2E29);--t2:light-dark(#FBE0DD,#5A2422)}
+.dl-note{display:flex;gap:8px;align-items:flex-start;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;line-height:1.45;color:var(--mut)}.dl-note .i{width:16px;height:16px;flex:none;margin-top:1px;--t1:transparent;--t2:transparent}
