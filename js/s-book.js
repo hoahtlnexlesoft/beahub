@@ -9,9 +9,10 @@ function bookAside(cta, act, o = {}) {
   return `<aside class="side"><div class="bk-sum">
     <div class="bk-sph">${ART.service(lead ? lead.cat : 'Hair')}<span class="bk-sov"><span class="lx-over">Your visit</span><span class="lx-pill">${ic('pin', 13)}${salon().name}</span></span></div>
     <div class="bk-sb">
-    ${T.items.length ? `<div class="lx-list">${T.items.map(s => `<div class="lx-row" style="padding:10px 0"><span class="lx-rt"><b>${s.name}</b><span>${s.min} min</span></span><b>${money(s.price)}</b></div>`).join('')}</div>` : `<p class="mut sm" style="margin:0">No services yet.</p>`}
-    <div class="bk-who"><span class="row" style="gap:10px">${st ? av(st, 36) : `<span class="lx-ic dark" style="width:36px;height:36px;border-radius:50%">${ic('spark', 16)}</span>`}<span class="lx-rt"><b class="sm">${staffLabel()}</b><span class="xs">${st ? st.role : 'Best available match'}</span></span></span>
-      <span class="row" style="gap:10px">${lxIc('cal', { s: 16 })}<b class="sm">${o.noTime ? 'Pick a time' : when()}</b></span></div>
+    <div class="bk-sh"><span class="lx-ey">${T.items.length} service${T.items.length === 1 ? '' : 's'} · ${T.min} min</span>${T.items.length ? `<button class="bk-edit" data-go="c21">Edit</button>` : ''}</div>
+    ${T.items.length ? `<ul class="bk-items">${T.items.map(s => `<li><span class="bk-in"><b>${s.name}</b><small>${s.cat} · ${s.min} min</small></span><b class="bk-ip">${money(s.price)}</b></li>`).join('')}</ul>` : `<p class="mut sm" style="margin:0">No services yet.</p>`}
+    <div class="bk-who"><div class="bk-wr">${st ? av(st, 38) : `<span class="bk-wi dark">${ic('spark', 17)}</span>`}<span class="bk-in"><b>${staffLabel()}</b><small>${st ? st.role : 'Best available match'}</small></span></div>
+      <div class="bk-wr"><span class="bk-wi">${ic('cal', 17)}</span><span class="bk-in"><b class="${o.noTime ? 'bk-ph' : ''}">${o.noTime ? 'Time not chosen yet' : when()}</b><small>${o.noTime ? 'You’ll pick it in step 3' : salon().name}</small></span></div></div>
     <div class="bk-tot">${pr('Subtotal', money(T.sub))}${T.disc ? pr('Discounts', money(-T.disc)) : ''}${pr('Estimated tax (13%)', money(T.tax))}${pr('Estimated total', money(T.total), 'tot')}</div>
     <p class="xs mut" style="margin:0">${T.min} min · pay at the salon. Tip and surcharges are added at checkout.</p>
     ${cta ? btn(cta, { full: true, act, ar: true, dis: o.dis, id: 'cta' }) : ''}
