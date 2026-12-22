@@ -1491,3 +1491,19 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.9),rgb(44 36 48/.9
   .spv-amb{filter:blur(56px) saturate(1.15) brightness(.42)}
 }
 .pq-list li>span.ico{width:40px;height:40px;background:var(--surf2);color:var(--ink)}
+
+/* C72 permission: blurred photo no longer adds scroll height; compact card so Duo fits in one screen */
+.pq{background:#1E101E}
+.pq-bg{overflow:hidden}
+.duo .pq{padding:20px}
+.duo .pq-card{width:min(410px,100%);padding:20px 24px 14px;border-radius:28px}
+.duo .pq-stack{height:98px;margin:-4px 0 12px}
+.duo .pq-n.back{top:4px}.duo .pq-n.front{top:30px}
+.duo .pq-t{font-size:27px;margin:3px 0 2px}
+.duo .pq-d{font-size:14px}
+.duo .pq-list{margin:10px 0 14px;gap:0}
+.duo .pq-list li{padding:8px 4px;gap:12px}
+.duo .pq-list li>span.ico{width:36px;height:36px}
+.duo .pq-no{margin-top:4px}
+.duo .pq-f{margin-top:0}
+.duo .pq-n{left:3%;right:3%}
