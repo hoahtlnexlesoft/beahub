@@ -1711,3 +1711,20 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.9),rgb(44 36 48/.9
   .svc-m .stars .mut{display:none}
 }
 @media (max-width:560px){.svc-b .between{flex-wrap:nowrap;gap:6px}.svc-b .between b{white-space:nowrap}}
+/* phone: cards that sit inside a grid or sideways row get an 8px inner padding; tags never spill out of a card */
+@media (max-width:760px){
+  :root{--sp-in:8px}
+  :is(.g2,.g3,.g4,.hm3-row)>.card:not([style*="padding:0"]):not(.ofc){padding:var(--sp-in)}
+  :is(.g2,.g3,.g4,.hm3-row) .svc-b{padding:var(--sp-in)!important}
+  .stf-card{gap:var(--sp-s)!important}
+  .card .tag{max-width:100%;white-space:normal;width:auto;line-height:1.3}
+  .stf-next{font-size:11px;padding:4px 8px}
+  .ofc-b{padding:var(--sp-in)}
+}
+@media (max-width:760px){.stf-nx{display:none}.stf-next{white-space:nowrap!important}}
+@media (max-width:760px){
+  :is(.g2,.g3,.g4,.hm3-row)>.card{border-radius:18px}
+  .stf-card .av{width:52px!important;height:52px!important}
+  .stf-card h3{font-size:17px}
+}
+@media (max-width:760px){.ofc .tag{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;font-size:11px;padding:4px 8px}.ofc{grid-template-columns:104px minmax(0,1fr)}}
