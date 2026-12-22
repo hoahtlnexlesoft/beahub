@@ -1877,3 +1877,9 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.9),rgb(44 36 48/.9
 .hm4-pt-id{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.06em;color:#7A5A12}
 .hm4-pt-go{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:700;color:#fff;background:#2B1A2B;box-shadow:0 10px 20px -12px rgb(43 26 43/.8)}
 @media (max-width:760px){.hm4-pts{padding:var(--sp)}.hm4-pt-num b{font-size:42px}.hm4-pt-id{font-size:11px}}
+/* hero card: photo spans the whole card (no seam where it used to start), darker fade under the text, tighter stripes */
+.hm4-ph,.hm4-next .hm4-ph{inset:0}
+.hm4-ph::after{background:linear-gradient(90deg,rgb(30 18 30/.97) 0%,rgb(36 21 36/.93) 40%,rgb(43 26 43/.72) 68%,rgb(43 26 43/.38) 100%),linear-gradient(0deg,rgb(30 18 30/.55),transparent 45%)}
+@media (max-width:760px){.hm4-ph::after{background:linear-gradient(90deg,rgb(30 18 30/.97) 0%,rgb(36 21 36/.92) 48%,rgb(43 26 43/.7) 78%,rgb(43 26 43/.45) 100%),linear-gradient(0deg,rgb(30 18 30/.6),transparent 50%)}}
+.hm4-next::before{background:repeating-linear-gradient(135deg,#fff 0 1px,transparent 1px 7px);opacity:.045}
+.hm4-pts::before{background:repeating-linear-gradient(135deg,#7A5A12 0 1px,transparent 1px 7px);opacity:.07}
