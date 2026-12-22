@@ -116,7 +116,11 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .li .t{flex:1;display:grid;gap:2px}
 .li .t b{font-weight:700}
 .li .t span{font-size:13px;color:var(--mut)}
-button.li:hover{background:var(--surf2);border-radius:12px}
+/* tappable rows: the fill has the same 14px on all four sides; it reaches 10px past the list so the content stays aligned with the card */
+button.li{position:relative;width:calc(100% + 20px);margin-inline:-10px;padding:14px;border-bottom:0;border-radius:16px;transition:background .15s}
+button.li:not(:last-child)::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:1px;background:var(--line)}
+button.li:active{background:var(--surf2)}
+@media (hover:hover){button.li:hover{background:var(--surf2)}button.li:hover::after,button.li:has(+ button.li:hover)::after{opacity:0}}
 .ico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surf2);color:var(--ink);flex:none}
 .ico.rose{background:var(--rsoft);color:var(--rink)}.ico.leaf{background:var(--lsoft);color:var(--link)}.ico.gold{background:var(--gsoft);color:var(--gold)}
 /* forms */
