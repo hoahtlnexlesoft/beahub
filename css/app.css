@@ -2544,3 +2544,7 @@ i.mx{font-style:normal}.cmp i.mx{display:none}
 .shell .view.has-bar{padding-bottom:190px}
 /* sideways rows of cards: room above/below so the hover lift and shadow are not clipped */
 .hm3-row{padding-top:8px!important;margin-top:-8px!important;padding-bottom:14px!important;margin-bottom:-14px!important}
+/* salon switcher: the pin never shrinks or hides, and the title block keeps clear of the back button */
+.crumb-loc svg{flex:none;display:block;width:13px;height:13px;opacity:1;visibility:visible}
+.crumb-loc .hm3-chev svg{width:12px;height:12px}
+.top .ttl{gap:14px}.top .ttl>div{position:relative;z-index:1;min-width:0}
