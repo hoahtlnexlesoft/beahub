@@ -2638,3 +2638,12 @@ i.mx{font-style:normal}.cmp i.mx{display:none}
 /* Next available: at most two times per day, the rest behind '+N more' */
 .lx-plus{justify-self:start;margin-top:4px;padding:0;border:0;background:none;font:inherit;font-size:12px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line);cursor:pointer}
 .lx-plus:hover{text-decoration-color:currentColor}
+
+/* Next available v3: compact time pills in one row, '+N' chip beside them */
+.lx-day{grid-template-columns:84px 1fr}
+.lx-dt{display:flex;flex-wrap:nowrap;align-items:center;gap:8px}
+.lx-dt button{flex:none;height:38px;padding:0 14px;font-size:13.5px}
+.lx-dt .lx-plus{width:38px;padding:0;margin:0;justify-self:auto;border:1px dashed color-mix(in srgb,var(--ink) 25%,transparent);background:transparent;font-size:12.5px;font-weight:800;text-decoration:none;color:var(--ink)}
+.lx-dt .lx-plus:hover{border-style:solid;background:var(--bg);color:var(--ink)}
+.lx-dt button:not(.lx-plus){min-width:88px}
+.lx-dt button:not(.lx-plus){width:92px;min-width:0;padding:0}
