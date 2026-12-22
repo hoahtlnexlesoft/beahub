@@ -185,7 +185,7 @@ screen('c15', G2, 'Combo detail', {
       actions: `${btn('Book combo', { act: 'bookSvc:combo', ar: true })}`,
       side: `<div class="lx-glassbox"><span class="lx-over">Combo price</span><s>${money(c.was)}</s><span class="lx-big">${money(c.price)}</span><span class="xs" style="color:#D8C4D2">CAD · pay at the salon</span></div>` })}
     <div class="lx-split"><div class="lx">
-      ${lxCard('Included services', `<div class="lx-list">${[['cut', 65], ['col', 90]].map(([id, p], k) => lxRow({ lead: `<span class="art" style="width:72px;height:60px;flex:none;border-radius:14px;overflow:hidden">${ART.service(svc(id).cat)}</span>`, t: `${String(k + 1).padStart(2, '0')} · ${svc(id).name}`, d: `${svc(id).min} min · then straight into the next step`, r: `<b>${money(p)}</b>` })).join('')}</div>${pr('Combo price', `<b>${money(c.price)}</b>`, 'tot')}`)}
+      ${lxCard('Included services', `<div class="lx-list">${[['cut', 65], ['col', 90]].map(([id, p], k) => lxRow({ lead: `<span class="art" style="width:72px;height:60px;flex:none;border-radius:14px;overflow:hidden">${ART.service(svc(id).cat)}</span>`, t: `${String(k + 1).padStart(2, '0')} · ${svc(id).name}`, d: `${svc(id).min} min · ${k ? 'to finish' : 'then the next step'}`, r: `<b>${money(p)}</b>` })).join('')}</div>${pr('Combo price', `<b>${money(c.price)}</b>`, 'tot')}`)}
       ${note('Booked with one specialist for the full 135 minutes. Only specialists with both skills are shown.', 'user')}
     </div><aside>${lxCard('Why a combo', lxChecks(['Signature haircut & blowdry', 'Full colour and finishing gloss', 'One specialist, one chair', 'Free cancellation up to 24 hours before. Pay at the salon.']))}</aside></div></div>`;
   }

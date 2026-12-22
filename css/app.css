@@ -2293,3 +2293,32 @@ button.lx-row:hover{background:color-mix(in srgb,var(--bg) 70%,transparent)}
 .opt.on{border-color:light-dark(#2B1A2B,#F4EFF1);box-shadow:0 0 0 1px light-dark(#2B1A2B,#F4EFF1)}
 .opt.on .rd{border-color:light-dark(#2B1A2B,#F4EFF1)}.opt.on .rd::after{background:light-dark(#2B1A2B,#F4EFF1)}
 @media (max-width:760px){.lxb-row{display:grid!important;grid-template-columns:auto 1fr}.lxb-row>.row{grid-column:1/-1;justify-content:space-between}}
+/* ===== Lux kit at narrow widths (Duo, phones) ===== */
+i.mx{font-style:normal}.cmp i.mx{display:none}
+/* stepper: the current step takes the room its label needs, the rest share what is left */
+.cmp .bk-steps{display:flex;gap:4px;padding:5px}
+.cmp .bk-steps li{flex:1 1 0;min-width:0;padding:6px 0}
+.cmp .bk-steps li.cur{flex:0 0 auto;padding:6px 12px 6px 6px}
+.cmp .bk-steps li:not(.cur) b{display:none}
+.cmp .bk-steps li+li::before{display:none}
+/* service row: name on its own line, details and price below */
+.cmp .bk-svc{display:grid;grid-template-columns:56px minmax(0,1fr) auto 32px;column-gap:12px;row-gap:2px;padding:9px 12px 9px 9px}
+.cmp .bk-svc .bk-svph{grid-row:1/3;width:56px;height:56px;border-radius:14px}
+.cmp .bk-svc .lx-rt{display:contents}
+.cmp .bk-svc .lx-rt>b{grid-column:2/4;grid-row:1;align-self:end;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp .bk-svc .lx-rt>span{grid-column:2;grid-row:2;white-space:nowrap;align-self:baseline}
+.cmp .bk-svc .bk-pr{grid-column:3;grid-row:2;font-size:14.5px;align-self:baseline}
+.cmp .bk-svc .bk-tg{grid-column:4;grid-row:1/3;align-self:center}
+.dshell.open .bk-svc{column-gap:9px}
+/* combo rows: smaller photo so the service name stays on one line */
+.cmp [data-sc="c15"] .lx-row,.cmp [data-sc="c13"] .lx-row{gap:10px;padding-inline:0}.cmp :is([data-sc="c15"],[data-sc="c13"]) .lx-row .art{width:50px!important;height:50px!important}
+.cmp :is([data-sc="c15"],[data-sc="c13"]) .lx-rt b{font-size:14px;white-space:nowrap;letter-spacing:-.01em}
+/* fact tiles show the whole value */
+.cmp .lx-ft b{white-space:normal;font-size:13px;line-height:1.3;overflow:visible;overflow-wrap:anywhere}
+/* a third tile alone on the last row spans it, as a wide card */
+.cmp .lx-grid>:last-child:nth-child(odd),.cmp .bk-staff>:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:16/9}
+.lx-pin i svg{position:static;width:18px;height:18px}
+/* Duo: hero buttons hug their label */
+.duo .lx-hact .btn{flex:0 0 auto}
+.duo .lx-hact{gap:8px}.duo .lx-hact .btn{padding:0 16px}
+.cmp [data-sc="c18"] .lx-facts>:nth-child(n+3){grid-column:1/-1}
