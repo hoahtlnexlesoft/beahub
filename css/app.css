@@ -2085,3 +2085,5 @@ button.lx-row:hover{background:color-mix(in srgb,var(--bg) 70%,transparent)}
   .lx-glassbox s{display:none}
   .lx-off .lx-svc:not(.wide){aspect-ratio:4/5}
 }
+/* rewards card: satin background taken from the approved reference (text removed) */
+.hm5-pts{background:#EFE3D3 url(/assets/rewards-silk.jpg) center/cover no-repeat}
