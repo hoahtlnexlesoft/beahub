@@ -96,34 +96,37 @@ const obWave = () => { // layered pointed (triangle) edge into the panel
   return `<svg class="ob-edge h" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="${zz(30, 46, 26, 10)}" fill="#7B3E68" opacity=".55"/><path d="${zz(44, 34, 22, 22)}" fill="#4E2647"/><path d="${zz(56, 26, 16, 4)}" fill="#2B1A2B"/></svg>
   <svg class="ob-edge v" viewBox="0 0 60 400" preserveAspectRatio="none" aria-hidden="true"><path d="${zv(30, 46, 26, 10)}" fill="#7B3E68" opacity=".55"/><path d="${zv(44, 34, 22, 22)}" fill="#4E2647"/><path d="${zv(56, 26, 16, 4)}" fill="#2B1A2B"/></svg>`;
 };
-const obPage = (kind, top, panel) => `<div class="ob ob-${kind}">${obScene(kind)}<div class="ob-tbar">${kind === 'welcome' ? ART.logo(26, '', '#fff') : ''}${top || ''}</div><section class="ob-panel">${obWave()}<div class="ob-in">${panel}</div></section></div>`;
-
+// ---------- Onboarding & Welcome, after the strongest salon shots on Dribbble: full-bleed photo, soft fade to plum, serif headline over the image ----------
+const OBX_P = { book: 'photo-1600334129128-685c5582fd35', team: 'photo-1562322140-8baeececf3df', rewards: 'photo-1570172619644-dfd03ed5d881', welcome: 'photo-1626383137804-ff908d2753a2' };
+const obx = (kind, top, body) => `<div class="obx obx-${kind}"><div class="obx-photo">${PH(OBX_P[kind], 1600)}</div><div class="obx-shade"></div>
+  <header class="obx-top">${top}</header><div class="obx-body">${body}</div></div>`;
 const SLIDES = [
-  ['book', 'Beauty, booked<br>in seconds.', 'Pick a service, choose a time that suits you, and you’re in. No calls, no waiting.'],
-  ['team', 'The hands<br>you trust.', 'See who’s free next, read real reviews, and book the specialist who knows you.'],
-  ['rewards', 'Every visit<br>glows a little more.', 'Earn a point for every $10 and turn points into vouchers, facials and birthday treats.']
+  ['book', 'Book', 'Beauty, booked<br><em>in seconds.</em>', 'Pick a service, choose a time that suits you, and you’re in. No calls, no waiting.'],
+  ['team', 'Specialists', 'The hands<br><em>you trust.</em>', 'See who’s free next, read real reviews, and book the specialist who knows you.'],
+  ['rewards', 'Rewards', 'Every visit<br><em>glows a little more.</em>', 'Earn a point for every $10 and turn points into vouchers, facials and birthday treats.']
 ];
 screen('c02', G1, 'Onboarding', {
   layout: 'bare',
   render: () => {
-    const i = S.cur.slide || 0, [kind, t, d] = SLIDES[i];
-    return obPage(kind, `<button class="ob-skip" data-go="c03">Skip</button>`,
-      `<div class="dots ob-dots">${SLIDES.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>
-       <h1 class="ob-h">${t}</h1><p class="ob-p">${d}</p>
-       <div class="ob-row">${i > 0 ? `<button class="b3d dark sq" data-act="slide:-1" aria-label="Back">${ic('left', 22)}</button>` : ''}<button class="b3d grow" data-act="slide:1">${i < 2 ? 'Next' : 'Get started'}</button></div>
-       <p class="ob-foot">Already have an account? <button class="ob-link" data-go="c04">Log in</button></p>`);
+    const i = S.cur.slide || 0, [kind, eb, t, d] = SLIDES[i];
+    return obx(kind,
+      `<div class="obx-seg">${SLIDES.map((_, k) => `<i class="${k < i ? 'done' : k === i ? 'on' : ''}"><b></b></i>`).join('')}</div><button class="obx-skip" data-go="c03">Skip</button>`,
+      `<p class="obx-eb">0${i + 1} — ${eb}</p><h1 class="obx-h">${t}</h1><p class="obx-p">${d}</p>
+       <div class="obx-act">${i > 0 ? `<button class="obx-round" data-act="slide:-1" aria-label="Back">${ic('left', 20)}</button>` : ''}
+         <button class="obx-cta" data-act="slide:1"><span>${i < 2 ? 'Next' : 'Get started'}</span><i>${ic('right', 18)}</i></button></div>
+       <p class="obx-foot">Already have an account? <button data-go="c04">Log in</button></p>`);
   }
 });
 ACT.slide = d => { const n = (S.cur.slide || 0) + +d; if (n > 2) { S.cur.slide = 0; go('c03'); } else { S.cur.slide = Math.max(0, n); go('c02', false); } };
 
 screen('c03', G1, 'Welcome', {
   layout: 'bare',
-  render: () => obPage('welcome', `<button class="ob-skip" data-go="c02">${ic('eye', 16)}Intro</button>`,
-    `<h1 class="ob-h">Welcome to BeaHub</h1><p class="ob-p">Book, shop and earn rewards at your favourite salon.</p>
-     <button class="b3d full" data-go="c04">${ic('phone', 19)}Continue with mobile or email</button>
-     <div class="ob-row"><button class="b3d white grow" data-act="apple">${ic('apple')}Apple</button><button class="b3d white grow" data-go="c09">${G_LOGO}Google</button></div>
-     <p class="ob-foot"><button class="ob-link" data-go="c09">Continue without an account</button> · browsing only</p>
-     <p class="ob-legal">By continuing you agree to our <a href="#c67">Terms</a> and <a href="#c67">Privacy Policy</a>.</p>`)
+  render: () => obx('welcome', `${ART.logo(26, '', '#fff')}<button class="obx-skip" data-go="c02">Intro</button>`,
+    `<p class="obx-eb">Salon · Spa · Rewards</p><h1 class="obx-h">Your salon,<br><em>on your time.</em></h1><p class="obx-p">Book, shop and earn rewards at the salon you love.</p>
+     <button class="obx-cta full" data-go="c04"><span>Continue with mobile or email</span><i>${ic('right', 18)}</i></button>
+     <div class="obx-row"><button class="obx-glass" data-act="apple">${ic('apple')}Apple</button><button class="obx-glass" data-go="c09">${G_LOGO}Google</button></div>
+     <p class="obx-foot"><button data-go="c09">Continue without an account</button></p>
+     <p class="obx-legal">By continuing you agree to our <a href="#c67">Terms</a> and <a href="#c67">Privacy Policy</a>.</p>`)
 });
 ACT.apple = () => { go('c09'); toast('Signed in with Apple', 'Welcome back, Sarah', 'spark'); };
 
