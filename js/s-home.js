@@ -121,17 +121,17 @@ screen('c12', G2, 'Notifications', {
   nav: 'home', title: 'Notifications',
   render: () => {
     const f = curT('notif', 'All'), unread = D.notifs.filter(n => n.unread).length;
-    const rows = g => D.notifs.filter(n => n.g === g && (f === 'All' || n.unread));
-    const feat = D.notifs[0];
-    return `<div class="lx">
-    <div class="between" style="flex-wrap:wrap;gap:12px"><div class="col" style="gap:4px"><span class="lx-ey">Inbox</span><h1 style="font-size:34px">${unread ? `${unread} new update${unread > 1 ? 's' : ''}` : "You're all caught up"}</h1></div>
-      <div class="row" style="gap:8px">${seg(['All', 'Unread'], 'notif', 'All')}${btn('Mark all read', { k: 'ghost', sm: true, act: 'readall', ic: 'check' })}</div></div>
-    ${feat.unread && f !== 'Unread' || feat.unread ? lxHero({ img: ART.service('Color'), eyebrow: 'Reminder · ' + feat.at, pill: lxPill('Tomorrow', 'ok'), title: 'See you tomorrow, Sarah', sub: 'Color Treatment with Emily R. at 10:00 AM, Downtown. Arrive 10 minutes early for your patch test.', meta: `${lxM('cal', 'Sat, 4 Apr · 10:00 AM')}${lxM('pin', 'Downtown')}`, actions: `${btn('View booking', { go: 'c31', ar: true })}${btn('Add to calendar', { k: 'lite', ic: 'cal', act: 'toast:Added to calendar|Sat, 4 Apr · 10:00 AM|cal' })}` }) : ''}
-    <div class="lx-split"><div class="lx">
-      ${['Today', 'Earlier'].map(g => { const r = rows(g).filter(n => !(g === 'Today' && n === feat && feat.unread)); return r.length ? lxCard(g, `<div class="lx-list">${r.map(n => lxRow({ i: n.ic, dot: n.unread, t: n.t, d: n.d, go: n.go, r: `<span class="lx-time">${n.at}</span>` })).join('')}</div>`) : ''; }).join('') || lxCard('', empty('bell', "You're all caught up", 'New reminders, order updates and rewards will show here.'))}
-    </div><aside>
-      ${lxCard('What we send', `<div class="lx-list">${lxRow({ i: 'cal', t: 'Appointment reminders', d: '24 hours and 2 hours before' })}${lxRow({ i: 'truck', t: 'Order updates', d: 'Processing and delivery' })}${lxRow({ i: 'crown', t: 'Rewards', d: 'Points and vouchers' })}</div>${btn('Notification settings', { k: 'ghost', full: true, ic: 'sliders', go: 'c63' })}`)}
-    </aside></div></div>`;
+    const lead = n => n.ic === 'cal' ? `<span class="nt-av">${ART.portrait(stf('er').p)}<i>${ic('cal', 11)}</i></span>`
+      : n.ic === 'truck' ? `<span class="nt-av sq">${ART.product('shampoo')}<i>${ic('truck', 11)}</i></span>`
+      : `<span class="nt-ic${n.ic === 'spark' ? ' gold' : ''}">${ic(n.ic === 'spark' ? 'crown' : n.ic, 20)}</span>`;
+    const acts = n => n.ic === 'cal' ? `<span class="nt-acts">${btn('View booking', { sm: true, k: 'ink', go: 'c31' })}${btn('Add to calendar', { sm: true, k: 'ghost', act: 'toast:Added to calendar|Sat, 4 Apr · 10:00 AM|cal' })}</span>` : '';
+    const row = n => `<div class="nt${n.unread ? ' un' : ''}" data-go="${n.go}" role="button" tabindex="0">${lead(n)}<div class="nt-b"><div class="nt-top"><b>${n.t}</b><time>${n.at}</time></div><p>${n.d}</p>${acts(n)}</div>${n.unread ? '<span class="nt-dot" aria-label="Unread"></span>' : ''}</div>`;
+    const groups = ['Today', 'Earlier'].map(g => [g, D.notifs.filter(n => n.g === g && (f === 'All' || n.unread))]).filter(([, r]) => r.length);
+    return `<div class="nt-wrap">
+      <div class="nt-tabs" role="tablist">${['All', 'Unread'].map(t => `<button role="tab" aria-selected="${f === t}" class="${f === t ? 'on' : ''}" data-act="tab:notif:${t}">${t}${t === 'Unread' && unread ? `<span>${unread}</span>` : ''}</button>`).join('')}<span class="nt-tr">${unread ? `<button class="link sm" data-act="readall">${ic('check', 15)}Mark all read</button>` : '<span class="mut sm">All caught up</span>'}</span></div>
+      ${groups.length ? groups.map(([g, r]) => `<section class="nt-sec"><h2>${g}</h2><div class="nt-list">${r.map(row).join('')}</div></section>`).join('')
+        : `<div class="lx-card">${empty('bell', "You're all caught up", 'New reminders, order updates and rewards will show here.')}</div>`}
+      <button class="nt-foot" data-go="c63">${ic('sliders', 16)}Notification settings</button></div>`;
   }
 });
 ACT.readall = () => { D.notifs.forEach(n => n.unread = false); rerender(); toast('All caught up', 'Notifications marked as read', 'check'); };
