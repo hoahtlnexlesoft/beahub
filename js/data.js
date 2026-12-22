@@ -2,9 +2,9 @@
 const D = {
   user: { first: 'Sarah', last: 'Johnson', phone: '(604) 555-0101', email: 'sarah@email.com', code: 'BH-8842-1170', since: 'March 2024', points: 1240, bookings: 4, spent: 392 },
   salons: [
-    { id: 'dt', name: 'Downtown', addr: '1188 Robson St, Vancouver', km: '0.4 km', open: true, until: 'Open until 8:00 PM' },
-    { id: 'mt', name: 'Midtown', addr: '2450 West Broadway, Vancouver', km: '2.1 km', open: true, until: 'Open until 8:00 PM' },
-    { id: 'wf', name: 'Waterfront', addr: '55 Canada Place, Vancouver', km: '3.6 km', open: false, until: 'Closed · opens 9:00 AM' }
+    { id: 'dt', name: 'Downtown', addr: '1188 Robson St, Vancouver', km: '0.4 km', open: true, until: 'Open until 8:00 PM', img: 'photo-1633681926035-ec1ac984418a' },
+    { id: 'mt', name: 'Midtown', addr: '2450 West Broadway, Vancouver', km: '2.1 km', open: true, until: 'Open until 8:00 PM', img: 'photo-1633681117690-262b94a01378' },
+    { id: 'wf', name: 'Waterfront', addr: '55 Canada Place, Vancouver', km: '3.6 km', open: false, until: 'Closed · opens 9:00 AM', img: 'photo-1621645539688-b4b6a1c3699d' }
   ],
   hours: [['Monday – Friday', '9:00 AM – 8:00 PM'], ['Saturday', '9:00 AM – 6:00 PM'], ['Sunday', '10:00 AM – 5:00 PM']],
   cats: ['Hair', 'Color', 'Skin', 'Nails', 'Grooming', 'Massage'],

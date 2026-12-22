@@ -2322,3 +2322,35 @@ i.mx{font-style:normal}.cmp i.mx{display:none}
 .duo .lx-hact .btn{flex:0 0 auto}
 .duo .lx-hact{gap:8px}.duo .lx-hact .btn{padding:0 16px}
 .cmp [data-sc="c18"] .lx-facts>:nth-child(n+3){grid-column:1/-1}
+
+/* ===== C10 Choose your salon v2 — photo cards, a different interior for each salon ===== */
+.lc2-list{display:grid;gap:12px;max-width:760px}
+.lc2{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 38%;min-height:132px;width:100%;padding:0;overflow:hidden;border-radius:22px;border:1px solid var(--line);background:var(--surf);font:inherit;text-align:left;color:var(--ink);cursor:pointer;box-shadow:0 12px 28px -22px rgb(43 26 43/.45);transition:box-shadow .25s,transform .25s,border-color .25s}
+.lc2:hover{transform:translateY(-2px);box-shadow:0 20px 36px -24px rgb(43 26 43/.55)}
+.lc2.on{border-color:transparent;box-shadow:0 0 0 2px var(--ink),0 20px 36px -24px rgb(43 26 43/.55)}
+.lc2-b{display:grid;align-content:center;gap:6px;padding:16px;min-width:0}
+.lc2-h{display:flex;align-items:center;gap:8px;min-width:0}
+.lc2-h b{font-family:var(--serif);font-size:21px;font-weight:500;letter-spacing:-.01em}
+.lc2-ring{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid #CFC3C9;color:transparent;transition:all .2s}
+.lc2.on .lc2-ring{border-color:var(--ink);background:var(--ink);color:#fff}
+.lc2-cur{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);padding:3px 8px;border-radius:999px;background:var(--bg)}
+.lc2-addr{font-size:13.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc2-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;color:var(--mut)}
+.lc2-st{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.lc2-st i{width:6px;height:6px;border-radius:50%}
+.lc2-st.ok{color:#3F7A21}.lc2-st.ok i{background:#7BB441;box-shadow:0 0 0 3px rgb(123 180 65/.2)}
+.lc2-st.off{color:#9A6A12}.lc2-st.off i{background:#E0A63A}
+.lc2-ph{position:relative;overflow:hidden}
+.lc2-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.lc2:hover .lc2-ph img{transform:scale(1.05)}
+.lc2-ph::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--surf) 0%,rgb(255 255 255/0) 35%)}
+.lc2-note{display:flex;align-items:center;gap:8px;max-width:760px;padding:12px 16px;border-radius:16px;font-size:13px;color:var(--mut);background:var(--surf);border:1px dashed var(--line)}
+.lc2-note .link{margin-left:auto;font-weight:700}
+.lc-cta{max-width:760px}
+@media (max-width:760px){
+  .lc2-list{gap:var(--sp-s)}
+  .lc2{grid-template-columns:minmax(0,1fr) 34%;min-height:118px;border-radius:20px}
+  .lc2-b{padding:12px 12px 12px 14px;gap:4px}
+  .lc2-h b{font-size:19px}
+  .lc2-note{padding:10px 12px}
+}

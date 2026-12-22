@@ -69,18 +69,21 @@ screen('c09', G2, 'Home', {
 });
 
 screen('c10', G2, 'Choose salon', {
-  // Matches the prototype: search, "Near you" list of radio rows, permission note, then "Set as my salon"
+  // Each salon is a photo card: its own interior photo on the right, serif name, address, distance and hours,
+  // a ring that fills when chosen; then a quiet permission note and "Set as my salon"
   nav: 'home', title: 'Choose your salon', crumb: 'Location',
   render: () => {
     const pick = S.pickSalon || S.salon;
     return `<label class="sbox lc-search">${ic('search', 18)}<input placeholder="Search salons" aria-label="Search salons"></label>
-    <section class="sec"><span class="eyebrow">Near you</span>
-      <div class="lc-list" role="radiogroup" aria-label="Salons">${D.salons.map(x => `<button class="lc-row${pick === x.id ? ' on' : ''}" role="radio" aria-checked="${pick === x.id}" data-act="pickSalon:${x.id}">
-        <span class="lc-radio" aria-hidden="true"></span>
-        <span class="lc-t"><span class="row" style="gap:8px"><b>${x.name}</b>${S.salon === x.id ? tag('Current') : ''}</span><span class="mut sm">${x.addr}</span>
-          <span class="row" style="gap:8px;flex-wrap:wrap"><span class="mut sm">${x.km}</span>${x.open ? tag('Open now', 'ok') : tag(x.until, 'warn')}</span></span>
-        <span class="art lc-ph" aria-hidden="true">${ART.storefront()}</span></button>`).join('')}</div></section>
-    <div class="banner">${ic('pin')}<span>Location permission is off. Showing all BeaHub salons instead.</span><button class="link" style="margin-left:auto" data-go="c72">Turn on</button></div>
+    <section class="sec"><div class="between"><span class="eyebrow">Near you</span><span class="mut sm">${D.salons.length} salons in Vancouver</span></div>
+      <div class="lc2-list" role="radiogroup" aria-label="Salons">${D.salons.map(x => `<button class="lc2${pick === x.id ? ' on' : ''}" role="radio" aria-checked="${pick === x.id}" data-act="pickSalon:${x.id}">
+        <span class="lc2-b">
+          <span class="lc2-h"><span class="lc2-ring" aria-hidden="true">${ic('check', 12)}</span><b>${x.name}</b>${S.salon === x.id ? '<span class="lc2-cur">Current</span>' : ''}</span>
+          <span class="lc2-addr">${x.addr}</span>
+          <span class="lc2-meta"><span class="row" style="gap:4px">${ic('nav', 13)}${x.km}</span><span class="lc2-st ${x.open ? 'ok' : 'off'}"><i></i>${x.open ? 'Open now' : x.until}</span></span>
+        </span>
+        <span class="lc2-ph" aria-hidden="true">${PH(x.img || 'photo-1695527081827-fdbc4e77be9b', 600, '&h=600')}</span></button>`).join('')}</div></section>
+    <div class="lc2-note">${ic('pin', 16)}<span>Location is off — showing every BeaHub salon.</span><button class="link" data-go="c72">Turn on</button></div>
     <div class="lc-cta">${btn('Set as my salon', { act: 'setSalon', ic: 'check' })}</div>`;
   }
 });
