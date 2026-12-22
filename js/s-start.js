@@ -33,28 +33,15 @@ function wordmark() {
 }
 screen('c01', G1, 'Splash', {
   layout: 'bare',
-  // Premium salon splash: deep plum with a slow living aurora (no rings), the animated full-colour logo
-  // (heart draws, letters rise, heartbeat), serif tagline, then a thin 40% progress line after 1.5s
-  render: () => `<div class="spl5" data-go="c02" role="button" tabindex="0" aria-label="Continue">
-      <div class="aur" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
-      <div class="spl5-c">
-        <div class="spl3-logo lanim2"><span class="bm-wrap">${ART.markAnim(62)}</span><span class="wm">${wordmark()}</span></div>
-        <p class="spl5-tag">Beauty, on your time.</p>
-      </div>
-      <div class="spl5-foot"><span class="spl5-bar" aria-hidden="true"><i></i></span><span class="spl5-cap">Hair · Colour · Skin · Nails</span></div>
+  // the client's own logo film (made with Google Flow), cropped to the screen and with the generator mark removed
+  render: () => `<div class="spv" data-go="c02" role="button" tabindex="0" aria-label="Continue">
+      <video class="spv-v" src="/assets/splash.mp4" poster="/assets/splash-poster.jpg" autoplay muted playsinline preload="auto" aria-label="BeaHub"></video>
     </div>`,
   mount: app => {
-    const w = app.querySelector('.lanim2 .wm'), m = app.querySelector('.lanim2 .bm-wrap');
-    if (w && m) m.style.setProperty('--bm-dx', '0px'); // logo stays whole; the comet does the storytelling
-    // specular sweep masked to the glyphs themselves (no box): each logo part gets a sheen layer using its own SVG as the mask
-    app.querySelectorAll('.lanim2 svg').forEach(svg => {
-      const src = svg.outerHTML.replace(/<circle[\s\S]*?<\/circle>/g, '').replace(/clip-path="url\(#bmc\)"/g, '');
-      const sh = document.createElement('i'); sh.className = 'sheen2'; sh.setAttribute('aria-hidden', 'true');
-      const url = `url("data:image/svg+xml;utf8,${encodeURIComponent(src.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '))}")`;
-      sh.style.webkitMaskImage = sh.style.maskImage = url; svg.parentNode.appendChild(sh);
-    });
-    stardust(app.querySelector('.spl5'), app.querySelector('.lanim2'));
-    later(() => go('c02'), 4600);
+    const v = app.querySelector('.spv-v'); let done = false;
+    const next = () => { if (!done) { done = true; go('c02'); } };
+    v.addEventListener('ended', () => later(next, 700)); // hold the final frame a moment
+    v.play().catch(() => {}); later(next, 6500); // safety net if the video can't play
   }
 });
 

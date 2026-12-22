@@ -1444,3 +1444,9 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.9),rgb(44 36 48/.9
 /* eaHub: no hard-edged wipe; letters rise in one by one, and each letter brings its own glow with it */
 .spl5 .lanim2 .wm{clip-path:none!important;filter:none!important;animation:none!important}
 .spl5 .lanim2 .la-w{opacity:0;animation:la-rise .6s calc(.5s + var(--i) * .07s) cubic-bezier(.2,.8,.2,1.1) forwards!important}
+
+/* ---------- C01 Splash = logo film ---------- */
+.spv{position:relative;height:100%;overflow:hidden;cursor:pointer;background:radial-gradient(80% 60% at 50% 45%,#3A2234 0%,#1D1119 70%)}
+.spv-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;display:block}
+/* wide screens: show the whole film, edges dissolve into the same plum */
+@media (min-aspect-ratio:3/4){.spv-v{object-fit:contain;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}}
