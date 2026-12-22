@@ -1038,3 +1038,8 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 /* soft glow swell after the heartbeat instead of a sheen */
 .lanim{animation:la-glow 1.4s 1.8s ease-in-out!important}
 @keyframes la-glow{50%{filter:drop-shadow(0 10px 30px rgb(0 0 0/.45)) drop-shadow(0 0 22px rgb(232 85 154/.55))}}
+/* back to the layered pointed-triangle edge */
+.ob{--eh:44px}
+.ob-edge.h{height:44px;bottom:calc(100% - 2px)}
+.ob-glass{bottom:62px}
+@media (min-aspect-ratio:5/4){.ob-edge.v{width:40px}.ob-glass{bottom:40px;left:calc(50% - 20px)}}

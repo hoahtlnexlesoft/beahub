@@ -55,25 +55,11 @@ function obScene(kind) { // real photography, slow Ken Burns drift, one quiet gl
   }[kind];
   return `<div class="ob-top"><div class="ob-photo">${PH(P[kind], 1400)}</div><div class="ob-shade"></div>${glass ? `<div class="ob-glass">${glass}</div>` : ''}</div>`;
 }
-const obWave = () => { // one sweeping paper-cut contour (high left, V-dip left of centre, rising right) edged with a few big lobes; three parallel, close-toned layers
-  const curve = pts => u => { // smooth (cosine) interpolation through control points [u, depth]
-    for (let i = 0; i < pts.length - 1; i++) { const [a, ya] = pts[i], [b, yb] = pts[i + 1]; if (u <= b) { const t = (1 - Math.cos(Math.PI * Math.max(0, (u - a) / (b - a)))) / 2; return ya + (yb - ya) * t; } }
-    return pts[pts.length - 1][1];
-  };
-  const LW = [50], LH = [13];
-  const path = (base, vert, L, sx) => {
-    const P = (u, v) => vert ? `${v.toFixed(1)} ${u.toFixed(1)}` : `${u.toFixed(1)} ${v.toFixed(1)}`;
-    let u = L / 2 - 250 + sx, k = 0, d = `M${P(u, base(u))}`;
-    while (u < L + 20) { const w = LW[k % LW.length], h = LH[k % LH.length], u1 = u + w; d += ` C${P(u + w * .02, base(u) - h * 1.4)} ${P(u1 - w * .02, base(u1) - h * 1.4)} ${P(u1, base(u1))}`; u = u1; k++; }
-    return d + (vert ? ` L400 ${u.toFixed(1)} L400 -40 Z` : ` L${u.toFixed(1)} 400 L-40 400 Z`);
-  };
-  const vee = (edge, tip, L) => u => edge + (tip - edge) * Math.max(0, 1 - Math.abs(u - L / 2) / (L / 2)); // straight V, deepest at the centre
-  const H = vee(42, 104, 400);
-  const V = vee(28, 72, 400);
-  const set = (f, vert, L) => [[-22, 0, '#5B3A55'], [-11, 0, '#432840'], [0, 0, '#2B1A2B']]
-    .map(([dy, sx, c]) => `<path d="${path(u => f(u) + dy, vert, L, sx)}" fill="${c}"/>`).join('');
-  return `<svg class="ob-edge h" viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true">${set(H, false, 400)}</svg>
-  <svg class="ob-edge v" viewBox="0 0 110 400" preserveAspectRatio="none" aria-hidden="true">${set(V, true, 400)}</svg>`;
+const obWave = () => { // layered pointed (triangle) edge into the panel
+  const zz = (y, w, h, ph = 0) => { let d = `M0 ${y}`; for (let x = -ph; x < 400 + w; x += w) d += ` L${(x + w / 2).toFixed(1)} ${y - h} L${(x + w).toFixed(1)} ${y}`; return d + ' V200 H0Z'; };
+  const zv = (x0, w, h, ph = 0) => { let d = `M${x0} 0`; for (let y = -ph; y < 400 + w; y += w) d += ` L${x0 - h} ${(y + w / 2).toFixed(1)} L${x0} ${(y + w).toFixed(1)}`; return d + ' H200 V0Z'; };
+  return `<svg class="ob-edge h" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="${zz(30, 46, 26, 10)}" fill="#7B3E68" opacity=".55"/><path d="${zz(44, 34, 22, 22)}" fill="#4E2647"/><path d="${zz(56, 26, 16, 4)}" fill="#2B1A2B"/></svg>
+  <svg class="ob-edge v" viewBox="0 0 60 400" preserveAspectRatio="none" aria-hidden="true"><path d="${zv(30, 46, 26, 10)}" fill="#7B3E68" opacity=".55"/><path d="${zv(44, 34, 22, 22)}" fill="#4E2647"/><path d="${zv(56, 26, 16, 4)}" fill="#2B1A2B"/></svg>`;
 };
 const obPage = (kind, top, panel) => `<div class="ob ob-${kind}">${obScene(kind)}<div class="ob-tbar">${ART.logo(26, '', '#fff')}${top || ''}</div><section class="ob-panel">${obWave()}<div class="ob-in">${panel}</div></section></div>`;
 
