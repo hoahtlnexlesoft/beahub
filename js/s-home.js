@@ -64,15 +64,24 @@ screen('c09', G2, 'Home', {
 });
 
 screen('c10', G2, 'Choose salon', {
-  nav: 'home', title: 'Choose your salon',
-  render: () => `<div class="between"><label class="sbox" style="width:min(420px,100%);display:flex">${ic('search', 18)}<input placeholder="Search salons" aria-label="Search salons"></label>${tag('3 salons in Vancouver')}</div>
+  // Matches the prototype: search, "Near you" list of radio rows, permission note, then "Set as my salon"
+  nav: 'home', title: 'Choose your salon', crumb: 'Location',
+  render: () => {
+    const pick = S.pickSalon || S.salon;
+    return `<label class="sbox lc-search">${ic('search', 18)}<input placeholder="Search salons" aria-label="Search salons"></label>
+    <section class="sec"><span class="eyebrow">Near you</span>
+      <div class="lc-list" role="radiogroup" aria-label="Salons">${D.salons.map(x => `<button class="lc-row${pick === x.id ? ' on' : ''}" role="radio" aria-checked="${pick === x.id}" data-act="pickSalon:${x.id}">
+        <span class="lc-radio" aria-hidden="true"></span>
+        <span class="lc-t"><span class="row" style="gap:8px"><b>${x.name}</b>${S.salon === x.id ? tag('Current') : ''}</span><span class="mut sm">${x.addr}</span>
+          <span class="row" style="gap:8px;flex-wrap:wrap"><span class="mut sm">${x.km}</span>${x.open ? tag('Open now', 'ok') : tag(x.until, 'warn')}</span></span>
+        <span class="art lc-ph" aria-hidden="true">${ART.storefront()}</span></button>`).join('')}</div></section>
     <div class="banner">${ic('pin')}<span>Location permission is off. Showing all BeaHub salons instead.</span><button class="link" style="margin-left:auto" data-go="c72">Turn on</button></div>
-    <div class="g3">${D.salons.map(s => `<button class="card flat hov" style="padding:0;overflow:hidden;text-align:left;outline:${S.salon === s.id ? '2px solid var(--rose)' : '0'}" data-act="salon:${s.id}">
-      <span class="art" style="height:150px;border-radius:0;display:block">${ART.storefront()}</span>
-      <span style="padding:18px;display:grid;gap:8px"><span class="between"><h3>${s.name}</h3>${S.salon === s.id ? `<span class="ico rose" style="width:32px;height:32px">${ic('check', 16)}</span>` : ''}</span><span class="mut sm">${s.addr}</span>
-      <span class="row" style="gap:8px">${tag(s.km)}${s.open ? tag('Open now', 'ok') : tag(s.until, 'warn')}</span></span></button>`).join('')}</div>
-    <div>${btn('Set as my salon', { go: 'c09', ic: 'check' })}</div>`
+    <div class="lc-cta">${btn('Set as my salon', { act: 'setSalon', ic: 'check' })}</div>`;
+  }
 });
+ACT.pickSalon = id => { S.pickSalon = id; rerender(); };
+ACT.setSalon = () => { const id = S.pickSalon || S.salon; S.salon = id; S.pickSalon = null; toast(`${salon().name} is now your salon.`, '', 'store'); go('c09'); };
+
 
 screen('c11', G2, 'Search', {
   nav: 'home', title: 'Search',
