@@ -172,6 +172,7 @@ function patchNode(x, y) {
       d.classList.toggle('nohd', id === 'c09' || id === 'c69' || t === m || (!!h && (h.startsWith(t) || h.endsWith(t))));
     } }
     try { def.mount && def.mount(app); } catch (e) { console.error(e); }
+    try { typeof ctaDock === 'function' && ctaDock(); } catch (e) { console.error(e); }
     drawDrawer();
   }
   const idOf = h => { const m = String(h || '').match(/^([cs]\d+[a-z]?)/i); return m ? m[1].toLowerCase() : ''; };
