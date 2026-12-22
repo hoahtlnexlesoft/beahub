@@ -2618,3 +2618,5 @@ i.mx{font-style:normal}.cmp i.mx{display:none}
 .dshell.open:has(.mp-top>[data-act="back"]) .detail .dtop>[data-act="back"]{display:none}
 .dshell.open:has(.mp-top>[data-act="back"]) .detail.nohd .dtop{display:none!important}
 .dshell.open:has(.mp-top>[data-act="back"]) .detail.nohd .view{padding-top:26px!important}
+/* Rewards: birthday row keeps its text wide, button drops below */
+.cmp .lx-bday{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px}.cmp .lx-bday .btn{grid-column:2;justify-self:start;margin-top:8px}.cmp .lx-bday .lx-ic{align-self:start}
