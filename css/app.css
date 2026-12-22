@@ -1441,3 +1441,6 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.9),rgb(44 36 48/.9
   .shell .top{padding-top:calc(6px + var(--sat,0px));padding-bottom:10px}
   .shell .view{padding-top:6px}
 }
+/* eaHub: no hard-edged wipe; letters rise in one by one, and each letter brings its own glow with it */
+.spl5 .lanim2 .wm{clip-path:none!important;filter:none!important;animation:none!important}
+.spl5 .lanim2 .la-w{opacity:0;animation:la-rise .6s calc(.5s + var(--i) * .07s) cubic-bezier(.2,.8,.2,1.1) forwards!important}
