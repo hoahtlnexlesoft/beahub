@@ -1794,3 +1794,17 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.9),rgb(44 36 48/.9
 .otp.bad input{border-color:var(--bad)}
 [hidden]{display:none!important}
 .otp{max-width:100%}.otp input{min-width:0;flex:0 1 56px}
+
+/* ===== Home quick actions v2 — one glassy panel, four actions split by hairlines, icon in a soft ring ===== */
+.hm3-qa{gap:0!important;padding:6px;border-radius:24px;background:var(--surf);border:1px solid var(--line);box-shadow:0 14px 30px -22px rgb(43 26 43/.35)}
+.hm3-qa button{position:relative;border:0!important;border-radius:18px!important;background:transparent!important;box-shadow:none!important;padding:12px 4px!important;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.005em;transform:none!important;transition:background .2s}
+.hm3-qa button:hover,.hm3-qa button:focus-visible{background:var(--bg)!important}
+.hm3-qa button+button::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:1px;background:var(--line)}
+.hm3-qi{width:46px!important;height:46px!important;border-radius:16px!important;background:linear-gradient(160deg,#FFFFFF,#F3ECEF)!important;box-shadow:inset 0 0 0 1px var(--line),0 6px 14px -10px rgb(43 26 43/.45);transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.hm3-qa button:hover .hm3-qi{transform:translateY(-2px)}
+.hm3-qa button:active .hm3-qi{transform:scale(.94)}
+@media (max-width:760px){
+  .hm3-qa{padding:4px;border-radius:22px}
+  .hm3-qa button{padding:10px 2px!important;font-size:12px}
+  .hm3-qi{width:42px!important;height:42px!important;border-radius:14px!important}
+}
