@@ -40,7 +40,12 @@ function svcRow(s) {
   return `<button class="li v" data-go="${s.id === 'combo' ? 'c15' : 'c14'}" data-set="svc=${s.id}"><span class="art" style="width:76px;height:64px;flex:none">${ART.service(s.cat)}</span><span class="t"><b style="font-size:16px">${s.name}</b><span><i class="mx">${s.cat} · </i>${s.min} min · ★ ${s.rate}<i class="mo"> (${s.n})</i></span></span><b class="vp" style="font-size:16px">${money(s.price)}</b>${ic('right', 18)}</button>`;
 }
 function staffCard(s, o = {}) {
-  return `<article class="card flat hov stf-card" style="display:grid;gap:12px;justify-items:start;min-width:0" data-go="c17" data-set="staff=${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}">${av(s, o.size || 64)}<div><h3>${s.name}</h3><p class="mut sm">${s.role}</p></div>${stars(s.rate, s.n)}<span class="tag ok stf-next" title="Next available"><span class="stf-nx">Next </span>${s.next}</span></article>`;
+  // portrait-led card: photo fills the card, name and role on a soft fade, rating and next slot as glass chips
+  const nx = String(s.next).replace(/^Next\s+/i, '');
+  return `<article class="tm-card" data-go="c17" data-set="staff=${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}, ${esc(s.role)}, next available ${esc(nx)}">
+  <span class="tm-ph" aria-hidden="true">${ART.portrait(s.p)}</span>
+  <span class="tm-rt">${ic('star', 13)}${s.rate}</span>
+  <span class="tm-b"><b>${s.name}</b><span>${s.role}</span><span class="tm-nx"><i></i>${nx}</span></span></article>`;
 }
 function prodCard(p) {
   return `<article class="prod" data-go="c38" data-set="prod=${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)}"><span class="art">${ART.product(p.kind)}<button class="add" data-act="add:${p.id}" aria-label="Add ${esc(p.name)} to bag">${ic('plus', 18)}</button></span><div style="display:grid;gap:2px"><b>${p.name}</b><span class="mut sm">${p.size} · ★ ${p.rate}</span><b style="font-size:16px">${money(p.price)}</b></div></article>`;

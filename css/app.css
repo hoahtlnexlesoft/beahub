@@ -1830,3 +1830,26 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.9),rgb(44 36 48/.9
 .cmp .card.row .serif[style*="letter-spacing"]{font-size:21px!important;letter-spacing:.04em!important;white-space:nowrap}
 .cmp .pre>.tag{display:inline-flex!important;align-items:center;align-self:center;height:26px;padding:0 10px;border:0;margin-right:4px}
 .sh-hero .btn:not(.lite):not(.ghost){background:linear-gradient(180deg,#E04887,var(--rose));color:#fff}
+
+/* ===== Staff cards v2 — portrait-led (Home "Our team", team directory) ===== */
+.tm-card{position:relative;display:block;aspect-ratio:3/4;min-width:0;border-radius:22px;overflow:hidden;cursor:pointer;isolation:isolate;background:#2B1A2B;box-shadow:0 18px 36px -24px rgb(43 26 43/.6);transition:transform .25s,box-shadow .25s}
+.tm-card:hover{transform:translateY(-3px);box-shadow:0 24px 44px -24px rgb(43 26 43/.7)}
+.tm-ph{position:absolute;inset:0;z-index:-1}
+.tm-ph img,.tm-ph svg{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tm-card:hover .tm-ph img{transform:scale(1.04)}
+.tm-card::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,transparent 40%,rgb(30 18 30/.55) 68%,rgb(30 18 30/.9) 100%)}
+.tm-rt{position:absolute;z-index:1;top:10px;right:10px;display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:700;color:#fff;background:rgb(30 18 30/.35);box-shadow:inset 0 0 0 1px rgb(255 255 255/.2);backdrop-filter:blur(8px)}
+.tm-rt svg{color:#F4C95D}
+.tm-b{position:absolute;z-index:1;left:0;right:0;bottom:0;display:grid;gap:2px;padding:12px;color:#fff}
+.tm-b b{font-family:var(--serif);font-size:20px;font-weight:500;line-height:1.1}
+.tm-b>span:not(.tm-nx){font-size:12.5px;color:#E3D3DD;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm-nx{justify-self:start;display:inline-flex;align-items:center;gap:6px;margin-top:6px;max-width:100%;height:24px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgb(255 255 255/.16);box-shadow:inset 0 0 0 1px rgb(255 255 255/.2);backdrop-filter:blur(8px)}
+.tm-nx i{flex:none;width:6px;height:6px;border-radius:50%;background:#8CCB4E}
+@media (max-width:760px){
+  .g4.hm3-row>.tm-card{flex-basis:42%}
+  .tm-b{padding:10px}.tm-b b{font-size:18px}
+}
+.tm-any{border:0;padding:0;font:inherit;text-align:left;background:radial-gradient(120% 90% at 0% 0%,#5A2E52,#2B1A2B 70%)}
+.tm-any::after{display:none}
+.tm-ai{position:absolute;top:14px;left:14px;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;color:#fff;background:rgb(255 255 255/.12);box-shadow:inset 0 0 0 1px rgb(255 255 255/.18)}
+.tm-any .tm-b>span{white-space:normal!important}
