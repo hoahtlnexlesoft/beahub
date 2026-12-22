@@ -2418,3 +2418,9 @@ i.mx{font-style:normal}.cmp i.mx{display:none}
 .lc2-ph img{background:transparent}
 .lc2{grid-template-columns:minmax(0,1fr) 42%}
 .lc2-b{position:relative;z-index:1}
+/* choose salon v3: photo is a clean rounded inset on the right — no fade, no mask */
+.lc2{grid-template-columns:minmax(0,1fr) 36%;padding:8px;gap:8px}
+.lc2-ph{-webkit-mask-image:none;mask-image:none;border-radius:16px;min-height:112px;box-shadow:inset 0 0 0 1px rgb(0 0 0/.04)}
+.lc2-ph img{border-radius:16px}
+.lc2-b{padding:8px 4px 8px 8px}
+@media (max-width:760px){.lc2{grid-template-columns:minmax(0,1fr) 34%;min-height:0}.lc2-ph{min-height:100px;border-radius:14px}.lc2-ph img{border-radius:14px}.lc2-b{padding:6px 2px 6px 6px}}
