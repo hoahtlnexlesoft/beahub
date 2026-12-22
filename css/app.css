@@ -2479,3 +2479,4 @@ i.mx{font-style:normal}.cmp i.mx{display:none}
   .view .between>.chips{flex:1 1 100%}
 }
 .lx-sortrow{flex-wrap:nowrap!important}.lx-sortrow>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:760px){.lx-grid>.lx-card{grid-column:1/-1}}
