@@ -1269,6 +1269,7 @@ svg.i{stroke-width:1.9}
 .duo .mp-search{height:40px;font-size:14px}.duo .mp-search .i{width:15px!important;height:15px!important}
 .duo .hm2-search{height:42px;min-height:0;font-size:14px}.duo .hm2-search .i{width:16px!important;height:16px!important}
 
+<<<<<<< Updated upstream
 /* ===== iPhone glass style =====
    Liquid Glass (blur) only on what floats: tab bar, rail pills, round buttons. Content cards are a still, frosted sheet with fine diagonal stripes over a soft aurora. */
 :root{--gl-edge:light-dark(rgb(255 255 255/.95),rgb(255 255 255/.12));--gl-sh:0 1px 1px rgb(43 26 43/.03),0 14px 30px -20px rgb(80 30 70/.32);
@@ -1322,3 +1323,19 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.78),rgb(44 36 48/.
 .list>div.li:has(>.row>.btn){flex-wrap:wrap}.list>div.li:has(>.row>.btn)>.row{flex-basis:100%;flex-wrap:wrap;gap:8px}}
 @media (min-width:601px) and (max-width:900px){.shell .tabs{left:50%;right:auto;width:560px;transform:translateX(-50%)}}
 .dshell.open .pane.detail{background:var(--aurora),var(--bg)}
+=======
+/* ---------- Splash stardust (from the reference video): comet ribbon, sparkle burst, embers ---------- */
+.spl5 .stardust{position:absolute;inset:0;z-index:2;pointer-events:none}
+.spl5-c{z-index:1}
+/* logo is present early and lights up as the comet passes */
+.lanim2 .bm-wrap{animation:bm-focus .9s .1s cubic-bezier(.2,.7,.2,1) forwards}
+.lanim2 .wm{animation:wm-wipe .8s .45s cubic-bezier(.6,0,.2,1) forwards}
+.lanim2 .bm-line{animation:bm-draw .9s calc(.1s + var(--i) * .1s) cubic-bezier(.6,0,.3,1) forwards,bm-off .5s .9s ease forwards}
+.lanim2 .bm-rise{animation:bm-rise .7s .4s cubic-bezier(.3,0,.2,1) forwards}
+.spl5 .lanim2{animation:sd-lit 1.6s 1.5s ease-in-out!important}
+@keyframes sd-lit{40%{filter:drop-shadow(0 10px 30px rgb(0 0 0/.45)) drop-shadow(0 0 18px rgb(255 180 220/.9)) brightness(1.25)}}
+.lanim2 .sheen2{animation-delay:1.9s}.lanim2 .wm .sheen2{animation-delay:2s}
+.spl5 .spl5-tag{animation:up 1s 1.9s cubic-bezier(.2,.7,.2,1) both}
+.spl5-cap{animation:sd-cap 1s 2.7s both}
+@keyframes sd-cap{from{opacity:0;letter-spacing:.5em}to{opacity:1}}
+>>>>>>> Stashed changes

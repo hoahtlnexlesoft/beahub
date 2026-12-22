@@ -45,7 +45,7 @@ screen('c01', G1, 'Splash', {
     </div>`,
   mount: app => {
     const w = app.querySelector('.lanim2 .wm'), m = app.querySelector('.lanim2 .bm-wrap');
-    if (w && m) m.style.setProperty('--bm-dx', (w.offsetWidth + 2) / 2 + 'px'); // start centred on the screen
+    if (w && m) m.style.setProperty('--bm-dx', '0px'); // logo stays whole; the comet does the storytelling
     // specular sweep masked to the glyphs themselves (no box): each logo part gets a sheen layer using its own SVG as the mask
     app.querySelectorAll('.lanim2 svg').forEach(svg => {
       const src = svg.outerHTML.replace(/<circle[\s\S]*?<\/circle>/g, '').replace(/clip-path="url\(#bmc\)"/g, '');
@@ -53,7 +53,8 @@ screen('c01', G1, 'Splash', {
       const url = `url("data:image/svg+xml;utf8,${encodeURIComponent(src.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '))}")`;
       sh.style.webkitMaskImage = sh.style.maskImage = url; svg.parentNode.appendChild(sh);
     });
-    later(() => go('c02'), 4400);
+    stardust(app.querySelector('.spl5'), app.querySelector('.lanim2'));
+    later(() => go('c02'), 4600);
   }
 });
 
