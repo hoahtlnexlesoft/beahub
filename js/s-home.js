@@ -1,8 +1,8 @@
 // HOME & DISCOVERY  C09–C20
 const G2 = 'Home & discovery';
-const offerCard = (o, i) => `<article class="card flat hov" style="padding:0;overflow:hidden;display:grid;grid-template-columns:120px 1fr" data-go="c20" data-set="offer=${o.id}" role="button" tabindex="0">
-  <span class="art" style="border-radius:0;height:100%">${ART.service(['Color', 'Hair', 'Combo'][i % 3])}</span>
-  <div style="padding:16px;display:grid;gap:6px;align-content:start">${tag(o.badge, o.tone || '')}<h3>${o.title}</h3><p class="mut sm">${o.desc}</p></div></article>`;
+const offerCard = (o, i) => `<article class="card flat hov ofc" data-go="c20" data-set="offer=${o.id}" role="button" tabindex="0">
+  <span class="art">${ART.service(['Color', 'Hair', 'Combo'][i % 3])}</span>
+  <div class="ofc-b">${tag(o.badge, o.tone || '')}<h3>${o.title}</h3><p class="mut sm">${o.desc}</p></div></article>`;
 const quick = [['spark', 'Services', 'c13'], ['tag', 'Offers', 'c19'], ['user', 'Our team', 'c16'], ['pin', 'Location', 'c18'], ['gift', 'Gift cards', 'c57']];
 
 // C09 Home — final fb2 order: greeting > search > next appointment > promotions > gift cards > services > products > trendings

@@ -1420,3 +1420,10 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.9),rgb(44 36 48/.9
 @keyframes wm-wipe2{to{clip-path:inset(-80% -40% -80% -40%);filter:blur(0)}}
 .spl5 .lanim2 .bm-wrap .bm{filter:drop-shadow(0 0 10px rgb(236 72 153/.55)) drop-shadow(0 0 26px rgb(236 72 153/.35))}
 .spl5 .lanim2 .wm svg{filter:drop-shadow(0 0 10px rgb(140 203 78/.5)) drop-shadow(0 0 26px rgb(140 203 78/.3))}
+/* offer cards: one fixed height everywhere, content centred, description kept to two lines */
+.ofc{padding:0;overflow:hidden;display:grid;grid-template-columns:120px minmax(0,1fr);height:148px}
+.ofc>.art{border-radius:0;height:100%}
+.ofc-b{padding:14px 16px;display:grid;gap:6px;align-content:center}
+.ofc-b h3{font-size:18px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.ofc-b p{margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ofc.flat{border-color:var(--line)!important}
