@@ -1336,3 +1336,29 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.78),rgb(44 36 48/.
 .spl5 .spl5-tag{animation:up 1s 1.9s cubic-bezier(.2,.7,.2,1) both}
 .spl5-cap{animation:sd-cap 1s 2.7s both}
 @keyframes sd-cap{from{opacity:0;letter-spacing:.5em}to{opacity:1}}
+
+/* ===== C36 Shop hero: compact banner, product trio kept short on every width ===== */
+.sh-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:24px;align-items:center;padding:30px;border-radius:28px;color:#fff;
+  background:radial-gradient(90% 130% at 100% 0%,#E2558F 0%,#C42A69 55%,#A11F57 100%);box-shadow:var(--sh2)}
+.sh-ht{display:grid;gap:12px;position:relative;z-index:1}
+.sh-ht h1{font-size:clamp(28px,3.2vw,40px);font-weight:400;line-height:1.08;letter-spacing:-.015em}
+.sh-ht p{margin:0;opacity:.9;font-size:16px;max-width:42ch}
+.sh-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;height:220px}
+.sh-trio .art{height:100%;border-radius:20px;box-shadow:0 20px 40px -20px rgb(60 0 30/.6)}
+.sh-trio .art:nth-child(1){height:82%}.sh-trio .art:nth-child(3){height:90%}
+.sh-trio .art svg,.sh-trio .art img{width:100%;height:100%;object-fit:cover}
+@media (max-width:760px){
+  .sh-hero{grid-template-columns:1fr;gap:18px;padding:22px;border-radius:24px}
+  .sh-ht h1{font-size:28px}.sh-ht p{font-size:15px}
+  .sh-ht .btn{height:44px;padding:0 18px;font-size:14px}
+  .sh-trio{height:120px;gap:8px}.sh-trio .art{border-radius:14px}
+}
+/* product grids stay two-up on phones (one-up made every card fill the screen) */
+@media (max-width:560px){
+  .g4:has(>.prod),.g4:has(>.hm2-rk),.g3:has(>.prod){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .sh-bar{flex-wrap:nowrap;gap:12px}
+  .sh-bar .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-4px;padding-bottom:2px}
+  .sh-bar .chips::-webkit-scrollbar{display:none}
+  .sh-bar .chip{flex:none}
+  .sh-bar .see{flex:none;white-space:nowrap}
+}

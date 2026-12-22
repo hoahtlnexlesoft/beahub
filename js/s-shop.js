@@ -22,9 +22,11 @@ screen('c36', G4, 'Shop', {
   render: () => {
     const cat = curF('shop', 'All');
     const list = D.products.filter(p => cat === 'All' || p.cat === cat);
-    return `<section class="hero" style="background:var(--rose)"><div class="col" style="gap:12px;align-content:center;position:relative;z-index:1">${tag('Members only', 'gold')}<h1>Your birthday, your glow.</h1><p style="opacity:.9;font-size:17px">A complimentary blowdry during your birthday month — plus 10% off the shop.</p><div class="row">${btn('Shop gifts', { k: 'ink', act: 'filter:shop:Gifts' })}${btn('Orders', { k: 'lite', ic: 'truck', go: 'c43' })}</div></div>
-      <div class="g3" style="align-items:end;gap:10px">${['shampoo', 'oil', 'cream'].map((k, i) => `<div class="art float" style="aspect-ratio:.7;border-radius:22px;animation-delay:${i * .6}s;box-shadow:var(--sh2)">${ART.product(k)}</div>`).join('')}</div></section>
-    <div class="between">${chips(['All', 'Hair', 'Skin', 'Body', 'Tools', 'Gifts'], 'shop', 'All')}<button class="see" data-go="c37">All products${ic('right', 16)}</button></div>
+    return `<section class="sh-hero">
+      <div class="sh-ht">${tag('Members only', 'gold')}<h1>Your birthday, your glow.</h1><p>A complimentary blowdry during your birthday month — plus 10% off the shop.</p>
+        <div class="row" style="gap:10px;flex-wrap:wrap">${btn('Shop gifts', { k: 'ink', act: 'filter:shop:Gifts' })}${btn('Orders', { k: 'lite', ic: 'truck', go: 'c43' })}</div></div>
+      <div class="sh-trio" aria-hidden="true">${['shampoo', 'oil', 'cream'].map((k, i) => `<span class="art float" style="animation-delay:${i * .6}s">${ART.product(k)}</span>`).join('')}</div></section>
+    <div class="between sh-bar">${chips(['All', 'Hair', 'Skin', 'Body', 'Tools', 'Gifts'], 'shop', 'All')}<button class="see" data-go="c37">All products${ic('right', 16)}</button></div>
     <section class="sec">${sech(cat === 'All' ? 'Bestsellers' : cat, 'c37')}<div class="g4">${list.slice(0, 4).map(prodCard).join('') || '<p class="mut">Nothing in this category yet.</p>'}</div></section>
     <section class="sec">${sech('New arrivals', 'c37')}<div class="g4">${D.products.slice(2, 6).map(prodCard).join('')}</div></section>
     <section class="sec">${sech('Offers', 'c19')}<div class="g2">${D.offers.slice(0, 2).map(offerCard).join('')}</div></section>
