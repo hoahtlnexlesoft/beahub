@@ -19,7 +19,7 @@ function bookAside(cta, act, o = {}) {
 }
 
 screen('c21', G3, 'Your services', {
-  nav: 'bookings', title: 'Book a visit', crumb: 'Booking · ' + 'Downtown',
+  nav: 'bookings', title: 'Book a visit', crumb: salonCrumb('Booking · '),
   render: () => {
     const has = S.book.items.length;
     return `<div class="split"><div class="sec">${bookHead(1, has ? 'Your services' : 'Choose a service to get started', has ? 'Add or remove services. One specialist can do them back to back.' : 'Pick a service, add it here, then choose your specialist and time.')}

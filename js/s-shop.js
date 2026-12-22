@@ -37,7 +37,7 @@ const cardVis = (brand, last, exp, bg, def) => `<div class="gc lx-cc" style="bac
 const lxTile = kind => `<span class="bk-svph lxp-tile">${ART.product(kind)}</span>`;
 
 screen('c36', G4, 'Shop', {
-  nav: 'shop', back: false, title: 'Shop', crumb: 'Ships from Downtown',
+  nav: 'shop', back: false, title: 'Shop', crumb: salonCrumb('Ships from '),
   render: () => {
     const cat = curF('shop', 'All');
     const list = D.products.filter(p => cat === 'All' || p.cat === cat);

@@ -137,7 +137,7 @@ screen('c12', G2, 'Notifications', {
 ACT.readall = () => { D.notifs.forEach(n => n.unread = false); rerender(); toast('All caught up', 'Notifications marked as read', 'check'); };
 
 screen('c13', G2, 'Services', {
-  nav: 'home', title: 'Services', crumb: 'Downtown',
+  nav: 'home', title: 'Services', crumb: salonCrumb(),
   render: () => {
     const t = curT('svc', 'Services'), cat = curF('svc', 'All'), sort = curF('svcsort', 'Recommended');
     let list = D.services.filter(s => cat === 'All' || s.cat === cat);
@@ -196,7 +196,7 @@ screen('c15', G2, 'Combo detail', {
 });
 
 screen('c16', G2, 'Our team', {
-  nav: 'home', title: 'Our team', crumb: 'Downtown',
+  nav: 'home', title: 'Our team', crumb: salonCrumb(),
   render: () => {
     const t = curT('team', 'Our team'), cat = curF('team', 'All');
     const list = D.staff.filter(s => (t === 'Our team' || ['er', 'ps'].includes(s.id)) && (cat === 'All' || s.skills.includes(cat)));
@@ -249,7 +249,7 @@ screen('c18', G2, 'Location', {
 const offerArt = ['Color', 'Hair', 'Combo'];
 const offerBig = ['20%', 'Free', '$15'];
 screen('c19', G2, 'Offers', {
-  nav: 'home', title: 'Offers', crumb: 'Downtown',
+  nav: 'home', title: 'Offers', crumb: salonCrumb(),
   render: () => {
     const t = curT('offers', 'Available');
     return `<div class="lx">

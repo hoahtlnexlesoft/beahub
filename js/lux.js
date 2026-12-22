@@ -57,3 +57,6 @@ const lxMap = (label = 'Downtown') => `<div class="lx-map" aria-label="Map showi
   <g class="m-rd"><path d="M-10 70h620M-10 150h620M90-10v280M250-10v280M440-10v280"/><path class="m-main" d="M-10 110L610 40M160 270L330-10"/></g>
   <g class="m-blk">${[[20, 85, 55, 50], [110, 80, 120, 55], [270, 85, 150, 50], [460, 125, 120, 15], [20, 165, 55, 30], [270, 160, 150, 30]].map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>`).join('')}</g></svg>
   <span class="lx-pin"><i>${ic('pin', 18)}</i><b>${esc(label)}</b></span></div>`;
+
+// Salon switcher in the top-bar eyebrow (same as Home): pin · DOWNTOWN ▾ → Choose salon
+const salonCrumb = (pre = '') => () => `<button class="crumb-loc" data-go="c10" aria-label="Change salon, current ${salon().name}">${ic('pin', 13)}${pre}${salon().name}<span class="hm3-chev">${ic('right', 12)}</span></button>`;

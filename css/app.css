@@ -2497,3 +2497,7 @@ i.mx{font-style:normal}.cmp i.mx{display:none}
 @media (max-width:760px){.lx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lx-grid>*{min-width:0}}
 .lx{grid-template-columns:minmax(0,1fr)}.lx>*{min-width:0}
 .lx-grid>*,.bk-staff>*{width:100%;max-width:100%}
+/* top bar: eyebrow sits tight on the title */
+.top .ttl>div{display:grid;gap:1px}
+.top .crumb{line-height:1.25}
+.top .ttl span{line-height:1.08}
