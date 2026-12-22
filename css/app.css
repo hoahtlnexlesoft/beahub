@@ -1192,8 +1192,7 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 .cat{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 6px 14px;border-radius:18px;background:var(--surf);border:1px solid var(--line);transition:border-color .2s,box-shadow .2s,transform .2s}
 .cat b{margin-top:12px;font-size:14px;line-height:1.3;font-weight:700}
 .cat span{margin-top:2px;font-size:12px;line-height:1.4;color:var(--mut);font-variant-numeric:tabular-nums}
-.cat-ic{width:44px;height:44px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.cat-ic .f{fill:var(--rsoft);stroke:none}.cat-ic .a{stroke:var(--rose)}.cat-ic .g{stroke:var(--leaf)}
+.cat-ic{width:44px;height:44px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .cat:active{transform:scale(.97)}
 @media (hover:hover){.cat:hover{border-color:var(--rose);box-shadow:var(--sh)}}
 @media (min-width:700px){.cats{gap:14px}.cat{padding:26px 10px 20px}.cat-ic{width:54px;height:54px}.cat b{font-size:15px}.cat span{font-size:13px}}
@@ -1237,15 +1236,35 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 .aur{animation:aur-in 1.6s .1s ease-out forwards}@keyframes aur-in{to{opacity:.5}}
 @media (prefers-reduced-motion:reduce){.sheen2{display:none}}
 
-/* ===== Two-colour icons: ink line, rose accent, one small logo-green detail =====
-   On for icons that carry meaning. Arrows, close, check, warnings and icons inside filled buttons stay one colour. */
-.i1{stroke:var(--i1,currentColor)}.i2{stroke:var(--i2,currentColor)}.ix{display:var(--ix,none)}
-.ico:has(.i1,.i2),.pl-ic,.mp-ic:not(.th),.ibtn,.dbtn,.mp-b,.mp-chip:not(.on){--i1:var(--rose);--i2:var(--leaf);--ix:inline;color:var(--ink)}
-.toast .ico:has(.i1,.i2){--i1:#F58DB6;--i2:#A2D46D;color:#fff}
-.mp-row.on .mp-ic:not(.th){--i1:initial;--i2:initial;--ix:none;color:#fff}
-.tabs button.on,.dtab.on{--i2:var(--leaf)}
-.nav.on,.sn.on{--i1:#F58DB6;--i2:#A2D46D}
-.btn.ghost:not(.dark *),.btn.lite:not(.dark *),.card.flat.hov:not(.dark *)>.i{--i1:var(--rose);--i2:var(--leaf);--ix:inline}
-.btn.ghost.bad,.btn:disabled{--i1:initial;--i2:initial;--ix:none}
-.btn.lite{--i1:#F58DB6!important;--i2:#A2D46D!important;--ix:inline!important}
-.tabs button.on,.dtab.on,.nav.on,.sn.on{--ix:inline}
+
+/* ===== Icon style: ink line over a soft fill. --t1 rose tint, --t2 logo-green tint; elsewhere a faint currentColor ===== */
+svg.i{stroke-width:1.9}
+.t1,.t2{display:none}
+.i .t1,.i .t2,.cat-ic .t1,.cat-ic .t2{display:inline;stroke:none;fill:var(--t1,color-mix(in srgb,currentColor 20%,transparent))}
+.i .t2,.cat-ic .t2{fill:var(--t2,color-mix(in srgb,currentColor 20%,transparent))}
+.ico:has(.t1,.t2),.pl-ic,.mp-ic:not(.th),.ibtn,.dbtn,.mp-b,.mp-chip:not(.on),.cat{--t1:light-dark(#F8BDD6,#8E3A60);--t2:light-dark(#C3E3A0,#4F7430);color:var(--ink)}
+.btn.ghost:not(.dark *),.card.flat.hov:not(.dark *)>.i,.tabs button.on,.dtab.on{--t1:light-dark(#F8BDD6,#8E3A60);--t2:light-dark(#C3E3A0,#4F7430)}
+.toast .ico:has(.t1,.t2),.btn.lite,.nav.on,.sn.on{--t1:rgb(236 92 151/.75);--t2:rgb(123 180 65/.75);color:#fff}
+.mp-row.on .mp-ic:not(.th){--t1:rgb(255 255 255/.3);--t2:rgb(255 255 255/.3);color:#fff}
+.btn:disabled{--t1:initial;--t2:initial}
+/* ===== iPhone Duo: compact search, side rail, chips and category tiles (tap areas stay larger than what is drawn) ===== */
+.dshell{grid-template-columns:minmax(0,1fr) 70px}
+.dshell.open{grid-template-columns:50% minmax(0,1fr) 70px}
+.duo .drail{gap:10px}.duo .dstat{font-size:12px}
+.duo .dpill{padding:4px;gap:0;border-radius:24px}
+.duo .dbtn{width:42px;height:38px;border-radius:14px}.duo .dbtn .i{width:17px;height:17px}
+.duo .dbtn .dot{top:7px;right:9px;width:6px;height:6px}
+.duo .dtab{width:46px;padding:6px 0 5px;gap:2px;font-size:9.5px;border-radius:18px}.duo .dtab .i{width:17px;height:17px}
+.duo .dbtn::after,.duo .dtab::after{content:"";position:absolute;inset:0 -8px}.duo .dtab{position:relative}
+.duo .ibtn{width:38px;height:38px;position:relative}.duo .ibtn .i{width:17px;height:17px}.duo .ibtn::after{content:"";position:absolute;inset:-3px}
+.duo .view .sbox{height:42px!important;font-size:14px!important;gap:8px;padding-inline:14px}
+.duo .view .sbox input{font-size:14px!important}.duo .view .sbox .i{width:16px;height:16px}
+.duo #q{outline:0}.duo .sbox:has(#q){box-shadow:0 0 0 3px var(--rsoft)!important}
+.duo .chip{height:32px;padding:0 12px;font-size:12.5px;gap:6px;position:relative}.duo .chip .i{width:13px!important;height:13px!important}
+.duo .chip::after{content:"";position:absolute;inset:-4px 0}
+.duo .cats{gap:8px}.duo .cat{padding:11px 4px 9px;border-radius:14px}.duo .cat-ic{width:32px;height:32px}
+.duo .cat b{margin-top:6px;font-size:12.5px}.duo .cat span{margin-top:0;font-size:11px}
+.duo .ico,.duo .pl-ic,.duo .mp-ic:not(.th){width:36px;height:36px}.duo .ico .i,.duo .pl-ic .i,.duo .mp-ic .i{width:17px!important;height:17px!important}
+.duo .mp-b{width:36px;height:36px;position:relative}.duo .mp-b .i{width:16px!important;height:16px!important}.duo .mp-b::after{content:"";position:absolute;inset:-4px 0}
+.duo .mp-search{height:40px;font-size:14px}.duo .mp-search .i{width:15px!important;height:15px!important}
+.duo .hm2-search{height:42px;min-height:0;font-size:14px}.duo .hm2-search .i{width:16px!important;height:16px!important}

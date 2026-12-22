@@ -51,7 +51,7 @@ screen('c09', G2, 'Home', {
           <div class="row" style="gap:10px;flex-wrap:wrap">${btn('Buy gift card', { ic: 'gift', go: 'c59' })}${btn('My gift cards', { k: 'lite', go: 'c57' })}</div></div>
         <div class="hm2-gstack" aria-hidden="true">
           <div class="gc hm2-g2"></div>
-          <div class="gc hm2-g1"><div class="between"><span class="hm2-gbrand">BEAHUB</span><span class="xs" style="letter-spacing:.16em;opacity:.8">GIFT CARD</span></div><div><div class="serif" style="font-size:46px;line-height:1">$100</div><span style="opacity:.85;font-size:13px">For someone lovely</span></div></div></div>
+          <div class="gc hm2-g1"><div class="between"><span class="hm2-gbrand">BEAHUB</span><span class="xs" style="letter-spacing:.16em;opacity:.8">GIFT CARD</span></div><div><div class="serif" style="font-size:46px;line-height:1">$100</div><span style="opacity:.85;font-size:13px">For someone lovely</span></div></div>
         </div>
       </div></section>
 
