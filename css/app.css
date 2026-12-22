@@ -1270,11 +1270,11 @@ svg.i{stroke-width:1.9}
 .duo .hm2-search{height:42px;min-height:0;font-size:14px}.duo .hm2-search .i{width:16px!important;height:16px!important}
 
 /* ===== iPhone glass style =====
-   Liquid Glass (blur) only on what floats: tab bar, rail pills, round buttons. Content cards are a still, frosted sheet with fine diagonal stripes over a soft aurora. */
+   Liquid Glass (blur) only on what floats: tab bar, rail pills, round buttons. Content cards are plain white sheets on a flat ivory background: colour is kept for actions, icons and status. */
 :root{--gl-edge:light-dark(rgb(255 255 255/.95),rgb(255 255 255/.12));--gl-sh:0 1px 1px rgb(43 26 43/.03),0 14px 30px -20px rgb(80 30 70/.32);
 --stripe:light-dark(rgb(120 50 100/.032),rgb(255 255 255/.024));--sheet:light-dark(rgb(255 255 255/.94),rgb(32 27 35/.95));--sheet0:light-dark(rgb(255 255 255/0),rgb(32 27 35/0));--sheet-bg:light-dark(rgb(255 255 255/.55),rgb(34 28 37/.7));
---glass:linear-gradient(165deg,var(--sheet0) 0%,var(--sheet) 62%),repeating-linear-gradient(135deg,var(--stripe) 0 1.5px,transparent 1.5px 9px);
---aurora:radial-gradient(58% 34% at 0% 30%,light-dark(rgb(246 176 208/.42),rgb(120 40 85/.35)),transparent 72%),radial-gradient(60% 36% at 104% 54%,light-dark(rgb(196 228 160/.42),rgb(60 95 40/.3)),transparent 72%),radial-gradient(52% 30% at 96% 4%,light-dark(rgb(255 214 184/.5),rgb(110 70 45/.28)),transparent 72%),radial-gradient(56% 32% at 10% 100%,light-dark(rgb(222 200 246/.42),rgb(75 50 105/.32)),transparent 72%)}
+--glass:linear-gradient(var(--sheet),var(--sheet));
+--aurora:linear-gradient(transparent,transparent)}
 .shell>.main,.dshell:not(.open){background:var(--aurora),var(--bg)}
 .shell>.main{position:relative}
 .shell .top,.duo .dtop{background:transparent;border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -1300,11 +1300,11 @@ svg.i{stroke-width:1.9}
 /* floating tab bar */
 @media (max-width:900px){
 .shell .tabs{position:absolute;z-index:20;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;padding:6px;border:1.5px solid var(--gl-edge);border-radius:34px;
-background:linear-gradient(100deg,light-dark(rgb(255 255 255/.78),rgb(44 36 48/.78)),light-dark(rgb(255 240 247/.72),rgb(58 38 52/.74)));-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);box-shadow:inset 0 1px 0 light-dark(#fff,rgb(255 255 255/.14)),0 18px 36px -16px rgb(80 30 70/.42)}
+background:linear-gradient(100deg,light-dark(rgb(255 255 255/.9),rgb(44 36 48/.9)),light-dark(rgb(255 255 255/.9),rgb(44 36 48/.9)));-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);box-shadow:inset 0 1px 0 light-dark(#fff,rgb(255 255 255/.14)),0 18px 36px -16px rgb(80 30 70/.42)}
 .shell .tabs button{position:relative;display:grid;justify-items:center;align-content:end;gap:3px;min-width:0;height:58px;padding:6px 2px 7px;border-radius:27px;color:var(--ink);font-size:11px;font-weight:700;line-height:1.3;transition:background .25s}
 .tb-i{display:grid;place-items:center}
-.shell .tabs button.on:not(.mid){background:light-dark(rgb(255 255 255/.8),rgb(80 66 86/.7));box-shadow:0 0 0 1px var(--gl-edge),0 8px 16px -10px rgb(80 30 70/.4)}
-.shell .tabs .mid .tb-i{position:absolute;left:50%;bottom:25px;width:58px;height:58px;border-radius:50%;transform:translateX(-50%);color:#fff;background:linear-gradient(170deg,#E8589A,#CF2F72);box-shadow:0 0 0 5px light-dark(rgb(248 196 219/.8),rgb(120 45 82/.8)),0 12px 20px -8px rgb(207 47 114/.6);--tf:rgb(255 255 255/.32)}
+.shell .tabs button.on:not(.mid){background:light-dark(rgb(243 237 233/.95),rgb(80 66 86/.7));box-shadow:0 0 0 1px var(--gl-edge),0 8px 16px -10px rgb(80 30 70/.4)}
+.shell .tabs .mid .tb-i{position:absolute;left:50%;bottom:25px;width:58px;height:58px;border-radius:50%;transform:translateX(-50%);color:#fff;background:linear-gradient(170deg,#4A2E4B,#2B1A2B);box-shadow:0 0 0 5px light-dark(rgb(255 255 255/.95),rgb(80 66 86/.9)),0 12px 20px -8px rgb(43 26 43/.55);--tf:rgb(255 255 255/.32)}
 .shell .tabs .mid .tab-ic .tf{display:inline}.shell .tabs .mid .ts{display:none}
 .shell .tabs .mid.on{color:var(--rink)}
 .shell .tabs button:active .tb-i{scale:.94}
@@ -1314,7 +1314,8 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.78),rgb(44 36 48/.
 @media (prefers-reduced-transparency:reduce){.shell .tabs,.ibtn,.btn.ghost,.dpill{background:var(--surf)!important;-webkit-backdrop-filter:none;backdrop-filter:none}}
 .card :is(.btn.ghost,.ibtn,.chip:not(.on),.slot:not(.on),.opt:not(.on)):not(.dark *){border-color:var(--line)}
 .shell .view{padding-top:14px}.duo .dshell:not(.open) .view{padding-top:12px}
-.hm2-next{background:linear-gradient(165deg,transparent,light-dark(rgb(253 238 245/.96),rgb(58 31 44/.96)) 62%),repeating-linear-gradient(135deg,color-mix(in srgb,var(--rose) 5%,transparent) 0 1.5px,transparent 1.5px 9px),var(--rsoft);border:1.5px solid var(--gl-edge);box-shadow:var(--gl-sh)}
+.hm2-next{background:var(--surf);border:1.5px solid var(--gl-edge);box-shadow:var(--gl-sh)}
+.hm2-next .btn.ghost{border-color:var(--line)}
 .pl-card{background:var(--glass),var(--sheet-bg);border:1.5px solid var(--gl-edge);box-shadow:var(--gl-sh)}
 @media (max-width:560px){.bk-next{grid-template-columns:auto minmax(0,1fr)!important;align-items:start!important}.bk-next>:nth-child(3){grid-column:1/-1;display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:10px}.bk-next .row{flex-wrap:wrap}}
 /* order rows and past visits on phones: text first, price and status under it */
@@ -1393,3 +1394,18 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.78),rgb(44 36 48/.
 .cmp .li.v:not(.v3) .t>span,.cmp .li.v:not(.v3)>.vp{align-self:baseline}
 .dshell.open .li.vb{column-gap:9px}.dshell.open .li.vb>.art{width:48px!important;height:48px!important}
 .dshell.open .li.vb>.vp{font-size:14px!important}.dshell.open .li.vb>.ibtn{width:34px;height:34px}
+
+/* quieter rose: solid rose is for the main action only; labels, links and the raised tab use ink and plum */
+.hm2-next .hm2-over{color:var(--mut)}.see{color:var(--ink)}
+.hm2-por::before{background:linear-gradient(90deg,var(--surf),transparent 45%)}
+.shell .tabs .mid.on{color:var(--ink)}.shell .tabs .mid.on .tb-i{--tf:rgb(236 92 151/.85)}
+/* system icons: light grey fill (header, badges, buttons, tabs). Rose/green tints stay on the six service categories only */
+:root{--ig:light-dark(#DCD7DA,#5A5160)}
+.ico:has(.t1,.t2),.pl-ic,.mp-ic:not(.th),.ibtn,.dbtn,.mp-b,.mp-chip:not(.on),.btn.ghost:not(.dark *),.card.flat.hov:not(.dark *)>.i{--t1:var(--ig);--t2:var(--ig)}
+.toast .ico:has(.t1,.t2),.btn.lite,.nav.on,.sn.on{--t1:rgb(255 255 255/.28);--t2:rgb(255 255 255/.28)}
+.mp-row.on .mp-ic:not(.th){--t1:rgb(255 255 255/.3);--t2:rgb(255 255 255/.3)}
+.tab-ic .tf{fill:var(--tf,var(--ig))}.nav.on{--tf:rgb(255 255 255/.28)}
+.shell .tabs .mid.on .tb-i{--tf:rgb(255 255 255/.42)}
+.ico.rose,.mp-ic:not(.th){background:var(--surf2)}
+.mp-row.on .mp-ic:not(.th){background:linear-gradient(160deg,#4A2E4B,#2B1A2B);box-shadow:none}
+.toast .ico.rose{background:rgb(255 255 255/.12)}
