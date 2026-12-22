@@ -1166,3 +1166,19 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 .lanim2 .bm-body{animation:bm-beat .8s 3s ease-in-out}
 .lanim2 .la-ring{animation-delay:3.05s}.lanim2 .la-ring.r2{animation-delay:3.3s}
 .spl5 .spl5-tag{animation:up 1s 2.7s cubic-bezier(.2,.7,.2,1) both}
+/* ===== iPhone Duo: compact buttons — 40px tall (44px hit area), full-width CTAs capped and centred ===== */
+.duo .btn,.duo .auth .form .btn{position:relative;height:40px;padding:0 18px;font-size:14px;gap:8px}
+.duo .btn.sm{height:34px;padding:0 14px;font-size:13px}
+.duo .btn::after,.duo .b3d::after,.duo .plan-cta::after,.duo .pq-cta::after{content:"";position:absolute;inset:-2px 0}
+.duo .btn.sm::after{inset:-5px 0}
+.duo .btn .i,.duo .b3d .i{width:17px;height:17px}
+.duo .btn.full{width:100%;max-width:260px;justify-self:center;align-self:center;margin-inline:auto}
+.duo .b3d{position:relative;height:42px;padding:0 18px;border-radius:14px;font-size:14.5px;gap:8px}
+.duo .b3d.sq{width:42px;padding:0}
+.duo .ob-row,.duo .b3d.full{width:100%;max-width:260px}
+.duo .plan-cta,.duo .pq-cta{position:relative;height:42px;font-size:14.5px;width:100%;max-width:240px;margin-inline:auto}
+.duo .pq-no{height:40px;font-size:14px}
+.duo .slot{height:42px;border-radius:12px;font-size:14px}
+.duo .ob-row,.duo .b3d.full{max-width:280px}
+.duo .b3d{white-space:nowrap}
+.duo .ob-in .ob-p+.ob-row,.duo .ob-in .ob-p+.b3d{margin-top:8px}
