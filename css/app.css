@@ -1461,3 +1461,4 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.9),rgb(44 36 48/.9
 .spv.out{opacity:0;transform:scale(1.04);filter:blur(4px)}
 @media (min-aspect-ratio:3/4){.spv-logo{display:block}}
 .spv-veil{opacity:0;transition:opacity .9s ease}.spv-veil.on{opacity:1}
+.es-art .bd.warn{fill:var(--rose)}
