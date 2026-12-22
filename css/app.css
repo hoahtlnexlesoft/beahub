@@ -2548,3 +2548,22 @@ i.mx{font-style:normal}.cmp i.mx{display:none}
 .crumb-loc svg{flex:none;display:block;width:13px;height:13px;opacity:1;visibility:visible}
 .crumb-loc .hm3-chev svg{width:12px;height:12px}
 .top .ttl{gap:14px}.top .ttl>div{position:relative;z-index:1;min-width:0}
+/* book bar: quicker entrance */
+.lx-b2in{transition:opacity .25s ease,transform .42s cubic-bezier(.2,1.15,.35,1),filter .3s ease}
+.lx-b2t>*,.lx-bar2 .btn{transition:opacity .25s ease,transform .32s cubic-bezier(.16,1,.3,1)}
+.lx-bar2.on .lx-b2t small{transition-delay:.05s}.lx-bar2.on .lx-b2t b{transition-delay:.08s}.lx-bar2.on .lx-b2t span{transition-delay:.11s}.lx-bar2.on .btn{transition-delay:.1s}
+/* hero price: a champagne price tag pinned top-right of the photo instead of a heavy glass box under the buttons */
+.lx-hero .lx-hside{position:absolute;z-index:3;top:20px;right:20px;padding:0}
+.lx-hero .lx-glassbox{display:grid;grid-auto-flow:row;justify-items:end;gap:2px;padding:12px 16px 11px;border-radius:18px;text-align:right;color:#2A1F10;
+  background:linear-gradient(125deg,rgb(248 239 223/.96),rgb(233 211 174/.94));box-shadow:0 18px 34px -18px rgb(0 0 0/.7),inset 0 1px 0 rgb(255 255 255/.7),inset 0 0 0 1px rgb(201 168 119/.35);backdrop-filter:none}
+.lx-hero .lx-glassbox .lx-over{color:#7A5A12;font-size:10px}
+.lx-hero .lx-glassbox .lx-big{font-size:30px;color:#2A1F10;grid-row:auto;grid-column:auto;justify-self:end}
+.lx-hero .lx-glassbox .xs{color:#6B5532!important;font-size:11px}
+.lx-hero .lx-glassbox s{display:block;color:#8A7350;font-size:12px}
+.lx-hero:has(.lx-hside) .lx-htop{padding-right:150px}
+@media (max-width:760px){
+  .lx-hero .lx-hside{top:var(--sp);right:var(--sp)}
+  .lx-hero .lx-glassbox{padding:10px 13px 9px;border-radius:16px}
+  .lx-hero .lx-glassbox .lx-big{font-size:24px}
+  .lx-hero:has(.lx-hside) .lx-htop{padding-right:0}
+}

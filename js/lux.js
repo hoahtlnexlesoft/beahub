@@ -69,6 +69,8 @@ function lxBarMount() {
   // phone: dock next to the floating tab bar (outside the scrolling view, whose entrance animation would trap a fixed child)
   const tabs = document.querySelector('.shell .tabs');
   if (tabs && getComputedStyle(tabs).display !== 'none') { tabs.parentElement.appendChild(bar); bar.classList.add('dock'); document.getElementById('view')?.classList.add('has-bar'); }
-  const io = new IntersectionObserver(([e]) => { const on = !e.isIntersecting && e.boundingClientRect.top < 0; bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', !on); }, { root: document.getElementById('view'), threshold: 0 });
-  io.observe(anchor);
+  // appear as soon as the reader starts scrolling (like Airbnb / Fresha detail pages), hide again back at the top
+  const v = document.getElementById('view'); let on = false;
+  const set = () => { const n = v.scrollTop > 60; if (n !== on) { on = n; bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', !on); } };
+  v.addEventListener('scroll', set, { passive: true }); set();
 }
