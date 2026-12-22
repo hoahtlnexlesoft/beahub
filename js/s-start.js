@@ -27,13 +27,10 @@ function guilloche(svg) {
 }
 screen('c01', G1, 'Splash', {
   layout: 'bare',
-  // one motif only: a halftone dot globe rising behind the real, full-colour BeaHub logo
+  // calm and simple: deep plum, the real full-colour logo, one line of copy
   render: () => `<div class="spl3" data-go="c02" role="button" tabindex="0" aria-label="Continue">
-      <div class="spl3-stage">
-        ${ART.globe({ cls: 'g-spl3', dome: 1, step: 7, r: 2.7, per: 64 })}
-        <div class="spl3-c">
-          <div class="spl3-logo">${ART.logo(58, '', '#8CCB4E').replace(/stroke-width="3"/g, 'stroke-width="5"')}</div>
-        </div>
+      <div class="spl4">
+        <div class="spl3-logo">${ART.logo(60, '', '#8CCB4E').replace(/stroke-width="3"/g, 'stroke-width="5"')}</div>
         <p class="spl3-tag">Beauty, on your time.</p>
       </div>
     </div>`,

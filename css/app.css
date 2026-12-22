@@ -1011,3 +1011,8 @@ h2,h3{font-weight:450;letter-spacing:-.018em}
 @media (min-aspect-ratio:1/1){.spl3 .spl3-stage{width:min(62vh,440px);margin-top:-6vh}}
 .spl3 .g-spl3{top:9%}
 .spl3 .spl3-c{top:62%}
+
+/* Splash without the globe: just the logo and tagline, centred */
+.spl4{display:grid;justify-items:center;gap:18px}
+.spl4 .spl3-tag{position:static}
+.spl3{background:radial-gradient(60% 34% at 50% 48%,#43263F 0%,#2B1A2B 60%,#1A0E19 100%)}
