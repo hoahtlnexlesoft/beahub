@@ -40,7 +40,9 @@ function filmLogo() {
     const [vx0, vx1, vyb] = fit[i], [x0, x1, yb] = box[i++], k = (vx1 - vx0) / (x1 - x0);
     return `<g transform="translate(${(vx0 - k * x0).toFixed(2)} ${(vyb - k * yb).toFixed(2)}) scale(${k.toFixed(4)})">${p}</g>`;
   }).join('');
-  return `<svg class="spv-logo" viewBox="0 0 624 1184" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${paths}</svg>`;
+  // the film's apple-heart emblem isn't part of the brand: a soft veil in the film's own plum fades it right back
+  const veil = `<svg class="spv-veil" viewBox="0 0 624 1184" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="spvv"><stop offset="0" stop-color="#3B2333" stop-opacity=".93"/><stop offset=".62" stop-color="#3B2333" stop-opacity=".82"/><stop offset="1" stop-color="#3B2333" stop-opacity="0"/></radialGradient></defs><ellipse cx="314" cy="418" rx="134" ry="124" fill="url(#spvv)"/></svg>`;
+  return veil + `<svg class="spv-logo" viewBox="0 0 624 1184" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${paths}</svg>`;
 }
 screen('c01', G1, 'Splash', {
   layout: 'bare',
@@ -50,11 +52,15 @@ screen('c01', G1, 'Splash', {
       ${filmLogo()}
     </div>`,
   mount: app => {
-    const v = app.querySelector('.spv-v'), lg = app.querySelector('.spv-logo'); let done = false;
-    const next = () => { if (!done) { done = true; go('c02'); } };
-    v.addEventListener('timeupdate', () => { if (v.currentTime > 2.9) lg.classList.add('on'); });
-    v.addEventListener('ended', () => { lg.classList.add('on'); later(next, 900); });
-    v.play().catch(() => lg.classList.add('on')); later(next, 6500);
+    const v = app.querySelector('.spv-v'), lg = app.querySelector('.spv-logo'), root = app.querySelector('.spv'); let done = false;
+    // overlays follow the film's fit: cropped (cover) on tall screens, letter-boxed (contain) on wide ones
+    const fitMode = () => app.querySelectorAll('.spv-logo,.spv-veil').forEach(s => s.setAttribute('preserveAspectRatio', root.clientWidth / root.clientHeight >= .75 ? 'xMidYMid meet' : 'xMidYMid slice'));
+    fitMode(); new ResizeObserver(fitMode).observe(root);
+    // no freeze at the end: while the last frames are still playing, the splash dissolves into the next screen
+    const next = () => { if (done) return; done = true; root.classList.add('out'); later(() => go('c02'), 520); };
+    v.addEventListener('timeupdate', () => { if (v.currentTime > 2.3) app.querySelector('.spv-veil').classList.add('on'); if (v.currentTime > 2.9) lg.classList.add('on'); if (v.duration && v.currentTime > v.duration - .45) next(); });
+    v.addEventListener('ended', next);
+    v.play().catch(() => { lg.classList.add('on'); later(next, 2500); }); later(next, 6500);
   }
 });
 

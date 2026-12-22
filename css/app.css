@@ -1455,3 +1455,9 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.9),rgb(44 36 48/.9
 .spv-logo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .6s ease}
 .spv-logo.on{opacity:1}
 @media (min-aspect-ratio:3/4){.spv-logo{display:none}} /* the film is letter-boxed on wide screens; keep it simple there */
+
+.spv-veil{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.spv{transition:opacity .5s ease,transform .5s ease,filter .5s ease}
+.spv.out{opacity:0;transform:scale(1.04);filter:blur(4px)}
+@media (min-aspect-ratio:3/4){.spv-logo{display:block}}
+.spv-veil{opacity:0;transition:opacity .9s ease}.spv-veil.on{opacity:1}
