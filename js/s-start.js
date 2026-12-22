@@ -33,12 +33,12 @@ function wordmark() {
 }
 screen('c01', G1, 'Splash', {
   layout: 'bare',
-  // Premium salon splash: deep plum, slow ripple rings, the animated full-colour logo
+  // Premium salon splash: deep plum with a slow living aurora (no rings), the animated full-colour logo
   // (heart draws, letters rise, heartbeat), serif tagline, then a thin 40% progress line after 1.5s
   render: () => `<div class="spl5" data-go="c02" role="button" tabindex="0" aria-label="Continue">
-      <div class="spl5-rings" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="aur" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
       <div class="spl5-c">
-        <div class="spl3-logo lanim2"><span class="bm-wrap"><i class="la-ring"></i><i class="la-ring r2"></i>${ART.markAnim(62)}</span><span class="wm">${wordmark()}</span></div>
+        <div class="spl3-logo lanim2"><span class="bm-wrap">${ART.markAnim(62)}</span><span class="wm">${wordmark()}</span></div>
         <p class="spl5-tag">Beauty, on your time.</p>
       </div>
       <div class="spl5-foot"><span class="spl5-bar" aria-hidden="true"><i></i></span><span class="spl5-cap">Hair · Colour · Skin · Nails</span></div>
@@ -46,7 +46,14 @@ screen('c01', G1, 'Splash', {
   mount: app => {
     const w = app.querySelector('.lanim2 .wm'), m = app.querySelector('.lanim2 .bm-wrap');
     if (w && m) m.style.setProperty('--bm-dx', (w.offsetWidth + 2) / 2 + 'px'); // start centred on the screen
-    later(() => go('c02'), 4700);
+    // specular sweep masked to the glyphs themselves (no box): each logo part gets a sheen layer using its own SVG as the mask
+    app.querySelectorAll('.lanim2 svg').forEach(svg => {
+      const src = svg.outerHTML.replace(/<circle[\s\S]*?<\/circle>/g, '').replace(/clip-path="url\(#bmc\)"/g, '');
+      const sh = document.createElement('i'); sh.className = 'sheen2'; sh.setAttribute('aria-hidden', 'true');
+      const url = `url("data:image/svg+xml;utf8,${encodeURIComponent(src.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '))}")`;
+      sh.style.webkitMaskImage = sh.style.maskImage = url; svg.parentNode.appendChild(sh);
+    });
+    later(() => go('c02'), 4400);
   }
 });
 
