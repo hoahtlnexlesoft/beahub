@@ -2466,3 +2466,16 @@ i.mx{font-style:normal}.cmp i.mx{display:none}
 .nt-tr{margin-left:auto;padding-bottom:12px;display:flex;align-items:center}.nt-tr .link{display:inline-flex;align-items:center;gap:6px}
 
 .nt-tr .link{font-size:13.5px;font-weight:700;color:var(--ink);background:none;padding:0}
+/* chip rows scroll sideways instead of wrapping (app-wide on phone, and in .lx-scroll everywhere) */
+.lx-scroll{margin:0 -2px}
+.lx-scroll .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px}
+.lx-scroll .chips::-webkit-scrollbar{display:none}
+.lx-scroll .chip{flex:none}
+.lx-sort{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--surf);font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
+@media (max-width:760px){
+  .view .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(var(--sp) * -1);padding-right:var(--sp)}
+  .view .chips::-webkit-scrollbar{display:none}
+  .view .chips .chip{flex:none}
+  .view .between>.chips{flex:1 1 100%}
+}
+.lx-sortrow{flex-wrap:nowrap!important}.lx-sortrow>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

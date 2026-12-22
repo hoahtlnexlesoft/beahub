@@ -147,8 +147,9 @@ screen('c13', G2, 'Services', {
     <div class="between" style="flex-wrap:wrap;gap:12px"><div class="col" style="gap:4px"><span class="lx-ey">Downtown · ${D.services.length} services</span><h1 style="font-size:34px">Treatments, made calm.</h1></div>
       <div class="row" style="gap:8px">${seg(['Services', 'Combos'], 'svc', 'Services')}</div></div>
     ${t === 'Services' ? `<label class="sbox" style="display:flex;width:100%">${ic('search', 18)}<input placeholder="Search services" data-go-focus="c11" aria-label="Search services"></label>
-      <div class="between" style="flex-wrap:wrap;gap:10px">${chips(['All', ...D.cats], 'svc', 'All')}${chips(['Recommended', 'Price'], 'svcsort', 'Recommended')}</div>
-      <p class="mut sm" style="margin:-8px 0 0">Sorted by ${sort === 'Price' ? 'price, low to high' : 'your visits and rating'} · ${list.length} services</p>
+      <div class="lx-scroll">${chips(['All', ...D.cats], 'svc', 'All')}</div>
+      <div class="between lx-sortrow" style="gap:10px;margin-top:-6px"><span class="mut sm">${list.length} services · sorted by ${sort === 'Price' ? 'price, low to high' : 'your visits and rating'}</span>
+        <button class="lx-sort" data-act="filter:svcsort:${sort === 'Price' ? 'Recommended' : 'Price'}" aria-label="Change sort">${ic('sort', 15)}${sort === 'Price' ? 'Price' : 'Recommended'}</button></div>
       ${first ? `<div class="lx-grid">${lxSvc(first, { wide: true })}${rest.map(s => lxSvc(s)).join('')}</div>` : empty('spark', 'Nothing here yet', 'Try another category.')}`
       : `<div class="lx-grid">${lxSvc(D.combo, { wide: true })}${lxCard('Why book a combo?', lxChecks(['One specialist for the whole appointment', 'You never move chairs', 'A combo price lower than booking each service']))}</div>`}
     ${note('All prices in CAD. Pay at the salon. Combos are listed separately.')}</div>`;
