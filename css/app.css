@@ -4181,3 +4181,8 @@ button.lx-fact:hover{background:color-mix(in srgb,var(--rose) 8%,var(--bg))}
 .vt.on .vt-ck{background:var(--ink);border-color:var(--ink);color:#fff}
 .vt:active{transform:scale(.99)}
 .vt-note{margin:0;font-size:12.5px;color:var(--mut);text-align:center}
+/* Bring-a-friend offer: warm ivory card that matches the recoloured gift (rose ribbon, ivory box) */
+.of2-c.lt{background:linear-gradient(135deg,#FBF6F2 0%,#F7ECE8 60%,#F3E3E3 100%)!important;box-shadow:0 1px 2px rgb(43 26 43/.04),0 10px 28px -18px rgb(43 26 43/.2)!important;border:1px solid var(--hair)}
+.of2-c.lt .of2-tag{background:#fff;color:#8E2156}
+.of2-art img{mix-blend-mode:multiply}
+.of2-c.lt .of2-tag svg{color:#8E2156;--m1:#F6D3E1;--m2:#F6D3E1}
