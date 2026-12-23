@@ -3285,3 +3285,17 @@ img.ph-dk{object-position:50% 50%!important}
 .of2-btn{height:clamp(36px,11cqi,46px);padding:0 clamp(14px,5cqi,22px);font-size:clamp(13px,3.9cqi,15px);margin-top:2.4cqi}
 .of2-art{width:44cqi;max-width:none;right:1cqi}
 .cmp .of2-b{max-width:74cqi}
+
+/* offers: calmer type, smaller gift, text never runs over the art */
+.of2-b{gap:min(1.1cqi,7px);padding:min(5cqi,32px) min(5.5cqi,36px)}
+.of2-big{font-size:clamp(30px,11.5cqi,64px);line-height:1}
+.of2-t{font-size:clamp(17px,5.4cqi,26px)}
+.of2-d{font-size:clamp(12.5px,3.6cqi,15px);gap:2cqi}
+.of2-tag{font-size:clamp(11px,3.1cqi,13px);padding:min(1.4cqi,7px) min(2.8cqi,14px) min(1.4cqi,7px) min(2.3cqi,12px)}
+.of2-btn{height:clamp(36px,10cqi,42px);font-size:clamp(13px,3.6cqi,14.5px)}
+.of2-art{width:min(31cqi,210px);right:4cqi}
+.of2-c.lt .of2-b,.cmp .of2-c.lt .of2-b{max-width:65cqi}
+/* photo cards: deeper shade behind the text so white type always reads */
+.of2-c:not(.lt)::before{background:linear-gradient(90deg,rgb(30 18 30/.94) 0%,rgb(32 19 32/.8) 42%,rgb(36 21 36/.36) 70%,rgb(43 26 43/.1) 100%),linear-gradient(0deg,rgb(30 18 30/.55),transparent 60%)}
+.lx-sph::after{background:linear-gradient(180deg,rgb(30 18 30/.4) 0%,rgb(30 18 30/.08) 30%,rgb(30 18 30/.3) 48%,rgb(30 18 30/.82) 72%,rgb(30 18 30/.97) 100%)}
+.tm-card::after{background:linear-gradient(180deg,rgb(30 18 30/.12) 0%,rgb(30 18 30/.15) 38%,rgb(30 18 30/.72) 68%,rgb(30 18 30/.96) 100%)}
