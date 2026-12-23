@@ -57,14 +57,14 @@ const PI = {
   gen: { t: 'Gender', i: 'face', v: () => S.pi.gen, opts: ['Prefer not to say', 'Woman', 'Man', 'Non-binary'] },
   email: { t: 'Email', i: 'mail', v: () => S.pi.email, ok: () => true, note: 'We’ll send a 6-digit code to confirm a new address.', f: () => `<div class="sh-f"><label for="e-e">Email</label><input id="e-e" class="inp" type="email" value="${esc(S.pi.email)}" autocomplete="email"></div>`, save: () => { S.pi.email = val('e-e') || S.pi.email; } },
   phone: { t: 'Phone', i: 'phone', v: () => S.pi.phone, ok: () => S.pi.phoneOk, note: 'We’ll text a 6-digit code to confirm this number.', f: () => `<div class="sh-f"><label for="e-p">Phone</label><input id="e-p" class="inp" type="tel" value="${esc(S.pi.phone)}" autocomplete="tel"></div>`, save: () => { S.pi.phone = val('e-p') || S.pi.phone; }, verify: true },
-  salon: { t: 'Home salon', i: 'pin', v: () => S.pi.salon, opts: D.salons.map(x => x.name) },
+  salon: { t: 'Home salon', i: 'pin', v: () => S.pi.salon, opts: D.salons.map(x => x.name), sub: o => { const x = D.salons.find(y => y.name === o); return x ? `${x.addr} · ${x.km}` : ''; } },
   lang: { t: 'Language', i: 'globe', v: () => S.pi.lang, opts: ['English', 'Français', 'Tiếng Việt'] },
 };
 const val = id => (document.getElementById(id)?.value || '').trim();
 const piRow = k => { const r = PI[k], ok = r.ok ? r.ok() : null; return `<button class="pi-r" data-act="piEdit:${k}"><span class="pi-ic">${ic(ICONS[r.i] ? r.i : 'user', 18)}</span><span class="pi-l">${r.t}</span><span class="pi-v"><span>${esc(r.v())}</span>${ok === true ? `<i class="pi-ok" aria-label="Verified">${ic('check', 12)}</i>` : ok === false ? `<i class="pi-warn">Verify</i>` : ''}</span>${ic('right', 16)}</button>`; };
 ACT.piEdit = k => {
   const r = PI[k];
-  const body = r.opts ? `<div class="sh-opts" role="radiogroup">${r.opts.map(o => `<button class="sh-o${o === r.v() ? ' on' : ''}" role="radio" aria-checked="${o === r.v()}" data-act="piPick:${k}:${o}"><span>${o}</span><i>${ic('check', 16)}</i></button>`).join('')}</div>` : `${r.f()}${r.note ? `<p class="sh-note">${r.note}</p>` : ''}<button class="btn full" data-act="piSave:${k}">${r.verify ? 'Save & send code' : 'Save'}</button>`;
+  const body = r.opts ? `<div class="sh-opts" role="radiogroup">${r.opts.map(o => { const sub = r.sub && r.sub(o); return `<button class="sh-o${o === r.v() ? ' on' : ''}" role="radio" aria-checked="${o === r.v()}" data-act="piPick:${k}:${o}"><span class="sh-ot"><b>${o}</b>${sub ? `<small>${sub}</small>` : ''}</span><i class="sh-rd">${ic('check', 14)}</i></button>`; }).join('')}</div>` : `${r.f()}${r.note ? `<p class="sh-note">${r.note}</p>` : ''}<button class="btn full" data-act="piSave:${k}">${r.verify ? 'Save & send code' : 'Save'}</button>`;
   const sc = dialog(`<div class="sh-grab"></div><header class="sh-h"><span class="pi-ic">${ic(ICONS[r.i] ? r.i : 'user', 18)}</span><h2>${r.t}</h2><button class="sh-x" data-close aria-label="Close">${ic('x', 18)}</button></header>${body}`);
   sc.classList.add('sheet'); r.mount && r.mount(sc); setTimeout(() => sc.querySelector('input')?.focus(), 250);
 };
