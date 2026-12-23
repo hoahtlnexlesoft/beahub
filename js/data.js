@@ -85,3 +85,8 @@ const stf = id => D.staff.find(s => s.id === id);
 const prd = id => D.products.find(p => p.id === id);
 const salon = () => D.salons.find(s => s.id === S.salon);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// which row of D.hours is today: 0 = Monday–Friday, 1 = Saturday, 2 = Sunday (follows the device's real date)
+function todayRow(d = new Date()) { const w = d.getDay(); return w === 0 ? 2 : w === 6 ? 1 : 0; }
+function todayClose() { return D.hours[todayRow()][1].split('–')[1].trim(); }
+D.salons.forEach(x => { if (x.open) x.until = 'Open until ' + todayClose(); });

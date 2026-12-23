@@ -3093,3 +3093,8 @@ button.ct-act{border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:70
 .lx-hours>div:first-child{padding-top:4px}.lx-hours>div:last-child{padding-bottom:0}
 .lx-card .lx-list>:last-child{margin-bottom:-12px}
 .lx-card .lx-list>:first-child{margin-top:-8px}
+/* hours rows never wrap; the Today badge sits on whichever row covers today */
+.lx-hours>div>span{white-space:nowrap}
+.lx-hours>div>span:first-child{display:inline-flex;align-items:center;min-width:0}
+@media (max-width:760px){.lx-hours>div{font-size:13.5px;gap:8px}.lx-hours .today span:first-child::after{margin-left:6px;padding:2px 7px;font-size:10.5px}}
+@media (max-width:380px){.lx-hours>div{font-size:12.5px}}

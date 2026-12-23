@@ -265,7 +265,7 @@ screen('c18', G2, 'Location', {
   nav: 'home', title: salon().name,
   mount: () => lxBarMount(),
   render: () => {
-    const s = salon(), today = 1;
+    const s = salon(), today = todayRow();
     return `<div class="lx">
     ${lxHero({ img: ART.storefront(), tall: true, eyebrow: 'BeaHub salon', pill: s.open ? lxPill('Open now', 'ok') : lxPill(s.until), title: s.name, sub: s.addr,
       meta: `${lxM('clock', s.until)}${lxM('nav', s.km + ' from you')}`,
