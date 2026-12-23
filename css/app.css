@@ -3641,3 +3641,12 @@ button.lx-fact:hover{background:color-mix(in srgb,var(--rose) 8%,var(--bg))}
   body:not(.duo) .shell .top .sbox{margin-left:auto;width:380px;max-width:46%}
   body:not(.duo) .shell :is(.top,.view){padding-left:36px;padding-right:20px}
 }
+/* Search on iPad: slimmer category tiles; portrait shows all six in one row */
+@media (min-width:700px){
+  body:not(.cmp):not(.duo) .cats{gap:12px}
+  body:not(.cmp):not(.duo) .cat{padding:14px 6px 12px}
+  body:not(.cmp):not(.duo) .cat-ic{width:38px;height:38px}
+  body:not(.cmp):not(.duo) .cat b{margin-top:8px;font-size:14px}
+  body:not(.cmp):not(.duo) .cat span{margin-top:0;font-size:12px}
+}
+@media (min-width:700px) and (max-width:900px){body:not(.cmp):not(.duo) .cats{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}}
