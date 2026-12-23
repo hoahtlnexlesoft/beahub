@@ -3107,3 +3107,7 @@ button.ct-act{border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:70
 .shell .tabs .mid.on{color:var(--rink)}
 .dtab.on{background:var(--rsoft);color:var(--rink)}
 .dtab.on .tab-ic{color:var(--rink)}
+/* Location: one rhythm — 16px between every block, 16px inside every card (phone and tablet) */
+@media (max-width:760px){.fu-two{gap:var(--sp,16px)}.fu-row{padding:16px}.fu-row+.fu-row{padding-top:0}}
+.lx-endcta{margin-top:0!important;padding-top:0!important}
+.fu-row{padding:16px}
