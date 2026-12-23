@@ -3529,3 +3529,22 @@ body.duo .auth .form .btn.full.full{max-width:none;width:100%;height:42px}
 @media (min-width:700px) and (max-width:860px){body:not(.cmp):not(.duo) .apx-top{top:calc(14px + var(--sat,0px))}body:not(.cmp):not(.duo) .apx-top svg{height:36px!important}}
 /* iPad portrait: the page header gets the same clearance under the status bar as in landscape */
 @media (min-width:700px) and (max-width:860px){body:not(.cmp):not(.duo) .shell:not(.imm) .top{padding-top:calc(12px + var(--sat,0px));height:auto;padding-bottom:8px}}
+/* facts card v2 — equal tiles, icon on top in a rose-tinted circle, label then value; odd counts never leave a lonely half row */
+.lx-facts{display:grid;grid-auto-flow:row;grid-template-columns:repeat(var(--fc,4),minmax(0,1fr));gap:8px;padding:8px;border-radius:24px}
+.lx-facts[data-n="3"]{--fc:3}.lx-facts[data-n="2"]{--fc:2}
+.lx-fact,.lx-fact:nth-child(n+3){flex-direction:column;align-items:flex-start;gap:10px;padding:12px;border-radius:16px;border:0;background:var(--bg)}
+.lx-fact+.lx-fact::before,.lx-fact::before{display:none!important}
+button.lx-fact:hover{background:color-mix(in srgb,var(--rose) 8%,var(--bg))}
+.lx-fi{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;flex:none;color:var(--rink);background:var(--rsoft);border:0;box-shadow:none}
+.lx-fi svg{width:18px;height:18px}
+.lx-ft{display:grid;gap:2px;min-width:0}
+.lx-ft small{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.lx-ft b{font-size:14px;line-height:1.3;font-weight:700;color:var(--ink)}
+.cmp [data-sc="c18"] .lx-facts>:nth-child(n+3){grid-column:auto}
+@media (max-width:760px){
+  .lx-facts{--fc:2;border-radius:20px}
+  .lx-facts[data-n="3"]{--fc:3}
+  .lx-facts[data-n="3"] .lx-fact{padding:12px 10px}
+  .lx-facts[data-n="3"] .lx-ft b{font-size:13px}
+}
+@media (min-width:761px){.lx-fact,.lx-fact:nth-child(n+3){flex-direction:row;align-items:center;gap:12px;padding:14px 16px}.lx-fi{width:40px;height:40px}}

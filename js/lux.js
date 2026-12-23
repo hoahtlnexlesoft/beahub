@@ -19,7 +19,7 @@ function lxHero(o) {
 const lxM = (icn, t) => `<span class="lx-m">${ic(icn, 15)}${t}</span>`;
 
 // White strip of key facts separated by hairlines (like the Home quick actions).
-const lxFacts = items => `<div class="lx-facts">${items.map(([i, l, v, go]) => `<${go ? 'button' : 'div'} class="lx-fact"${go ? ` data-go="${go}"` : ''}><span class="lx-fi">${ic(i, 19)}</span><span class="lx-ft"><small>${l}</small><b>${v}</b></span></${go ? 'button' : 'div'}>`).join('')}</div>`;
+const lxFacts = items => `<div class="lx-facts" data-n="${items.length}">${items.map(([i, l, v, go]) => `<${go ? 'button' : 'div'} class="lx-fact"${go ? ` data-go="${go}"` : ''}><span class="lx-fi">${ic(i, 19)}</span><span class="lx-ft"><small>${l}</small><b>${v}</b></span></${go ? 'button' : 'div'}>`).join('')}</div>`;
 
 // Card with a quiet header line.
 const lxCard = (title, body, o = {}) => `<section class="lx-card${o.cls ? ' ' + o.cls : ''}">${title ? `<div class="lx-ch"><h3>${title}</h3>${o.right || ''}</div>` : ''}${body}</section>`;
