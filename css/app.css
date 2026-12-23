@@ -3548,3 +3548,18 @@ button.lx-fact:hover{background:color-mix(in srgb,var(--rose) 8%,var(--bg))}
   .lx-facts[data-n="3"] .lx-ft b{font-size:13px}
 }
 @media (min-width:761px){.lx-fact,.lx-fact:nth-child(n+3){flex-direction:row;align-items:center;gap:12px;padding:14px 16px}.lx-fi{width:40px;height:40px}}
+/* Auth on tablets and Duo open: Back is the same round button as on every other screen, tucked into the top corner of the panel */
+@media (min-width:700px){
+  body:not(.cmp) .auth .form>div>button.row.link.link:first-child{--b:44px;top:calc(6px + var(--sat,0px));left:16px;width:var(--b);height:var(--b);display:flex;align-items:center;justify-content:center;line-height:0;padding:0;gap:0!important;border-radius:50%;background:#fff;color:var(--ink);font-size:0;box-shadow:0 1px 2px rgb(43 26 43/.06),0 8px 20px -10px rgb(43 26 43/.28);transition:transform .2s,box-shadow .2s}
+  body:not(.cmp) .auth .form>div>button.row.link.link:first-child:hover{transform:translateY(-1px);box-shadow:0 2px 4px rgb(43 26 43/.08),0 12px 24px -10px rgb(43 26 43/.34)}
+  body:not(.cmp) .auth .form>div>button.row.link.link:first-child .i{width:20px;height:20px}
+  body:not(.cmp):not(.duo) .apx-top{top:calc(7px + var(--sat,0px))}
+  body.duo:not(.cmp) .auth .form>div>button.row.link.link:first-child{--b:38px;top:12px}
+  body.duo:not(.cmp) .auth .form:has(>div>button.row.link:first-child){padding-top:58px!important}
+}
+@media (min-width:700px) and (max-width:860px){
+  body:not(.cmp):not(.duo) .apx-top{top:calc(10px + var(--sat,0px))}
+  body:not(.cmp):not(.duo) .auth .form:has(>div>button.row.link:first-child){padding-top:calc(62px + var(--sat,0px))!important}
+}
+/* landscape: the side margin holds the button, so the form needs no row of its own for it */
+@media (min-width:1000px){body:not(.cmp):not(.duo) .auth .form:has(>div>button.row.link:first-child){padding-top:calc(14px + var(--sat,0px))!important}}
