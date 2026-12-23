@@ -1,6 +1,6 @@
 // Sample data (from the original prototype). All names, numbers and addresses are examples.
 const D = {
-  user: { first: 'Sarah', last: 'Johnson', phone: '(604) 555-0101', email: 'sarah@email.com', code: 'BH-8842-1170', since: 'March 2024', points: 1240, bookings: 4, spent: 392 },
+  user: { first: 'Sarah', last: 'Johnson', phone: '(604) 555-0101', email: 'sarah@email.com', code: 'BH-8842-1170', img: 'photo-1438761681033-6461ffad8d80', since: 'March 2024', points: 1240, bookings: 4, spent: 392 },
   salons: [
     { id: 'dt', name: 'Downtown', addr: '1188 Robson St, Vancouver', km: '0.4 km', open: true, until: 'Open until 8:00 PM', img: 'photo-1633681926035-ec1ac984418a' },
     { id: 'mt', name: 'Midtown', addr: '2450 West Broadway, Vancouver', km: '2.1 km', open: true, until: 'Open until 8:00 PM', img: 'photo-1633681117690-262b94a01378' },

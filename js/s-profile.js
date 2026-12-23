@@ -75,7 +75,7 @@ screen('c61', G6, 'Personal info', {
   render: () => `${pfHead('Profile', 'Personal info')}<div class="pi-sub">${subNav('c61')}</div><div class="pi3">
     <section class="pi-card"><div class="pi-in">
       <div class="pi-top"><span class="pi-side"><b>Gold</b><small>Member</small></span>
-        <label class="pi-ph" title="Change photo"><span>${S.pi.first[0]}${S.pi.last[0]}</span><i><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.3"/></svg></i><input type="file" accept="image/*" hidden aria-label="Change photo"></label>
+        <label class="pi-ph" title="Change photo">${D.user.img ? PH(D.user.img, 300, '&h=300&crop=faces') : `<span>${S.pi.first[0]}${S.pi.last[0]}</span>`}<i aria-hidden="true">${ic('camera', 15)}</i><input type="file" accept="image/*" hidden aria-label="Change photo"></label>
         <button class="pi-side r" data-go="c56"><b>${D.user.points.toLocaleString()}</b><small>Points</small></button></div>
       <h2 class="pi-nm">${esc(S.pi.first)} ${esc(S.pi.last)}</h2><p class="pi-sb">Member since ${D.user.since} · Downtown</p>
       <div class="pi-bar"><span>Profile complete</span><span class="pi-pc"><i style="--p:86%"></i><b>86%</b></span></div></div>
