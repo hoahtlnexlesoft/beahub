@@ -42,7 +42,7 @@ screen('c36', G4, 'Shop', {
     const cat = curF('shop', 'All');
     const list = D.products.filter(p => cat === 'All' || p.cat === cat);
     return `<div class="lx">
-    ${lxHero({ img: ART.scene(), eyebrow: 'Members only', pill: lxPill('Birthday month', 'gold'), title: 'Your birthday, your glow.', sub: 'A complimentary blowdry during your birthday month — plus 10% off the shop.', actions: `${btn('Shop gifts', { act: 'filter:shop:Gifts', ar: true })}${btn('Orders', { k: 'lite', ic: 'truck', go: 'c43' })}`,
+    ${lxHero({ cls: 'sh-promo', img: ART.scene(), eyebrow: 'Members only', pill: lxPill('Birthday month', 'gold'), title: 'Your birthday, your glow.', sub: 'A free blowdry and 10% off the shop, all month.', actions: `${btn('Shop gifts', { act: 'filter:shop:Gifts', ar: true })}${btn('Orders', { k: 'lite', ic: 'truck', go: 'c43' })}`,
       side: `<div class="lxp-float">${['shampoo', 'oil', 'cream'].map((k, i) => `<span class="art float" style="animation-delay:${i * .6}s">${ART.product(k)}</span>`).join('')}</div>` })}
     <label class="sbox" style="display:flex;width:100%">${ic('search', 18)}<input placeholder="Search products" data-go-focus="c37" aria-label="Search products"></label>
     <div class="between sh-bar">${chips(['All', 'Hair', 'Skin', 'Body', 'Tools', 'Gifts'], 'shop', 'All')}<button class="see" data-go="c37">All products${ic('right', 16)}</button></div>

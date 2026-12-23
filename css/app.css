@@ -4016,3 +4016,17 @@ button.lx-fact:hover{background:color-mix(in srgb,var(--rose) 8%,var(--bg))}
   .between[style*="gap:10px"],.col>.between{gap:8px!important}
 }
 @media (max-width:760px){.col[style*="gap:10px"]{gap:8px!important}}
+/* Shop promo banner: a compact strip on phone (~200px instead of ~310px) */
+@media (max-width:760px){
+  .lx-hero.sh-promo{min-height:0!important;height:auto}
+  .lx-hero.sh-promo .lx-hin{padding:16px!important;gap:10px!important;min-height:0!important;justify-content:flex-end}
+  .lx-hero.sh-promo .lx-ht{font-size:24px!important;line-height:1.1}
+  .lx-hero.sh-promo .lx-hs{font-size:13px;-webkit-line-clamp:1;line-clamp:1;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+  .lx-hero.sh-promo .lx-hact{gap:8px}
+  .lx-hero.sh-promo .lx-hact .btn{height:40px;font-size:14px;padding:0 16px}
+}
+/* Shop: chips scroll under a fade, the "All products" link keeps its own space */
+.sh-bar{gap:8px;flex-wrap:nowrap}
+.sh-bar>.chips{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent)}
+.sh-bar>.see{flex:none;white-space:nowrap}
+.sh-bar{gap:12px}
