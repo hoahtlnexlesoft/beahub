@@ -4030,3 +4030,10 @@ button.lx-fact:hover{background:color-mix(in srgb,var(--rose) 8%,var(--bg))}
 .sh-bar>.chips{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent)}
 .sh-bar>.see{flex:none;white-space:nowrap}
 .sh-bar{gap:12px}
+/* search + sort button row (Services, All products) */
+.ss-row{display:flex;align-items:center;gap:8px}
+.ss-row>.sbox{flex:1;min-width:0;display:flex}
+.ss-sort{position:relative;flex:none;display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--line);border-radius:16px;background:var(--surf);color:var(--ink);cursor:pointer;transition:background .2s}
+.ss-sort:hover{background:var(--bg)}
+.ss-sort.on::after{content:"";position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 2px var(--surf)}
+.lx-count{margin-top:-8px}

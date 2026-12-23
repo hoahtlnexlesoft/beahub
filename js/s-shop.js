@@ -54,17 +54,27 @@ screen('c36', G4, 'Shop', {
   }
 });
 
+const PROD_SORTS = [
+  ['Popular', 'Most popular', 'best sellers first', null, 'bolt'],
+  ['Rating', 'Top rated', 'highest rating first', (a, b) => (b.rate || 0) - (a.rate || 0), 'star'],
+  ['PriceLow', 'Price: low to high', 'price, low to high', (a, b) => a.price - b.price, 'tag'],
+  ['PriceHigh', 'Price: high to low', 'price, high to low', (a, b) => b.price - a.price, 'tag'],
+  ['New', 'Newest', 'newest arrivals first', (a, b) => D.products.indexOf(b) - D.products.indexOf(a), 'spark']
+];
 screen('c37', G4, 'All products', {
   nav: 'shop', title: 'All products',
   render: () => {
     const cat = curF('all', 'All'), sort = curF('psort', 'Popular');
+    const so = PROD_SORTS.find(x => x[0] === sort) || PROD_SORTS[0];
     let list = D.products.filter(p => cat === 'All' || p.cat === cat);
-    if (sort === 'Price') list = [...list].sort((a, b) => a.price - b.price);
+    if (so[3]) list = [...list].sort(so[3]);
     return `<div class="lx">
     <div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">The BeaHub shop</span><h1 style="font-size:34px">Salon care, at home.</h1></div>
-    <div class="between" style="flex-wrap:wrap;gap:10px"><label class="sbox" style="display:flex;width:min(420px,100%)">${ic('search', 18)}<input placeholder="Search products" aria-label="Search products"></label><div class="row" style="gap:10px"><span class="flabel row" style="gap:6px;margin:0">${ic('sort', 16)}Sort</span>${chips(['Popular', 'Price'], 'psort', 'Popular')}</div></div>
-    <div class="between" style="flex-wrap:wrap;gap:10px">${chips(['All', 'Hair', 'Skin', 'Body', 'Tools', 'Gifts'], 'all', 'All')}<span class="mut sm">${list.length} products</span></div>
-    <div class="lxp-grid">${list.map(p => lxProd(p)).join('')}</div><div id="more" style="display:grid;justify-items:center">${btn('Load more', { k: 'ghost', act: 'more' })}</div></div>`;
+    ${searchSort('Search products', so[1], sort === 'Popular')}
+    <div class="lx-scroll">${chips(['All', 'Hair', 'Skin', 'Body', 'Tools', 'Gifts'], 'all', 'All')}</div>
+    <span class="mut sm lx-count">${list.length} products · ${so[1]}</span>
+    <div class="lxp-grid">${list.map(p => lxProd(p)).join('')}</div><div id="more" style="display:grid;justify-items:center">${btn('Load more', { k: 'ghost', act: 'more' })}</div></div>
+    ${S.sortOpen ? sortSheet(sort, list.length, PROD_SORTS, 'Sort products', 'psort', 'products') : ''}`;
   }
 });
 ACT.more = () => { const m = document.getElementById('more'); m.innerHTML = `<div class="g4" style="width:100%">${[0, 1, 2, 3].map(() => '<div class="col"><div class="sk" style="aspect-ratio:1"></div><div class="sk" style="height:14px;width:70%"></div><div class="sk" style="height:14px;width:40%"></div></div>').join('')}</div>`; later(() => { m.innerHTML = '<p class="mut sm">You have seen everything in the shop.</p>'; }, 1200); };
