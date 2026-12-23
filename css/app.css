@@ -2981,3 +2981,7 @@ i.nb{font-style:normal;white-space:nowrap}.cmp i.nb{display:block;font-weight:50
 .pi-ph:hover i{background:var(--surf);transform:scale(1.08)}
 .pf2-av{position:relative;overflow:hidden}.pf2-av img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .me .av img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* default avatar (no photo yet): initials in serif on a soft ivory disc, same thin double ring */
+.pi-ph>span{font-family:var(--serif);font-size:34px;font-weight:500;letter-spacing:.01em;color:#3A2A35}
+.pi-ph:not(:has(img)){background:radial-gradient(circle at 32% 28%,#FFFFFF,#F3EAE6 55%,#E6D8D2)}
+.pf2-av:not(:has(img)){font-family:var(--serif);font-weight:500}

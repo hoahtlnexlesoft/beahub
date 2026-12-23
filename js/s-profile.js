@@ -1,4 +1,7 @@
 // PROFILE  C60–C68 · STATES & SYSTEM  C69–C74
+// Customer photo: none until they add one, so the default is their initials
+const meImg = (w = 300) => !S.userImg ? '' : S.userImg.startsWith('photo-') ? PH(S.userImg, w, `&h=${w}&crop=faces`) : `<img class="ph" src="${S.userImg}" alt="">`;
+ACT.mePhoto = () => { S.userImg = D.user.img; rerender(); toast('Profile photo updated', '', 'camera'); };
 const G6 = 'Profile', G7 = 'States & system';
 const barcode = code => `<svg viewBox="0 0 220 56" style="width:100%;height:56px" aria-hidden="true">${Array.from({ length: 54 }, (_, k) => { const w = [1, 2, 3, 1, 2][(k * 7 + code.charCodeAt(k % code.length)) % 5]; return `<rect x="${k * 4.07}" y="0" width="${w}" height="56" fill="currentColor"/>`; }).join('')}</svg>`;
 const setRow = (i, t, d, go, tone) => li(i, t, d, ic('right', 18), { go, tone });
@@ -18,7 +21,7 @@ screen('c60', G6, 'Profile', {
     return `<div class="lx">
     <section class="lx-hero pf2-hero"><div class="lx-hph" aria-hidden="true">${ART.scene()}</div>
       <div class="lx-hin"><div class="lx-htop"><span class="lx-over">Gold member · since ${u.since}</span><button class="pf2-gear" data-go="c63" aria-label="Settings">${ic('sliders', 18)}</button></div>
-        <div class="pf2-me"><span class="pf2-av">${u.img ? PH(u.img, 200, '&h=200&crop=faces') : `${u.first[0]}${u.last[0]}`}</span><div class="lx-hmain"><h1 class="lx-ht">${u.first} ${u.last}</h1><p class="lx-hs">${u.phone} · ${u.email}</p></div></div>
+        <div class="pf2-me"><span class="pf2-av">${S.userImg ? meImg(200) : `${u.first[0]}${u.last[0]}`}</span><div class="lx-hmain"><h1 class="lx-ht">${u.first} ${u.last}</h1><p class="lx-hs">${u.phone} · ${u.email}</p></div></div>
         <div class="lx-hact">${btn('Edit profile', { go: 'c61', ic: 'edit' })}${btn('Rewards', { k: 'lite', ic: 'crown', go: 'c50' })}</div></div>
       <div class="lx-hside"><button class="pf2-pass" data-go="c60" aria-label="Customer code"><span class="lx-ey" style="color:#7A5A12">Customer code</span>${barcode(u.code)}<b>${u.code}</b><small>Show at reception to check in</small></button></div></section>
     ${lxFacts([['crown', 'Points', u.points.toLocaleString('en-US'), 'c56'], ['cal', 'Bookings', String(u.bookings).padStart(2, '0'), 'c35'], ['ticket', 'Vouchers', '03', 'c54'], ['wallet', 'Total spent', '$' + u.spent, 'c49']])}
@@ -75,7 +78,7 @@ screen('c61', G6, 'Personal info', {
   render: () => `${pfHead('Profile', 'Personal info')}<div class="pi-sub">${subNav('c61')}</div><div class="pi3">
     <section class="pi-card"><div class="pi-in">
       <div class="pi-top"><span class="pi-side"><b>Gold</b><small>Member</small></span>
-        <label class="pi-ph" title="Change photo">${D.user.img ? PH(D.user.img, 300, '&h=300&crop=faces') : `<span>${S.pi.first[0]}${S.pi.last[0]}</span>`}<i aria-hidden="true">${ic('camera', 15)}</i><input type="file" accept="image/*" hidden aria-label="Change photo"></label>
+        <label class="pi-ph" title="Change photo">${S.userImg ? meImg(300) : `<span>${S.pi.first[0]}${S.pi.last[0]}</span>`}<i aria-hidden="true">${ic('camera', 15)}</i><input type="file" accept="image/*" hidden aria-label="Change photo"></label>
         <button class="pi-side r" data-go="c56"><b>${D.user.points.toLocaleString()}</b><small>Points</small></button></div>
       <h2 class="pi-nm">${esc(S.pi.first)} ${esc(S.pi.last)}</h2><p class="pi-sb">Member since ${D.user.since} · Downtown</p>
       <div class="pi-bar"><span>Profile complete</span><span class="pi-pc"><i style="--p:86%"></i><b>86%</b></span></div></div>
@@ -213,3 +216,12 @@ screen('c74', G7, 'Success & toast', {
     <section class="sec"><span class="eyebrow">Success screen</span><div class="card" style="position:relative;overflow:hidden;display:grid;justify-items:center;text-align:center;gap:12px;padding:40px 24px">${succ()}<h2>Reward unlocked</h2><p class="mut">A voucher is in your wallet.</p>${btn('View', { go: 'c54' })}${btn('Replay animation', { k: 'ghost', sm: true, act: 'replay' })}</div></section></div>`
 });
 ACT.replay = () => { rerender(); confetti(document.querySelectorAll('.view .card')[4]); };
+
+// Picking a file on the avatar (Personal info) shows it as the profile photo; without a photo the initials stay
+document.addEventListener('change', e => {
+  const inp = e.target.closest && e.target.closest('.pi-ph input[type=file]');
+  if (!inp) return;
+  const f = inp.files && inp.files[0];
+  S.userImg = f ? URL.createObjectURL(f) : D.user.img;
+  rerender(); toast('Profile photo updated', '', 'camera');
+});
