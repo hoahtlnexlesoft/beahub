@@ -69,7 +69,7 @@ function lxBarMount() {
   if (!bar || !anchor || !('IntersectionObserver' in window)) return;
   // phone: dock next to the floating tab bar (outside the scrolling view, whose entrance animation would trap a fixed child)
   const tabs = document.querySelector('.shell .tabs');
-  if (tabs && getComputedStyle(tabs).display !== 'none') { tabs.parentElement.appendChild(bar); bar.classList.add('dock'); document.getElementById('view')?.classList.add('has-bar'); }
+  if (tabs && getComputedStyle(tabs).display !== 'none') { tabs.parentElement.appendChild(bar); bar.classList.add('dock'); if (!document.querySelector('.view .btn.full:not(.lx-bar2 *), .view .lx-endcta')) document.getElementById('view')?.classList.add('has-bar'); }
   // appear as soon as the reader starts scrolling (like Airbnb / Fresha detail pages), hide again back at the top
   const v = document.getElementById('view'); let on = false, endSeen = false;
   // hide again when the page's own main button is on screen (top hero buttons, or the same action at the end of the page) — never show two
@@ -93,7 +93,6 @@ function ctaDock() {
   bar.innerHTML = `<div class="lx-b2in"><div class="lx-b2t"><small>${l ? l.textContent : 'Total'}</small><b>${r ? r.textContent : ''}</b></div><button class="btn"${real.disabled ? ' disabled' : ''}>${label}${ic('arrow', 18)}</button></div>`;
   bar.querySelector('button').onclick = () => real.click();
   tabs.parentElement.appendChild(bar);
-  v.classList.add('has-cta');
   const show = on => { bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', !on); };
   if ('IntersectionObserver' in window) {
     const io = window._ctaIO = new IntersectionObserver(([e]) => show(e.intersectionRatio < .98), { root: v, rootMargin: '0px 0px -124px 0px', threshold: [0, .98, 1] });
