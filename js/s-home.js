@@ -141,20 +141,43 @@ screen('c13', G2, 'Services', {
   render: () => {
     const t = curT('svc', 'Services'), cat = curF('svc', 'All'), sort = curF('svcsort', 'Recommended');
     let list = D.services.filter(s => cat === 'All' || s.cat === cat);
-    if (sort === 'Price') list = [...list].sort((a, b) => a.price - b.price);
+    const so = SVC_SORTS.find(x => x[0] === sort) || SVC_SORTS[0];
+    if (so[3]) list = [...list].sort(so[3]);
     const [first, ...rest] = list;
     return `<div class="lx">
     <div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Downtown · ${D.services.length} services</span><h1 style="font-size:34px">Treatments, made calm.</h1></div>
       <div class="row" style="gap:8px">${seg(['Services', 'Combos'], 'svc', 'Services')}</div></div>
     ${t === 'Services' ? `<label class="sbox" style="display:flex;width:100%">${ic('search', 18)}<input placeholder="Search services" data-go-focus="c11" aria-label="Search services"></label>
       <div class="lx-scroll">${chips(['All', ...D.cats], 'svc', 'All')}</div>
-      <div class="between lx-sortrow" style="gap:10px;margin-top:-6px"><span class="mut sm">${list.length} services · sorted by ${sort === 'Price' ? 'price, low to high' : 'your visits and rating'}</span>
-        <button class="lx-sort" data-act="filter:svcsort:${sort === 'Price' ? 'Recommended' : 'Price'}" aria-label="Change sort">${ic('sort', 15)}${sort === 'Price' ? 'Price' : 'Recommended'}</button></div>
+      <div class="between lx-sortrow" style="gap:10px;margin-top:-6px"><span class="mut sm">${list.length} services · sorted by ${so[2]}</span>
+        <button class="lx-sort" data-act="sortOpen" aria-haspopup="dialog" aria-label="Sort services, now ${so[1]}">${ic('sort', 15)}${so[1]}</button></div>
       ${first ? `<div class="lx-grid">${lxSvc(first, { wide: true })}${rest.map(s => lxSvc(s)).join('')}</div>` : empty('spark', 'Nothing here yet', 'Try another category.')}`
       : `<div class="lx-grid">${lxSvc(D.combo, { wide: true })}${lxCard('Why book a combo?', lxChecks(['One specialist for the whole appointment', 'You never move chairs', 'A combo price lower than booking each service']))}</div>`}
-    ${note('All prices in CAD. Pay at the salon. Combos are listed separately.')}</div>`;
+    ${note('All prices in CAD. Pay at the salon. Combos are listed separately.')}</div>
+    ${S.sortOpen ? sortSheet(sort, list.length) : ''}`;
   }
 });
+// Sort options for the services list: [key, button label, sentence, compare, icon]
+const SVC_SORTS = [
+  ['Recommended', 'Recommended', 'your visits and rating', null, 'spark'],
+  ['Popular', 'Most popular', 'most booked first', (a, b) => b.n - a.n, 'bolt'],
+  ['Rating', 'Top rated', 'highest rating first', (a, b) => b.rate - a.rate || b.n - a.n, 'star'],
+  ['PriceLow', 'Price: low to high', 'price, low to high', (a, b) => a.price - b.price, 'tag'],
+  ['PriceHigh', 'Price: high to low', 'price, high to low', (a, b) => b.price - a.price, 'tag'],
+  ['Shortest', 'Shortest first', 'shortest appointment first', (a, b) => a.min - b.min, 'clock'],
+  ['Longest', 'Longest first', 'longest appointment first', (a, b) => b.min - a.min, 'clock']
+];
+const sortSheet = (cur, n) => `<div class="sh-ov" data-act="sortClose" aria-hidden="true"></div>
+  <div class="sh-sheet" role="dialog" aria-modal="true" aria-labelledby="sort-t">
+    <span class="sh-grab" aria-hidden="true"></span>
+    <div class="between"><h2 id="sort-t" class="sh-t">Sort services</h2><button class="sh-x" data-act="sortClose" aria-label="Close">${ic('x', 18)}</button></div>
+    <div class="sh-opts" role="radiogroup">${SVC_SORTS.map(([k, l, d, , i]) => `<button class="sh-opt${k === cur ? ' on' : ''}" role="radio" aria-checked="${k === cur}" data-act="sortPick:${k}">
+      <span class="sh-oi">${ic(i, 18)}</span><span class="sh-ot"><b>${l}</b><small>Sorted by ${d}</small></span><span class="sh-rd" aria-hidden="true">${ic('check', 12)}</span></button>`).join('')}</div>
+    <button class="btn full" data-act="sortClose">Show ${n} services</button>
+  </div>`;
+ACT.sortOpen = () => { S.sortOpen = true; rerender(); };
+ACT.sortClose = () => { S.sortOpen = false; rerender(); };
+ACT.sortPick = k => { S.f = S.f || {}; ACT.filter && ACT.filter(`svcsort:${k}`); S.sortOpen = false; rerender(); };
 D.combo.desc = 'A haircut, full colour and a finishing gloss with one specialist for the full appointment.';
 
 ACT.bookSvc = id => { S.book.items = [id]; if (id === 'combo') S.book.staff = 'er'; go('c22'); };
