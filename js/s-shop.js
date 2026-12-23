@@ -117,13 +117,16 @@ screen('c39', G4, 'Your bag', {
     if (!T.count) return lxCard('', empty('bag', 'Your bag is empty', 'Salon-favourite care, ready for pickup or delivery.', btn('Go to the shop', { go: 'c36' })));
     return `<div class="split"><div class="lx"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">${T.count} item${T.count > 1 ? 's' : ''}</span><h1 style="font-size:34px">Your bag</h1></div>
       ${lxCard('', `<div class="lx-list">${T.rows.map(({ p, q }) => lxRow({ cls: 'lxb-row', lead: lxTile(p.kind), t: p.name, d: `${p.size} · In stock · <button class="link sm" data-act="rm:${p.id}">Remove</button>`, r: `<span class="row" style="gap:14px"><div class="qty"><button data-act="bq:${p.id}:-1" aria-label="Fewer">${ic('minus', 18)}</button><span>${q}</span><button data-act="bq:${p.id}:1" aria-label="More">${ic('plus', 18)}</button></div><b style="min-width:72px;text-align:right">${money(p.price * q)}</b></span>` })).join('')}</div>`)}
-      ${lxCard('Promo code', `<div class="row" style="gap:10px"><input class="inp" id="bag-v" placeholder="Promo code" value="${S.shopVoucher || ''}" aria-label="Promo code" style="flex:1">${btn(S.shopVoucher ? 'Remove' : 'Apply', { k: 'ghost', act: 'shopV' })}</div>`)}
+      ${(() => { const vs = D.vouchers.filter(v => ['SHOP5', 'WELCOME10', 'BDAY15'].includes(v.code)), on = S.shopVoucher;
+        return lxCard('Vouchers', `<div class="vc-list">${vs.filter(v => !on || v.code === on).map(v => { const sel = v.code === on, big = v.pct ? v.pct + '%' : '$' + v.amt; return `<button class="vc${sel ? ' on' : ''}" data-act="shopPick:${v.code}" aria-pressed="${sel}"><span class="vc-v"><b>${big}</b><small>off</small></span><span class="vc-b"><b>${v.title}</b><span class="vc-code">${v.code}</span><small>${sel ? 'Applied · saves ' + money(T.disc) : v.exp}</small></span><span class="vc-ck">${sel ? ic('check', 14) : ''}</span></button>`; }).join('')}</div>
+        ${on ? `<button class="vc-more" data-act="shopPick:${on}">Remove voucher</button>` : `<label class="vc-in">${ic('tag', 18)}<input id="bag-v" placeholder="Have a code? Enter it here" aria-label="Voucher code" autocapitalize="characters" autocomplete="off"><button type="button" data-act="shopV">Apply</button></label>`}`, { right: on ? '' : `<span class="vc-n">${vs.length} available</span>` }); })()}
       ${note('Quantity is limited by stock. Shipping and tax are estimates until checkout.')}
     </div>${bagAside('Checkout', 'next:c40', { est: 1 })}</div>`;
   }
 });
 ACT.rm = id => { delete S.bag[id]; rerender(); toast('Removed from bag', prd(id).name, 'trash'); };
 ACT.bq = a => { const [id, d] = a.split(':'); S.bag[id] = Math.max(0, Math.min(9, (S.bag[id] || 0) + +d)); if (!S.bag[id]) delete S.bag[id]; rerender(); };
+ACT.shopPick = c => { S.shopVoucher = S.shopVoucher === c ? null : c; rerender(); if (S.shopVoucher) toast('Voucher applied', c, 'tag'); };
 ACT.shopV = () => { if (S.shopVoucher) { S.shopVoucher = null; rerender(); return; } const v = (document.getElementById('bag-v').value || '').trim().toUpperCase(); if (D.vouchers.some(x => x.code === v)) { S.shopVoucher = v; rerender(); toast('Voucher applied', v, 'tag'); } else { const i = document.getElementById('bag-v'); i.style.borderColor = 'var(--bad)'; toast('That code does not work', 'Try WELCOME10', 'alert'); } };
 
 const cardLabel = { visa: 'Visa ending 4242 · default', mc: 'Mastercard ending 1881', gift: 'Gift card GC-8842-0192' };

@@ -40,7 +40,8 @@ const D = {
     { code: 'WELCOME10', title: 'Welcome offer', val: '10% off', exp: 'Expires 30 Apr 2026', pct: 10 },
     { code: 'GLOW20', title: 'Colour refresh', val: '$20 off', exp: 'Expires 18 May 2026', amt: 20 },
     { code: 'COLOR20', title: '20% off any colour', val: '20% off', exp: 'Valid until 30 Apr 2026', pct: 20, offer: true },
-    { code: 'BDAY15', title: 'Birthday treat', val: '$15 off', exp: 'Expires 30 Apr 2026', amt: 15 }
+    { code: 'BDAY15', title: 'Birthday treat', val: '$15 off', exp: 'Expires 30 Apr 2026', amt: 15 },
+    { code: 'SHOP5', title: 'Shop welcome', val: '$5 off', exp: 'Expires 31 May 2026', amt: 5, shopOnly: true }
   ],
   rewards: [
     { id: 'r1', title: '$10 off any service', cost: 100, unit: 'points', note: 'One voucher per booking.', type: 'Points' },
