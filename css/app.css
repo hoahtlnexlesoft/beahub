@@ -3312,3 +3312,66 @@ img.ph-dk{object-position:50% 50%!important}
 @container (min-width:560px){.of2{grid-template-columns:repeat(2,minmax(0,1fr))}.of2-c:first-child{grid-column:1/-1}}
 .of2-big{font-size:clamp(34px,12cqi,56px)}
 .of2-t{font-size:clamp(17px,5.4cqi,24px)}
+/* ===== Large screens (iPad, Duo open): one refined scale. Big canvas does not mean big type: the space does the work. ===== */
+/* buttons hug the label or sit centred at a calm width, never a bar across the panel */
+body:not(.cmp):not(.duo) .btn{height:44px;font-size:14.5px;padding-inline:20px}
+body:not(.cmp):not(.duo) .btn.sm{height:36px;font-size:13px;padding-inline:15px}
+body:not(.cmp):not(.duo) .btn.full{width:100%;max-width:268px;justify-self:center;align-self:center;margin-inline:auto}
+body:not(.cmp):not(.duo) :is(.view,.auth .form) .btn:not(.full,.sm){width:auto}
+body:not(.cmp) .lc-cta{display:flex;justify-content:center}body:not(.cmp) .lc-cta .btn{flex:none;width:100%;max-width:268px}
+body:not(.cmp) .btn.sm{white-space:nowrap}
+/* headings and figures */
+body:not(.cmp) .auth .form h1{font-size:30px;line-height:1.15}
+body:not(.cmp) .pane .big{font-size:36px;line-height:1.12}
+body:not(.cmp) .obx-h{font-size:38px}
+body:not(.cmp) .view h1:not(.lx-ht,.bk-t,.obx-h){font-size:28px!important;line-height:1.2}
+body:not(.cmp) .view .bk-t{font-size:26px!important;line-height:1.2}
+body:not(.cmp) .view .lx-ht{font-size:31px;line-height:1.14}
+body:not(.cmp) .view h2:not(.bk-t){font-size:20px!important}
+body:not(.cmp) .view .lx-big{font-size:29px!important;line-height:1.1}
+body:not(.cmp) .hm4-when{font-size:25px}body:not(.cmp) .hm4-date b{font-size:30px}
+body:not(.cmp) .hm5-num{font-size:38px}
+body:not(.cmp) .view .lx-code{font-size:19px;white-space:nowrap}
+body:not(.cmp) .lx-vl b{font-size:23px}
+body:not(.cmp) .lx-pl b{font-size:34px}
+body:not(.cmp) .view .code{font-size:46px!important}
+body:not(.cmp) .date b{font-size:21px}
+body.duo:not(.cmp) .pane .big,body.duo:not(.cmp) .obx-h{font-size:30px}
+body.duo:not(.cmp) .view .lx-ht{font-size:26px}body.duo:not(.cmp) .auth .form h1{font-size:24px}
+body.duo:not(.cmp) .view h1:not(.lx-ht,.bk-t,.obx-h),body.duo:not(.cmp) .view .bk-t{font-size:23px!important}
+body.duo:not(.cmp) .view .lx-big{font-size:26px!important}
+/* offers: a slim feature card, then even pairs */
+body:not(.cmp) .of2{gap:18px}
+body:not(.cmp) .of2-c{border-radius:24px;align-items:center}
+body:not(.cmp) .of2-c:first-child{height:236px}body:not(.cmp) .of2-c:not(:first-child){height:226px}
+body:not(.cmp) .of2-b{gap:5px;padding:20px 24px;max-width:min(66cqi,430px)}
+body:not(.cmp) .of2-tag{height:28px;padding:0 12px 0 10px;font-size:12px;margin-bottom:6px}
+body:not(.cmp) .of2-tag svg{width:14px!important;height:14px!important}
+body:not(.cmp) .of2-big{font-size:46px;line-height:1}body:not(.cmp) .of2-t{font-size:20px;line-height:1.2}
+body:not(.cmp) .of2-d{font-size:13.5px;gap:8px;margin-top:2px}body:not(.cmp) .of2-d svg{width:15px!important;height:15px!important}
+body:not(.cmp) .of2-btn{height:36px;padding:0 16px;font-size:13.5px;margin-top:8px}
+body:not(.cmp) .of2-c:not(:first-child) .of2-big{font-size:38px}
+/* facts read in full */
+body:not(.cmp) .lx-ft b{font-size:14px;line-height:1.3;white-space:normal;overflow:visible}
+body:not(.cmp) .lx-ft small{font-size:10px;letter-spacing:.1em}
+/* address text keeps the card's inset */
+body:not(.cmp) .lx-addr>p{margin:0 18px;padding:0}
+/* voucher ticket: narrower stub, code on one line */
+body:not(.cmp):not(.duo) .lx-pass{grid-template-columns:132px minmax(0,1fr)}
+/* profile: settings button in the corner of the text side, not floating mid-card */
+body:not(.cmp) .pf2-hero .lx-htop{justify-content:flex-start;gap:12px}body:not(.cmp) .pf2-gear{margin-left:0;width:32px;height:32px}
+body:not(.cmp) .pf2-av{width:72px;height:72px;font-size:26px}
+body:not(.cmp) .view .lx-addr>p{margin:0!important;padding:0 18px!important}
+body:not(.cmp) .of2{grid-template-columns:repeat(2,minmax(0,1fr))}body:not(.cmp) .of2-c:first-child{grid-column:1/-1}
+body.duo:not(.cmp) .of2-c:first-child{height:206px}body.duo:not(.cmp) .of2-c:not(:first-child){height:212px}
+body.duo:not(.cmp) .hw-chip{display:none}
+body:not(.cmp) .hm5 .hm5-num,body:not(.cmp) .view b.hm5-num,body:not(.cmp) .hm5-num b{font-size:38px!important}
+body:not(.cmp) .lx-gift .serif{font-size:32px!important}
+body:not(.cmp) .hold>.serif{font-size:27px!important}
+body:not(.cmp) .bk-mini .lx-ey{white-space:nowrap;letter-spacing:.06em}
+body:not(.cmp) .lxp-info .btn.grow{max-width:200px}
+body.duo:not(.cmp) .of2-c:first-child{height:auto;min-height:214px}body.duo:not(.cmp) .of2-c:not(:first-child){height:auto;min-height:236px}
+body.duo:not(.cmp) .of2-b{padding:18px 20px}body.duo:not(.cmp) .of2-c:not(:first-child) .of2-b{max-width:64%}
+body.duo:not(.cmp) .of2-big{font-size:40px}body.duo:not(.cmp) .of2-c:not(:first-child) .of2-big{font-size:33px}
+body:not(.cmp) .lx-prog .btn{justify-self:start}
+body:not(.cmp) .bk-mini .eyebrow{white-space:nowrap;letter-spacing:.06em}
