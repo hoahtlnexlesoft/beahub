@@ -300,7 +300,7 @@ screen('c19', G2, 'Offers', {
         <span class="lx-sph" aria-hidden="true">${offerArt[i] ? ART.service(offerArt[i]) : PH('')}</span>
         <span class="lx-stop"><span class="lx-glass">${o.badge}</span></span>
         <span class="lx-sb"><span class="lx-offbig">${offerBig[i]}</span><b>${o.title}</b><span class="lx-sdesc">${o.desc}</span><span class="lx-smeta"><span>${i ? 'Details' : 'View offer'}</span><span class="lx-price">${ic('right', 16)}</span></span></span></article>`).join('')}</div>`
-      : t === 'Used' ? lxCard('', `<div class="lx-list">${lxRow({ i: 'ticket', t: 'REWARD10 · $10 off', d: 'Used 20 Mar 2026 · Color Treatment', r: tag('Used') })}</div>`)
+      : t === 'Used' ? `<div class="ofu">${[['$10', 'off', 'REWARD10', '20 Mar 2026', 'Color Treatment', '$10.00'], ['15%', 'off', 'WELCOME15', '2 Feb 2026', 'Glow Facial', '$14.25']].map(([v, u, code, d, what, saved]) => `<article class="ofu-t"><div class="ofu-l"><b>${v}</b><small>${u}</small></div><div class="ofu-r"><span class="ofu-code">${code}</span><b>${what}</b><span class="ofu-m">${ic('check', 13)}Used ${d} · Downtown</span><span class="ofu-s">You saved ${saved}</span></div><span class="ofu-stamp" aria-hidden="true">Used</span></article>`).join('')}</div>`
         : lxCard('', empty('ticket', 'No expired offers', 'Offers you did not use in time will show here.'))}
     ${note('One voucher per booking or order.')}</div>`;
   }

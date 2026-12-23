@@ -3194,3 +3194,19 @@ button.ct-act{border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:70
 .dwide .lx-g3>:not(.lx-addcard){width:100%;max-width:335px}
 .dwide .lx-pass .lx-pl b{font-size:34px}
 .dwide .split .lxb-row{flex-wrap:wrap;row-gap:10px}.dwide .split .lxb-row .lx-rt{flex:1 1 calc(100% - 100px)}.dwide .split .lxb-row>.row,.dwide .split .lxb-row>:last-child{margin-left:auto}
+/* Offers · Used: ticket stubs with a perforated tear line, code, what it was used on, savings and a soft stamp */
+.ofu{display:grid;gap:14px}
+@media (min-width:761px){.ofu{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ofu-t{--n:var(--bg);position:relative;display:grid;grid-template-columns:104px minmax(0,1fr);border-radius:22px;background:var(--surf);box-shadow:var(--sh);overflow:hidden;
+  -webkit-mask:radial-gradient(circle 11px at 104px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at 104px 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+  mask:radial-gradient(circle 11px at 104px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at 104px 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.ofu-l{display:grid;place-content:center;justify-items:center;gap:2px;padding:18px 8px;color:#fff;background:linear-gradient(160deg,#8E8189,#6E6470);position:relative}
+.ofu-l::after{content:"";position:absolute;right:0;top:14px;bottom:14px;border-right:2px dashed var(--surf)}
+.ofu-l b{font:500 32px/1 var(--serif);letter-spacing:-.02em}.ofu-l small{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.ofu-r{display:grid;gap:4px;padding:16px 18px 16px 20px;min-width:0}
+.ofu-code{justify-self:start;font:700 11.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;padding:5px 8px;border-radius:7px;background:var(--surf2);color:var(--mut)}
+.ofu-r>b{font-size:16px;margin-top:4px}
+.ofu-m{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
+.ofu-m svg{flex:none;width:16px!important;height:16px!important;padding:2px;border-radius:50%;background:var(--lsoft);color:var(--link);stroke-width:3}
+.ofu-s{font-size:13px;font-weight:700;color:var(--link)}
+.ofu-stamp{position:absolute;right:14px;top:14px;transform:rotate(-10deg);padding:3px 10px;border:2px solid color-mix(in srgb,var(--mut) 45%,transparent);border-radius:8px;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:color-mix(in srgb,var(--mut) 70%,transparent)}
