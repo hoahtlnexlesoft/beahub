@@ -73,9 +73,14 @@ ACT.piSave = k => { PI[k].save(); document.querySelector('.scrim')?.remove(); if
 screen('c61', G6, 'Personal info', {
   nav: 'profile', title: 'Personal info', crumb: 'Profile',
   render: () => `${pfHead('Profile', 'Personal info')}<div class="pi-sub">${subNav('c61')}</div><div class="pi3">
-    <section class="pi-hero2"><span class="pi-pat" aria-hidden="true"></span><span class="pi-glow" aria-hidden="true"></span><span class="pi-sp s1" aria-hidden="true"></span><span class="pi-sp s2" aria-hidden="true"></span><span class="pi-sp s3" aria-hidden="true"></span><label class="pi-ring" title="Change photo" style="--p:86"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="pig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E86AA0"/><stop offset="1" stop-color="#8FC25A"/></linearGradient></defs><circle cx="50" cy="50" r="46" class="bg"/><circle cx="50" cy="50" r="46" class="fg" pathLength="100"/></svg><span class="pi-face">${S.pi.first[0]}${S.pi.last[0]}</span><i><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.3"/></svg></i><input type="file" accept="image/*" hidden aria-label="Change photo"></label>
-      <div class="pi-txt"><span class="pi-tier2">${ic('crown', 13)}Gold member</span><h2>${esc(S.pi.first)} ${esc(S.pi.last)}</h2><small>Member since ${D.user.since}</small>
-      <div class="pi-stats"><button data-go="c56"><b>${D.user.points.toLocaleString()}</b><small>points</small></button><button data-go="c35"><b>${D.user.bookings}</b><small>visits</small></button><button data-go="c54"><b>3</b><small>vouchers</small></button></div><button class="pi-next" data-act="piEdit:phone"><b>86%</b><span>Verify your phone to finish</span>${ic('right', 14)}</button></div></section>
+    <section class="pi-card"><div class="pi-in">
+      <div class="pi-top"><span class="pi-side"><b>Gold</b><small>Member</small></span>
+        <label class="pi-ph" title="Change photo"><span>${S.pi.first[0]}${S.pi.last[0]}</span><i><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.3"/></svg></i><input type="file" accept="image/*" hidden aria-label="Change photo"></label>
+        <button class="pi-side r" data-go="c56"><b>${D.user.points.toLocaleString()}</b><small>Points</small></button></div>
+      <h2 class="pi-nm">${esc(S.pi.first)} ${esc(S.pi.last)}</h2><p class="pi-sb">Member since ${D.user.since} · Downtown</p>
+      <div class="pi-bar"><span>Profile complete</span><span class="pi-pc"><i style="--p:86%"></i><b>86%</b></span></div></div>
+      <button class="pi-add" data-act="piEdit:phone"><span><b>Verify your phone</b><small>Finish your profile and get 50 bonus points</small></span><i>${ic('plus', 22)}</i></button>
+    </section>
     <div class="pi-cols"><section class="pi-grp"><h3>About you</h3><div class="pi-box">${['name', 'dob', 'gen'].map(piRow).join('')}</div></section>
     <section class="pi-grp"><h3>Contact</h3><div class="pi-box">${['email', 'phone'].map(piRow).join('')}</div><p class="pi-foot">Used to sign in and for booking reminders.</p></section>
     <section class="pi-grp"><h3>Preferences</h3><div class="pi-box">${['salon', 'lang'].map(piRow).join('')}</div></section></div>
