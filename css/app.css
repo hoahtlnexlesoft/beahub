@@ -3262,3 +3262,10 @@ img.ph-dk{object-position:50% 50%!important}
 .spw-h{transform-box:fill-box;transform-origin:50% 50%;animation:spw-line .9s 2.95s cubic-bezier(.2,.75,.2,1) both}
 @keyframes spw-line{from{opacity:0;transform:scaleX(0)}}
 @media (prefers-reduced-motion:reduce){.spw-t{display:none}}
+/* Bring-a-friend card: lavender like the reference, with the 3D gift picture blended in */
+.of2-c.lt{background:radial-gradient(60% 80% at 80% 30%,#F6F2FA 0%,transparent 70%),linear-gradient(115deg,#E3DBF4 0%,#EEE8F6 45%,#E6E0F5 70%,#D9D0F0 100%);box-shadow:0 22px 40px -28px rgb(90 60 160/.35),inset 0 0 0 1px rgb(255 255 255/.6)}
+.of2-c.lt .of2-tag{background:rgb(225 214 250/.85);color:#3E2470}.of2-c.lt .of2-tag svg{color:#4B2A8A}
+.of2-c.lt .of2-big,.of2-c.lt .of2-t{color:#1C1430}
+.of2-c.lt .of2-d svg{color:#1C1430}
+.of2-art{right:0;bottom:0;top:0;width:52%;max-width:340px;filter:none;display:grid;align-items:center}
+.of2-art img{width:100%;height:auto;max-height:100%;object-fit:contain;mix-blend-mode:multiply;-webkit-mask:radial-gradient(closest-side at 50% 52%,#000 72%,transparent 100%);mask:radial-gradient(closest-side at 50% 52%,#000 72%,transparent 100%)}
