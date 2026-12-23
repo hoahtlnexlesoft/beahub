@@ -3089,3 +3089,7 @@ button.ct-act{border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:70
 .fu-two>*{margin:0}
 .lx-endcta{max-width:520px;width:100%;margin:4px auto 0}
 @media (max-width:760px){.fu-two{grid-template-columns:1fr;gap:var(--sp-s,8px)}}
+/* list-type cards: no extra row padding at the card edges, so top/bottom read as the same 16px */
+.lx-hours>div:first-child{padding-top:4px}.lx-hours>div:last-child{padding-bottom:0}
+.lx-card .lx-list>:last-child{margin-bottom:-12px}
+.lx-card .lx-list>:first-child{margin-top:-8px}
