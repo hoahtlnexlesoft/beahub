@@ -269,7 +269,11 @@ screen('c18', G2, 'Location', {
     ${lxHero({ img: ART.storefront(), tall: true, eyebrow: 'BeaHub salon', pill: s.open ? lxPill('Open now', 'ok') : lxPill(s.until), title: s.name, sub: s.addr,
       meta: `${lxM('clock', s.until)}${lxM('nav', s.km + ' from you')}`,
       actions: `${btn('Get directions', { ic: 'nav', act: `toast:Opening Maps|${s.addr}|nav` })}${btn('Call the salon', { k: 'lite', ic: 'phone', act: `toast:Calling ${s.name}|${D.user.phone}|phone` })}` })}
-    ${lxFacts([['nav', 'Distance', s.km], ['clock', 'Today', s.open ? 'Until 8:00 PM' : 'Opens 9:00 AM'], ['phone', 'Phone', D.user.phone], ['mail', 'Email', 'hello@beahub.ca']])}
+    ${lxCard('Contact the salon', `<div class="lx-list">
+      ${lxRow({ i: 'phone', t: '(604) 555-0188', d: 'Reception · 9 AM – 8 PM', act: `toast:Calling ${s.name}|(604) 555-0188|phone`, r: '<span class="ct-act">Call</span>' })}
+      ${lxRow({ i: 'mail', t: `${s.id === 'dt' ? 'downtown' : s.id === 'mt' ? 'midtown' : 'waterfront'}@beahub.ca`, d: 'Replies within a day', act: `toast:Opening Mail|${s.name}|mail`, r: '<span class="ct-act">Email</span>' })}
+      ${lxRow({ i: 'pin', t: s.addr.split(',')[0], d: `${s.addr.split(',').slice(1).join(',').trim()} · ${s.km} away`, act: `toast:Address copied|${s.addr}|copy`, r: '<span class="ct-act">Copy</span>' })}
+    </div>`)}
     <div class="lx-split"><div class="lx">
       ${lxMap(s.name)}
       ${lxCard('Amenities', `<div class="am-grid">${[['parking', 'Parking', '2 hours free'], ['access', 'Accessible', 'Step-free'], ['wifi', 'Wi-Fi', 'Free for guests'], ['cup', 'Drinks', 'Tea & coffee']].map(([i, t, d]) => `<div class="am-it">${lxIc(i)}<span><b>${t}</b><small>${d}</small></span></div>`).join('')}</div>`)}
