@@ -2930,3 +2930,18 @@ i.nb{font-style:normal;white-space:nowrap}.cmp i.nb{display:block;font-weight:50
 @media (prefers-reduced-motion:reduce){.pi-glow,.pi-sp,.pi-tier2::after{animation:none}}
 .pi-sp.s1{width:16px;height:16px}.pi-sp.s2{width:12px;height:12px}.pi-sp.s3{width:10px;height:10px}
 .pi-glow{filter:blur(26px);opacity:1;background:conic-gradient(from 200deg,rgb(232 106 160/.5),rgb(143 194 90/.42),rgb(232 197 140/.5),rgb(232 106 160/.5))}
+/* Personal info on phones: the hero runs edge to edge under the status bar and header (one surface, not a separate card) */
+@media (max-width:860px){
+  .shell.imx .main{position:relative}
+  .shell.imx .top{position:absolute;left:0;right:0;top:0;z-index:6;background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none}
+  .shell.imx .top>*{pointer-events:auto}
+  .shell.imx .top .ibtn{background:rgb(255 255 255/.7);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 6px 18px -12px rgb(43 26 43/.4),inset 0 0 0 1px rgb(255 255 255/.7)}
+  .shell.imx .view{padding-top:0}
+  .shell.imx .pi-hero2{margin:0 calc(-1 * clamp(18px,3vw,40px));padding-top:calc(92px + var(--sat,0px));border-radius:0 0 34px 34px;box-shadow:0 22px 40px -30px rgb(43 26 43/.45)}
+  .shell.imx .pi-glow{top:calc(72px + var(--sat,0px))}
+  .shell.imx .pi-sp.s1{top:calc(92px + var(--sat,0px))}.shell.imx .pi-sp.s2{top:calc(82px + var(--sat,0px))}.shell.imx .pi-sp.s3{top:calc(162px + var(--sat,0px))}
+}
+@media (max-width:860px){
+  .shell.imx .top{transition:background .25s,box-shadow .25s}
+  .shell.imx .top.sc{background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 1px 0 var(--line);pointer-events:auto}
+}

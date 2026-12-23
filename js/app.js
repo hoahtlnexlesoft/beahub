@@ -142,7 +142,7 @@ function patchNode(x, y) {
       <button class="ibtn" data-go="c39" aria-label="Your bag, ${bag} item${bag === 1 ? '' : 's'}">${ic('bag')}${bagBadge()}</button>
     </header>`;
     const tabs = `<nav class="tabs" aria-label="Main">${NAV.map(([i, l, go, k]) => `<button class="${k === 'shop' ? 'mid' : ''}${def.nav === k ? ' on' : ''}" data-go="${go}"${def.nav === k ? ' aria-current="page"' : ''}><span class="tb-i">${tabIc(k)}</span>${l}</button>`).join('')}</nav>`;
-    return `<div class="shell${body.includes('ihero') ? ' imm' : ''}">${rail}<div class="main">${top}<div class="view" id="view">${body}</div>${tabs}</div></div>`;
+    return `<div class="shell${body.includes('ihero') ? ' imm' : ''}${body.includes('pi-hero2') ? ' imx' : ''}">${rail}<div class="main">${top}<div class="view" id="view">${body}</div>${tabs}</div></div>`;
   }
 
   const TAB_ROOTS = ['c09', 'c35', 'c36', 'c50', 'c60'];
@@ -173,6 +173,7 @@ function patchNode(x, y) {
     } }
     try { def.mount && def.mount(app); } catch (e) { console.error(e); }
     try { typeof ctaDock === 'function' && ctaDock(); } catch (e) { console.error(e); }
+    try { const sh = document.querySelector('.shell.imx'), v = document.getElementById('view'), tp = sh && sh.querySelector('.top'); if (tp && v) { const f = () => tp.classList.toggle('sc', v.scrollTop > 40); v.addEventListener('scroll', f, { passive: true }); f(); } } catch (e) { console.error(e); }
     drawDrawer();
   }
   const idOf = h => { const m = String(h || '').match(/^([cs]\d+[a-z]?)/i); return m ? m[1].toLowerCase() : ''; };
