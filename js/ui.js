@@ -23,6 +23,10 @@ function seg(list, key, def) {
 const curF = (k, d) => S.filter[k] ?? d;
 const curT = (k, d) => S.tab[k] ?? d;
 const li = (icn, t, sub, right = ic('right', 18), o = {}) => `<${o.go || o.act ? 'button' : 'div'} class="li"${at({ 'data-go': o.go, 'data-act': o.act, 'data-set': o.set })}>${icn ? (icn.startsWith('<') ? icn : `<span class="ico ${o.tone || ''}">${ic(icn)}</span>`) : ''}<span class="t"><b>${t}</b>${sub ? `<span>${sub}</span>` : ''}</span>${right || ''}</${o.go || o.act ? 'button' : 'div'}>`;
+// Default avatar colours when there is no photo: one soft tone per person, picked from their name
+const AV_TONES = [['#E6F2E8', '#3E7A3F', '#CFE5D2'], ['#FBE6EF', '#B23A69', '#F3CCDC'], ['#FBF1D9', '#8C6614', '#EEDDB0'], ['#E4EEF7', '#2F6389', '#CADCEC'], ['#EFE7F5', '#6A4B8C', '#DDCFEA']];
+const avTone = name => AV_TONES[[...String(name)].reduce((a, c) => a + c.charCodeAt(0), 0) % AV_TONES.length];
+const avToneStyle = name => { const [bg, fg, ring] = avTone(name); return `--av-bg:${bg};--av-fg:${fg};--av-ring:${ring}`; };
 const av = (s, size = 48) => `<span class="av" style="width:${size}px;height:${size}px">${ART.portrait(s.p)}</span>`;
 const field = (label, val = '', o = {}) => `<div class="field"><label for="${o.id}">${label}</label>${o.pre ? `<div class="pre"><span>${o.pre}</span><input class="inp" id="${o.id}" type="${o.type || 'text'}" value="${esc(val)}" placeholder="${esc(o.ph || '')}"${o.ac ? ` autocomplete="${o.ac}"` : ''}></div>` : o.area ? `<textarea class="inp" id="${o.id}" placeholder="${esc(o.ph || '')}" maxlength="${o.max || 500}">${esc(val)}</textarea>` : `<input class="inp" id="${o.id}" type="${o.type || 'text'}" value="${esc(val)}" placeholder="${esc(o.ph || '')}"${o.ac ? ` autocomplete="${o.ac}"` : ''}>`}${o.hint ? `<span class="hint">${o.hint}</span>` : ''}</div>`;
 const sw = (id, on, label) => `<label class="sw"><input type="checkbox" id="${id}" ${on ? 'checked' : ''} aria-label="${esc(label || id)}"><i></i></label>`;

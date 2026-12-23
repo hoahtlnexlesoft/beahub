@@ -21,7 +21,7 @@ screen('c60', G6, 'Profile', {
     return `<div class="lx">
     <section class="lx-hero pf2-hero"><div class="lx-hph" aria-hidden="true">${ART.scene()}</div>
       <div class="lx-hin"><div class="lx-htop"><span class="lx-over">Gold member · since ${u.since}</span><button class="pf2-gear" data-go="c63" aria-label="Settings">${ic('sliders', 18)}</button></div>
-        <div class="pf2-me"><span class="pf2-av">${S.userImg ? meImg(200) : `${u.first[0]}${u.last[0]}`}</span><div class="lx-hmain"><h1 class="lx-ht">${u.first} ${u.last}</h1><p class="lx-hs">${u.phone} · ${u.email}</p></div></div>
+        <div class="pf2-me"><span class="pf2-av" style="${avToneStyle(u.first + u.last)}">${S.userImg ? meImg(200) : `${u.first[0]}${u.last[0]}`}</span><div class="lx-hmain"><h1 class="lx-ht">${u.first} ${u.last}</h1><p class="lx-hs">${u.phone} · ${u.email}</p></div></div>
         <div class="lx-hact">${btn('Edit profile', { go: 'c61', ic: 'edit' })}${btn('Rewards', { k: 'lite', ic: 'crown', go: 'c50' })}</div></div>
       <div class="lx-hside"><button class="pf2-pass" data-go="c60" aria-label="Customer code"><span class="lx-ey" style="color:#7A5A12">Customer code</span>${barcode(u.code)}<b>${u.code}</b><small>Show at reception to check in</small></button></div></section>
     ${lxFacts([['crown', 'Points', u.points.toLocaleString('en-US'), 'c56'], ['cal', 'Bookings', String(u.bookings).padStart(2, '0'), 'c35'], ['ticket', 'Vouchers', '03', 'c54'], ['wallet', 'Total spent', '$' + u.spent, 'c49']])}
@@ -78,7 +78,7 @@ screen('c61', G6, 'Personal info', {
   render: () => `${pfHead('Profile', 'Personal info')}<div class="pi-sub">${subNav('c61')}</div><div class="pi3">
     <section class="pi-card"><div class="pi-in">
       <div class="pi-top"><span class="pi-side"><b>Gold</b><small>Member</small></span>
-        <label class="pi-ph" title="Change photo">${S.userImg ? meImg(300) : `<span>${S.pi.first[0]}${S.pi.last[0]}</span>`}<i aria-hidden="true">${ic('camera', 20)}</i><input type="file" accept="image/*" hidden aria-label="Change photo"></label>
+        <label class="pi-ph" title="Change photo" style="${avToneStyle(S.pi.first + S.pi.last)}">${S.userImg ? meImg(300) : `<span>${S.pi.first[0]}${S.pi.last[0]}</span>`}<i aria-hidden="true">${ic('camera', 20)}</i><input type="file" accept="image/*" hidden aria-label="Change photo"></label>
         <button class="pi-side r" data-go="c56"><b>${D.user.points.toLocaleString()}</b><small>Points</small></button></div>
       <h2 class="pi-nm">${esc(S.pi.first)} ${esc(S.pi.last)}</h2><p class="pi-sb">Member since ${D.user.since} · Downtown</p>
       <div class="pi-bar"><span>Profile complete</span><span class="pi-pc"><i style="--p:86%"></i><b>86%</b></span></div></div>
