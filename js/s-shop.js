@@ -139,7 +139,7 @@ screen('c40a', G4, 'Choose payment method · shop', {
   render: () => `<div class="split"><div class="lx"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Payment</span><h1 style="font-size:34px">Choose payment method</h1></div>
     <div class="lx-g2">${[['visa', 'VISA', '4242', '08/28', 'linear-gradient(135deg,#3A2338,#1E121F)', 1], ['mc', 'Mastercard', '1881', '02/27', 'linear-gradient(135deg,#B89A6E,#7A5E3A)', 0]].map(([k, b, l, e, bg, d]) => `<button class="lx-ccpick${(S.card || 'visa') === k ? ' on' : ''}" data-act="card:${k}">${cardVis(b, l, e, bg, d)}<span class="row" style="gap:10px"><span class="rd"></span><b class="sm">${b === 'VISA' ? 'Visa' : b} ending ${l}</b><span class="mut xs">Expires ${e}</span></span></button>`).join('')}</div>
     <div class="col">${opt(S.card === 'gift', 'Gift card', 'GC-8842-0192 · $75.00 balance', 'card:gift', lxIc('gift'))}</div>
-    ${btn('Add a new card', { k: 'ghost', ic: 'plus', go: 'c48' })}</div>
+    <button class="addnew" data-go="c48"><span class="addnew-i">${ic('plus', 20)}</span><span class="bk-in"><b>Add a new card</b><small>Visa, Mastercard, Amex or Apple Pay</small></span>${ic('right', 16)}</button></div>
     <aside class="side"><div class="lx-card">${pr('Total', money(bagTotals().total), 'tot')}${btn('Use this method', { full: true, act: 'back' })}</div></aside></div>`
 });
 ACT.card = v => { S.card = v; rerender(); };

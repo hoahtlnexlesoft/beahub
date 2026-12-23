@@ -3672,3 +3672,62 @@ button.lx-fact:hover{background:color-mix(in srgb,var(--rose) 8%,var(--bg))}
 .dshell:not(.dwide) .lx-bar2.dock{position:absolute;z-index:19;left:12px;right:8px;bottom:14px;width:auto;margin:0;transform:none}
 .dshell:not(.dwide) .view:has(~.cta-dock){padding-bottom:92px}
 .dshell:not(.dwide) .cta-dock .lx-b2in{padding:6px 6px 6px 18px;border-radius:26px}
+/* Add-new action: full-width dashed tile with a pink plus — clearly tappable, not a faint ghost pill */
+.addnew{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:12px 16px;border-radius:18px;text-align:left;background:color-mix(in srgb,var(--rsoft) 55%,var(--surf));border:1.5px dashed color-mix(in srgb,var(--rose) 45%,transparent);color:var(--ink);transition:background .2s,border-color .2s,transform .15s}
+.addnew:hover{background:var(--rsoft);border-color:var(--rose)}.addnew:active{transform:scale(.99)}
+.addnew-i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#fff;background:linear-gradient(180deg,#CE3A7A,#BE2D69);box-shadow:0 8px 16px -8px rgb(206 58 122/.6)}
+.addnew-i svg{stroke-width:2.4}
+.addnew .bk-in{flex:1}.addnew .bk-in b{font-size:15px;color:var(--rink)}.addnew>svg:last-child{color:var(--rink)}
+/* ===== Booking steps tidy-up ===== */
+/* phones: steps 1–4 keep only the docked total + button; the big summary card is for review */
+.cmp aside.bk-step{display:none}
+.cmp .view:has(aside.bk-step){padding-bottom:190px}
+/* review: summary without the photo header on phones */
+.cmp aside.bk-rev .bk-sph{display:none}
+/* next available */
+.bk-next{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;border-radius:18px;background:var(--lsoft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--leaf) 25%,transparent)}
+.bk-nic{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--leaf);color:#fff}
+.bk-next .bk-in{flex:1}.bk-next .bk-in small{font-size:12px;color:var(--link);font-weight:700}.bk-next .bk-in b{font-size:15px}
+.bk-take{flex:none;height:38px;padding:0 16px;border-radius:999px;background:#fff;color:var(--link);font-weight:800;font-size:14px;box-shadow:0 6px 14px -10px rgb(63 110 28/.6)}
+.bk-take:hover{background:var(--link);color:#fff}
+.bk-sgh{display:flex;align-items:center;gap:8px;font-size:14px}.bk-sgh small{margin-left:auto;font-size:12px;color:var(--mut);font-weight:700}
+/* who is it for */
+.bk-who2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bk-who2 button{display:flex;align-items:center;gap:10px;padding:12px;border-radius:18px;background:var(--surf);box-shadow:inset 0 0 0 1px var(--line);text-align:left;position:relative;transition:box-shadow .2s}
+.bk-who2 button.on{box-shadow:inset 0 0 0 1.5px var(--ink),0 10px 24px -16px rgb(43 26 43/.45)}
+.bk-who2 .bk-in{flex:1;min-width:0}.bk-who2 .bk-in small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-wav{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font-weight:800;font-size:14px;color:#5B4127;background:radial-gradient(circle at 35% 30%,#FBEFD9,#E8C994 62%,#C9A06A)}
+.bk-wav.g{background:var(--surf2);color:var(--ink)}
+.bk-who2 .sh-rd{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;color:transparent;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 22%,transparent)}
+.bk-who2 .on .sh-rd{background:#2B1A2B;color:#fff;box-shadow:none}
+.bk-who2 .sh-rd svg{stroke-width:3}
+.cmp .bk-who2{grid-template-columns:1fr}
+.bk-card h3{font-size:18px}
+/* review */
+.bk-hold{display:flex;align-items:center;gap:14px;background:var(--surf);border:0;box-shadow:var(--sh)}
+.bk-hold-t{font:800 26px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--rink)}
+.bk-appt{border-radius:24px}
+/* ===== Calendar v2: quiet month header, pill day chips with an availability dot, rounded time pills ===== */
+.cal-h{display:flex;align-items:center;justify-content:space-between}
+.cal-h b{font:500 22px/1 var(--serif)}.cal-h b span{color:var(--mut)}
+.cal-nav{display:flex;gap:6px}
+.cal-nav button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--surf2);color:var(--ink);transition:background .2s}
+.cal-nav button:hover{background:var(--line)}
+.cal-d{gap:8px;padding:4px 2px 6px;scrollbar-width:none}.cal-d::-webkit-scrollbar{display:none}
+.cal-d .date{width:58px;height:80px;border-radius:999px;border:0;background:var(--surf2);gap:3px;transform:none;box-shadow:none;transition:background .2s,color .2s,transform .2s}
+.cal-d .date span{font-size:11.5px;font-weight:700;color:var(--mut);letter-spacing:.02em}
+.cal-d .date b{font:700 21px/1 var(--sans);font-variant-numeric:tabular-nums}
+.cal-d .date i{width:5px;height:5px;border-radius:50%;margin-top:2px;background:var(--leaf)}
+.cal-d .date i.av1{background:#E8A548}.cal-d .date i.av0{background:transparent}
+.cal-d .date:hover:not(.on){background:var(--line)}
+.cal-d .date.today:not(.on) span{color:var(--rink)}
+.cal-d .date.on{background:#2B1A2B;color:#fff;transform:translateY(-2px);box-shadow:0 12px 22px -12px rgb(43 26 43/.6)}
+.cal-d .date.on span{color:rgb(255 255 255/.7)}.cal-d .date.on i{background:#fff}
+.cal-d .date.off{opacity:1;background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.cal-d .date.off b,.cal-d .date.off span{color:color-mix(in srgb,var(--mut) 55%,transparent)}
+.slots{grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.slot{height:44px;border-radius:999px;border:1px solid var(--line);background:var(--surf);font-weight:700;font-size:14.5px;font-variant-numeric:tabular-nums;transition:background .2s,border-color .2s,color .2s}
+.slot:hover{border-color:var(--ink)}
+.slot.on{background:#2B1A2B;border-color:#2B1A2B;color:#fff;box-shadow:0 10px 20px -12px rgb(43 26 43/.6)}
+.slot.off{opacity:1;text-decoration:none;background:var(--surf2);border-color:transparent;color:color-mix(in srgb,var(--mut) 50%,transparent)}
+.cmp .slots{grid-template-columns:repeat(3,minmax(0,1fr))}

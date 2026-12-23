@@ -6,7 +6,7 @@ const bookHead = (n, t, d) => `<div class="bk-head"><ol class="bk-steps" aria-la
 const staffLabel = () => S.book.staff === 'any' ? 'Any staff' : stf(S.book.staff)?.name || 'Any staff';
 function bookAside(cta, act, o = {}) {
   const T = bookTotals(), st = S.book.staff === 'any' ? null : stf(S.book.staff), lead = T.items[0];
-  return `<aside class="side"><div class="bk-sum">
+  return `<aside class="side${o.review ? ' bk-rev' : ' bk-step'}"><div class="bk-sum">
     <div class="bk-sph">${ART.service(lead ? lead.cat : 'Hair')}<span class="bk-sov"><span class="lx-over">Your visit</span><span class="lx-pill">${ic('pin', 13)}${salon().name}</span></span></div>
     <div class="bk-sb">
     <div class="bk-sh"><span class="lx-ey">${T.items.length} service${T.items.length === 1 ? '' : 's'} · ${T.min} min</span>${T.items.length ? `<button class="bk-edit" data-go="c21">Edit</button>` : ''}</div>
@@ -58,16 +58,16 @@ ACT.staff = id => { S.book.staff = id; rerender(); };
 const SLOTS = { Morning: ['9:00', '9:30', '10:00', '10:30', '11:00', '11:30'], Afternoon: ['12:00', '12:30', '1:00', '1:30', '2:00', '2:30', '3:00', '3:30'], Evening: ['5:00', '5:30', '6:00', '6:30'] };
 const ampm = (g, t) => `${t} ${g === 'Morning' ? 'AM' : 'PM'}`;
 function dateStrip(sel, act) {
-  return `<div class="between"><h3>April 2026</h3><div class="row">${ibtn('left', { act: 'toast:Earlier dates|Today is the earliest you can book|cal', aria: 'Previous' })}${ibtn('right', { act: 'toast:More dates|Bookings open 6 weeks ahead|cal', aria: 'Next' })}</div></div>
-  <div class="dates" role="listbox" aria-label="Date">${Array.from({ length: 12 }, (_, k) => k + 3).map(d => `<button class="date${d === sel ? ' on' : ''}${d === 12 ? ' off' : ''}" data-act="${act}:${d}" role="option" aria-selected="${d === sel}"><span>${dayName(d)}</span><b>${d}</b></button>`).join('')}</div>`;
+  return `<div class="cal-h"><b>April <span>2026</span></b><div class="cal-nav"><button data-act="toast:Earlier dates|Today is the earliest you can book|cal" aria-label="Previous">${ic('left', 16)}</button><button data-act="toast:More dates|Bookings open 6 weeks ahead|cal" aria-label="Next">${ic('right', 16)}</button></div></div>
+  <div class="dates cal-d" role="listbox" aria-label="Date">${Array.from({ length: 12 }, (_, k) => k + 3).map(d => { const free = Object.values(SLOTS).flat().filter(t => !taken(d, t)).length, lvl = d === 12 ? 0 : free > 14 ? 3 : free > 10 ? 2 : 1; return `<button class="date${d === sel ? ' on' : ''}${d === 12 ? ' off' : ''}${d === 3 ? ' today' : ''}" data-act="${act}:${d}" role="option" aria-selected="${d === sel}" aria-label="${dayName(d)} ${d} April${d === 12 ? ', closed' : ''}"><span>${d === 3 ? 'Today' : dayName(d)}</span><b>${d}</b><i class="av${lvl}" aria-hidden="true"></i></button>`; }).join('')}</div>`;
 }
 const taken = (d, t) => (d * 7 + t.length * 3 + parseInt(t)) % 5 === 0;
 screen('c23', G3, 'Pick a time', {
   nav: 'bookings', title: 'Book a visit', crumb: 'Booking',
   render: () => `<div class="split"><div class="sec">${bookHead(3, 'Pick a time', '')}
     <div class="card" style="display:grid;gap:18px">${dateStrip(S.book.day, 'day')}
-      <div class="banner ok" style="font-weight:600">${ic('bolt')}<span>Next available <i class="nb"><i class="mx">· </i>Sat 4 Apr, 10:00 AM</i></span><button class="link" style="margin-left:auto" data-act="slotq:4:10:00 AM">Take it</button></div>
-      ${Object.entries(SLOTS).map(([g, ts]) => `<div class="col"><span class="flabel row" style="gap:8px">${ic(g === 'Evening' ? 'moon' : 'sun', 16)}${g}</span><div class="slots">${ts.map(t => { const v = ampm(g, t); return `<button class="slot${S.book.time === v ? ' on' : ''}${taken(S.book.day, t) ? ' off' : ''}" data-act="time:${v}" aria-pressed="${S.book.time === v}">${t}</button>`; }).join('')}</div></div>`).join('')}
+      <div class="bk-next"><span class="bk-nic">${ic('bolt', 18)}</span><span class="bk-in"><small>Next available</small><b>Sat 4 Apr · 10:00 AM</b></span><button class="bk-take" data-act="slotq:4:10:00 AM">Take it</button></div>
+      ${Object.entries(SLOTS).map(([g, ts]) => `<div class="col bk-sg"><span class="bk-sgh">${ic(g === 'Evening' ? 'moon' : 'sun', 16)}<b>${g}</b><small>${ts.filter(t => !taken(S.book.day, t)).length} free</small></span><div class="slots">${ts.map(t => { const v = ampm(g, t); return `<button class="slot${S.book.time === v ? ' on' : ''}${taken(S.book.day, t) ? ' off' : ''}" data-act="time:${v}" aria-pressed="${S.book.time === v}">${t}</button>`; }).join('')}</div></div>`).join('')}
     </div>
     ${note('Times shown in America/Vancouver (12-hour). A 5-minute hold starts at review, not when you pick.', 'clock')}
   </div>${bookAside('Continue', 'next:c24')}</div>`
@@ -80,20 +80,19 @@ screen('c24', G3, 'A few details', {
   nav: 'bookings', title: 'Book a visit', crumb: 'Booking',
   render: () => {
     const me = S.book.forWho === 'me';
-    return `<div class="split"><div class="sec">${bookHead(4, 'Who is this appointment for?', 'So your specialist can prepare. Everything here is optional unless marked.')}
-      <div class="col">${opt(me, `Me — ${D.user.first} ${D.user.last} (customer)`, `${D.user.phone} · Account holder · earns points`, 'forWho:me', '<span class="av" style="width:44px;height:44px;background:var(--surf2);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:15px">SJ</span>')}${opt(!me, 'Someone else (guest)', 'One guest per booking. No account needed; does not earn points.', 'forWho:other', `<span class="ico">${ic('user')}</span>`)}</div>
-      <p class="xs mut" style="margin-top:-4px"><b>Customer</b> — the signed-in account holder who owns this booking. <b>Guest</b> — the person attending with you; they don't need a BeaHub account.</p>
-      <div class="card flat col"><h3>Customer contact</h3>${me ? `<div class="g2">${field('Mobile', D.user.phone, { id: 'd-ph', type: 'tel', pre: '+1', hint: 'Your mobile number is your BeaHub ID.' })}${field('Email', D.user.email, { id: 'd-em', type: 'email' })}</div>`
+    return `<div class="split"><div class="sec">${bookHead(4, 'Who is it for?', 'A few details so your specialist can prepare.')}
+      <div class="bk-who2" role="radiogroup" aria-label="Who is this for"><button class="${me ? 'on' : ''}" role="radio" aria-checked="${me}" data-act="forWho:me"><span class="bk-wav">SJ</span><span class="bk-in"><b>Me</b><small>${D.user.first} ${D.user.last} · earns points</small></span><i class="sh-rd">${ic('check', 13)}</i></button><button class="${!me ? 'on' : ''}" role="radio" aria-checked="${!me}" data-act="forWho:other"><span class="bk-wav g">${ic('user', 18)}</span><span class="bk-in"><b>Someone else</b><small>A guest · no account needed</small></span><i class="sh-rd">${ic('check', 13)}</i></button></div>
+      <div class="card flat col bk-card"><h3>${me ? 'Your contact' : 'Guest details'}</h3>${me ? `<div class="g2">${field('Mobile', D.user.phone, { id: 'd-ph', type: 'tel', pre: '+1', hint: 'Your mobile number is your BeaHub ID.' })}${field('Email', D.user.email, { id: 'd-em', type: 'email' })}</div>`
         : `<div class="g2">${field('Guest name *', '', { id: 'd-gn', ph: 'Full name' })}${field('Guest mobile *', '', { id: 'd-gp', type: 'tel', pre: '+1', hint: 'We text reminders to this number.' })}</div><p class="xs mut">Booking stays under ${D.user.first}'s account · ${D.user.phone}</p>`}</div>
-      <div class="card flat col">
+      <div class="card flat col bk-card"><h3>For your specialist</h3>
         <div class="field"><span class="flabel">Anything we should know?</span>${chips(['None', 'Sensitive scalp', 'Allergies', 'Prefer a quiet visit'], 'sens', 'None')}</div>
         ${field('Notes for your specialist', '', { id: 'd-note', area: true, ph: 'Allergies, preferences, accessibility needs…', hint: 'This is shared with your specialist. Up to 500 characters.' })}
         <div class="between"><span><b>First visit for this service?</b><br><span class="mut sm">We'll add 10 minutes for a consultation.</span></span>${sw('d-first', false, 'First visit')}</div>
       </div>
-      <div class="card flat col"><h3>Reminders</h3>
+      <div class="card flat col bk-card"><h3>Reminders</h3>
         <div class="between"><span><b>SMS</b> ${tag('Primary', 'ok')}<br><span class="mut sm">Sent 2 hours before your visit</span></span>${sw('d-sms', true, 'SMS reminder')}</div>
         <div class="between"><span><b>Email</b> ${tag('Backup')}<br><span class="mut sm">Sent 24 hours before your visit</span></span>${sw('d-mail', true, 'Email reminder')}</div>
-        <p class="xs mut">Precedence: SMS is the primary reminder. If SMS is off, the 24-hour email becomes the reminder. With both off, no reminder is sent.</p>
+        <p class="xs mut">If SMS is off, the email becomes your reminder.</p>
       </div>
     </div>${bookAside('Review booking', 'next:c25')}</div>`;
   }
@@ -106,9 +105,9 @@ screen('c25', G3, 'Review booking', {
   render: () => {
     const T = bookTotals();
     return `<div class="split wide"><div class="sec">${bookHead(5, 'Review booking', '')}
-      <div class="card dark hold" style="background:var(--plum2)"><svg class="ring" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" stroke="rgb(255 255 255/.12)"/><circle id="hold-c" cx="32" cy="32" r="27" stroke="#EC5C97" stroke-dasharray="170" stroke-dashoffset="0" stroke-linecap="round" style="transition:stroke-dashoffset 1s linear"/></svg>
-        <div style="flex:1"><b>Slot held for you</b><p class="mut sm">This time is reserved while you review. It releases when the timer ends.</p></div><span class="serif" style="font-size:34px" id="hold">5:00</span></div>
-      <div class="card"><div class="between"><div class="col" style="gap:4px"><span class="eyebrow">${salon().name}</span><h2>${when()}</h2><p class="mut">${staffLabel()} · For ${S.book.forWho === 'me' ? D.user.first + ' ' + D.user.last + ' (customer)' : 'your guest'}</p></div><div class="row">${btn('Change time', { k: 'ghost', sm: true, go: 'c23' })}${btn('Change specialist', { k: 'ghost', sm: true, go: 'c22' })}</div></div></div>
+      <div class="card hold bk-hold"><svg class="ring" width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" stroke="var(--rsoft)"/><circle id="hold-c" cx="32" cy="32" r="27" stroke="#EC5C97" stroke-dasharray="170" stroke-dashoffset="0" stroke-linecap="round" style="transition:stroke-dashoffset 1s linear"/></svg>
+        <div style="flex:1"><b>Your time is held</b><p class="mut sm">Confirm before the timer ends.</p></div><span class="bk-hold-t" id="hold">5:00</span></div>
+      <div class="pi-box bk-appt"><button class="pi-r" data-go="c23"><span class="pi-ic">${ic('cal', 18)}</span><span class="pi-l">When</span><span class="pi-v"><span>${when()}</span></span>${ic('right', 16)}</button><button class="pi-r" data-go="c22"><span class="pi-ic">${ic('user', 18)}</span><span class="pi-l">With</span><span class="pi-v"><span>${staffLabel()}</span></span>${ic('right', 16)}</button><button class="pi-r" data-go="c24"><span class="pi-ic">${ic('heart', 18)}</span><span class="pi-l">For</span><span class="pi-v"><span>${S.book.forWho === 'me' ? D.user.first + ' ' + D.user.last : 'Your guest'}</span></span>${ic('right', 16)}</button><button class="pi-r" data-go="c18"><span class="pi-ic">${ic('pin', 18)}</span><span class="pi-l">Where</span><span class="pi-v"><span>${salon().name}</span></span>${ic('right', 16)}</button></div>
       <div class="card"><h3 style="margin-bottom:12px">Offers and points</h3>
         <div class="row" style="gap:10px;margin-bottom:12px"><label class="sbox" style="flex:1;display:flex">${ic('tag', 18)}<input id="vcode" placeholder="Apply a voucher · e.g. WELCOME10" aria-label="Voucher code" style="text-transform:uppercase"></label>${btn('Apply', { k: 'ghost', act: 'vcode' })}</div>
         <div class="col">${D.vouchers.filter(v => !v.offer || v.code === S.book.voucher).map(v => opt(S.book.voucher === v.code, `${v.code} · ${v.val}`, v.exp, `voucher:${v.code}`, S.book.voucher === v.code ? tag('Applied', 'ok') : '')).join('')}
@@ -117,7 +116,7 @@ screen('c25', G3, 'Review booking', {
       <button class="card flat hov row" data-go="c25a" style="text-align:left"><span class="ico rose">${ic('wallet')}</span><span style="flex:1;display:grid"><span class="mut sm">Payment</span><b>${payLabel[S.book.pay]}</b></span><span class="link sm">Change</span></button>
       ${check('agree', S.book.agree, 'I agree to the <a href="#c67">cancellation policy</a>. Free until 24 hours before; later cancellations may incur a fee.')}
       <p class="ferr" id="agree-hint" ${S.book.agree ? 'hidden' : ''}>${ic('info', 14)}Agree to the cancellation policy before confirming.</p>
-    </div>${bookAside(`Confirm · ${money(T.total)}`, 'confirm')}</div>`;
+    </div>${bookAside(`Confirm · ${money(T.total)}`, 'confirm', { review: true })}</div>`;
   },
   mount: () => {
     let left = S.holdLeft ?? 300; const tick = () => { const h = document.getElementById('hold'); if (!h) return; h.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`; document.getElementById('hold-c').style.strokeDashoffset = 170 * (1 - left / 300); S.holdLeft = left; if (left-- <= 0) { S.holdLeft = 300; toast('Your hold ended', 'Pick the time again to continue', 'clock'); go('c23'); } };
@@ -141,7 +140,7 @@ screen('c25a', G3, 'Choose payment method', {
       ${opt(S.book.pay === 'salon', 'Pay at the salon', 'Pay when you arrive. No charge now.', 'pay:salon', `<span class="ico">${ic('store')}</span>`)}
       ${opt(S.book.pay === 'link', 'Payment link', "We'll text or email a secure Stripe link.", 'pay:link', `<span class="ico">${ic('mail')}</span>`)}
       ${opt(S.book.pay === 'gift', 'Gift card', `Balance $25.00 · ${money(Math.max(0, T.total - 25))} due at the salon`, 'pay:gift', `<span class="ico gold">${ic('gift')}</span>`)}</div>
-      ${btn('Add a new card', { k: 'ghost', ic: 'plus', go: 'c48' })}
+      <button class="addnew" data-go="c48"><span class="addnew-i">${ic('plus', 20)}</span><span class="bk-in"><b>Add a new card</b><small>Visa, Mastercard, Amex or Apple Pay</small></span>${ic('right', 16)}</button>
       ${note('You are charged in CAD. Tip and surcharges are added at the salon.', 'info')}
     </div><aside class="side"><div class="card col"><span class="mut sm">Total</span><span class="big-num" style="font-size:44px">CA${money(T.total)}</span><div class="list">${T.items.map(s => `<div class="li" style="padding:8px 0"><span class="t"><b>${s.name}</b><span>${s.min} min · ${staffLabel()}</span></span></div>`).join('')}</div><p class="mut sm">${salon().name} · ${when()}</p>${btn(S.book.pay === 'salon' ? 'Use this method' : `Pay CA${money(T.total)}`, { full: true, act: 'back' })}</div></aside></div>`;
   }
