@@ -27,6 +27,8 @@ jobs:
             -e "s#([\"'\`(])/(app|staff)([?#\"'\`])#\1/beahub/\2/\3#g" \
             -e "s#([\"'\`(])/(app|js|css|assets|staff|favicon|apple-touch-icon|icon-192)#\1/beahub/\2#g" \
             -e "s#href=\"/\"#href=\"/beahub/\"#g"
+          V=${GITHUB_SHA::8}
+          find . -name '*.html' -print0 | xargs -0 sed -i -E "s#(/beahub/(js|css)/[A-Za-z0-9_.-]+\.(js|css))([\"'])#\1?v=$V\4#g"
           touch .nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
