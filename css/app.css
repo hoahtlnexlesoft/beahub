@@ -3557,3 +3557,9 @@ button.lx-fact:hover{background:color-mix(in srgb,var(--rose) 8%,var(--bg))}
   body.duo:not(.cmp) .auth .form:has(>div>button.row.link:first-child){padding-top:54px!important}
 }
 @media (min-width:700px) and (max-width:860px){body:not(.cmp):not(.duo) .apx-top{top:calc(6px + var(--sat,0px))}}
+/* centre Shop orb re-toned to the app palette: same plum ink as the appointment hero and dark buttons, warm ivory halo, a whisper of rose light — no off-palette violet */
+.shell .tabs .mid .tb-i,.shell .tabs .mid.on .tb-i{
+  background:radial-gradient(130% 130% at 30% 15%,#5B3A58 0%,#3A2339 48%,#231523 100%);
+  box-shadow:0 0 0 5px light-dark(#FBF8F5,rgb(70 56 74/.95)),0 0 0 6px light-dark(rgb(43 26 43/.07),rgb(255 255 255/.06)),0 12px 22px -8px rgb(43 26 43/.55),inset 0 1px 0 rgb(255 255 255/.12),inset 0 -10px 18px -10px rgb(206 58 122/.35)}
+.shell .tabs .mid,.shell .tabs .mid.on{color:var(--ink)}
+.shell .tabs .mid.on .tb-i{box-shadow:0 0 0 4px light-dark(#FBF8F5,rgb(70 56 74/.95)),0 0 0 5.5px color-mix(in srgb,var(--rose) 55%,transparent),0 12px 22px -8px rgb(43 26 43/.55),inset 0 1px 0 rgb(255 255 255/.12),inset 0 -10px 18px -10px rgb(206 58 122/.35)}
