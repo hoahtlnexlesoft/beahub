@@ -189,10 +189,10 @@ screen('c30', G3, 'Cancel appointment', {
   nav: 'bookings', title: 'Cancel appointment', crumb: 'Booking',
   render: () => `<div class="split"><div class="sec"><div class="col" style="gap:6px"><h1>Cancel appointment?</h1><p class="lead">This is final and can't be undone.</p></div>
     <div class="lx-card bk-mini"><span class="bk-svph" style="width:96px;height:96px">${ART.service('Color')}</span><div class="lx-rt" style="gap:6px"><span class="lx-ey">Downtown</span><b style="font-family:var(--serif);font-size:22px;font-weight:500">Color Treatment</b><span class="row" style="gap:14px;flex-wrap:wrap">${lxM('cal', 'Sat, 4 Apr · 10:00 AM')}${lxM('user', 'Emily R.')}</span></div></div>
-    <div class="col"><span class="flabel">Reason</span><div class="g2">${['Change of plans', 'Found another time', 'Feeling unwell', 'Other'].map(r => opt(curF('cr', 'Change of plans') === r, r, '', `filter:cr:${r}`)).join('')}</div></div>
+    <div class="col"><span class="flabel">Why are you cancelling?</span><div class="cx-r" role="radiogroup">${[['cal', 'Change of plans'], ['clock', 'Found another time'], ['heart', 'Feeling unwell'], ['chat', 'Other']].map(([i, r]) => { const on = curF('cr', 'Change of plans') === r; return `<button class="${on ? 'on' : ''}" role="radio" aria-checked="${on}" data-act="filter:cr:${r}"><span class="pi-ic">${ic(ICONS[i] ? i : 'info', 17)}</span><b>${r}</b><i class="sh-rd">${ic('check', 12)}</i></button>`; }).join('')}</div></div>
     ${field('Anything else? (optional)', '', { id: 'c-note', area: true, ph: 'Tell the salon what happened.' })}
-    <div class="banner">${ic('alert')}<span>Free cancellation until 24 hours before. A late cancellation fee may apply — the salon will confirm any fee.</span></div>
-  </div><aside class="side"><div class="lx-card">${tip('Want a different time instead?', 'Rescheduling keeps your specialist and your points.')}${btn('Reschedule instead', { full: true, k: 'soft', go: 'c29' })}${btn('Keep booking', { full: true, k: 'ghost', act: 'back' })}${btn('Cancel appointment', { full: true, k: 'danger', act: 'cancelAsk' })}</div></aside></div>`
+    <p class="cx-note">${ic('info', 16)}<span>Free until 24 hours before. After that the salon may charge a late fee.</span></p>
+  </div><aside class="side"><div class="lx-card cx-act"><button class="cx-alt" data-go="c29"><span class="pi-ic">${ic('cal', 18)}</span><span class="bk-in"><b>Reschedule instead</b><small>Keep Emily and your points</small></span>${ic('right', 16)}</button><div class="cx-btns">${btn('Keep booking', { k: 'ghost', act: 'back' })}${btn('Cancel visit', { k: 'danger', act: 'cancelAsk' })}</div></div></aside></div>`
 });
 function tip(t, d) { return `<div class="col" style="gap:4px"><b>${t}</b><p class="mut sm">${d}</p></div>`; }
 ACT.cancelAsk = () => dialog(`<div class="es-dlg">${esArt('cal', 'bad', 'bang')}</div><h2>Cancel this visit?</h2><p class="mut">Color Treatment with Emily R. on Sat, 4 Apr at 10:00 AM will be cancelled.</p><div class="row">${btn('Keep it', { k: 'ghost', cls: 'x' }).replace('<button', '<button data-close')}${btn('Yes, cancel', { k: 'danger', act: 'cancelDo' })}</div>`);
@@ -205,7 +205,7 @@ screen('c31', G3, 'Booking detail', {
     return `${lxHero({ img: ART.service('Color'), tall: true, eyebrow: 'Booking · Downtown', pill: lxPill(S.checkedIn ? 'Checked in' : 'Confirmed', 'ok'), title: 'Sat, 4 Apr', sub: '10:00 AM – 11:30 AM · Color Treatment with Emily R.',
       meta: `${lxM('pin', salon().addr)}${lxM('clock', '90 min')}`,
       actions: `${btn('Show check-in code', { ic: 'qr', go: 'c32' })}${btn('Directions', { k: 'lite', ic: 'nav', go: 'c18' })}${btn('Add to calendar', { k: 'lite', ic: 'cal', act: 'toast:Added to calendar|Sat, 4 Apr · 10:00 AM|cal' })}` })}
-    ${lxFacts([['cal', 'Reschedule', 'Change time', 'c29'], ['x', 'Cancel', 'Free until 24 h', 'c30'], ['receipt', 'Receipt', 'After the visit', 'c33'], ['star', 'Review', 'Rate your visit', 'c34']])}
+    <div class="bd-acts">${[['cal', 'Reschedule', 'Change time', 'c29'], ['x', 'Cancel', 'Free until 24 h', 'c30'], ['receipt', 'Receipt', 'After the visit', 'c33'], ['star', 'Review', 'Rate your visit', 'c34']].map(([i, t, d, g]) => `<button data-go="${g}"><span class="pi-ic">${ic(i, 18)}</span><span class="bk-in"><b>${t}</b><small>${d}</small></span></button>`).join('')}</div>
     <div class="split"><div class="sec">
       <div class="card"><h3 style="margin-bottom:10px">Services</h3>${pr('Color Treatment · 90 min', '$120.00')}${pr('Estimated tax', '$15.60')}${pr('Estimated total', '$135.60', 'tot')}</div>
       <div class="g2"><button class="card flat hov row" data-go="c17" data-set="staff=er" style="text-align:left">${av(stf('er'), 56)}<span style="display:grid"><span class="eyebrow">Specialist</span><b>Emily R.</b><span class="mut sm">Senior Stylist · Downtown</span></span></button>
@@ -244,15 +244,19 @@ ACT.checkin = () => { S.checkedIn = true; S.tab.ci = 'Checked in'; rerender(); t
 
 screen('c33', G3, 'Receipt', {
   nav: 'bookings', title: 'Receipt', crumb: 'Payments',
-  render: () => `<div class="split"><article class="card" style="max-width:560px;width:100%;justify-self:center;padding:36px;display:grid;gap:14px;border-radius:24px 24px 6px 6px;position:relative">
-    <div class="between">${ART.logo(30)}${tag('Paid', 'ok')}</div><p class="mut sm">1188 Robson St, Vancouver · ${D.user.phone}</p>
-    <div class="col" style="gap:2px;padding:14px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)"><span class="eyebrow">Receipt</span><h2>RCP-2026-0481</h2></div>
-    ${[['Date', 'Sat, 4 Apr 2026 · 11:34 AM'], ['Customer', 'Sarah Johnson · ' + D.user.phone], ['Specialist', 'Emily R.'], ['Timezone', 'America/Vancouver'], ['Currency', 'CAD']].map(([a, b]) => pr(`<span class="mut">${a}</span>`, b)).join('')}
-    <hr class="hr">${pr('Color Treatment · 90 min', '$120.00')}${pr('Voucher WELCOME10', '–$12.00')}${pr('Tax (13%)', '$14.04')}${pr('Tip', '$10.00')}${pr('Total', '$132.04', 'tot')}
-    <p class="row sm">${ic('card', 18)}Credit or debit card · 4242</p>
-    <p class="serif" style="font-size:20px;text-align:center;margin-top:8px">Thank you for visiting BeaHub.</p>
-    <p class="xs mut" style="text-align:center">This is a stored snapshot. Historical tax is never recalculated.</p></article>
-    <aside class="side"><div class="card col">${btn('Download PDF', { full: true, ic: 'download', act: 'toast:Receipt downloaded|RCP-2026-0481.pdf|check' })}${btn('Email me a PDF', { full: true, k: 'ghost', ic: 'mail', act: 'toast:Receipt sent|sarah@email.com|mail' })}${btn('Write a review', { full: true, k: 'soft', ic: 'star', go: 'c34' })}${btn('All payments', { full: true, k: 'ghost', go: 'c49' })}</div></aside></div>`
+  render: () => {
+    const L = (a, b, c = '') => `<div class="rc-l ${c}"><span>${a}</span><i></i><span>${b}</span></div>`;
+    return `<div class="split"><div class="rc-wrap"><article class="rc">
+    <header class="rc-hd">${ART.logo(30)}<p>${salon().name} · 1188 Robson St, Vancouver<br>(604) 555-0101</p><span class="rc-paid">${ic('check', 13)}Paid</span></header>
+    <div class="rc-no"><small>Receipt no.</small><b>RCP-2026-0481</b><small>Sat, 4 Apr 2026 · 11:34 AM</small></div>
+    <div class="rc-sec">${L('Customer', 'Sarah Johnson')}${L('Phone', D.user.phone)}${L('Specialist', 'Emily R.')}</div>
+    <div class="rc-sec">${L('Color Treatment · 90 min', '$120.00')}${L('Voucher WELCOME10', '–$12.00', 'neg')}${L('Tax (13%)', '$14.04')}${L('Tip', '$10.00')}</div>
+    <div class="rc-tot"><span>Total paid</span><b>$132.04</b><small>CAD · Visa •••• 4242</small></div>
+    <div class="rc-bc"><div class="lx-bar" aria-hidden="true"></div><small>RCP-2026-0481</small></div>
+    <p class="rc-ty">Thank you for visiting BeaHub.</p>
+    <p class="rc-fine">Stored snapshot · America/Vancouver · tax is never recalculated</p></article></div>
+    <aside class="side"><div class="rc-acts">${btn('Download PDF', { ic: 'download', act: 'toast:Receipt downloaded|RCP-2026-0481.pdf|check' })}${btn('Email PDF', { k: 'ghost', ic: 'mail', act: 'toast:Receipt sent|sarah@email.com|mail' })}${btn('Write a review', { k: 'ghost', ic: 'star', go: 'c34' })}${btn('All payments', { k: 'ghost', ic: 'receipt', go: 'c49' })}</div></aside></div>`;
+  }
 });
 
 function rateBlock(key) {
