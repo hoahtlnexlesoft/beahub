@@ -37,7 +37,7 @@ const SPL_WORD = [`<path d="${WORD[0]}" fill="url(#sww)" stroke="none"/>`, `${SP
   '<path d="M1204.8 156.7V263.2A88.6 88.6 0 0 0 1382 263.2V156.7M1382 263.2V346" stroke-width="38.2"/>', `${SPL_RING(1547)}<path d="M1445.6 77.9V347" stroke-width="36"/>`];
 // the light: one comet that is the pen while the B is written, then leaves the B, sweeps once round the logo with a rose ribbon and goes out.
 // It sheds a little dust that dies behind it, so the last second is just the clean logo in a soft glow. Everything is a function of time.
-const SPL_SWEEP = 'M591 608.6C330 608-70 540-80 270C-90 0 300-150 847-150C1400-150 1800 10 1785 330C1772 640 1400 880 900 885C600 888 380 860 230 800';
+const SPL_SWEEP = 'M591 608.6C330 608-70 540-80 270C-90 0 300-150 847-150C1400-150 1800 10 1785 370C1772 720 1400 1025 900 1030C600 1033 380 1005 230 945';
 function splashLight(cv, svg) {
   const NS = 'http://www.w3.org/2000/svg', clock = cv.getAnimations()[0], c = cv.getContext('2d'); if (!clock) return;
   const table = d => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); const L = p.getTotalLength(), o = []; for (let i = 0; i <= 400; i++) { const q = p.getPointAtLength(L * i / 400); o.push([q.x, q.y]); } return o; };
@@ -101,9 +101,9 @@ screen('c01', G1, 'Splash', {
         <path class="spw-f" d="${MARK}" fill="url(#swm)"/>
       </g>
       <g class="spw-s"><path d="${MARK}" fill="url(#swl)"/><g fill="none" stroke="url(#swl)" stroke-linecap="round">${SPL_WORD.join('').replaceAll('url(#sww)', 'url(#swl)')}</g></g>
-      <path class="spw-tag" d="${SPL_TAG}" fill="#FBF1EC"/>
+      <g class="spw-k1"><path class="spw-tag" d="${SPL_TAG}" fill="#FBF1EC"/></g>
       <rect class="spw-h" x="647" y="682" width="400" height="4" fill="url(#swh)"/>
-      <path class="spw-svc" d="${SPL_SVC}" fill="#D9C3D0"/>
+      <g class="spw-k2"><path class="spw-svc" d="${SPL_SVC}" fill="#D9C3D0"/></g>
     </svg><canvas class="spw-c" aria-hidden="true"></canvas></div>`,
   mount: app => {
     const root = app.querySelector('.spv'); splashLight(root.querySelector('.spw-c'), root.querySelector('.spw-l'));

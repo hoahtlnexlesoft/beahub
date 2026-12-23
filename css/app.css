@@ -3426,3 +3426,8 @@ body:not(.cmp) .of2-b,body.duo:not(.cmp) .of2-b{padding:16px 20px}body:not(.cmp)
   body .of2 .of2-c .of2-art{width:46cqi;right:10px;top:34px;bottom:auto;align-items:start}
   body .of2 .of2-c:not(.lt)::before{background:linear-gradient(180deg,rgb(30 18 30/.42) 0%,rgb(30 18 30/.1) 28%,rgb(30 18 30/.4) 46%,rgb(30 18 30/.85) 72%,rgb(30 18 30/.97) 100%)}
 }
+/* splash on phones and the folded Duo: small, calm logo; the two lines keep a readable size next to it */
+.cmp .spw-l{width:min(46vw,214px)}
+.cmp .spw-k1{transform:translate(847px,604px) scale(1.2) translate(-847px,-592px)}
+.cmp .spw-h{translate:0 36px}
+.cmp .spw-k2{transform:translate(847px,872px) scale(1.3) translate(-847px,-812px)}
