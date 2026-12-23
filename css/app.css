@@ -2979,3 +2979,5 @@ i.nb{font-style:normal;white-space:nowrap}.cmp i.nb{display:block;font-weight:50
 .pi-ph img.ph{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
 .pi-ph i{right:-2px;bottom:0;width:32px;height:32px;background:var(--surf);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 6px 14px -8px rgb(43 26 43/.5);transition:transform .2s}
 .pi-ph:hover i{background:var(--surf);transform:scale(1.08)}
+.pf2-av{position:relative;overflow:hidden}.pf2-av img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.me .av img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}

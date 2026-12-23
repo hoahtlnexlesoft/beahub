@@ -18,7 +18,7 @@ screen('c60', G6, 'Profile', {
     return `<div class="lx">
     <section class="lx-hero pf2-hero"><div class="lx-hph" aria-hidden="true">${ART.scene()}</div>
       <div class="lx-hin"><div class="lx-htop"><span class="lx-over">Gold member · since ${u.since}</span><button class="pf2-gear" data-go="c63" aria-label="Settings">${ic('sliders', 18)}</button></div>
-        <div class="pf2-me"><span class="pf2-av">${u.first[0]}${u.last[0]}</span><div class="lx-hmain"><h1 class="lx-ht">${u.first} ${u.last}</h1><p class="lx-hs">${u.phone} · ${u.email}</p></div></div>
+        <div class="pf2-me"><span class="pf2-av">${u.img ? PH(u.img, 200, '&h=200&crop=faces') : `${u.first[0]}${u.last[0]}`}</span><div class="lx-hmain"><h1 class="lx-ht">${u.first} ${u.last}</h1><p class="lx-hs">${u.phone} · ${u.email}</p></div></div>
         <div class="lx-hact">${btn('Edit profile', { go: 'c61', ic: 'edit' })}${btn('Rewards', { k: 'lite', ic: 'crown', go: 'c50' })}</div></div>
       <div class="lx-hside"><button class="pf2-pass" data-go="c60" aria-label="Customer code"><span class="lx-ey" style="color:#7A5A12">Customer code</span>${barcode(u.code)}<b>${u.code}</b><small>Show at reception to check in</small></button></div></section>
     ${lxFacts([['crown', 'Points', u.points.toLocaleString('en-US'), 'c56'], ['cal', 'Bookings', String(u.bookings).padStart(2, '0'), 'c35'], ['ticket', 'Vouchers', '03', 'c54'], ['wallet', 'Total spent', '$' + u.spent, 'c49']])}

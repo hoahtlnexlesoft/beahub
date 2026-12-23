@@ -132,7 +132,7 @@ function patchNode(x, y) {
       ${NAV.map(([i, l, go, k]) => `<button class="nav${def.nav === k ? ' on' : ''}" data-go="${go}" aria-current="${def.nav === k ? 'page' : 'false'}">${tabIc(k)}${l}${k === 'shop' && bag ? `<span class="badge">${bag}</span>` : ''}</button>`).join('')}
       ${btn('Book a visit', { ic: 'plus', go: 'c21', cls: 'cta', full: true })}
       ${S.booked ? `<button class="mini" data-go="c31" style="text-align:left"><span class="lbl">Next visit</span><b>Color Treatment</b><span>Sat, 4 Apr · 10:00 AM</span><span class="row" style="gap:8px">${av(stf('er'), 24)}Emily R. · ${salon().name}</span></button>` : `<div class="mini"><span class="lbl">No visit booked</span><b>Treat yourself</b><span>Find a time that suits you.</span></div>`}
-      <button class="me" data-go="c60" style="text-align:left"><span class="av" style="width:40px;height:40px;background:var(--rose);display:grid;place-items:center;font-weight:800">SJ</span><span>${u.first} ${u.last}<small>${u.points.toLocaleString('en-US')} points</small></span></button>
+      <button class="me" data-go="c60" style="text-align:left"><span class="av" style="width:40px;height:40px;background:var(--rose);display:grid;place-items:center;font-weight:800;overflow:hidden;position:relative">${u.img ? PH(u.img, 120, '&h=120&crop=faces') : 'SJ'}</span><span>${u.first} ${u.last}<small>${u.points.toLocaleString('en-US')} points</small></span></button>
     </nav>`;
     const back = def.back !== false && (def.back || H.length > 1 || !TAB_ROOTS.includes(def.id));
     const top = `<header class="top">
