@@ -85,8 +85,8 @@ screen('c38', G4, 'Product', {
   render: () => {
     const p = prd(S.cur.prod) || D.products[0], q = S.cur.q || 1, refill = S.cur.refill, price = refill ? 26 : p.price;
     return `<div class="lx"><div class="lxp-hero">
-      <div class="lxp-gal"><div class="lxp-main">${ART.product(p.kind)}<span class="lx-pill ok lxp-stock"><i></i>In stock</span></div>
-        <div class="lxp-thumbs">${[p.kind, 'set', p.kind === 'oil' ? 'cream' : 'oil'].map((k, i) => `<span class="${i ? '' : 'on'}">${ART.product(k)}</span>`).join('')}</div></div>
+      <div class="lxp-gal" data-v="0"><div class="lxp-main">${ART.product(p.kind)}<span class="lx-pill ok lxp-stock"><i></i>In stock</span><span class="lxp-count"><b>1</b> / 3</span></div>
+        <div class="lxp-thumbs" role="tablist" aria-label="Product views">${['Full view', 'Close-up', 'Detail'].map((l, i) => `<button class="${i ? '' : 'on'}" data-v="${i}" role="tab" aria-selected="${!i}" aria-label="${l}" data-act="galView:${i}">${ART.product(p.kind)}</button>`).join('')}</div></div>
       <div class="lxp-info"><span class="lx-ey">${p.cat} · ${p.size}</span><h1 class="bk-t">${p.name}</h1>
         <div class="row" style="gap:12px;flex-wrap:wrap">${stars(p.rate, p.n + ' reviews')}<span class="mut">${p.size}</span></div>
         <p class="lead" style="margin:0">${p.desc}</p>
@@ -249,3 +249,6 @@ screen('c49', G4, 'Payments & receipts', {
     ${note('Receipts are stored snapshots. Taxes are never recalculated.')}</div>`;
   }
 });
+
+// product gallery: three views of the same product photo (full, close-up, detail)
+ACT.galView = (i, el) => { const g = el.closest('.lxp-gal'); g.dataset.v = i; g.querySelectorAll('.lxp-thumbs button').forEach((b, k) => { b.classList.toggle('on', k == i); b.setAttribute('aria-selected', k == i); }); g.querySelector('.lxp-count b').textContent = +i + 1; };
