@@ -73,9 +73,9 @@ ACT.piSave = k => { PI[k].save(); document.querySelector('.scrim')?.remove(); if
 screen('c61', G6, 'Personal info', {
   nav: 'profile', title: 'Personal info', crumb: 'Profile',
   render: () => `${pfHead('Profile', 'Personal info')}<div class="pi-sub">${subNav('c61')}</div><div class="pi3">
-    <section class="pi-hero"><label class="pi-av" title="Change photo"><span>${S.pi.first[0]}${S.pi.last[0]}</span><i>${ic('camera', 15)}</i><input type="file" accept="image/*" hidden aria-label="Change photo"></label>
-      <h2>${esc(S.pi.first)} ${esc(S.pi.last)}</h2><span class="pi-tier">${ic('crown', 14)}Gold member · since ${D.user.since}</span>
-      <div class="pi-done"><span><b>Profile 86% complete</b><small>Verify your phone to finish</small></span><i style="--p:86%"></i></div></section>
+    <section class="pi-hero2"><label class="pi-ring" title="Change photo" style="--p:86"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="pig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E86AA0"/><stop offset="1" stop-color="#8FC25A"/></linearGradient></defs><circle cx="50" cy="50" r="46" class="bg"/><circle cx="50" cy="50" r="46" class="fg" pathLength="100"/></svg><span class="pi-face">${S.pi.first[0]}${S.pi.last[0]}</span><i>${ic('camera', 14)}</i><input type="file" accept="image/*" hidden aria-label="Change photo"></label>
+      <div class="pi-txt"><span class="pi-tier2">${ic('crown', 13)}Gold member</span><h2>${esc(S.pi.first)} ${esc(S.pi.last)}</h2><small>Member since ${D.user.since}</small>
+      <button class="pi-next" data-act="piEdit:phone"><b>86%</b><span>Verify your phone to finish</span>${ic('right', 14)}</button></div></section>
     <div class="pi-cols"><section class="pi-grp"><h3>About you</h3><div class="pi-box">${['name', 'dob', 'gen'].map(piRow).join('')}</div></section>
     <section class="pi-grp"><h3>Contact</h3><div class="pi-box">${['email', 'phone'].map(piRow).join('')}</div><p class="pi-foot">Used to sign in and for booking reminders.</p></section>
     <section class="pi-grp"><h3>Preferences</h3><div class="pi-box">${['salon', 'lang'].map(piRow).join('')}</div></section></div>
