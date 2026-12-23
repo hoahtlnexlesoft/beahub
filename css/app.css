@@ -3518,3 +3518,14 @@ body.duo .auth .form .btn.full.full{max-width:none;width:100%;height:42px}
   body:not(.cmp):not(.duo) .apx-body{right:20px;gap:14px}body:not(.cmp):not(.duo) .apx-h{font-size:36px}body:not(.cmp):not(.duo) .apx-p{font-size:15.5px}
 }
 @media (min-width:700px) and (max-width:860px){.apx-c05 .apx-photo img{object-position:68% 50%}} /* narrow column: keep the stylist in view */
+/* Auth on tablets and Duo open: Back sits on the logo's line, at the same height as the header of every other screen; the form is centred below it */
+@media (min-width:700px){
+  body:not(.cmp) .auth .form{--ax:calc(20px + var(--sat,0px));position:relative;padding-top:var(--ax)!important}
+  body:not(.cmp) .auth .form:has(>div>button.row.link:first-child){padding-top:calc(var(--ax) + 40px)!important}
+  body:not(.cmp) .auth .form>div>button.row.link:first-child{position:absolute;top:var(--ax);height:24px;margin:0}
+  body:not(.cmp):not(.duo) .apx-top{top:calc(11px + var(--sat,0px))}
+  body:not(.cmp):not(.duo) .apx-top svg{height:42px!important}
+}
+@media (min-width:700px) and (max-width:860px){body:not(.cmp):not(.duo) .apx-top{top:calc(14px + var(--sat,0px))}body:not(.cmp):not(.duo) .apx-top svg{height:36px!important}}
+/* iPad portrait: the page header gets the same clearance under the status bar as in landscape */
+@media (min-width:700px) and (max-width:860px){body:not(.cmp):not(.duo) .shell:not(.imm) .top{padding-top:calc(12px + var(--sat,0px));height:auto;padding-bottom:8px}}

@@ -238,7 +238,7 @@ screen('c32', G3, 'Check-in', {
   mount: () => {
     if (!document.getElementById('ci-code')) return;
     let t = 60; const r = document.getElementById('ci-r');
-    every(() => { t--; if (t <= 0) { t = 60; document.getElementById('ci-code').textContent = String(1000 + Math.floor(Math.random() * 9000)); } document.getElementById('ci-t').textContent = `refreshes in ${t}s`; r.style.strokeDashoffset = 628 * (1 - t / 60); }, 1000);
+    every(() => { if (!document.getElementById("ci-t")) return; t--; if (t <= 0) { t = 60; document.getElementById("ci-code").textContent = String(1000 + Math.floor(Math.random() * 9000)); } document.getElementById('ci-t').textContent = `refreshes in ${t}s`; r.style.strokeDashoffset = 628 * (1 - t / 60); }, 1000);
   }
 });
 ACT.checkin = () => { S.checkedIn = true; S.tab.ci = 'Checked in'; rerender(); toast('Checked in', 'Emily knows you are here', 'check'); };
