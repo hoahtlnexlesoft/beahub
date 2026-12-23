@@ -78,7 +78,7 @@ screen('c61', G6, 'Personal info', {
   render: () => `${pfHead('Profile', 'Personal info')}<div class="pi-sub">${subNav('c61')}</div><div class="pi3">
     <section class="pi-card"><div class="pi-in">
       <div class="pi-top"><span class="pi-side"><b>Gold</b><small>Member</small></span>
-        <label class="pi-ph" title="Change photo">${S.userImg ? meImg(300) : `<span>${S.pi.first[0]}${S.pi.last[0]}</span>`}<i aria-hidden="true">${ic('camera', 15)}</i><input type="file" accept="image/*" hidden aria-label="Change photo"></label>
+        <label class="pi-ph" title="Change photo">${S.userImg ? meImg(300) : `<span>${S.pi.first[0]}${S.pi.last[0]}</span>`}<i aria-hidden="true">${ic('camera', 20)}</i><input type="file" accept="image/*" hidden aria-label="Change photo"></label>
         <button class="pi-side r" data-go="c56"><b>${D.user.points.toLocaleString()}</b><small>Points</small></button></div>
       <h2 class="pi-nm">${esc(S.pi.first)} ${esc(S.pi.last)}</h2><p class="pi-sb">Member since ${D.user.since} · Downtown</p>
       <div class="pi-bar"><span>Profile complete</span><span class="pi-pc"><i style="--p:86%"></i><b>86%</b></span></div></div>
