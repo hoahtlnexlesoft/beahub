@@ -3432,3 +3432,28 @@ body:not(.cmp) .of2-b,body.duo:not(.cmp) .of2-b{padding:16px 20px}body:not(.cmp)
 :is(.cmp,.duo) .spw-k1{transform:translate(847px,604px) scale(1.2) translate(-847px,-592px)}
 :is(.cmp,.duo) .spw-h{translate:0 36px}
 :is(.cmp,.duo) .spw-k2{transform:translate(847px,872px) scale(1.3) translate(-847px,-812px)}
+
+/* Onboarding / Welcome on iPad: one left-aligned column; buttons hug their label instead of stretching to an arbitrary width */
+body:not(.cmp):not(.duo) .obx-body{justify-items:start;gap:14px;max-width:560px;padding-left:clamp(40px,5vw,64px);padding-bottom:clamp(44px,6vh,64px)}
+body:not(.cmp):not(.duo) .obx-top{padding-left:clamp(40px,5vw,64px);padding-right:clamp(28px,4vw,48px)}
+body:not(.cmp):not(.duo) .obx-seg{flex:none;width:200px;margin-right:auto}
+body:not(.cmp):not(.duo) .obx-act{margin-top:10px}
+body:not(.cmp):not(.duo) .obx-cta{flex:none;height:44px;padding:0 24px;gap:8px;font-size:14.5px}
+body:not(.cmp):not(.duo) .obx-cta i .i{width:15px;height:15px}
+body:not(.cmp):not(.duo) .obx-cta.full{width:auto;margin-top:10px}
+body:not(.cmp):not(.duo) .obx-round{width:44px;height:44px}body:not(.cmp):not(.duo) .obx-round .i{width:17px;height:17px}
+body:not(.cmp):not(.duo) .obx-glass{flex:none;height:44px;padding:0 22px;font-size:14px}
+body:not(.cmp):not(.duo) .obx-foot,body:not(.cmp):not(.duo) .obx-legal{text-align:left}
+/* Welcome on iPad and Duo: sign-in buttons form one block with both edges aligned; Apple and Google share the width equally */
+body:not(.cmp) .obx-cta.full,body.duo .obx-cta.full,body:not(.cmp) .obx-row,body.duo .obx-row{width:284px!important}
+body:not(.cmp) .obx-cta.full,body.duo .obx-cta.full{padding:0 16px!important}.obx-cta span{white-space:nowrap}
+body:not(.cmp) .obx-body .obx-glass,body.duo .obx-body .obx-glass{flex:1 1 0!important;padding:0}
+body:not(.cmp) .obx-body .obx-cta,body:not(.cmp) .obx-body .obx-glass,body:not(.cmp) .obx-body .obx-round,body.duo .obx-body .obx-cta,body.duo .obx-body .obx-glass,body.duo .obx-body .obx-round{height:42px!important;font-size:14px}
+body:not(.cmp) .obx-body .obx-round,body.duo .obx-body .obx-round{width:42px}
+.obx-row+.obx-foot{margin-top:4px}
+.obx-p{text-wrap:balance}
+/* folded Duo: keep the top button clear of the camera, and shade the photo higher so the text reads */
+@media (max-width:600px){
+  body.duo .obx-top{padding-right:66px}
+  body.duo .obx-shade{background:linear-gradient(180deg,rgb(20 10 20/.6) 0%,rgb(20 10 20/.1) 20%),linear-gradient(180deg,rgb(27 15 27/0) 12%,rgb(27 15 27/.62) 38%,rgb(27 15 27/.9) 62%,#1B0F1B 100%)}
+}

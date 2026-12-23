@@ -124,6 +124,8 @@ aside .lbl{font-size:11px;padding:8px 6px 0}
 
 /* no light seams at the glass edge */
 .scr iframe{background:transparent;margin:0 -1px -1px;width:calc(100% + 2px)}
+/* inner edge of the bezel, above the screen: hides the stray pixel of page that shows past the screen when the frame is scaled */
+.lip{position:absolute;z-index:6;pointer-events:none;box-sizing:border-box;border:4.5px solid #0A090B}
 .scr::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1.5px #000;pointer-events:none;z-index:4}
 
 /* iPhone Duo */
@@ -212,7 +214,7 @@ function frameHTML(k, src) {
     : d.crease === 'h' ? `<i class="crease" style="top:50%;left:0;right:0;height:22px;margin-top:-11px;background:linear-gradient(180deg,transparent,rgb(0 0 0/.08),rgb(255 255 255/.3),rgb(0 0 0/.12),transparent)"></i><i class="crease" style="top:50%;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgb(0 0 0/.06),rgb(0 0 0/0) 40%)"></i>` : '';
   const btns = d.island ? `<i class="btnside" style="left:-4px;top:180px;width:4px;height:34px"></i><i class="btnside" style="left:-4px;top:240px;width:4px;height:64px"></i><i class="btnside" style="left:-4px;top:320px;width:4px;height:64px"></i><i class="btnside" style="right:-4px;top:260px;width:4px;height:100px"></i>`
     : d.cam ? `<i class="hole" style="${d.cam === 'side' ? `left:8px;top:50%;margin-top:-4px;transform:none` : 'top:7px'};width:8px;height:8px"></i>` : `<i class="btnside" style="right:-4px;top:120px;width:4px;height:70px"></i>`;
-  return `<div class="f-hw" style="width:${W}px;height:${H}px;border-radius:${d.r}px">${btns}<div class="scr" style="left:${d.bz}px;top:${d.bz}px;width:${d.w}px;height:${d.h}px;border-radius:${d.ir}px">${sbar}<iframe title="BeaHub screen" src="${src}"></iframe>${crease}</div></div>`;
+  return `<div class="f-hw" style="width:${W}px;height:${H}px;border-radius:${d.r}px">${btns}<div class="scr" style="left:${d.bz}px;top:${d.bz}px;width:${d.w}px;height:${d.h}px;border-radius:${d.ir}px">${sbar}<iframe title="BeaHub screen" src="${src}"></iframe>${crease}</div><i class="lip" style="left:${d.bz - 3}px;top:${d.bz - 3}px;width:${d.w + 6}px;height:${d.h + 6}px;border-radius:${d.ir + 3}px"></i></div>`;
 }
 const frameEl = () => $('dev').querySelector('.f-hw,.f-browser');
 // Reshape the Duo frame in place (folded <-> open). The iframe is never rebuilt or moved, so the app keeps running: no reload, no black flash.
@@ -230,6 +232,7 @@ function morphDuo(k) {
   let hwi = `<i class="tbtn" style="right:132px;width:58px"></i><i class="tbtn" style="right:200px;width:58px"></i><i class="sbtn" style="top:${closed ? 206 : 180}px"></i>`;
   hwi += closed ? '<i class="spine"></i>' : '<i class="hingeb"></i>';
   hw.insertAdjacentHTML('afterbegin', hwi);
+  if (d.duo !== 'half') hw.insertAdjacentHTML('beforeend', `<i class="lip" style="left:${d.bz - 3}px;top:${d.bz - 3}px;width:${d.w + 6}px;height:${d.h + 6}px;border-radius:${closed ? `10px ${d.ir + 3}px ${d.ir + 3}px 10px` : d.ir + 3 + 'px'}"></i>`);
   if (closed) scr.insertAdjacentHTML('beforeend', `<i class="hole" style="top:15px;right:35px;left:auto;transform:none;width:13px;height:13px;z-index:5"></i>`);
   else scr.insertAdjacentHTML('beforeend', `<i class="crease fold-line"></i><i class="crease fold-l"></i><i class="crease fold-r"></i>`);
   $('dev').dataset.k = k;

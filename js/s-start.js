@@ -160,8 +160,7 @@ screen('c03', G1, 'Welcome', {
      <div class="obx-row"><button class="obx-glass" data-act="apple">${ic('apple')}Apple</button><button class="obx-glass" data-act="google">${G_LOGO}Google</button></div>
      <p class="obx-foot"><button data-go="c09">Continue without an account</button></p>
      <p class="obx-legal" style="margin-top:-6px">Browsing only — points, vouchers and visit history need a customer account.</p>
-     <p class="obx-legal">By continuing you agree to our <a href="#c67">Terms</a> and <a href="#c67">Privacy Policy</a>.</p>
-     <p class="obx-foot"><button data-go="c02">See the 30-second intro</button></p>`)
+     <p class="obx-legal">By continuing you agree to our <a href="#c67">Terms</a> and <a href="#c67">Privacy Policy</a>.</p>`)
 });
 ACT.apple = () => { go('c09'); toast('Signed in with Apple', 'Welcome back, Sarah', 'spark'); };
 ACT.google = () => { go('c09'); toast('Signed in with Google', 'Welcome back, Sarah', 'spark'); };
