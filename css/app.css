@@ -3563,3 +3563,59 @@ button.lx-fact:hover{background:color-mix(in srgb,var(--rose) 8%,var(--bg))}
   box-shadow:0 0 0 5px light-dark(#FBF8F5,rgb(70 56 74/.95)),0 0 0 6px light-dark(rgb(43 26 43/.07),rgb(255 255 255/.06)),0 12px 22px -8px rgb(43 26 43/.55),inset 0 1px 0 rgb(255 255 255/.12),inset 0 -10px 18px -10px rgb(206 58 122/.35)}
 .shell .tabs .mid,.shell .tabs .mid.on{color:var(--ink)}
 .shell .tabs .mid.on .tb-i{box-shadow:0 0 0 4px light-dark(#FBF8F5,rgb(70 56 74/.95)),0 0 0 5.5px color-mix(in srgb,var(--rose) 55%,transparent),0 12px 22px -8px rgb(43 26 43/.55),inset 0 1px 0 rgb(255 255 255/.12),inset 0 -10px 18px -10px rgb(206 58 122/.35)}
+
+/* ---------- Home on iPad: one title, visit and rewards side by side, shortcuts as slim cards ---------- */
+.top .ttl .ht-b{display:none}
+@media (min-width:700px){
+  body:not(.cmp):not(.duo) .top .ttl .ht-a{display:none}
+  body:not(.cmp):not(.duo) .top .ttl .ht-b{display:block;font-family:var(--serif);font-size:32px;line-height:1.15;letter-spacing:-.02em}
+  body:not(.cmp):not(.duo) .top:has(.ht-b){padding-top:calc(16px + var(--sat,0px));padding-bottom:12px}
+  body:not(.cmp):not(.duo) .top:has(.ht-b) .crumb{margin-bottom:4px}
+  body:not(.cmp):not(.duo) .wrap:has(>.hm2-head){grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:24px 16px}
+  body:not(.cmp):not(.duo) .wrap:has(>.hm2-head)>*{grid-column:1/-1;order:3}
+  body:not(.cmp):not(.duo) .wrap:has(>.hm2-head)>.hm2-head{order:0;display:block}
+  body:not(.cmp):not(.duo) .wrap:has(>.hm2-head)>.hm2-head>.col{display:none}
+  body:not(.cmp):not(.duo) .hm2-search{height:52px;border-radius:999px;padding:0 8px 0 20px}
+  body:not(.cmp):not(.duo) .wrap:has(>.hm2-head)>:is(.hm4-next,.hm2-next){grid-column:1;order:1;border-radius:28px}
+  body:not(.cmp):not(.duo) .wrap:has(>.hm2-head)>.hm5-pts{grid-column:2;order:1;border-radius:28px;padding:22px;grid-template-rows:auto auto 1fr auto;align-content:stretch}
+  body:not(.cmp):not(.duo) .wrap:has(>.hm2-head)>.hm3-qa{order:2}
+  /* visit card: the photo is really visible, the text sits on the shaded lower half */
+  body:not(.cmp):not(.duo) .hm4-next{min-height:336px}
+  body:not(.cmp):not(.duo) .hm4-next::before{display:none}
+  body:not(.cmp):not(.duo) .hm4-ph img{filter:none;object-position:50% 30%}
+  body:not(.cmp):not(.duo) .hm4-ph::after{background:linear-gradient(180deg,rgb(30 18 30/.5) 0%,rgb(30 18 30/.12) 26%,rgb(30 18 30/.72) 58%,rgb(30 18 30/.94) 100%)}
+  body:not(.cmp):not(.duo) .hm4-in{height:100%;padding:22px;grid-template-rows:1fr auto auto auto;gap:14px}
+  body:not(.cmp):not(.duo) .hm4-top{align-self:start}
+  body:not(.cmp):not(.duo) .hm4-over{color:#fff}
+  body:not(.cmp):not(.duo) .hm4-date{width:66px;height:78px;border-radius:18px}
+  body:not(.cmp):not(.duo) .hm4-when b{font-size:28px;white-space:nowrap}
+  body:not(.cmp):not(.duo) .hm4-who{color:#E3D6DF}
+  /* rewards card fills the same height */
+  body:not(.cmp):not(.duo) .hm5-pts .hm5-num{margin-top:22px}
+  body:not(.cmp):not(.duo) .wrap:has(>.hm2-head)>.hm5-pts .hm5-num b{font-size:50px!important}
+  body:not(.cmp):not(.duo) .hm5-pts .hm5-msg{margin-top:4px;font-size:15.5px;line-height:1.45}
+  body:not(.cmp):not(.duo) .hm5-pts .hm5-foot{display:grid;gap:12px;justify-items:start}
+  body:not(.cmp):not(.duo) .hm5-pts .hm5-foot::before{width:100%}
+  body:not(.cmp):not(.duo) .hm5-pts .hm5-go{width:100%;justify-content:center;height:44px}
+  /* shortcuts */
+  body:not(.cmp):not(.duo) .hm3-qa{gap:12px!important;padding:0;border:0;background:none;box-shadow:none}
+  body:not(.cmp):not(.duo) .hm3-qa button{display:flex;align-items:center;gap:12px;padding:12px!important;border-radius:20px!important;background:var(--surf)!important;box-shadow:0 14px 30px -22px rgb(43 26 43/.4)!important;font-size:14px;text-align:left}
+  body:not(.cmp):not(.duo) .hm3-qa button+button::before{display:none}
+  body:not(.cmp):not(.duo) .hm3-qi{flex:none;width:42px!important;height:42px!important}
+  body:not(.cmp):not(.duo) .hm3-cats{margin-bottom:-6px}
+}
+/* landscape: search moves up beside the title, so the content starts right away */
+@media (min-width:1000px){
+  body:not(.cmp):not(.duo) .wrap:has(>.hm2-head)>.hm2-head{display:none}
+  body:not(.cmp):not(.duo) .hm4-next{min-height:300px}
+  body:not(.cmp):not(.duo) .hm4-in,body:not(.cmp):not(.duo) .wrap:has(>.hm2-head)>.hm5-pts{padding:24px}
+}
+@media (max-width:999px){body:not(.cmp):not(.duo) .top:has(.ht-b) .sbox{display:none}}
+/* further down the page: offers three across with the photo on top, team four across */
+@media (min-width:700px){
+  body:not(.cmp):not(.duo) .wrap:has(>.hm2-head) .hm3-row:has(>.ofc){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
+  body:not(.cmp):not(.duo) .wrap:has(>.hm2-head) .hm3-row>.ofc{display:flex!important;flex-direction:column;height:auto;min-height:0}
+  body:not(.cmp):not(.duo) .wrap:has(>.hm2-head) .hm3-row>.ofc>.art{position:relative!important;inset:auto!important;flex:none;width:100%!important;height:132px!important;min-height:0}
+  body:not(.cmp):not(.duo) .wrap:has(>.hm2-head) .g4.hm3-row{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media (min-width:700px){body:not(.cmp):not(.duo) .wrap:has(>.hm2-head) .hm3-shop{grid-template-columns:repeat(3,minmax(0,1fr))!important}body:not(.cmp):not(.duo) .wrap:has(>.hm2-head) .hm3-row>.ofc .ofc-b{align-content:start;justify-items:start;flex:1}}

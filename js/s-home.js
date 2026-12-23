@@ -10,7 +10,9 @@ const hmGreeting = () => { const h = 9; return h < 12 ? 'Good morning' : h < 18 
 screen('c09', G2, 'Home', {
   // Follows the Nexle Studio prototype order: location + greeting > search > next appointment >
   // quick actions > categories > picked from your visits > offers > our team > points > shop bestsellers
-  nav: 'home', back: false, title: 'Home', noSearch: true,
+  nav: 'home', back: false,
+  // iPad shows the greeting as the page title; every other size keeps "Home" with the greeting below
+  get title() { return `<span class="ht-a">Home</span><span class="ht-b">${hmGreeting()}, ${D.user.first}</span>`; },
   // the salon switcher lives in the header eyebrow, so it takes no row of its own
   crumb: () => `<button class="crumb-loc" data-go="c10" aria-label="Change salon, current ${salon().name}">${ic('pin', 13)}${salon().name}<span class="hm3-chev">${ic('right', 12)}</span></button>`,
   render: () => {
