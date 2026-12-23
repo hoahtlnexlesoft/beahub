@@ -263,6 +263,7 @@ ACT.pickSlot = a => { const [id, d, ...t] = a.split(':'); S.book.staff = id; S.b
 
 screen('c18', G2, 'Location', {
   nav: 'home', title: salon().name,
+  mount: () => lxBarMount(),
   render: () => {
     const s = salon(), today = 1;
     return `<div class="lx">
@@ -278,7 +279,7 @@ screen('c18', G2, 'Location', {
       ${lxMap(s.name)}
       ${lxCard('Amenities', `<div class="am-grid">${[['parking', 'Parking', '2 hours free'], ['access', 'Accessible', 'Step-free'], ['wifi', 'Wi-Fi', 'Free for guests'], ['cup', 'Drinks', 'Tea & coffee']].map(([i, t, d]) => `<div class="am-it">${lxIc(i)}<span><b>${t}</b><small>${d}</small></span></div>`).join('')}</div>`)}
       <section class="sec">${sech('Services here', 'c13')}<div class="lx-grid">${['cut', 'fac', 'col'].map(id => lxSvc(svc(id))).join('')}</div></section>
-    </div><aside>${lxCard('Hours', `<div class="lx-hours">${D.hours.map(([d, h], k) => `<div class="${k === today ? 'today' : ''}"><span>${d}</span><span>${h}</span></div>`).join('')}</div>${btn('Book at this location', { full: true, go: 'c21', ar: true })}`)}</aside></div></div>`;
+    </div><aside>${lxCard('Hours', `<div class="lx-hours">${D.hours.map(([d, h], k) => `<div class="${k === today ? 'today' : ''}"><span>${d}</span><span>${h}</span></div>`).join('')}</div>${btn('Book at this location', { full: true, go: 'c21', ar: true })}`)}</aside></div></div>${lxBar('Book at', s.name, s.open ? `Open now · ${s.until.replace('Open ', '')}` : s.until, btn('Book here', { go: 'c21', ar: true }))}`;
   }
 });
 
