@@ -2967,3 +2967,10 @@ i.nb{font-style:normal;white-space:nowrap}.cmp i.nb{display:block;font-weight:50
 .pi-add i{flex:none;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;color:#fff;background:linear-gradient(180deg,#E04887,var(--rose));box-shadow:0 0 0 7px var(--rsoft),0 14px 24px -10px rgb(214 55 122/.6);transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
 .pi-add i svg{stroke-width:2.2}
 .pi-add:hover i{transform:scale(1.06) rotate(90deg)}
+
+/* social sign-in (Google + Apple), side by side, white pills */
+.soc-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.soc{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surf);font:inherit;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;box-shadow:0 8px 20px -16px rgb(43 26 43/.5);transition:transform .2s,box-shadow .2s,border-color .2s}
+.soc:hover{transform:translateY(-1px);box-shadow:0 12px 24px -16px rgb(43 26 43/.6);border-color:#D9CFD4}
+.soc:active{transform:scale(.98)}
+.soc svg{flex:none;width:20px;height:20px}
