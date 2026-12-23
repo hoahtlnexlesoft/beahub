@@ -272,7 +272,7 @@ screen('c18', G2, 'Location', {
     ${lxFacts([['nav', 'Distance', s.km], ['clock', 'Today', s.open ? 'Until 8:00 PM' : 'Opens 9:00 AM'], ['phone', 'Phone', D.user.phone], ['mail', 'Email', 'hello@beahub.ca']])}
     <div class="lx-split"><div class="lx">
       ${lxMap(s.name)}
-      ${lxCard('Amenities', `<div class="lx-g2" style="grid-template-columns:repeat(4,minmax(0,1fr))">${[['parking', 'Parking'], ['access', 'Accessible'], ['wifi', 'Wi-Fi'], ['cup', 'Refreshments']].map(([i, t]) => `<div class="col" style="justify-items:center;gap:8px">${lxIc(i)}<span class="sm b">${t}</span></div>`).join('')}</div>`)}
+      ${lxCard('Amenities', `<div class="am-grid">${[['parking', 'Parking', '2 hours free'], ['access', 'Accessible', 'Step-free'], ['wifi', 'Wi-Fi', 'Free for guests'], ['cup', 'Drinks', 'Tea & coffee']].map(([i, t, d]) => `<div class="am-it">${lxIc(i)}<span><b>${t}</b><small>${d}</small></span></div>`).join('')}</div>`)}
       <section class="sec">${sech('Services here', 'c13')}<div class="lx-grid">${['cut', 'fac', 'col'].map(id => lxSvc(svc(id))).join('')}</div></section>
     </div><aside>${lxCard('Hours', `<div class="lx-hours">${D.hours.map(([d, h], k) => `<div class="${k === today ? 'today' : ''}"><span>${d}</span><span>${h}</span></div>`).join('')}</div>${btn('Book at this location', { full: true, go: 'c21', ar: true })}`)}</aside></div></div>`;
   }
