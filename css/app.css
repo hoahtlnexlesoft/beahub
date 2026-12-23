@@ -3409,3 +3409,20 @@ body:not(.cmp) .of2-b,body.duo:not(.cmp) .of2-b{padding:16px 20px}body:not(.cmp)
 .shell .tabs .mid:active .tb-i{transform:translateX(-50%) scale(.95)}
 .shell .tabs .mid .tb-i{transition:transform .2s,box-shadow .25s}
 .shell .tabs .mid .tb-i svg{width:31px;height:31px;stroke-width:1.8}
+
+/* offers on iPad and Duo open: three equal square cards in one row, badge on top, text at the foot (same family as Services) */
+.of2{container-name:offers}
+@container (min-width:640px){body .of2.of2{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px}}
+@container offers (min-width:640px){
+  body .of2 .of2-c.of2-c{grid-column:auto!important;aspect-ratio:1/1!important;align-items:flex-end;border-radius:20px}
+  body .of2 .of2-c.of2-c .of2-b.of2-b{width:100%;max-width:none!important;gap:3px;padding:16px}
+  body .of2 .of2-c.of2-c .of2-tag.of2-tag{position:absolute;left:14px;top:14px;margin:0}
+  body .of2 .of2-c.of2-c .of2-big.of2-big{font-size:38px}
+  body .of2 .of2-c.of2-c .of2-t.of2-t{font-size:19px}
+  body .of2 .of2-c.of2-c .of2-d.of2-d{padding-right:40px;font-size:13px}
+  body .of2 .of2-c.of2-c .of2-d>svg{display:none}
+  body .of2 .of2-c.of2-c .of2-d>span{-webkit-line-clamp:3;line-clamp:3}
+  body .of2 .of2-c .of2-go{right:14px;bottom:14px}
+  body .of2 .of2-c .of2-art{width:46cqi;right:10px;top:34px;bottom:auto;align-items:start}
+  body .of2 .of2-c:not(.lt)::before{background:linear-gradient(180deg,rgb(30 18 30/.42) 0%,rgb(30 18 30/.1) 28%,rgb(30 18 30/.4) 46%,rgb(30 18 30/.85) 72%,rgb(30 18 30/.97) 100%)}
+}
