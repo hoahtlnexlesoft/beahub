@@ -40,9 +40,20 @@ const pfHead = (ey, t) => `<div class="col lx-pagehead" style="gap:4px"><span cl
 const subNav = cur => `<nav class="seg" style="flex-wrap:wrap" aria-label="Profile sections">${[['c61', 'Personal info'], ['c63', 'Notifications'], ['c64', 'Security'], ['c65', 'Language & region'], ['c66', 'Help'], ['c67', 'About & legal']].map(([g, l]) => `<button class="${g === cur ? 'on' : ''}" data-go="${g}">${l}</button>`).join('')}</nav>`;
 // C61 — 2026 pattern: identity hero + inset grouped rows (label · value · chevron); every edit happens in a bottom sheet with one bold action
 S.pi = S.pi || { first: D.user.first, last: D.user.last, dob: '12 Jun 1994', gen: 'Prefer not to say', email: D.user.email, phone: D.user.phone, salon: 'Downtown', lang: 'English', phoneOk: false };
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const whCol = (k, list, cur) => `<div class="wh-c" data-k="${k}" tabindex="0" aria-label="${{ d: 'Day', m: 'Month', y: 'Year' }[k]}">${list.map(x => `<span class="wh-i${x === cur ? ' on' : ''}">${x}</span>`).join('')}</div>`;
+function whMount(sc) {
+  sc.querySelectorAll('.wh-c').forEach(c => {
+    const H = 40, items = [...c.children], set = i => { i = Math.max(0, Math.min(items.length - 1, i)); items.forEach((e, j) => { e.classList.toggle('on', j === i); e.style.setProperty('--d', Math.min(3, Math.abs(j - i))); }); return i; };
+    let i = Math.max(0, items.findIndex(e => e.classList.contains('on'))); c.scrollTop = i * H; set(i);
+    let t; c.addEventListener('scroll', () => { set(Math.round(c.scrollTop / H)); clearTimeout(t); t = setTimeout(() => c.scrollTo({ top: Math.round(c.scrollTop / H) * H, behavior: 'smooth' }), 90); }, { passive: true });
+    items.forEach((e, j) => e.addEventListener('click', () => c.scrollTo({ top: j * H, behavior: 'smooth' })));
+    c.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); c.scrollTo({ top: (Math.round(c.scrollTop / H) + (e.key === 'ArrowDown' ? 1 : -1)) * H, behavior: 'smooth' }); } });
+  });
+}
 const PI = {
   name: { t: 'Your name', i: 'user', v: () => `${S.pi.first} ${S.pi.last}`, f: () => `<div class="sh-f"><label for="e-f">First name</label><input id="e-f" class="inp" value="${esc(S.pi.first)}" autocomplete="given-name"></div><div class="sh-f"><label for="e-l">Last name</label><input id="e-l" class="inp" value="${esc(S.pi.last)}" autocomplete="family-name"></div>`, save: () => { S.pi.first = val('e-f') || S.pi.first; S.pi.last = val('e-l') || S.pi.last; } },
-  dob: { t: 'Date of birth', i: 'gift', v: () => S.pi.dob, note: 'Unlocks a free blowdry in your birthday month. You can change it once a year.', f: () => `<div class="sh-f"><label for="e-d">Date of birth</label><input id="e-d" class="inp" type="date" value="1994-06-12" autocomplete="bday"></div>`, save: () => { const d = val('e-d'); if (d) S.pi.dob = new Date(d + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } },
+  dob: { t: 'Date of birth', i: 'gift', v: () => S.pi.dob, note: 'Unlocks a free blowdry in your birthday month. You can change it once a year.', f: () => { const [d, m, y] = S.pi.dob.split(' '); return `<div class="wh" role="group" aria-label="Date of birth">${whCol('d', Array.from({ length: 31 }, (_, i) => String(i + 1)), d)}${whCol('m', MON, m)}${whCol('y', Array.from({ length: 71 }, (_, i) => String(1940 + i)), y)}<i class="wh-band"></i></div>`; }, mount: whMount, save: () => { const g = k => document.querySelector(`.wh-c[data-k="${k}"] .on`)?.textContent; S.pi.dob = `${g('d')} ${g('m')} ${g('y')}`; } },
   gen: { t: 'Gender', i: 'face', v: () => S.pi.gen, opts: ['Prefer not to say', 'Woman', 'Man', 'Non-binary'] },
   email: { t: 'Email', i: 'mail', v: () => S.pi.email, ok: () => true, note: 'We’ll send a 6-digit code to confirm a new address.', f: () => `<div class="sh-f"><label for="e-e">Email</label><input id="e-e" class="inp" type="email" value="${esc(S.pi.email)}" autocomplete="email"></div>`, save: () => { S.pi.email = val('e-e') || S.pi.email; } },
   phone: { t: 'Phone', i: 'phone', v: () => S.pi.phone, ok: () => S.pi.phoneOk, note: 'We’ll text a 6-digit code to confirm this number.', f: () => `<div class="sh-f"><label for="e-p">Phone</label><input id="e-p" class="inp" type="tel" value="${esc(S.pi.phone)}" autocomplete="tel"></div>`, save: () => { S.pi.phone = val('e-p') || S.pi.phone; }, verify: true },
@@ -55,7 +66,7 @@ ACT.piEdit = k => {
   const r = PI[k];
   const body = r.opts ? `<div class="sh-opts" role="radiogroup">${r.opts.map(o => `<button class="sh-o${o === r.v() ? ' on' : ''}" role="radio" aria-checked="${o === r.v()}" data-act="piPick:${k}:${o}"><span>${o}</span><i>${ic('check', 16)}</i></button>`).join('')}</div>` : `${r.f()}${r.note ? `<p class="sh-note">${r.note}</p>` : ''}<button class="btn full" data-act="piSave:${k}">${r.verify ? 'Save & send code' : 'Save'}</button>`;
   const sc = dialog(`<div class="sh-grab"></div><header class="sh-h"><span class="pi-ic">${ic(ICONS[r.i] ? r.i : 'user', 18)}</span><h2>${r.t}</h2><button class="sh-x" data-close aria-label="Close">${ic('x', 18)}</button></header>${body}`);
-  sc.classList.add('sheet'); setTimeout(() => sc.querySelector('input')?.focus(), 250);
+  sc.classList.add('sheet'); r.mount && r.mount(sc); setTimeout(() => sc.querySelector('input')?.focus(), 250);
 };
 ACT.piPick = a => { const i = a.indexOf(':'), k = a.slice(0, i), o = a.slice(i + 1); S.pi[k] = o; document.querySelector('.scrim')?.remove(); rerender(); toast(PI[k].t + ' updated', o, 'check'); };
 ACT.piSave = k => { PI[k].save(); document.querySelector('.scrim')?.remove(); if (PI[k].verify) { go('c62'); return; } rerender(); toast(PI[k].t + ' updated', '', 'check'); };
