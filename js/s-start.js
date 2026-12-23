@@ -37,18 +37,22 @@ function wordmark() {
 // crisp vector logo laid exactly over the film's logo (each glyph fitted to where the film draws it), faded in once the film settles
 screen('c01', G1, 'Splash', {
   layout: 'bare',
-  // the client's own logo film, cropped to the screen and with the generator mark removed; a sharp vector logo takes over at the end
-  render: () => `<div class="spv" data-go="c02" role="button" tabindex="0" aria-label="Continue">
-      <video class="spv-amb" src="/assets/splash.mp4?v=4" autoplay muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
-      <video class="spv-v" src="/assets/splash.mp4?v=4" poster="/assets/splash-poster.jpg?v=4" autoplay muted playsinline preload="auto" aria-label="BeaHub"></video>
-    </div>`,
+  // the client's own logo film; wide screens (Duo open, iPad landscape) play a landscape cut whose light and sparkle run edge to edge
+  render: () => { const w = matchMedia('(min-aspect-ratio:3/4)').matches ? '-wide' : '';
+    return `<div class="spv" data-go="c02" role="button" tabindex="0" aria-label="Continue">
+      <video class="spv-v" src="/assets/splash${w}.mp4?v=5" poster="/assets/splash${w}-poster.jpg?v=5" autoplay muted playsinline preload="auto" aria-label="BeaHub"></video>
+    </div>`; },
   mount: app => {
-    // the film itself is sharpened (AI upscale of the logo and tagline area), so it plays on its own, no overlays
     const v = app.querySelector('.spv-v'), root = app.querySelector('.spv'); let done = false;
     const next = () => { if (done) return; done = true; root.classList.add('out'); later(() => go('c02'), 520); };
     v.addEventListener('timeupdate', () => { if (v.duration && v.currentTime > v.duration - .45) next(); });
     v.addEventListener('ended', next);
-    const amb = app.querySelector('.spv-amb'); if (amb) { amb.play().catch(() => {}); v.addEventListener('timeupdate', () => { if (Math.abs(amb.currentTime - v.currentTime) > .12) amb.currentTime = v.currentTime; }); }
+    // folding, unfolding or rotating mid-film: swap the cut and carry on from the same moment
+    const mq = matchMedia('(min-aspect-ratio:3/4)');
+    const swap = () => { if (!v.isConnected) return mq.removeEventListener('change', swap); if (done) return;
+      const t = v.currentTime, w = mq.matches ? '-wide' : ''; v.poster = ''; v.src = `/assets/splash${w}.mp4?v=5`;
+      v.addEventListener('loadedmetadata', () => { v.currentTime = t; v.play().catch(() => {}); }, { once: true }); };
+    mq.addEventListener('change', swap);
     v.play().catch(() => later(next, 2500)); later(next, 6500);
   }
 });
