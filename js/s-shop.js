@@ -32,7 +32,7 @@ function bagAside(cta, act, o = {}) {
     <div class="lx-earn">${ic('crown', 16)}<span>You'll earn <b>${T.pts} point${T.pts === 1 ? "" : "s"}</b> after payment.</span></div>${o.mid || ''}
     ${btn(cta, { full: true, act, ar: true, dis: !T.count, id: 'cta' })}${o.foot ? `<p class="xs mut" style="margin:0">${o.foot}</p>` : ''}</div></div></aside>`;
 }
-const orderMini = `<div class="lx-card bk-mini"><span class="bk-svph lxp-tile" style="width:84px;height:84px">${ART.product('shampoo')}</span><div class="lx-rt" style="gap:4px"><span class="lx-ey">Order · ORD-003</span><b style="font-family:var(--serif);font-size:22px;font-weight:500">2 × Silk Repair Shampoo</b><span>1 × Calm Hand Cream · $92.66</span></div></div>`;
+const orderMini = `<div class="lx-card bk-mini"><span class="bk-svph lxp-tile" style="width:84px;height:84px">${ART.product('shampoo')}</span><div class="lx-rt" style="gap:4px"><span class="lx-ey">Order · ORD-003</span><b style="font-family:var(--serif);font-size:18px;font-weight:500">2 × Silk Repair Shampoo</b><small class="mut" style="font-size:12.5px">Delivered · refund window open until 16 Mar</small><span>1 × Calm Hand Cream · $92.66</span></div></div>`;
 const cardVis = (brand, last, exp, bg, def) => `<div class="gc lx-cc" style="background:${bg}"><div class="between"><b>${brand}</b>${def ? '<span class="lx-pill ok"><i></i>Default</span>' : ''}</div><span class="lx-chip-ic" aria-hidden="true"></span><div><div class="serif" style="font-size:24px;letter-spacing:.12em">•••• ${last}</div><div class="between" style="opacity:.85;font-size:13px"><span>Sarah Johnson</span><span>${exp}</span></div></div></div>`;
 const lxTile = kind => `<span class="bk-svph lxp-tile">${ART.product(kind)}</span>`;
 
@@ -206,7 +206,7 @@ ACT.ocDo = () => { D.orders[0].st = 'Cancelled'; S.tab.ord = 'Cancelled'; go('c4
 
 screen('c45', G4, 'Refunds', {
   nav: 'shop', title: 'Request a refund', crumb: 'Orders',
-  render: () => `<div class="split"><div class="lx"><div class="lx-card bk-mini">${lxTile('shampoo')}<div class="lx-rt" style="gap:4px"><span class="row" style="gap:8px">${tag('Eligible', 'ok')}<span class="lx-ey">ORD-001 · delivered 14 Feb</span></span><b style="font-family:var(--serif);font-size:22px;font-weight:500">2 × Silk Repair Shampoo</b></div></div><h1 style="font-size:34px">Request a refund</h1><p class="lead">Tell us what went wrong. The salon reviews the request and processes the refund if approved.</p>
+  render: () => `<div class="split"><div class="lx"><div class="lx-card bk-mini">${lxTile('shampoo')}<div class="lx-rt" style="gap:4px"><span class="between" style="gap:8px"><span class="lx-ey">ORD-001 · 14 Feb</span>${tag('Eligible', 'ok')}</span><b style="font-family:var(--serif);font-size:22px;font-weight:500">2 × Silk Repair Shampoo</b></div></div><p class="lead">Tell us what went wrong. The salon reviews the request and processes the refund if approved.</p>
     <div class="col"><span class="flabel">Reason</span><div class="g2">${['Product damaged', 'Not as described', 'Wrong item received', 'Other'].map(r => opt(curF('rf', 'Product damaged') === r, r, '', `filter:rf:${r}`)).join('')}</div></div>
     ${field('Tell us more', '', { id: 'rf-t', area: true, ph: 'A short note helps the salon resolve this faster.' })}${photos('Add photos (optional)')}</div>
     <aside class="side"><div class="lx-card">${note('The app creates the request; the salon executes the refund. The method follows the salon\'s policy.')}${btn('Submit request', { full: true, act: 'rfDo' })}</div></aside></div>`

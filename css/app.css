@@ -4186,3 +4186,12 @@ button.lx-fact:hover{background:color-mix(in srgb,var(--rose) 8%,var(--bg))}
 .of2-c.lt .of2-tag{background:#fff;color:#8E2156}
 .of2-art img{mix-blend-mode:multiply}
 .of2-c.lt .of2-tag svg{color:#8E2156;--m1:#F6D3E1;--m2:#F6D3E1}
+/* softer hairlines: every in-card divider uses one very light tone (borders of cards and inputs stay as they are) */
+:root{--div:light-dark(#F2EDE9,#2A242D)}
+.hr,.li,button.li:not(:last-child)::after,.pl-row+.pl-row::before,.mp-row+.mp-row:not(.on)::before,.pq-list li,.dl-list li,.lx-list>.lx-row+.lx-row,.lx-hours>div+div,.nt+.nt,.lx-day+.lx-day,.pi-box>.pi-f+.pi-f,.pi-box>.pi-row+.pi-f,.pi-box>.pi-f+.pi-row,.cmp .pi-row>.pi-f+.pi-f,.am-it,.lx-card>.lx-ch,.pr.tot,.ps-tot,.bk-tkg,.bk-tkb,.vt-b{border-color:var(--div)!important}
+.lx-list>.lx-row+.lx-row::before,.pi-r+.pi-r::before,.pmx-row+.pmx-row::before,.am-it:nth-child(-n+2)::before,.am-it:nth-child(odd)::after,.od-mh::after,.lx-card>.lx-ey:first-child::after,.pay-sum>.lx-ey:first-child::after,.bk-sb>.lx-ey:first-child::after,.cx-list>*+*::before{background:var(--div)!important}
+/* offer cards: description without a leading icon, so every line starts on the same left edge */
+.of2-d>svg,.of2-d>.i{display:none!important}
+.of2-d{display:block!important;margin-top:4px!important;color:color-mix(in srgb,currentColor 78%,transparent)}
+.of2-tag svg{color:currentColor!important;--m1:transparent!important;--m2:transparent!important}
+.dl-note{border-color:var(--div)!important}.bk-mini .lx-rt{flex:1;min-width:0}
