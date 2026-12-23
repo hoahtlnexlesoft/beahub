@@ -3084,3 +3084,8 @@ button.ct-act{border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:70
 .ct-act.dark{color:#fff;background:var(--ink);box-shadow:none}
 @media (max-width:760px){.fu-map .lx-map{height:150px}.fu-row{flex-wrap:wrap;padding:12px}.fu-acts{width:100%;display:grid;grid-template-columns:1fr 1fr}.fu-acts .ct-act{justify-content:center;height:38px}}
 .fu-map .lx-map{position:relative}.fu-map .lx-pin{top:auto;bottom:22px;transform:translateX(-50%)}
+/* Location: opening hours sit with contact, right under the map */
+.fu-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.fu-two>*{margin:0}
+.lx-endcta{max-width:520px;width:100%;margin:4px auto 0}
+@media (max-width:760px){.fu-two{grid-template-columns:1fr;gap:var(--sp-s,8px)}}
