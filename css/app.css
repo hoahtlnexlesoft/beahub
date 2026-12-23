@@ -3776,3 +3776,68 @@ button.lx-fact:hover{background:color-mix(in srgb,var(--rose) 8%,var(--bg))}
 .rc-fine{text-align:center;font-size:11.5px;color:var(--mut);margin-top:4px}
 .rc-acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .rc-acts .btn{width:100%;padding:0 12px;font-size:14px}
+
+/* ---------- Booking steps on iPad ---------- */
+@media (min-width:700px){
+  body:not(.cmp):not(.duo) .bk-steps li:not(.cur) b{display:inline;font-weight:600;color:var(--mut)}
+  body:not(.cmp):not(.duo) .bk-steps li.done b{color:var(--ink)}
+  /* specialists share the whole row, however many there are */
+  body:not(.cmp):not(.duo) .bk-staff{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  body:not(.cmp):not(.duo) .bk-staff .tm-card{aspect-ratio:auto;height:300px;width:100%}
+  body:not(.cmp):not(.duo) .bk-staff .tm-ph img{object-position:50% 22%}
+}
+/* portrait: a focused flow with one bar at the bottom, and the visit summary as one slim card */
+@media (min-width:700px) and (max-width:900px){
+  body:not(.cmp):not(.duo) .shell:has(.bk-steps) .tabs{display:none}
+  body:not(.cmp):not(.duo) .shell:has(.bk-steps) .lx-bar2,body:not(.cmp):not(.duo) .shell:has(.bk-steps) .lx-bar2.dock{bottom:calc(22px + env(safe-area-inset-bottom,0px))!important;width:calc(100% - 48px)!important;padding:12px 12px 12px 26px}
+  body:not(.cmp):not(.duo) .shell:has(.bk-steps) .view{padding-bottom:124px!important}
+  body:not(.cmp):not(.duo) .bk-sum .bk-sph{display:none}
+  body:not(.cmp):not(.duo) .bk-sb:has(>.bk-who){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 32px;padding:22px 24px;align-items:start}
+  body:not(.cmp):not(.duo) .bk-sb:has(>.bk-who)>.bk-sh{grid-column:1/-1;margin:0}
+  body:not(.cmp):not(.duo) .bk-sb:has(>.bk-who)>.bk-items{grid-column:1;margin:0}
+  body:not(.cmp):not(.duo) .bk-sb:has(>.bk-who)>.bk-who{grid-column:1;margin:0}
+  body:not(.cmp):not(.duo) .bk-sb:has(>.bk-who)>.bk-tot{grid-column:2;grid-row:2/4;margin:0;align-self:stretch;align-content:center;padding:0 0 0 32px;border-left:1px solid var(--line)}
+  body:not(.cmp):not(.duo) .bk-sb:has(>.bk-who)>p.xs{grid-column:1/-1}
+}
+@media (min-width:700px){
+  body:not(.cmp):not(.duo) .bk-pick{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  body:not(.cmp):not(.duo) .bk-svc{min-width:0}
+  body:not(.cmp):not(.duo) .tm-all{grid-template-columns:repeat(4,minmax(0,1fr))}
+  body:not(.cmp):not(.duo) .lx-sp2{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  body:not(.cmp):not(.duo) .lx-sp2>.tm-card{aspect-ratio:auto;height:280px}
+  body:not(.cmp):not(.duo) .lx-sp2>.tm-card img{object-position:50% 22%}
+  body:not(.cmp):not(.duo) .lc2-list,body:not(.cmp):not(.duo) .lc-search{max-width:none}
+  body:not(.cmp):not(.duo) .g3:has(>.opt){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* landscape: salons as three photo cards; time slots in even rows */
+@media (min-width:901px){
+  body:not(.cmp):not(.duo) .lc2-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  body:not(.cmp):not(.duo) .lc2{display:flex;flex-direction:column-reverse;align-items:stretch;justify-content:flex-end;gap:14px}
+  body:not(.cmp):not(.duo) .lc2 .lc2-ph{width:100%;height:190px;flex:none}
+  body:not(.cmp):not(.duo) .slots{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (min-width:700px) and (max-width:900px){
+  body:not(.cmp):not(.duo) .slots{grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+  body:not(.cmp):not(.duo) .slots .slot{padding-inline:0}
+  body:not(.cmp):not(.duo) .bk-sb:has(>.bk-who)>#cta{display:none}
+  /* product: photo and buying details side by side, price in view */
+  body:not(.cmp):not(.duo) .lxp-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+  /* cards: the "add" tile becomes a slim row under the two cards */
+  body:not(.cmp):not(.duo) .lx-g3:has(>.lx-addcard){grid-template-columns:repeat(2,minmax(0,1fr))}
+  body:not(.cmp):not(.duo) .lx-g3>.lx-addcard{grid-column:1/-1;display:flex;align-items:center;justify-content:flex-start;gap:14px;min-height:0;height:auto;aspect-ratio:auto;padding:16px 20px;text-align:left}
+  body:not(.cmp):not(.duo) .split>.lx:has(>div>.lx-gift){grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+  body:not(.cmp):not(.duo) .split>.lx:has(>div>.lx-gift)>:nth-child(n+3){grid-column:1/-1}
+  body:not(.cmp):not(.duo) .split>.lx:has(>div>.lx-gift)>.lx-ticket{flex-direction:column;align-items:flex-start;justify-content:center;gap:16px}
+  body:not(.cmp):not(.duo) .split>aside:has(>.lx-gift){grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+  /* side cards that drop under the content: their buttons share one row, and a card that held only buttons loses its empty frame */
+  body:not(.cmp):not(.duo) .split>aside>:is(.card,.lx-card):has(>.btn.full){display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  body:not(.cmp):not(.duo) .split>aside>:is(.card,.lx-card):has(>.btn.full)>:not(.btn){flex:1 1 100%}
+  body:not(.cmp):not(.duo) .split>aside>:is(.card,.lx-card)>.btn.full{flex:1 1 180px;max-width:268px;margin:0;height:48px}
+  body:not(.cmp):not(.duo) .split>aside>:is(.card,.lx-card):has(>.btn.full):not(:has(>:not(.btn))){padding:0;background:none;border:0;box-shadow:none;justify-content:center}
+  body:not(.cmp):not(.duo) .split>aside:has(>.lx-gift)>.lx-card{align-content:center}
+  /* the price bar stands clear of the page: soft fade behind it, firmer shadow */
+  body:not(.cmp):not(.duo) .shell:has(.bk-steps) .main::after{content:"";position:absolute;z-index:18;left:0;right:0;bottom:0;height:130px;pointer-events:none;background:linear-gradient(transparent,var(--bg) 72%)}
+  body:not(.cmp):not(.duo) .shell:has(.bk-steps) .lx-bar2.dock .lx-b2in{box-shadow:0 0 0 1px rgb(43 26 43/.08),0 22px 46px -18px rgb(43 26 43/.5)}
+}
+@media (min-width:901px){body:not(.cmp):not(.duo) .bk-pick{grid-template-columns:1fr}}
+@media (min-width:700px){body:not(.cmp):not(.duo) :is(.lc2-note,.lc-cta){max-width:none}}
