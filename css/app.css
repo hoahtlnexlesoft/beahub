@@ -3848,3 +3848,36 @@ button.lx-fact:hover{background:color-mix(in srgb,var(--rose) 8%,var(--bg))}
 .slots,.cmp .slots,body:not(.cmp):not(.duo) .slots,.dwide .split .slots,.duo .view .slots{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .slot,.duo .slot,.duo .view .slot{height:42px;border-radius:12px;padding-inline:0}
 @media (min-width:1000px){body:not(.cmp):not(.duo) .slots{grid-template-columns:repeat(8,minmax(0,1fr))}}
+/* hold timer: ring drains from 12 o'clock with a clock in the middle */
+.hold-ring{position:relative;flex:none;display:grid;place-items:center;width:48px;height:48px;color:var(--rink)}
+.hold-ring>svg:first-child{position:absolute;inset:0;transform:rotate(-90deg)}
+.hold-ring>svg:last-child{position:relative;width:18px;height:18px}
+.bk-hold .ring{display:none}
+/* voucher: one field with Apply inside, then ticket cards */
+.vc-in{display:flex;align-items:center;gap:10px;height:48px;padding:0 4px 0 14px;margin-bottom:12px;border-radius:14px;background:var(--bg);border:1px solid var(--line);color:var(--mut);transition:border-color .2s,box-shadow .2s}
+.vc-in:focus-within{border-color:var(--rose);box-shadow:0 0 0 3px var(--rsoft)}
+.vc-in input{flex:1;min-width:0;border:0;background:none;outline:0;font:inherit;font-size:14.5px;font-weight:600;color:var(--ink);letter-spacing:.02em}
+.vc-in input::placeholder{color:var(--mut);font-weight:500;letter-spacing:0}
+.vc-in input:not(:placeholder-shown){text-transform:uppercase}
+.vc-in button{flex:none;height:40px;padding:0 16px;border:0;border-radius:10px;background:var(--ink);color:#fff;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.vc-list{display:grid;gap:8px;margin-bottom:8px}
+.vc{position:relative;display:flex;align-items:stretch;width:100%;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--surf);font:inherit;color:inherit;text-align:left;cursor:pointer;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.vc:hover{border-color:color-mix(in srgb,var(--rose) 35%,var(--line))}
+.vc-v{position:relative;flex:none;display:grid;place-content:center;justify-items:center;width:76px;color:var(--rink);background:var(--rsoft)}
+.vc-v b{font:600 24px/1 var(--serif)}
+.vc-v small{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.vc-v::after{content:"";position:absolute;right:0;top:10px;bottom:10px;border-right:1.5px dashed color-mix(in srgb,var(--rose) 40%,transparent)}
+.vc::before,.vc::after{content:"";position:absolute;left:69px;width:14px;height:14px;border-radius:50%;background:var(--surf);border:1px solid var(--line);z-index:1}
+.vc::before{top:-8px}.vc::after{bottom:-8px}
+.vc-b{flex:1;min-width:0;display:grid;gap:2px;padding:12px 8px 12px 16px}
+.vc-b>b{font-size:14.5px;font-weight:700}
+.vc-code{justify-self:start;margin:2px 0;padding:1px 7px;border-radius:6px;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--ink);background:var(--bg);border:1px dashed var(--line)}
+.vc-b small{font-size:12px;color:var(--mut)}
+.vc-ck{align-self:center;flex:none;display:grid;place-items:center;width:22px;height:22px;margin-right:14px;border-radius:50%;border:1.5px solid var(--line);color:#fff;transition:background .2s,border-color .2s}
+.vc.on{border-color:var(--rose);box-shadow:0 0 0 3px var(--rsoft)}
+.vc.on .vc-ck{background:var(--rose);border-color:var(--rose)}
+.vc.on::before,.vc.on::after{border-color:var(--rose)}
+
+.vc-list+.col .opt{gap:12px;padding:12px 14px;border-radius:16px}
+.vc-list+.col .opt .ico{width:40px;height:40px;border-radius:12px;color:#8A6420;background:#F6ECD8}
+.vc-list+.col .opt b{font-size:14.5px}
