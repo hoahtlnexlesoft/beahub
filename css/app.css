@@ -3074,3 +3074,13 @@ i.nb{font-style:normal;white-space:nowrap}.cmp i.nb{display:block;font-weight:50
 /* contact rows: value first, how it works underneath, one clear action pill on the right */
 .ct-act{flex:none;display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--ink);background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
 button.lx-row:hover .ct-act{background:var(--surf)}
+/* Location: "find us" card right under the hero — map on top, address with Copy + Directions underneath */
+.fu-card{border-radius:24px;overflow:hidden;background:var(--surf);border:1px solid var(--line);box-shadow:0 14px 30px -24px rgb(43 26 43/.4)}
+.fu-map .lx-map{border-radius:0;margin:0;height:180px}
+.fu-row{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.fu-row .lx-rt{flex:1}
+.fu-acts{display:flex;gap:8px;flex:none}
+button.ct-act{border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:700;gap:6px}
+.ct-act.dark{color:#fff;background:var(--ink);box-shadow:none}
+@media (max-width:760px){.fu-map .lx-map{height:150px}.fu-row{flex-wrap:wrap;padding:12px}.fu-acts{width:100%;display:grid;grid-template-columns:1fr 1fr}.fu-acts .ct-act{justify-content:center;height:38px}}
+.fu-map .lx-map{position:relative}.fu-map .lx-pin{top:auto;bottom:22px;transform:translateX(-50%)}
