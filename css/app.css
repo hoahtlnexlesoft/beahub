@@ -4195,3 +4195,16 @@ button.lx-fact:hover{background:color-mix(in srgb,var(--rose) 8%,var(--bg))}
 .of2-d{display:block!important;margin-top:4px!important;color:color-mix(in srgb,currentColor 78%,transparent)}
 .of2-tag svg{color:currentColor!important;--m1:transparent!important;--m2:transparent!important}
 .dl-note{border-color:var(--div)!important}.bk-mini .lx-rt{flex:1;min-width:0}
+/* Book a visit · services: two columns on iPad (portrait and landscape); each card stacks price under the meta so names keep one line */
+@media (min-width:700px){
+  body:not(.cmp):not(.duo) .bk-pick{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px}
+}
+@media (min-width:700px){
+  body:not(.cmp):not(.duo) .bk-pick .bk-svc{display:grid!important;grid-template-columns:64px minmax(0,1fr) auto;grid-template-rows:auto auto auto;column-gap:14px;row-gap:2px;align-items:center;padding:12px!important;text-align:left}
+  body:not(.cmp):not(.duo) .bk-pick .bk-svph{grid-column:1;grid-row:1/4;width:64px!important;height:64px!important;border-radius:12px;overflow:hidden}
+  body:not(.cmp):not(.duo) .bk-pick .lx-rt{display:contents}
+  body:not(.cmp):not(.duo) .bk-pick .lx-rt>b{grid-column:2;grid-row:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body:not(.cmp):not(.duo) .bk-pick .lx-rt>span{grid-column:2;grid-row:2;font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body:not(.cmp):not(.duo) .bk-pick .bk-pr{grid-column:2;grid-row:3;font-family:var(--serif);font-weight:500;font-size:17px;margin-top:2px}
+  body:not(.cmp):not(.duo) .bk-pick .bk-tg{grid-column:3;grid-row:1/4;align-self:center}
+}
