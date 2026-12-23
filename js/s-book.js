@@ -46,7 +46,7 @@ screen('c22', G3, 'Choose specialist', {
         <span class="lx-anyav">${D.staff.slice(0, 3).map(x => `<span>${ART.portrait(x.p)}</span>`).join('')}<i>${ic('spark', 16)}</i></span>
         <span class="lx-rt"><span class="lx-ey" style="color:#D8C4D2">${list.length ? 'Easiest' : 'Recommended'}</span><b>Any available specialist</b><span>We'll match you with the best person free at your time.</span></span>
         <span class="bk-radio">${any ? ic('check', 16) : ''}</span></button>
-      ${list.length ? `<span class="flabel" style="margin-top:4px">Or choose a specialist</span>
+      ${list.length ? `<span class="flabel">Or choose a specialist</span>
       <div class="bk-staff">${list.map(s => `<button class="tm-card${S.book.staff === s.id ? ' sel' : ''}" data-act="staff:${s.id}" aria-pressed="${S.book.staff === s.id}" aria-label="${esc(s.name)}, ${esc(s.role)}"><span class="tm-ph" aria-hidden="true">${ART.portrait(s.p)}</span><span class="tm-rt">${ic('star', 13)}${s.rate} <span style="opacity:.75">(${s.n})</span></span><span class="bk-ck">${ic('check', 14)}</span><span class="tm-b"><b>${s.name}</b><span>${s.role}</span><span class="tm-nx"><i></i>Next ${s.next}</span></span></button>`).join('')}</div>`
       : `<div class="bk-info">${lxIc('user')}<span class="lx-rt"><b>No named specialist for ${esc(S.book.items.map(i => svc(i).name).join(' + ') || 'this service')}</b><span>Our ${[...new Set(cats)].join(' & ').toLowerCase()} team rotates daily. Your specialist is confirmed with your booking.</span></span></div>`}
       ${note('Only specialists with the right skills and availability for the full duration are shown.', 'user')}

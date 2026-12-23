@@ -3881,3 +3881,16 @@ button.lx-fact:hover{background:color-mix(in srgb,var(--rose) 8%,var(--bg))}
 .vc-list+.col .opt{gap:12px;padding:12px 14px;border-radius:16px}
 .vc-list+.col .opt .ico{width:40px;height:40px;border-radius:12px;color:#8A6420;background:#F6ECD8}
 .vc-list+.col .opt b{font-size:14.5px}
+/* booking steps: one spacing rhythm — 16px between blocks, 16px inside cards, 16px between groups, 8px label → control */
+.split>.sec:has(>.bk-head){gap:16px}
+.split>.sec:has(>.bk-head)>.card{padding:16px}
+.bk-card{gap:16px!important}
+.bk-card>h3{margin:0 0 -4px}
+.bk-card .field{gap:8px}
+.bk-card .chips,.bk-card .chip-row{flex-wrap:wrap;overflow:visible}
+.bk-card .between>span{line-height:1.35}
+.bk-card .between .mut{display:inline-block;margin-top:2px}
+.bk-card>p.xs{margin:-8px 0 0}
+.split>.sec:has(>.bk-head)>.flabel{margin:0}
+.split>.sec:has(>.bk-head)>.card[style*="gap:18px"]{gap:16px!important}
+.bk-card .g2{gap:16px}
