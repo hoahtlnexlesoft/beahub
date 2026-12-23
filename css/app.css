@@ -3149,3 +3149,4 @@ button.ct-act{border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:70
 .cmp .lx-off .lx-offbig{font-size:46px}.cmp .lx-off .lx-svc.wide .lx-offbig{font-size:64px}
 /* tablet: headline offer across, the rest two-up at the same shape */
 @media (min-width:561px){.lx-grid.lx-off>.lx-svc.wide{grid-column:1/-1}.lx-grid.lx-off>.lx-svc:not(.wide){aspect-ratio:4/3!important}}
+.lx-svc img.ph[src^="data:"],.lx-hero img.ph[src^="data:"]{object-position:50% 92%}

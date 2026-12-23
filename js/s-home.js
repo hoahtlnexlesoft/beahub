@@ -288,7 +288,7 @@ screen('c18', G2, 'Location', {
   }
 });
 
-const offerArt = ['Color', 'Hair', 'Combo'];
+const offerArt = ['Color', 'Hair', '']; // third offer has no photo yet: shows the branded default
 const offerBig = ['20%', 'Free', '$15'];
 screen('c19', G2, 'Offers', {
   nav: 'home', title: 'Offers', crumb: salonCrumb(),
@@ -297,7 +297,7 @@ screen('c19', G2, 'Offers', {
     return `<div class="lx">
     <div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Members · Downtown</span><h1 style="font-size:34px">Little luxuries, on us.</h1></div>${seg(['Available', 'Used', 'Expired'], 'offers', 'Available')}</div>
     ${t === 'Available' ? `<div class="lx-grid lx-off">${D.offers.map((o, i) => `<article class="lx-svc${i === 0 ? ' wide' : ''}" data-go="c20" data-set="offer=${o.id}" tabindex="0" role="button" aria-label="${esc(o.title)}">
-        <span class="lx-sph" aria-hidden="true">${ART.service(offerArt[i])}</span>
+        <span class="lx-sph" aria-hidden="true">${offerArt[i] ? ART.service(offerArt[i]) : PH('')}</span>
         <span class="lx-stop"><span class="lx-glass">${o.badge}</span></span>
         <span class="lx-sb"><span class="lx-offbig">${offerBig[i]}</span><b>${o.title}</b><span class="lx-sdesc">${o.desc}</span><span class="lx-smeta"><span>${i ? 'Details' : 'View offer'}</span><span class="lx-price">${ic('right', 16)}</span></span></span></article>`).join('')}</div>`
       : t === 'Used' ? lxCard('', `<div class="lx-list">${lxRow({ i: 'ticket', t: 'REWARD10 · $10 off', d: 'Used 20 Mar 2026 · Color Treatment', r: tag('Used') })}</div>`)
@@ -310,7 +310,7 @@ screen('c20', G2, 'Offer detail', {
   render: () => {
     const o = D.offers.find(x => x.id === S.cur.offer) || D.offers[0], i = Math.max(0, D.offers.indexOf(o));
     return `<div class="lx">
-    ${lxHero({ img: ART.service(offerArt[i]), tall: true, eyebrow: 'Member offer', pill: lxPill(o.state, o.tone === 'ok' ? 'ok' : 'gold'), title: o.title, sub: o.desc,
+    ${lxHero({ img: offerArt[i] ? ART.service(offerArt[i]) : PH(''), tall: true, eyebrow: 'Member offer', pill: lxPill(o.state, o.tone === 'ok' ? 'ok' : 'gold'), title: o.title, sub: o.desc,
       meta: `${lxM('cal', 'Valid until 30 Apr')}${lxM('pin', 'All BeaHub salons')}`, actions: btn('Use in booking', { act: 'useOffer', ar: true }),
       side: `<div class="lx-glassbox"><span class="lx-over">You save<br><span style="text-transform:none;letter-spacing:0;font-weight:500;font-size:12px">${i === 0 ? 'off the full service' : i === 1 ? 'blowdry in your birthday month' : 'off your next service'}</span></span><span class="lx-big">${offerBig[i]}</span></div>` })}
     ${lxFacts([['cal', 'Validity', 'Valid until 30 Apr'], ['spark', 'Applies to', 'Colour services'], ['pin', 'Locations', 'All BeaHub salons']])}
