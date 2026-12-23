@@ -3457,3 +3457,22 @@ body:not(.cmp) .obx-body .obx-round,body.duo .obx-body .obx-round{width:42px}
   body.duo .obx-top{padding-right:66px}
   body.duo .obx-shade{background:linear-gradient(180deg,rgb(20 10 20/.6) 0%,rgb(20 10 20/.1) 20%),linear-gradient(180deg,rgb(27 15 27/0) 12%,rgb(27 15 27/.62) 38%,rgb(27 15 27/.9) 62%,#1B0F1B 100%)}
 }
+
+/* Onboarding / Welcome on iPad: scaled up as one group so it holds its own on the larger screen (Duo keeps the compact size) */
+body:not(.cmp):not(.duo) .obx-body.obx-body{gap:18px;max-width:640px;padding-left:clamp(48px,5.6vw,72px);padding-bottom:clamp(56px,7vh,80px)}
+body:not(.cmp):not(.duo) .obx-top.obx-top{padding-left:clamp(48px,5.6vw,72px)}
+body:not(.cmp):not(.duo) .obx-body .obx-eb{font-size:13.5px}
+body:not(.cmp):not(.duo) .obx-body .obx-h{font-size:54px;line-height:1.06}
+body:not(.cmp):not(.duo) .obx-body .obx-p{font-size:18.5px;line-height:1.5}
+body:not(.cmp):not(.duo) .obx-body .obx-act,body:not(.cmp):not(.duo) .obx-body .obx-cta.full{margin-top:12px}
+body:not(.cmp):not(.duo) .obx-body .obx-cta.full,body:not(.cmp):not(.duo) .obx-body .obx-row{width:372px!important}
+body:not(.cmp):not(.duo) .obx-body .obx-row{gap:12px}
+body:not(.cmp):not(.duo) .obx-body .obx-cta.obx-cta,body:not(.cmp):not(.duo) .obx-body .obx-glass.obx-glass,body:not(.cmp):not(.duo) .obx-body .obx-round.obx-round{height:52px!important;font-size:16.5px}
+body:not(.cmp):not(.duo) .obx-body .obx-act .obx-cta{padding:0 34px}
+body:not(.cmp):not(.duo) .obx-body .obx-round.obx-round{width:52px}
+body:not(.cmp):not(.duo) .obx-body .obx-cta i .i{width:18px;height:18px}
+body:not(.cmp):not(.duo) .obx-body .obx-glass svg{width:19px;height:19px}
+body:not(.cmp):not(.duo) .obx-body .obx-foot{font-size:16px}
+body:not(.cmp):not(.duo) .obx-body .obx-legal{font-size:13.5px}
+body:not(.cmp):not(.duo) .obx-top>svg{height:32px}body:not(.cmp):not(.duo) .obx-skip{height:38px;padding:0 17px;font-size:14px}
+.obx-body .obx-legal{color:rgb(255 255 255/.68)}
