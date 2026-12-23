@@ -99,3 +99,6 @@ function ctaDock() {
     io.observe(real);
   } else show(true);
 }
+
+// any picture that fails to load (or has no source) falls back to the branded default
+document.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'IMG' && !t.dataset.fb && typeof PH_DEF !== 'undefined') { t.dataset.fb = 1; t.src = PH_DEF; } }, true);

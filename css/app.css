@@ -3141,3 +3141,11 @@ button.ct-act{border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:70
 .cmp .lx-b2t b{font-size:17px;overflow:hidden;text-overflow:ellipsis}
 .cmp .lx-b2t small{font-size:9.5px;letter-spacing:.12em}.cmp .lx-b2t span{font-size:11.5px}
 .duo .lx-bar2 .btn{height:42px;padding:0 15px;font-size:13.5px}
+/* Offers on phones: one even column — every card full width; the headline offer taller, the rest a consistent 16:10 */
+.cmp .lx-grid.lx-off{grid-template-columns:minmax(0,1fr)!important;gap:14px}
+.cmp .lx-grid.lx-off>.lx-svc{grid-column:auto!important;aspect-ratio:16/10!important;min-height:0!important}
+.cmp .lx-grid.lx-off>.lx-svc.wide{aspect-ratio:4/3.4!important}
+.cmp .lx-off .lx-svc .lx-sdesc{display:block}
+.cmp .lx-off .lx-offbig{font-size:46px}.cmp .lx-off .lx-svc.wide .lx-offbig{font-size:64px}
+/* tablet: headline offer across, the rest two-up at the same shape */
+@media (min-width:561px){.lx-grid.lx-off>.lx-svc.wide{grid-column:1/-1}.lx-grid.lx-off>.lx-svc:not(.wide){aspect-ratio:4/3!important}}
