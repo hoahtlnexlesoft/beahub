@@ -2732,3 +2732,4 @@ body:has(.cta-dock.on) #devices,body:has(.cta-dock.on) #dev{bottom:176px}
 i.nb{font-style:normal;white-space:nowrap}.cmp i.nb{display:block;font-weight:500}
 .duo .dbtn .bcnt{top:3px;right:7px}.duo .dbtn .dot{top:8px;right:12px}
 .shell .tabs button.on:not(.mid) .tab-ic,.dtab.on .tab-ic{color:var(--ink)}
+.shell .tabs .mid:not(.on) .tb-i{--m1:#F8BDD6;--m2:#C3E3A0}
