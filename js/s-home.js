@@ -288,6 +288,30 @@ screen('c18', G2, 'Location', {
   }
 });
 
+const GIFT3D = `<svg viewBox="0 0 260 240" width="100%" height="100%"><defs>
+<linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4DCE7"/></linearGradient>
+<linearGradient id="gs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F7E4EC"/><stop offset="1" stop-color="#E8C2D3"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F8E6EE"/></linearGradient>
+<linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F08DB6"/><stop offset=".6" stop-color="#D6457F"/><stop offset="1" stop-color="#B92E66"/></linearGradient>
+<radialGradient id="gsh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#B4245F" stop-opacity=".25"/><stop offset="1" stop-color="#B4245F" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="140" cy="218" rx="88" ry="14" fill="url(#gsh)"/>
+<path d="M30 150c30-10 50 10 70-6" fill="none" stroke="#E9A9C5" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+<path d="M200 196c24 4 34-14 52-6" fill="none" stroke="#B9DC92" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+<g transform="rotate(-8 140 140)">
+<path d="M70 108 L200 108 L196 206 Q195 214 186 214 L84 214 Q75 214 74 206 Z" fill="url(#gb)"/>
+<path d="M200 108 L196 206 Q195 214 186 214 L170 214 L176 108 Z" fill="url(#gs)" opacity=".8"/>
+<rect x="60" y="88" width="150" height="30" rx="8" fill="url(#gl)"/>
+<rect x="125" y="88" width="22" height="126" rx="4" fill="url(#gr)"/>
+<path d="M136 88c-30-34-62-30-58-10 3 14 34 14 58 10z" fill="url(#gr)"/>
+<path d="M136 88c30-34 62-30 58-10-3 14-34 14-58 10z" fill="url(#gr)"/>
+<path d="M136 88c-14 22-30 36-44 42" fill="none" stroke="url(#gr)" stroke-width="10" stroke-linecap="round"/>
+<path d="M136 88c14 22 30 36 44 42" fill="none" stroke="url(#gr)" stroke-width="10" stroke-linecap="round"/>
+<circle cx="136" cy="88" r="10" fill="#C7366F"/>
+<path d="M92 82c-6-6-4-10 4-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+</g>
+<path d="M60 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#fff" opacity=".9"/>
+<path d="M226 60l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff" opacity=".8"/>
+</svg>`;
 const offerArt = ['Color', 'Hair', '']; // third offer has no photo yet: shows the branded default
 const offerBig = ['20%', 'Free', '$15'];
 screen('c19', G2, 'Offers', {
@@ -296,10 +320,10 @@ screen('c19', G2, 'Offers', {
     const t = curT('offers', 'Available');
     return `<div class="lx">
     <div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Members · Downtown</span><h1 style="font-size:34px">Little luxuries, on us.</h1></div>${seg(['Available', 'Used', 'Expired'], 'offers', 'Available')}</div>
-    ${t === 'Available' ? `<div class="lx-grid lx-off">${D.offers.map((o, i) => `<article class="lx-svc${i === 0 ? ' wide' : ''}" data-go="c20" data-set="offer=${o.id}" tabindex="0" role="button" aria-label="${esc(o.title)}">
-        <span class="lx-sph" aria-hidden="true">${offerArt[i] ? ART.service(offerArt[i]) : PHD()}</span>
-        <span class="lx-stop"><span class="lx-glass">${o.badge}</span></span>
-        <span class="lx-sb"><span class="lx-offbig">${offerBig[i]}</span><b>${o.title}</b><span class="lx-sdesc">${o.desc}</span><span class="lx-smeta"><span>${i ? 'Details' : 'View offer'}</span><span class="lx-price">${ic('right', 16)}</span></span></span></article>`).join('')}</div>`
+    ${t === 'Available' ? `<div class="of2">${D.offers.map((o, i) => { const light = !offerArt[i]; const bi = ['star', 'gift', 'lock'][i], di = ['cal', 'gift', 'gift'][i], bl = ['Exclusive', o.badge, o.badge][i];
+      return `<article class="of2-c${light ? ' lt' : ''}" data-go="c20" data-set="offer=${o.id}" tabindex="0" role="button" aria-label="${esc(o.title)}">
+        ${light ? `<span class="of2-art" aria-hidden="true">${GIFT3D}</span>` : `<span class="of2-ph" aria-hidden="true">${ART.service(offerArt[i])}</span>`}
+        <span class="of2-b"><span class="of2-tag">${ic(bi, 15)}${bl}</span><span class="of2-big">${offerBig[i]}</span><b class="of2-t">${o.title}</b><span class="of2-d">${ic(di, 17)}<span>${o.desc}</span></span><span class="of2-btn">${i ? 'Details' : 'View offer'}${ic('arrow', 16)}</span></span></article>`; }).join('')}</div>`
       : t === 'Used' ? `<div class="ofu">${[['$10', 'off', 'REWARD10', '20 Mar 2026', 'Color Treatment', '$10.00'], ['15%', 'off', 'WELCOME15', '2 Feb 2026', 'Glow Facial', '$14.25']].map(([v, u, code, d, what, saved]) => `<article class="ofu-t"><div class="ofu-l"><b>${v}</b><small>${u}</small></div><div class="ofu-r"><span class="ofu-code">${code}</span><b>${what}</b><span class="ofu-m">${ic('check', 13)}Used ${d} · Downtown</span><span class="ofu-s">You saved ${saved}</span></div><span class="ofu-stamp" aria-hidden="true">Used</span></article>`).join('')}</div>`
         : lxCard('', empty('ticket', 'No expired offers', 'Offers you did not use in time will show here.'))}
     ${note('One voucher per booking or order.')}</div>`;
