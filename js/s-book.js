@@ -160,18 +160,18 @@ screen('c26', G3, 'Confirmed', {
     const T = bookTotals(), st = S.book.staff === 'any' ? stf('er') : stf(S.book.staff) || stf('er');
     return `<div class="lx">
     <section class="bk-done">
-      <div class="bk-dl">${succ()}<span class="lx-ey">Booking confirmed</span><h1 class="bk-t">You're booked, ${D.user.first}.</h1><p class="lead" style="margin:0">Your appointment is confirmed. We've texted the details to ${D.user.phone}.</p>
+      <div class="bk-dl">${succ()}<h1 class="bk-t">You're booked, ${D.user.first}.</h1><p class="lead" style="margin:0">Your appointment is confirmed. We've texted the details to ${D.user.phone}.</p>
         <div class="row" style="flex-wrap:wrap;gap:10px;justify-content:center">${btn('View booking', { go: 'c31', ar: true })}${btn('Add to calendar', { k: 'ghost', ic: 'cal', act: 'toast:Added to calendar|Sat, 4 Apr · 10:00 AM|cal' })}${btn('Share', { k: 'ghost', ic: 'share', act: 'toast:Link copied|Share it with a friend|share' })}</div></div>
       <div class="bk-tk">
-        <div class="bk-tkph">${ART.service(T.items[0] ? T.items[0].cat : 'Color')}<span class="lx-pill ok" style="position:absolute;top:14px;right:14px"><i></i>Confirmed</span></div>
-        <div class="bk-tkb"><span class="lx-ey">${salon().name}</span><h2>${T.items.map(s => s.name).join(' + ') || 'Color Treatment'}</h2>
+        <div class="tk-hd"><span class="tk-ph">${ART.service(T.items[0] ? T.items[0].cat : 'Color')}</span><span class="tk-ht"><span class="tk-ok"><i></i>Confirmed</span><h2>${T.items.map(s => s.name).join(' + ') || 'Color Treatment'}</h2><small>${ic('pin', 13)}BeaHub ${salon().name}</small></span></div>
+        <div class="bk-tkb">
           <div class="bk-tkg"><span><small>Date</small><b>${when().split(' · ')[0]}</b></span><span><small>Time</small><b>${when().split(' · ')[1] || '10:00 AM'}</b></span><span><small>Duration</small><b>${T.min} min</b></span><span><small>Total</small><b>${money(T.total)}</b></span></div>
           <div class="bk-tkf"><span class="row" style="gap:10px">${av(st, 34)}<span class="lx-rt"><b class="sm">${staffLabel()}</b><span class="xs">${payLabel[S.book.pay]} · Free cancellation</span></span></span></div></div></div>
     </section>
     <div class="row" style="justify-content:center">${btn('Book another', { k: 'ghost', ic: 'plus', act: 'another' })}</div>
     <p class="xs mut" style="text-align:center;max-width:56ch;margin:0 auto">Pay at the salon. Free cancellation up to 24 hours before. We'll text you 2 hours before; the 24-hour email is a backup.</p></div>`;
   },
-  mount: () => confetti(document.querySelector('.view .bk-done'))
+  mount: () => confetti(document.querySelector('.view .bk-dl'))
 });
 ACT.another = () => { S.book.items = []; S.book.voucher = null; S.book.usePoints = false; go('c21'); };
 
@@ -194,11 +194,11 @@ ACT.resched = () => { go('c31'); toast('Booking moved', `${dayName(S.cur.rd || 6
 
 screen('c30', G3, 'Cancel appointment', {
   nav: 'bookings', title: 'Cancel appointment', crumb: 'Booking',
-  render: () => `<div class="split"><div class="sec"><div class="col" style="gap:6px"><h1>Cancel appointment?</h1><p class="lead">This is final and can't be undone.</p></div>
-    <div class="lx-card bk-mini"><span class="bk-svph" style="width:96px;height:96px">${ART.service('Color')}</span><div class="lx-rt" style="gap:6px"><span class="lx-ey">Downtown</span><b style="font-family:var(--serif);font-size:22px;font-weight:500">Color Treatment</b><span class="row" style="gap:14px;flex-wrap:wrap">${lxM('cal', 'Sat, 4 Apr · 10:00 AM')}${lxM('user', 'Emily R.')}</span></div></div>
+  render: () => `<div class="split cx-pg"><div class="sec">
+    <div class="lx-card bk-mini cx-mini"><span class="bk-svph">${ART.service('Color')}</span><div class="lx-rt"><span class="lx-ey">Downtown</span><b>Color Treatment</b><span class="cx-mt">${lxM('cal', 'Sat, 4 Apr · 10:00 AM')}${lxM('user', 'Emily R.')}</span></div></div>
     <div class="col"><span class="flabel">Why are you cancelling?</span><div class="cx-r" role="radiogroup">${[['cal', 'Change of plans'], ['clock', 'Found another time'], ['heart', 'Feeling unwell'], ['chat', 'Other']].map(([i, r]) => { const on = curF('cr', 'Change of plans') === r; return `<button class="${on ? 'on' : ''}" role="radio" aria-checked="${on}" data-act="filter:cr:${r}"><span class="pi-ic">${ic(ICONS[i] ? i : 'info', 17)}</span><b>${r}</b><i class="sh-rd">${ic('check', 12)}</i></button>`; }).join('')}</div></div>
     ${field('Anything else? (optional)', '', { id: 'c-note', area: true, ph: 'Tell the salon what happened.' })}
-    <p class="cx-note">${ic('info', 16)}<span>Free until 24 hours before. After that the salon may charge a late fee.</span></p>
+    <p class="cx-note">${ic('info', 16)}<span>Cancelling is final. It's free until 24 hours before; after that the salon may charge a late fee.</span></p>
   </div><aside class="side"><div class="lx-card cx-act"><button class="cx-alt" data-go="c29"><span class="pi-ic">${ic('cal', 18)}</span><span class="bk-in"><b>Reschedule instead</b><small>Keep Emily and your points</small></span>${ic('right', 16)}</button><div class="cx-btns">${btn('Keep booking', { k: 'ghost', act: 'back' })}${btn('Cancel visit', { k: 'danger', act: 'cancelAsk' })}</div></div></aside></div>`
 });
 function tip(t, d) { return `<div class="col" style="gap:4px"><b>${t}</b><p class="mut sm">${d}</p></div>`; }
@@ -213,12 +213,12 @@ screen('c31', G3, 'Booking detail', {
       meta: `${lxM('pin', salon().addr)}${lxM('clock', '90 min')}`,
       actions: `${btn('Show check-in code', { ic: 'qr', go: 'c32' })}${btn('Directions', { k: 'lite', ic: 'nav', go: 'c18' })}${btn('Add to calendar', { k: 'lite', ic: 'cal', act: 'toast:Added to calendar|Sat, 4 Apr · 10:00 AM|cal' })}` })}
     <div class="bd-acts">${[['cal', 'Reschedule', 'Change time', 'c29'], ['x', 'Cancel', 'Free until 24 h', 'c30'], ['receipt', 'Receipt', 'After the visit', 'c33'], ['star', 'Review', 'Rate your visit', 'c34']].map(([i, t, d, g]) => `<button data-go="${g}"><span class="pi-ic">${ic(i, 18)}</span><span class="bk-in"><b>${t}</b><small>${d}</small></span></button>`).join('')}</div>
-    <div class="split"><div class="sec">
-      <div class="card"><h3 style="margin-bottom:10px">Services</h3>${pr('Color Treatment · 90 min', '$120.00')}${pr('Estimated tax', '$15.60')}${pr('Estimated total', '$135.60', 'tot')}</div>
+    <div class="split bd-pg"><div class="sec">
+      <div class="card"><h3>Services</h3>${pr('Color Treatment · 90 min', '$120.00')}${pr('Estimated tax', '$15.60')}${pr('Estimated total', '$135.60', 'tot')}</div>
       <div class="g2"><button class="card flat hov row" data-go="c17" data-set="staff=er" style="text-align:left">${av(stf('er'), 56)}<span style="display:grid"><span class="eyebrow">Specialist</span><b>Emily R.</b><span class="mut sm">Senior Stylist · Downtown</span></span></button>
       <div class="card flat row">${lxIc('wallet')}<span style="display:grid"><span class="eyebrow">Payment</span><b>Pay at the salon · $135.60</b><span class="mut sm">No payment has been taken. Your receipt will be available after the visit.</span></span></div></div>
-      <div class="card flat"><h3 style="margin-bottom:6px">Policy</h3><p class="mut">Free cancellation until 24 hours before your visit. Late cancellations may incur a fee set by the salon.</p></div>
-    </div><aside class="side"><div class="card"><h3 style="margin-bottom:14px">Status</h3><div class="timeline">${[['Booked', 'Confirmed by the salon'], ['Confirmed', 'Sat, 4 Apr at 10:00 AM'], ['Checked in', 'At reception on the day'], ['Completed', 'Receipt and review follow']].map(([t, d], k) => `<div class="tl ${k <= st ? 'done' : k === st + 1 ? 'cur' : ''}"><span class="d">${k <= st ? ic('check') : ''}</span><div><b>${t}</b><p class="mut sm">${d}</p></div></div>`).join('')}</div></div></aside></div>`;
+      <div class="card flat"><h3>Policy</h3><p class="mut">Free cancellation until 24 hours before your visit. Late cancellations may incur a fee set by the salon.</p></div>
+    </div><aside class="side"><div class="card"><h3>Status</h3><div class="timeline">${[['Booked', 'Confirmed by the salon'], ['Confirmed', 'Sat, 4 Apr at 10:00 AM'], ['Checked in', 'At reception on the day'], ['Completed', 'Receipt and review follow']].map(([t, d], k) => `<div class="tl ${k <= st ? 'done' : k === st + 1 ? 'cur' : ''}"><span class="d">${k <= st ? ic('check') : ''}</span><div><b>${t}</b><p class="mut sm">${d}</p></div></div>`).join('')}</div></div></aside></div>`;
   }
 });
 
@@ -276,14 +276,14 @@ function multi(list, key) {
   return `<div class="chips">${list.map(x => `<button class="chip${sel.includes(x) ? ' on' : ''}" data-act="multi:${key}:${x}" aria-pressed="${sel.includes(x)}">${sel.includes(x) ? ic('check', 16) : ''}${x}</button>`).join('')}</div>`;
 }
 ACT.multi = a => { const [k, ...v] = a.split(':'), x = v.join(':'); const s = S.filter[k] = Array.isArray(S.filter[k]) ? S.filter[k] : []; s.includes(x) ? s.splice(s.indexOf(x), 1) : s.push(x); rerender(); };
-const photos = (lbl = 'Add a photo (up to 3)') => `<div class="field"><span class="flabel">${lbl}</span><div class="row">${[0, 1, 2].map(k => `<label class="card flat hov" style="width:96px;height:96px;padding:0;display:grid;place-items:center;cursor:pointer;color:var(--mut)" aria-label="Add photo">${ic('camera', 24)}<input type="file" accept="image/*" hidden></label>`).join('')}</div></div>`;
+const photos = (lbl = 'Add photos', n = 3) => `<div class="field"><span class="flabel">${lbl} <small class="mut">· up to ${n}</small></span><div class="ph-add">${Array.from({ length: n }, (_, k) => `<label aria-label="Add photo ${k + 1}"><span class="ph-in"><span class="ph-ic">${ic('camera', 18)}</span><small>${k ? 'Add' : 'Add photo'}</small></span><input type="file" accept="image/*" hidden></label>`).join('')}</div></div>`;
 screen('c34', G3, 'Write review', {
   nav: 'bookings', title: 'Write a review', crumb: 'Booking',
   render: () => `<div class="split"><div class="sec">${lxHero({ img: ART.service('Color'), eyebrow: 'Your visit · 4 Apr 2026', title: 'How was your visit?', sub: 'Color Treatment with Emily R. · Downtown' })}
-    <div class="card col" style="gap:20px">${rateBlock('visit')}<div class="field"><span class="flabel">What stood out?</span>${multi(['Great service', 'On time', 'Friendly', 'Clean', 'Good value'], 'rv')}</div>
+    <div class="card col rv-card">${rateBlock('visit')}<div class="field"><span class="flabel">What stood out?</span>${multi(['Great service', 'On time', 'Friendly', 'Clean', 'Good value'], 'rv')}</div>
     ${field('Tell us more (optional)', '', { id: 'rv-t', area: true, ph: 'What did you love? What could be better?', hint: 'Up to 500 characters. Reviews are public with your first name and last initial.' })}${photos()}</div>
     ${note('You can edit or delete your review within 24 hours of posting.')}</div>
-    <aside class="side"><div class="card col"><div class="row">${av(stf('er'), 56)}<span style="display:grid"><b>Emily R.</b><span class="mut sm">Senior Stylist</span></span></div>${btn('Post review', { full: true, act: 'post', dis: !S.rating.visit })}</div></aside></div>`
+    <aside class="side"><div class="card rv-post"><div class="rv-who">${av(stf('er'), 44)}<span><small>Your review for</small><b>Emily R. · Senior Stylist</b></span></div>${btn('Post review', { full: true, act: 'post', dis: !S.rating.visit })}${S.rating.visit ? '<p class="rv-hint">Posts as Sarah J.</p>' : ''}</div></aside></div>`
 });
 ACT.post = () => { go('c35'); toast('Review posted', 'Thank you for your feedback.', 'star'); };
 document.addEventListener('change', e => { const f = e.target; if (f.type === 'file' && f.files[0]) { const lab = f.closest('label'); const u = URL.createObjectURL(f.files[0]); lab.style.background = `center/cover url(${u})`; lab.firstElementChild.style.display = 'none'; } });

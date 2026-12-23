@@ -3926,3 +3926,93 @@ button.lx-fact:hover{background:color-mix(in srgb,var(--rose) 8%,var(--bg))}
 .cal-d .date span{font-size:11px}
 .cal-d .date i{margin-top:1px}
 .duo .view .cal-d .date{height:60px}
+/* Booking confirmed ticket — compact header like Fresha / Airbnb: square photo, status, service, salon; tear line; facts */
+.bk-dl{position:relative}
+.bk-tk{position:relative;overflow:visible;border-radius:24px}
+.tk-hd{display:flex;align-items:center;gap:16px;padding:16px}
+.tk-ph{position:relative;flex:none;width:76px;height:76px;border-radius:18px;overflow:hidden;background:linear-gradient(150deg,#5B3A58,#231523)}
+.tk-ph>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tk-ht{min-width:0;display:grid;gap:4px}
+.tk-ht h2{margin:0;font:500 22px/1.15 var(--serif);letter-spacing:-.01em}
+.tk-ht small{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--mut)}
+.tk-ok{justify-self:start;display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.02em;color:var(--link);background:var(--lsoft)}
+.tk-ok i{width:6px;height:6px;border-radius:50%;background:var(--leaf);box-shadow:0 0 0 3px rgb(123 180 65/.2)}
+/* tear line with notches between header and details */
+.bk-tkb{position:relative;padding:16px;gap:16px;border-top:1.5px dashed var(--line)}
+.bk-tkb::before,.bk-tkb::after{content:"";position:absolute;top:-10px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.bk-tkb::before{left:-11px;clip-path:inset(0 0 0 50%)}.bk-tkb::after{right:-11px;clip-path:inset(0 50% 0 0)}
+.bk-tkg{padding:0 0 16px;border-top:0;gap:16px}
+.bk-tkg small{font-size:10.5px;letter-spacing:.1em}
+.bk-tkg b{font-size:16px}
+/* Cancel appointment: no repeated page title; 16px rhythm; compact visit card */
+.cx-pg,.cx-pg>.sec{gap:16px!important}
+.cx-pg .col{gap:8px}
+.cx-mini{display:flex;align-items:center;gap:12px;padding:12px!important}
+.cx-mini .bk-svph{flex:none;width:64px!important;height:64px!important;border-radius:14px;overflow:hidden}
+.cx-mini .lx-rt{gap:4px!important;min-width:0}
+.cx-mini .lx-rt>b{font:500 19px/1.2 var(--serif)}
+.cx-mt{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px}
+.cx-pg .cx-r{gap:8px}
+.cx-pg .cx-note{margin:0}
+.cx-pg .cx-r>button{gap:10px;padding:12px;min-height:56px}
+.cx-pg .cx-r .pi-ic{width:32px;height:32px;border-radius:10px}
+.cx-pg .cx-r b{font-size:14px;line-height:1.25}
+/* Booking detail: 16px between blocks, 8px between tiles, 16px inside cards, 12px card title → content */
+.bd-acts{gap:8px!important}
+.bd-acts>button{padding:12px!important}
+.bd-pg,.bd-pg>.sec,.bd-pg>.side{gap:16px!important}
+.bd-pg .g2{gap:16px}
+.bd-pg .card{padding:16px!important;display:grid;gap:12px}
+.bd-pg .card.row{display:flex;align-items:center;gap:12px}
+.bd-pg .card>h3{margin:0!important}
+.bd-pg .card>p{margin:0}
+.bd-pg .card .pr,.bd-pg .card [class*=pr-]{margin:0}
+/* ===== Phone spacing system (applies to every screen) =====
+   16 between blocks / columns · 16 inside cards · 12 card title → content and between groups in a card · 8 between tiles and list items */
+@media (max-width:760px){
+  .split,.lx-split,.split.wide{gap:16px!important;row-gap:16px!important}
+  .split>.sec,.split>.side,.lx-split>div,.lx-split>aside,.lx{gap:16px}
+  .card:not(.row):not(.between):not(.hold):not(.ps-sum),.lx-card:not(.row):not(.cx-mini){gap:12px}
+  .card>h3,.lx-card>h3,.card>h2,.lx-card>.lx-ch{margin:0!important}
+  .bk-head{gap:12px}.bk-head>.col{gap:8px}
+  .bk-sb{gap:12px!important}
+  .bk-sb>*{margin-top:0!important;margin-bottom:0!important}
+  .lx-card>.pr,.card>.pr{margin:0}
+  .card>.field,.card>.otp,.card>.col{margin:0}
+  .g2{gap:12px}
+  .between:has(>.sbox),.col>.between{gap:8px}
+  .lxp>.lxp-b{gap:12px}
+  .bk-who2{gap:8px}
+}
+/* Write a review */
+.rv-card{gap:16px!important}
+.rv-card .chips{flex-wrap:wrap;overflow:visible}
+.ph-add{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ph-add label{position:relative;aspect-ratio:1;border-radius:16px;border:1.5px dashed color-mix(in srgb,var(--ink) 18%,transparent);background:var(--bg);display:grid;place-items:center;cursor:pointer;transition:border-color .2s,background .2s;overflow:hidden}
+.ph-add label:hover{border-color:var(--rose);background:color-mix(in srgb,var(--rose) 5%,var(--bg))}
+.ph-in{display:grid;justify-items:center;gap:6px}
+.ph-ic{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:var(--rink);background:var(--rsoft)}
+.ph-in small{font-size:12px;font-weight:700;color:var(--mut)}
+.rv-post{display:grid;gap:12px;padding:16px}
+.rv-who{display:flex;align-items:center;gap:12px}
+.rv-who>span{display:grid;gap:2px}.rv-who small{font-size:12px;color:var(--mut)}.rv-who b{font-size:14.5px}
+.rv-hint{margin:0;text-align:center;font-size:12.5px;color:var(--mut)}
+/* disabled primary buttons: neutral, not washed-out pink */
+.btn:disabled,.btn[disabled],.btn.dis{background:var(--surf2)!important;color:color-mix(in srgb,var(--mut) 80%,transparent)!important;box-shadow:none!important;opacity:1!important;cursor:not-allowed}
+.card>.field{margin:0}
+@media (max-width:760px){
+  .card>.col,.card.col{gap:12px}
+  .card.col[style*="gap:18px"],.card.col[style*="gap:20px"],.card[style*="gap:18px"]{gap:16px!important}
+  .bk-done{gap:16px!important}
+  .lx-card>.lx-more,.lx-card>.dl-note{margin-top:0!important}
+  .sec>.g2,.g2:has(>.prod){gap:8px}
+  .between{gap:8px}
+  .lxp>.lxp-b,.lxp-gal{gap:12px}
+}
+@media (max-width:760px){
+  .sec>.g2,.g2:has(>.prod),.g4:has(>.prod){gap:8px!important}
+  .prod{gap:8px!important}
+  .lxp{gap:12px!important}.lxp>.lxp-b{gap:8px!important}
+  .between[style*="gap:10px"],.col>.between{gap:8px!important}
+}
+@media (max-width:760px){.col[style*="gap:10px"]{gap:8px!important}}
