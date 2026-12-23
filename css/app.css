@@ -2910,3 +2910,23 @@ i.nb{font-style:normal;white-space:nowrap}.cmp i.nb{display:block;font-weight:50
 .pi-ring svg{position:static;transform:none}.pi-ring>svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .pi-pat::after{display:none}
 .pi-hero2::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(135deg,rgb(110 160 60/.30) 0 1.5px,transparent 1.5px 10px);-webkit-mask:radial-gradient(80% 100% at 100% 100%,#000 10%,transparent 72%);mask:radial-gradient(80% 100% at 100% 100%,#000 10%,transparent 72%)}
+/* hero extras: halo behind the avatar, twinkling sparkles, shimmer on the gold pill, glass stat chips */
+.pi-glow{position:absolute;z-index:-1;width:190px;height:190px;border-radius:50%;left:50%;top:6px;transform:translateX(-50%);background:conic-gradient(from 200deg,rgb(232 106 160/.38),rgb(143 194 90/.3),rgb(232 197 140/.35),rgb(232 106 160/.38));filter:blur(32px);animation:piHalo 9s linear infinite}
+@keyframes piHalo{to{transform:translateX(-50%) rotate(360deg)}}
+.pi-sp{position:absolute;width:12px;height:12px;background:#E8A548;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:piTw 2.6s ease-in-out infinite}
+.pi-sp.s1{left:calc(50% - 82px);top:26px}.pi-sp.s2{left:calc(50% + 70px);top:16px;width:9px;height:9px;background:#E86AA0;animation-delay:.8s}.pi-sp.s3{left:calc(50% + 86px);top:96px;width:7px;height:7px;background:#8FC25A;animation-delay:1.6s}
+@keyframes piTw{0%,100%{opacity:.25;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+.pi-tier2{position:relative;overflow:hidden}
+.pi-tier2::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgb(255 255 255/.75) 50%,transparent 70%);transform:translateX(-120%);animation:piShine 3.8s 1s ease-in-out infinite}
+@keyframes piShine{0%{transform:translateX(-120%)}35%,100%{transform:translateX(120%)}}
+.pi-stats{display:flex;gap:8px;margin-top:12px}
+.pi-stats button{display:grid;justify-items:center;gap:0;min-width:78px;padding:8px 12px;border-radius:16px;background:rgb(255 255 255/.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgb(255 255 255/.9),0 8px 18px -14px rgb(43 26 43/.45);transition:transform .2s}
+.pi-stats button:hover{transform:translateY(-2px)}
+.pi-stats b{font:500 19px/1.15 var(--serif);font-variant-numeric:tabular-nums}.pi-stats small{font-size:11px;font-weight:700;color:var(--mut);letter-spacing:.04em}
+.pi-hero2:not(.cmp *) .pi-glow{left:74px;top:50%;transform:translate(-50%,-50%)}
+@keyframes piHaloT{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.pi-hero2:not(.cmp *) .pi-glow{animation-name:piHaloT}
+.pi-hero2:not(.cmp *) .pi-sp.s1{left:20px;top:16px}.pi-hero2:not(.cmp *) .pi-sp.s2{left:122px;top:12px}.pi-hero2:not(.cmp *) .pi-sp.s3{left:136px;top:110px}
+@media (prefers-reduced-motion:reduce){.pi-glow,.pi-sp,.pi-tier2::after{animation:none}}
+.pi-sp.s1{width:16px;height:16px}.pi-sp.s2{width:12px;height:12px}.pi-sp.s3{width:10px;height:10px}
+.pi-glow{filter:blur(26px);opacity:1;background:conic-gradient(from 200deg,rgb(232 106 160/.5),rgb(143 194 90/.42),rgb(232 197 140/.5),rgb(232 106 160/.5))}
