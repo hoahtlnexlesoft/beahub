@@ -2691,3 +2691,9 @@ body:has(.cta-dock.on) #devices,body:has(.cta-dock.on) #dev{bottom:176px}
 .bk-steps li+li::before{left:-11px}
 .bk-steps,.cmp .bk-steps{gap:30px}
 .bk-steps li+li::before,.cmp .bk-steps li+li::before{left:-15px;width:16px}
+/* Tab & rail icons: every icon carries the logo's soft pink + soft green; the active one is deeper */
+.tab-ic{--m1:light-dark(#FBDCE9,#6E3550);--m2:light-dark(#E2F1D2,#3E5A2A)}
+.shell .tabs button:not(.mid):not(.on) .tab-ic,.dtab:not(.on) .tab-ic{--m1:light-dark(#FBDCE9,#6E3550);--m2:light-dark(#E2F1D2,#3E5A2A)}
+.shell .tabs button.on:not(.mid),.dtab.on{--m1:light-dark(#F5A9CA,#B8558A);--m2:light-dark(#B5DC8C,#6E9C45)}
+.rail .nav{--m1:rgb(248 189 214/.34);--m2:rgb(195 227 160/.26)}
+.rail .nav.on{--m1:#E86AA0;--m2:#8FC25A}
