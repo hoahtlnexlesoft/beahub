@@ -3428,6 +3428,7 @@ body:not(.cmp) .of2-b,body.duo:not(.cmp) .of2-b{padding:16px 20px}body:not(.cmp)
 }
 /* splash on phones and the folded Duo: small, calm logo; the two lines keep a readable size next to it */
 .cmp .spw-l{width:min(46vw,214px)}
-.cmp .spw-k1{transform:translate(847px,604px) scale(1.2) translate(-847px,-592px)}
-.cmp .spw-h{translate:0 36px}
-.cmp .spw-k2{transform:translate(847px,872px) scale(1.3) translate(-847px,-812px)}
+.duo:not(.cmp) .spw-l{width:232px}
+:is(.cmp,.duo) .spw-k1{transform:translate(847px,604px) scale(1.2) translate(-847px,-592px)}
+:is(.cmp,.duo) .spw-h{translate:0 36px}
+:is(.cmp,.duo) .spw-k2{transform:translate(847px,872px) scale(1.3) translate(-847px,-812px)}
