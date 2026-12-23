@@ -85,17 +85,19 @@ function ctaDock() {
   document.querySelectorAll('.cta-dock').forEach(b => b.remove()); window._ctaIO && window._ctaIO.disconnect();
   const v = document.getElementById('view'), tabs = document.querySelector('.shell .tabs');
   const real = document.querySelector('.view aside.side #cta');
-  if (!v || !tabs || !real || getComputedStyle(tabs).display === 'none' || document.querySelector('.lx-bar2.dock:not(.cta-dock)')) { v && v.classList.remove('has-cta'); return; }
+  // folded Duo has its menu on the side, so the bar docks to the bottom of the page column instead of above a tab bar
+  const fold = document.querySelector('.dshell:not(.dwide)>.main'), host = fold || (tabs && getComputedStyle(tabs).display !== 'none' ? tabs.parentElement : null);
+  if (!v || !host || !real || document.querySelector('.lx-bar2.dock:not(.cta-dock)')) { v && v.classList.remove('has-cta'); return; }
   const tot = real.closest('aside').querySelector('.bk-tot .tot'), [l, r] = tot ? tot.children : [];
   const label = (real.textContent || '').split(' · ')[0].trim();
   const bar = document.createElement('div');
   bar.className = 'lx-bar2 dock cta-dock' + (tot ? '' : ' solo');
   bar.innerHTML = `<div class="lx-b2in"><div class="lx-b2t"><small>${l ? l.textContent : 'Total'}</small><b>${r ? r.textContent : ''}</b></div><button class="btn"${real.disabled ? ' disabled' : ''}>${label}${ic('arrow', 18)}</button></div>`;
   bar.querySelector('button').onclick = () => real.click();
-  tabs.parentElement.appendChild(bar);
+  host.appendChild(bar);
   const show = on => { bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', !on); };
   if ('IntersectionObserver' in window) {
-    const io = window._ctaIO = new IntersectionObserver(([e]) => show(e.intersectionRatio < .98), { root: v, rootMargin: '0px 0px -124px 0px', threshold: [0, .98, 1] });
+    const io = window._ctaIO = new IntersectionObserver(([e]) => show(e.intersectionRatio < .98), { root: v, rootMargin: fold ? '0px 0px -20px 0px' : '0px 0px -124px 0px', threshold: [0, .98, 1] });
     io.observe(real);
   } else show(true);
 }

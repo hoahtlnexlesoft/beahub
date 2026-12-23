@@ -3667,3 +3667,8 @@ button.lx-fact:hover{background:color-mix(in srgb,var(--rose) 8%,var(--bg))}
 .bk-steps .done span{background:#5F9E34;color:#fff;box-shadow:0 0 0 3px var(--lsoft)}
 .bk-steps li.done+li::before{background:#5F9E34}
 .bk-steps li:last-child:not(.cur){padding-right:6px}
+/* folded Duo: the total + next-step bar floats at the bottom of the page column */
+.dshell:not(.dwide)>.main{position:relative}
+.dshell:not(.dwide) .lx-bar2.dock{position:absolute;z-index:19;left:12px;right:8px;bottom:14px;width:auto;margin:0;transform:none}
+.dshell:not(.dwide) .view:has(~.cta-dock){padding-bottom:92px}
+.dshell:not(.dwide) .cta-dock .lx-b2in{padding:6px 6px 6px 18px;border-radius:26px}
