@@ -2,7 +2,7 @@
 const G1 = 'Getting started';
 // tablets: the left half shows the same photo as the phone header, with the Welcome screen's logo and serif headline over it
 function pane(o = {}) {
-  return `<aside class="pane apx"><div class="apx-photo">${PH(AUTH_P[authId()] || AUTH_P.c04, 1400)}</div><div class="apx-shade"></div>
+  return `<aside class="pane apx apx-${authId()}"><div class="apx-photo">${PH(AUTH_P[authId()] || AUTH_P.c04, 1400)}</div><div class="apx-shade"></div>
     <header class="apx-top">${ART.logo(26, '', '#fff')}</header>
     <div class="apx-body"><p class="obx-eb">${o.eb}</p><p class="apx-h">${o.t}</p><p class="apx-p">${o.d}</p></div></aside>`;
 }
