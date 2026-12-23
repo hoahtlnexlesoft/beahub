@@ -2752,3 +2752,7 @@ i.nb{font-style:normal;white-space:nowrap}.cmp i.nb{display:block;font-weight:50
 .btn>svg.i:first-child{width:21px!important;height:21px!important;stroke-width:1.8}
 .lx-hero .btn>svg.i:first-child{width:23px!important;height:23px!important}
 .btn.lite svg.i .t1{fill:rgb(255 255 255/.34)}.btn.lite svg.i .t2{fill:rgb(255 255 255/.16)}
+/* list rows: equal 12px all round so the hover fill sits evenly around icon, text and chevron;
+   the row bleeds 8px into the card padding so content stays aligned with the card title */
+.lx-list>.lx-row{padding:12px;margin-inline:-8px;width:calc(100% + 16px)}
+.lx-list>.lx-row+.lx-row::before{left:12px;right:12px}
