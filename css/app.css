@@ -3068,3 +3068,6 @@ i.nb{font-style:normal;white-space:nowrap}.cmp i.nb{display:block;font-weight:50
 .am-it .lx-ic,.am-it>:first-child{flex:none}
 @media (min-width:900px){.am-grid{grid-template-columns:repeat(4,1fr)}.am-it::before{display:none}.am-it:not(:last-child)::after{content:"";position:absolute;right:0;top:14px;bottom:14px;width:1px;background:var(--line)}}
 @media (max-width:760px){.am-it{gap:10px;padding:12px 10px}.am-it>:first-child{width:36px!important;height:36px!important;border-radius:12px!important}.am-it>:first-child svg{width:18px;height:18px}.am-it small{white-space:normal}}
+/* dark hero cards: diagonal stripes strongest at the bottom and fading out toward the top (app-wide) */
+.lx-hero::before,.hm4-next::before,.ci-pass::before,.lx-cc::before,.lx-gift::before,.lx-anysp::before{
+  -webkit-mask-image:linear-gradient(to top,#000 0%,rgb(0 0 0/.6) 40%,transparent 85%);mask-image:linear-gradient(to top,#000 0%,rgb(0 0 0/.6) 40%,transparent 85%)}
