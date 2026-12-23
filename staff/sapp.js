@@ -69,6 +69,7 @@
   const SZ = { land: [1194, 834], port: [834, 1194] }, B = 18;
   const native = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) >= 700 && !/frame=1/.test(location.search) || /frame=0/.test(location.search);
   if (native) document.body.classList.add('native');
+  { const m = location.search.match(/[?&]sat=(\d+)/); if (m) document.body.style.setProperty('--sat', m[1] + 'px'); }
   function fit() {
     if (native) return;
     const [w, h] = SZ[ST.orient], W = w + B * 2, Hh = h + B * 2;

@@ -3111,3 +3111,22 @@ button.ct-act{border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:70
 @media (max-width:760px){.fu-two{gap:var(--sp,16px)}.fu-row{padding:16px}.fu-row+.fu-row{padding-top:0}}
 .lx-endcta{margin-top:0!important;padding-top:0!important}
 .fu-row{padding:16px}
+
+/* status bar is transparent on iPad too: the rail and headers run up under it */
+.rail{padding-top:calc(26px + var(--sat,0px))}
+@media (min-width:901px){.shell .top{padding-top:calc(10px + var(--sat,0px))}}
+
+/* photo card grids on iPad: always three across and square, so a row of three never leaves one oversized card alone */
+@media (min-width:761px){
+  .shell .lx-grid:not(.lx-off){grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .shell .lx-grid:not(.lx-off)>.lx-svc:not(.wide){aspect-ratio:1/1;border-radius:20px}
+  .shell .lx-grid:not(.lx-off)>.lx-svc.wide{min-height:0;border-radius:20px}
+}
+@media (min-width:761px) and (max-width:900px){.shell .lx-grid .lx-svc:not(.wide) .lx-sb{padding:14px}.shell .lx-grid .lx-svc:not(.wide) .lx-sb b{font-size:18px}}
+/* six services: two full rows of three instead of a wide lead card and one left over */
+@media (min-width:761px){
+  .shell .lx-grid:not(.lx-off):has(>:nth-child(6):last-child)>.lx-svc.wide{grid-column:auto;aspect-ratio:1/1}
+  .shell .lx-grid:not(.lx-off):has(>:nth-child(6):last-child)>.lx-svc.wide .lx-sb b{font-size:20px}
+  .shell .lx-grid:not(.lx-off):has(>:nth-child(6):last-child)>.lx-svc.wide .lx-sdesc{display:none}
+}
+@media (min-width:761px) and (max-width:900px){.shell .lx-grid:not(.lx-off):has(>:nth-child(6):last-child)>.lx-svc.wide .lx-sb b{font-size:18px}}

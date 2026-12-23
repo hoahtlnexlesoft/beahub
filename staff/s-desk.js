@@ -45,8 +45,8 @@ ACT.openClient = id => { ST.client = id; go('s09'); };
 screen('s01', GD, 'Staff sign-in', {
   layout: 'bare',
   render: () => `<div style="height:100%;display:grid;grid-template-columns:1fr 1fr;background:var(--bg)">
-    <div style="background:var(--plum);color:#fff;padding:40px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden">${ART.logo(34)}
-      <div class="art" style="position:absolute;right:-40px;top:70px;width:420px;height:360px;opacity:.9">${ART.scene()}</div>
+    <div style="background:var(--plum);color:#fff;padding:calc(36px + var(--sat,0px)) 40px 40px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden">${ART.logo(34)}
+      <div class="art" style="position:absolute;right:-40px;top:120px;width:420px;height:360px;opacity:.9">${ART.scene()}</div>
       <div style="position:relative;display:grid;gap:10px"><span style="color:#E8A3C0;font-weight:700">Downtown · 1188 Robson St</span><p class="serif" style="font-size:44px;line-height:1.05">Good morning,<br>team.</p><p style="color:#D9C6D3">16 appointments today · first at 8:30 AM</p></div></div>
     <div style="display:grid;align-content:center;justify-items:center;gap:22px;padding:24px">
       <div class="row" style="gap:14px">${[['Anna B.', '#D6377A'], ...D.staff.slice(0, 3).map(s => [s.name, ''])].map(([n, c], k) => `<button class="col" style="justify-items:center;gap:6px;opacity:${k === (ST.who || 0) ? 1 : .5};transition:opacity .2s" data-act="who:${k}">${k === 0 ? `<span class="ini" style="width:64px;height:64px;background:var(--rose);color:#fff;font-size:22px">AB</span>` : av(D.staff[k - 1], 64)}<span class="xs b">${n}</span></button>`).join('')}</div>
