@@ -3375,3 +3375,7 @@ body.duo:not(.cmp) .of2-b{padding:18px 20px}body.duo:not(.cmp) .of2-c:not(:first
 body.duo:not(.cmp) .of2-big{font-size:40px}body.duo:not(.cmp) .of2-c:not(:first-child) .of2-big{font-size:33px}
 body:not(.cmp) .lx-prog .btn{justify-self:start}
 body:not(.cmp) .bk-mini .eyebrow{white-space:nowrap;letter-spacing:.06em}
+/* Offers: description never runs past two lines — a little more room, then an ellipsis */
+.of2-b,.cmp .of2-b{max-width:80cqi}
+.of2-d>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.of2-c.lt .of2-b{max-width:64cqi}

@@ -32,7 +32,7 @@ const D = {
     { id: 'set', name: 'The Weekend Set', price: 58, rate: 4.9, n: 22, size: '3 pieces', kind: 'set', cat: 'Gifts', desc: 'Shampoo, body oil and mask, boxed and ready to give.' }
   ],
   offers: [
-    { id: 'o1', state: 'Available', title: '20% off any colour', desc: 'Book a colour service before 30 April and save on the full service.', badge: 'Valid until 30 Apr', tone: 'ok' },
+    { id: 'o1', state: 'Available', title: '20% off any colour', desc: 'Save on any colour service booked before 30 April.', badge: 'Valid until 30 Apr', tone: 'ok' },
     { id: 'o2', state: 'Birthday only', title: 'Birthday blowout', desc: 'A complimentary blowdry during your birthday month.', badge: 'Birthday only', tone: 'gold' },
     { id: 'o3', state: '2 visits to unlock', title: 'Bring a friend', desc: 'Two visits unlock $15 off your next service.', badge: '2 visits to unlock', tone: '' }
   ],
