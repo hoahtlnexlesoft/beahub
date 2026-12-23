@@ -34,13 +34,15 @@ function patchNode(x, y) {
   const isDuoOpen = () => DUO && innerWidth >= 700;
   let lastOpen = isDuoOpen();
   addEventListener('resize', () => { const o = isDuoOpen(); if (DUO && o !== lastOpen) { lastOpen = o; render(current, false); } });
+  // the two floating pills (search / alerts / bag, then the main menu): Duo and iPad landscape share them
+  const navPills = def => `<div class="dpill">${[['search', 'c11', 'Search', 0], ['bell', 'c12', 'Notifications', 1], ['bag', 'c39', 'Bag', 0]].map(([i, g, l, d]) => `<button class="dbtn" data-go="${g}" aria-label="${l}">${ic(i)}${d ? '<i class="dot"></i>' : ''}${i === 'bag' ? bagBadge() : ''}</button>`).join('')}</div>
+      <div class="dpill dtabs">${NAV.map(([i, l, go, k]) => `<button class="dtab${def.nav === k ? ' on' : ''}" data-go="${go}" aria-current="${def.nav === k ? 'page' : 'false'}">${tabIc(k)}<span>${l}</span></button>`).join('')}</div>`;
   function duoShell(def, body) {
     const bag = bagTotals().count, back = def.back !== false && (def.back || H.length > 1 || !TAB_ROOTS.includes(def.id));
     const open = isDuoOpen();
     return `<div class="dshell${open ? ' dwide' : ''}"><div class="main"><header class="top dtop">${back ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div class="ttl"><div><div class="crumb">${(typeof def.crumb === 'function' ? def.crumb() : def.crumb) || def.g}</div><span>${def.title || def.n}</span></div></div></header><div class="view" id="view">${body}</div></div>
       <nav class="drail" aria-label="Main"><div class="dstat"><b>9:41</b><span><svg viewBox="0 0 18 12" width="15" height="10"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 26 12" width="22" height="10"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/></svg></span></div>
-      <div class="dpill">${[['search', 'c11', 'Search', 0], ['bell', 'c12', 'Notifications', 1], ['bag', 'c39', 'Bag', 0]].map(([i, g, l, d]) => `<button class="dbtn" data-go="${g}" aria-label="${l}">${ic(i)}${d ? '<i class="dot"></i>' : ''}${i === 'bag' ? bagBadge() : ''}</button>`).join('')}</div>
-      <div class="dpill dtabs">${NAV.map(([i, l, go, k]) => `<button class="dtab${def.nav === k ? ' on' : ''}" data-go="${go}" aria-current="${def.nav === k ? 'page' : 'false'}">${tabIc(k)}<span>${l}</span></button>`).join('')}</div></nav></div>`;
+      ${navPills(def)}</nav></div>`;
   }
   const bagBadge = () => { const n = bagTotals().count; return n ? `<i class="bcnt${S.bagBump ? ' bump' : ''}">${n > 9 ? '9+' : n}</i>` : ''; };
   window.bagBadge = bagBadge;
@@ -62,7 +64,7 @@ function patchNode(x, y) {
       <button class="ibtn" data-go="c39" aria-label="Your bag, ${bag} item${bag === 1 ? '' : 's'}">${ic('bag')}${bagBadge()}</button>
     </header>`;
     const tabs = `<nav class="tabs" aria-label="Main">${NAV.map(([i, l, go, k]) => `<button class="${k === 'shop' ? 'mid' : ''}${def.nav === k ? ' on' : ''}" data-go="${go}"${def.nav === k ? ' aria-current="page"' : ''}><span class="tb-i">${tabIc(k)}</span>${l}</button>`).join('')}</nav>`;
-    return `<div class="shell${body.includes('ihero') ? ' imm' : ''}">${rail}<div class="main">${top}<div class="view" id="view">${body}</div>${tabs}</div></div>`;
+    return `<div class="shell${body.includes('ihero') ? ' imm' : ''}">${rail}<div class="main">${top}<div class="view" id="view">${body}</div>${tabs}</div><nav class="drail prail" aria-label="Main">${navPills(def)}</nav></div>`;
   }
 
   const TAB_ROOTS = ['c09', 'c35', 'c36', 'c50', 'c60'];

@@ -3619,3 +3619,25 @@ button.lx-fact:hover{background:color-mix(in srgb,var(--rose) 8%,var(--bg))}
   body:not(.cmp):not(.duo) .wrap:has(>.hm2-head) .g4.hm3-row{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 }
 @media (min-width:700px){body:not(.cmp):not(.duo) .wrap:has(>.hm2-head) .hm3-shop{grid-template-columns:repeat(3,minmax(0,1fr))!important}body:not(.cmp):not(.duo) .wrap:has(>.hm2-head) .hm3-row>.ofc .ofc-b{align-content:start;justify-items:start;flex:1}}
+
+/* ---------- iPad landscape: the same floating menu on the right as the Duo, in place of the wide sidebar ---------- */
+.prail{display:none}
+@media (min-width:901px){
+  body:not(.duo) .shell{grid-template-columns:minmax(0,1fr) 96px;background:var(--aurora),var(--bg)}
+  body:not(.duo) .shell>.rail{display:none}
+  body:not(.duo) .shell>.main{min-width:0;background:none}
+  body:not(.duo) .prail{display:flex;padding:calc(14px + var(--sat,0px)) 20px 24px 0;gap:16px;overflow:visible;z-index:5}
+  body:not(.duo) .prail .dpill{width:76px;padding:6px;gap:4px;border-radius:28px;justify-items:center}
+  body:not(.duo) .prail .dbtn{width:64px;height:48px;border-radius:20px}
+  body:not(.duo) .prail .dbtn .i{width:21px;height:21px}
+  body:not(.duo) .prail .dbtn .dot{top:11px;right:18px}
+  body:not(.duo) .prail .dbtn .bcnt{top:4px;right:11px}
+  body:not(.duo) .prail .dtab{width:64px;padding:10px 0 9px;gap:4px;font-size:11px;border-radius:22px;box-shadow:none}
+  body:not(.duo) .prail .dtab .tab-ic{width:25px;height:25px}
+  body:not(.duo) .prail .dtab:not(.on):hover{background:var(--surf2)}
+  /* those shortcuts now live in the menu; Home keeps its search field */
+  body:not(.duo) .shell .top>.ibtn{display:none}
+  body:not(.duo) .shell .top:not(:has(.ht-b))>.sbox{display:none}
+  body:not(.duo) .shell .top .sbox{margin-left:auto;width:380px;max-width:46%}
+  body:not(.duo) .shell :is(.top,.view){padding-left:36px;padding-right:20px}
+}
