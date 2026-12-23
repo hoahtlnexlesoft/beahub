@@ -4208,3 +4208,31 @@ button.lx-fact:hover{background:color-mix(in srgb,var(--rose) 8%,var(--bg))}
   body:not(.cmp):not(.duo) .bk-pick .bk-pr{grid-column:2;grid-row:3;font-family:var(--serif);font-weight:500;font-size:17px;margin-top:2px}
   body:not(.cmp):not(.duo) .bk-pick .bk-tg{grid-column:3;grid-row:1/4;align-self:center}
 }
+/* sticky action bar: concentric corners — outer = button radius 12 + inset 10 */
+.lx-b2in{border-radius:22px!important;padding-top:10px!important;padding-bottom:10px!important;padding-right:10px!important}
+/* concentric corners where a button sits close to a container edge */
+@media (max-width:760px){.lx-hero{border-radius:24px!important}}
+.lx-code-row,.banner:has(>.btn){border-radius:24px!important}
+.card:has(>.otp),.card:has(>.lx-card){padding:16px!important}
+/* ===== Tablet + Duo-open spacing system =====
+   20 between blocks / columns · 20 inside cards · 12 card title → content and between groups · 12 between tiles · 8 between list items */
+@media (min-width:761px){
+  .wrap,.lx,.split,.split.wide,.lx-split,.split>.sec,.split>.side,.lx-split>div,.lx-split>aside,.split>.lx,.split>aside{gap:20px!important;row-gap:20px!important}
+  .wrap>*,.lx>*,.split>.sec>*,.split>.lx>*{margin-top:0!important;margin-bottom:0!important}
+  .card:not(.row):not(.flat):not(.hold):not(.ps-sum):not(.cx-mini),.lx-card:not(.vc-card):not(.pmx-list):not(.cx-mini){padding:20px!important}
+  .card:not(.row):not(.between):not(.hold),.lx-card:not(.row):not(.cx-mini){gap:12px}
+  .card>h3,.lx-card>h3,.lx-card>.lx-ch{margin:0!important}
+  .bk-head{gap:12px!important}.bk-head>.col{gap:8px!important}
+  .bk-sb{gap:12px!important}.bk-sb>*{margin-top:0!important;margin-bottom:0!important}
+  .g2,.lx-g2,.lx-g3,.lx-grid,.lxp-grid,.bk-pick,.bk-staff,.of2,.bd-acts,.am-grid{gap:12px!important}
+  .lxp,.lxp>.lxp-b{gap:8px!important}
+  .lx-card>.pr,.card>.pr,.card>.field,.card>.col,.lx-card>.btn,.lx-card>.lx-more{margin:0!important}
+  .between,.col>.between{gap:12px}
+  .sec{gap:12px}
+  .bk-done{gap:20px!important}
+}
+@media (min-width:761px){.card.flat{padding:20px!important}}
+/* specialist cards: the tick circle is always shown (empty ring) so people see they can pick; filled rose when chosen */
+.bk-staff .tm-card .bk-ck,.bk-any .bk-ck,.lx-anysp .bk-ck{opacity:1!important;color:transparent;background:rgb(20 12 20/.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:inset 0 0 0 2px rgb(255 255 255/.9)}
+.bk-staff .tm-card:hover .bk-ck{background:rgb(20 12 20/.4)}
+.bk-staff .tm-card.sel .bk-ck,.bk-any.sel .bk-ck,.lx-anysp.sel .bk-ck{color:#fff;background:var(--rose);box-shadow:0 0 0 2px #fff}
