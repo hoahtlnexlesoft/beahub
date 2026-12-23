@@ -3250,8 +3250,6 @@ img.ph-dk{object-position:50% 50%!important}
 @keyframes spw-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .spw-f{animation:spw-on .12s 1.6s linear both}
 @keyframes spw-on{from{opacity:0}}
-.spw-t{opacity:0;animation:spw-tip 1.6s .15s linear}
-@keyframes spw-tip{0%{opacity:0}10%,86%{opacity:.85}100%{opacity:0}}
 .spw-m{animation:spw-glide .95s 1.7s cubic-bezier(.65,0,.2,1) both}
 @keyframes spw-glide{from{transform:translate(525px,75px) scale(1.5)}}
 .spw-w>g{animation:spw-let .7s calc(2.22s + var(--i)*.07s) cubic-bezier(.2,.75,.2,1) both}
@@ -3261,7 +3259,13 @@ img.ph-dk{object-position:50% 50%!important}
 @keyframes spw-up{from{opacity:0;transform:translateY(26px)}}
 .spw-h{transform-box:fill-box;transform-origin:50% 50%;animation:spw-line .9s 2.95s cubic-bezier(.2,.75,.2,1) both}
 @keyframes spw-line{from{opacity:0;transform:scaleX(0)}}
-@media (prefers-reduced-motion:reduce){.spw-t{display:none}}
+/* the light: comet canvas (its animation is also the clock) and one soft rose glow, centred, that swells as the comet passes, then rests low */
+.spv.spw::before{content:"";position:absolute;inset:0;background:radial-gradient(min(58vw,560px) min(40vw,330px) at 50% 46%,rgb(214 66 138/.26),rgb(190 60 130/.09) 55%,transparent 100%);opacity:.5;animation:spw-glow 4.8s linear both}
+@keyframes spw-glow{0%{opacity:0}30%{opacity:.35}58%{opacity:1}85%,100%{opacity:.5}}
+.spw-l{position:relative}
+.spw-c{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;animation:spw-clk 6s linear both}
+@keyframes spw-clk{from{visibility:visible}to{visibility:visible}}
+@media (prefers-reduced-motion:reduce){.spw-c,.spw-s{display:none}}
 /* Bring-a-friend card: lavender like the reference, with the 3D gift picture blended in */
 .of2-c.lt{background:radial-gradient(60% 80% at 80% 30%,#F6F2FA 0%,transparent 70%),linear-gradient(115deg,#E3DBF4 0%,#EEE8F6 45%,#E6E0F5 70%,#D9D0F0 100%);box-shadow:0 22px 40px -28px rgb(90 60 160/.35),inset 0 0 0 1px rgb(255 255 255/.6)}
 .of2-c.lt .of2-tag{background:rgb(225 214 250/.85);color:#3E2470}.of2-c.lt .of2-tag svg{color:#4B2A8A}
