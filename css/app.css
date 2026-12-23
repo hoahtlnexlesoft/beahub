@@ -3841,3 +3841,10 @@ button.lx-fact:hover{background:color-mix(in srgb,var(--rose) 8%,var(--bg))}
 }
 @media (min-width:901px){body:not(.cmp):not(.duo) .bk-pick{grid-template-columns:1fr}}
 @media (min-width:700px){body:not(.cmp):not(.duo) :is(.lc2-note,.lc-cta){max-width:none}}
+/* Pick a time: softer corners, clean Take it pill, 4 time slots per row everywhere */
+.cal-d .date{border-radius:18px}
+.duo .view .cal-d .date{border-radius:16px}
+.bk-take{display:inline-flex;align-items:center;justify-content:center;height:36px;padding:0 18px;border:0;border-radius:12px;white-space:nowrap;line-height:1;box-shadow:0 0 0 1px rgb(63 110 28/.14),0 2px 6px -2px rgb(63 110 28/.25)}
+.slots,.cmp .slots,body:not(.cmp):not(.duo) .slots,.dwide .split .slots,.duo .view .slots{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.slot,.duo .slot,.duo .view .slot{height:42px;border-radius:12px;padding-inline:0}
+@media (min-width:1000px){body:not(.cmp):not(.duo) .slots{grid-template-columns:repeat(8,minmax(0,1fr))}}
