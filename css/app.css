@@ -3476,3 +3476,11 @@ body:not(.cmp):not(.duo) .obx-body .obx-foot{font-size:16px}
 body:not(.cmp):not(.duo) .obx-body .obx-legal{font-size:13.5px}
 body:not(.cmp):not(.duo) .obx-top>svg{height:32px}body:not(.cmp):not(.duo) .obx-skip{height:38px;padding:0 17px;font-size:14px}
 .obx-body .obx-legal{color:rgb(255 255 255/.68)}
+
+/* Onboarding on iPad and Duo: the text sets the width and the button row matches it exactly (line breaks are fixed; phones ignore them and wrap freely) */
+.obx-grp{display:contents}.obx-grp>*{animation:obup .6s .12s cubic-bezier(.2,.9,.3,1) both}
+.cmp:not(.duo) .obx-grp br{display:none}
+body:not(.cmp) .obx-grp,body.duo .obx-grp{display:grid;width:max-content;max-width:100%;gap:inherit}
+body:not(.cmp) .obx-grp>*,body.duo .obx-grp>*{animation:none}
+body:not(.cmp) .obx-grp .obx-p,body.duo .obx-grp .obx-p{max-width:none;text-wrap:wrap}
+body:not(.cmp) .obx-grp .obx-cta.obx-cta,body.duo .obx-grp .obx-cta.obx-cta{flex:1!important}

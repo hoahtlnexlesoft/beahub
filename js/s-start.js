@@ -134,9 +134,9 @@ const OBX_P = { book: 'photo-1600334129128-685c5582fd35', team: 'photo-156232214
 const obx = (kind, top, body) => `<div class="obx obx-${kind}"><div class="obx-photo">${PH(OBX_P[kind], 1600)}</div><div class="obx-shade"></div>
   <header class="obx-top">${top}</header><div class="obx-body">${body}</div></div>`;
 const SLIDES = [
-  ['book', 'Book', 'Beauty, booked<br><em>in seconds.</em>', 'Pick a service, choose a time that suits you, and you’re in. No calls, no waiting.'],
-  ['team', 'Specialists', 'The hands<br><em>you trust.</em>', 'See who’s free next, read real reviews, and book the specialist who knows you.'],
-  ['rewards', 'Rewards', 'Every visit<br><em>glows a little more.</em>', 'Earn a point for every $10 and turn points into vouchers, facials and birthday treats.']
+  ['book', 'Book', 'Beauty, booked<br><em>in seconds.</em>', 'Pick a service, choose a time that suits you,<br> and you’re in. No calls, no waiting.'],
+  ['team', 'Specialists', 'The hands<br><em>you trust.</em>', 'See who’s free next, read real reviews,<br> and book the specialist who knows you.'],
+  ['rewards', 'Rewards', 'Every visit<br><em>glows a little more.</em>', 'Earn a point for every $10 and turn points<br> into vouchers, facials and birthday treats.']
 ];
 screen('c02', G1, 'Onboarding', {
   layout: 'bare',
@@ -144,9 +144,9 @@ screen('c02', G1, 'Onboarding', {
     const i = S.cur.slide || 0, [kind, eb, t, d] = SLIDES[i];
     return obx(kind,
       `<div class="obx-seg">${SLIDES.map((_, k) => `<i class="${k < i ? 'done' : k === i ? 'on' : ''}"><b></b></i>`).join('')}</div><button class="obx-skip" data-go="c03">Skip</button>`,
-      `<p class="obx-eb">0${i + 1} — ${eb}</p><h1 class="obx-h">${t}</h1><p class="obx-p">${d}</p>
+      `<p class="obx-eb">0${i + 1} — ${eb}</p><h1 class="obx-h">${t}</h1><div class="obx-grp"><p class="obx-p">${d}</p>
        <div class="obx-act">${i > 0 ? `<button class="obx-round" data-act="slide:-1" aria-label="Back">${ic('left', 20)}</button>` : ''}
-         <button class="obx-cta" data-act="slide:1"><span>${i < 2 ? 'Next' : 'Get started'}</span><i>${ic('right', 18)}</i></button></div>
+         <button class="obx-cta" data-act="slide:1"><span>${i < 2 ? 'Next' : 'Get started'}</span><i>${ic('right', 18)}</i></button></div></div>
        <p class="obx-foot">Already have an account? <button data-go="c04">Log in</button></p>`);
   }
 });
