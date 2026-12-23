@@ -28,96 +28,16 @@ function patchNode(x, y) {
   const DUO = /[?&]duo=1/.test(location.search);
   { const m = location.search.match(/[?&]sat=(\d+)/); if (m) document.documentElement.style.setProperty('--sat', m[1] + 'px'); }
   if (DUO) document.body.classList.add('duo');
-  // iPhone Duo open: the viewport is wide but the right-hand pane is phone-sized, so every phone rule
-  // (@media max-width) is mirrored for content inside that pane. :where() keeps specificity and cascade order.
-  if (DUO) {
-    const PANE = '.dshell.open .detail', splitSel = t => { const o = []; let d = 0, c = ''; for (const ch of t) { if (/[(\[]/.test(ch)) d++; if (/[)\]]/.test(ch)) d--; if (ch === ',' && !d) { o.push(c.trim()); c = ''; } else c += ch; } return o.concat(c.trim()); };
-    const scope = x => /^(:root|html|body)$/.test(x) ? `:where(${PANE})` : x.replace(/(::[\w-]+(\([^)]*\))?)?$/, `:where(${PANE} *)$1`);
-    const mirror = () => { for (const sh of document.styleSheets) {
-      if (!sh.href || !sh.href.includes('/css/app.css')) continue;
-      for (let i = sh.cssRules.length - 1; i >= 0; i--) {
-        const r = sh.cssRules[i];
-        if (!r.media || !/^\(max-width:\s*\d+px\)$/.test(r.conditionText)) continue;
-        const css = [...r.cssRules].filter(x => x.selectorText).map(x => `${splitSel(x.selectorText).map(scope).join(',')}{${x.style.cssText}}`).join('');
-        if (css) try { sh.insertRule(`@media all{${css}}`, i + 1); } catch (e) { console.warn('pane rules', e); }
-      }
-    } };
-    mirror();
-  }
-  const setCmp = () => document.body.classList.toggle('cmp', DUO || innerWidth <= 560); setCmp(); addEventListener('resize', setCmp); // narrow list rows
+  const setCmp = () => document.body.classList.toggle('cmp', DUO ? innerWidth < 700 : innerWidth <= 560); setCmp(); addEventListener('resize', setCmp); // narrow list rows
   // iPhone Duo: status bar, toolbar and tab bar sit in a vertical column on the trailing edge (Apple HIG, Designing for iPhone Duo)
-  // iPhone Duo inner display (open, landscape): two panes split at the hinge, like Mail/Notes on Duo
+  // iPhone Duo inner display (open): one wide page across both halves; controls stay on the trailing edge
   const isDuoOpen = () => DUO && innerWidth >= 700;
-  // Duo open = Mail-style list + detail: the leading page lists the section (with its own title, controls and search),
-  // the trailing page shows the selected screen; controls stay on the trailing edge.
-  const FLOW = ['c21', 'c22', 'c23', 'c24', 'c25', 'c25a'];
-  const tabOf = def => def.nav || ({ 'Home & discovery': 'home', Booking: 'bookings', Bookings: 'bookings', 'Shop & orders': 'shop', Rewards: 'rewards', Profile: 'profile' })[def.g] || 'home';
-  const MASTER = {
-    home: () => ({ t: 'Discover', s: `${salon().name} · open until 8 PM`, chips: [['spark', 'Services', 'c13'], ['tag', 'Offers', 'c19'], ['user', 'Team', 'c16']], rows: [
-      ['home', 'Today', `Good morning, ${D.user.first}`, 'c09', '9:41'], ['spark', 'Services', 'Hair, colour, skin, nails', 'c13'], ['spark', 'Cut, colour & glow', 'Combo · save $10', 'c15', 'New'],
-      ['tag', 'Offers', 'Member prices this month', 'c19', '3'], ['user', 'Our team', 'Specialists at ' + salon().name, 'c16'], ['pin', 'Location', 'Hours, parking, directions', 'c18'],
-      ['store', 'Choose salon', 'Switch location', 'c10'], ['bell', 'Notifications', '2 unread', 'c12', '2']] }),
-    bookings: () => ({ t: 'Bookings', s: '1 upcoming · 3 past', chips: [['cal', 'Upcoming', 'c35'], ['history', 'Past', 'c35'], ['plus', 'Book', 'c21']], rows: [
-      ['cal', 'Color Treatment', 'Sat 4 Apr · 10:00 AM · Emily R.', 'c31', 'In 4 days'], ['qr', 'Check-in', 'Show this at reception', 'c32'], ['refresh', 'Reschedule', 'Move to another time', 'c29'],
-      ['receipt', 'Haircut & Blowdry', 'Mar 12 · receipt', 'c33', 'Paid'], ['star', 'Write a review', 'How was your last visit?', 'c34'], ['plus', 'Book a visit', 'Pick a service and a time', 'c21']] }),
-    shop: () => ({ t: 'Shop', s: 'Ships from ' + salon().name, chips: [['bag', 'Bag', 'c39'], ['truck', 'Orders', 'c43'], ['heart', 'Saved', 'c37']], rows: [
-      ['store', 'Shop home', 'Bestsellers and new in', 'c36'], ['grid', 'All products', 'Hair, skin, body, tools', 'c37'], ['bag', 'Your bag', '1 item', 'c39', '1'],
-      ['truck', 'Orders', 'Track and manage', 'c43'], ['refresh', 'Refunds', 'Returns and refunds', 'c45'], ['pin', 'Addresses', 'Delivery addresses', 'c47'], ['card', 'Payment methods', 'Visa ending 4242', 'c48']] }),
-    rewards: () => ({ t: 'Rewards', s: D.user.points.toLocaleString('en-US') + ' points · Gold', chips: [['crown', 'Catalog', 'c51'], ['ticket', 'Vouchers', 'c54'], ['gift', 'Gift cards', 'c57']], rows: [
-      ['crown', 'Rewards', 'Your tier and progress', 'c50'], ['spark', 'Rewards catalog', 'Spend your points', 'c51'], ['ticket', 'My vouchers', '3 ready to use', 'c54', '3'],
-      ['history', 'Points history', 'Earned and spent', 'c56'], ['gift', 'Gift cards', '2 active cards', 'c57'], ['plus', 'Buy a gift card', 'Send a little glow', 'c59']] }),
-    profile: () => ({ t: D.user.first + ' ' + D.user.last, s: 'Member since ' + D.user.since, chips: [['user', 'Info', 'c61'], ['bell', 'Alerts', 'c63'], ['shield', 'Security', 'c64']], rows: [
-      ['user', 'Profile', 'Code, points and activity', 'c60'], ['user', 'Personal info', 'Name, email, phone', 'c61'], ['bell', 'Notifications', 'Reminders and offers', 'c63'],
-      ['shield', 'Security', 'Password, devices', 'c64'], ['globe', 'Language & region', 'English · CAD', 'c65'], ['help', 'Help & support', 'FAQs and contact', 'c66'], ['doc', 'About & legal', 'Terms, privacy', 'c67']] })
-  };
-  // Collections on Duo open behave like Mail: the leading page lists the items, the trailing page shows the selected one
-  const ITEMS = {
-    svc: { ids: ['c13', 'c14', 'c15'], list: 'c13', key: 'svc', t: 'Services', s: () => `${D.services.length + 1} at ${salon().name}`,
-      rows: () => [D.combo, ...D.services].map(x => ({ id: x.id, th: ART.service(x.cat), t: x.name, sub: `${x.cat} · ${x.min} min`, meta: money(x.price), go: x.id === 'combo' ? 'c15' : 'c14' })),
-      sel: id => id === 'c15' ? 'combo' : id === 'c14' ? (S.cur.svc || 'col') : null },
-    staff: { ids: ['c16', 'c17'], list: 'c16', key: 'staff', t: 'Our team', s: () => `${D.staff.length} specialists · ${salon().name}`,
-      rows: () => D.staff.map(x => ({ id: x.id, th: ART.portrait(x.p), t: x.name, sub: x.role, meta: 'Next ' + x.next, go: 'c17' })), sel: id => id === 'c17' ? (S.cur.staff || D.staff[0].id) : null },
-    offer: { ids: ['c19', 'c20'], list: 'c19', key: 'offer', t: 'Offers', s: () => `${D.offers.length} for you this month`,
-      rows: () => D.offers.map(x => ({ id: x.id, ic: 'tag', t: x.title, sub: x.badge, go: 'c20' })), sel: id => id === 'c20' ? (S.cur.offer || D.offers[0].id) : null },
-    prod: { ids: ['c37', 'c38'], list: 'c37', key: 'prod', t: 'All products', s: () => `${D.products.length} products · ships free over $60`,
-      rows: () => D.products.map(x => ({ id: x.id, th: ART.product(x.kind), t: x.name, sub: `${x.size} · ★ ${x.rate}`, meta: money(x.price), go: 'c38' })), sel: id => id === 'c38' ? (S.cur.prod || D.products[0].id) : null }
-  };
-  const itemsFor = id => Object.values(ITEMS).find(c => c.ids.includes(id));
-  // opening a list on Duo open shows its first item, like Mail opens the top message
-  function duoAutoOpen(id) {
-    const c = itemsFor(id); if (!isDuoOpen() || !c || c.list !== id) return id;
-    const first = c.rows()[0]; S.cur[c.key] = first.id; return first.go;
-  }
-  function masterPane(def) {
-    const col = itemsFor(def.id);
-    if (col) {
-      const sel = col.sel(def.id);
-      return `<div class="mp-top"><button class="mp-b" data-act="back" aria-label="Back">${ic('left', 20)}</button><span class="mp-pill"><button class="mp-b" data-go="c11" aria-label="Search">${ic('search', 18)}</button><button class="mp-b" data-go="c39" aria-label="Bag">${ic('bag', 18)}${bagBadge()}</button></span></div>
-        <div class="mp-h"><h2>${col.t}</h2><p>${col.s()}</p></div>
-        <div class="mp-list">${col.rows().map(r => `<button class="mp-row${r.id === sel ? ' on' : ''}" data-go="${r.go}" data-set="${col.key}=${r.id}"><span class="mp-ic${r.th ? ' th' : ''}">${r.th || ic(r.ic, 19)}</span><span class="mp-t"><b>${r.t}</b><span>${r.sub}</span></span>${r.meta ? `<em>${r.meta}</em>` : ic('right', 16)}</button>`).join('')}</div>
-        <label class="mp-search">${ic('search', 17)}<input placeholder="Search ${col.t.toLowerCase()}" data-go-focus="c11" aria-label="Search"></label>`;
-    }
-    if (FLOW.includes(def.id)) {
-      const steps = [['c21', 'Services', 'Color Treatment'], ['c22', 'Specialist', 'Emily R.'], ['c23', 'Time', 'Sat 4 Apr · 10:00 AM'], ['c24', 'Details', 'For me · reminders on'], ['c25', 'Review', 'Total $135.60']];
-      const at = Math.max(0, steps.findIndex(x => x[0] === (def.id === 'c25a' ? 'c25' : def.id)));
-      return `<div class="mp-top"><button class="mp-b" data-act="back" aria-label="Back">${ic('left', 20)}</button><span></span></div>
-        <div class="mp-h"><h2>Book a visit</h2><p>${salon().name} · step ${at + 1} of 5</p></div>
-        <div class="mp-list">${steps.map(([g, t, sub], k) => `<button class="mp-row${k === at ? ' on' : ''}${k > at ? ' todo' : ''}" data-go="${g}"><span class="mp-ic">${k < at ? ic('check', 18) : `<b>${k + 1}</b>`}</span><span class="mp-t"><b>${t}</b><span>${k <= at ? sub : 'Next'}</span></span>${ic('right', 16)}</button>`).join('')}</div>`;
-    }
-    const m = MASTER[tabOf(def)]();
-    const sel = (m.rows.find(r => r[3] === def.id) || (def.id === NAV.find(n => n[3] === tabOf(def))[2] ? m.rows[0] : null) || [])[3];
-    return `<div class="mp-top"><button class="mp-b" data-go="c09" aria-label="Home">${ic('grid', 19)}</button><span class="mp-pill"><button class="mp-b" data-go="c12" aria-label="Notifications">${ic('bell', 18)}</button><button class="mp-b" data-go="c39" aria-label="Bag">${ic('bag', 18)}${bagBadge()}</button></span></div>
-      <div class="mp-h"><h2>${m.t}</h2><p>${m.s}</p></div>
-      <div class="mp-chips">${m.chips.map(([i, l, g], k) => `<button class="mp-chip${k === 0 ? ' on' : ''}" data-go="${g}">${ic(i, 16)}${k === 0 ? l : ''}</button>`).join('')}</div>
-      <div class="mp-list">${m.rows.map(([i, t, sub, g, meta]) => `<button class="mp-row${g === sel ? ' on' : ''}" data-go="${g}"><span class="mp-ic">${ic(i, 19)}</span><span class="mp-t"><b>${t}</b><span>${sub}</span></span>${meta ? `<em>${meta}</em>` : ic('right', 16)}</button>`).join('')}</div>
-      <label class="mp-search">${ic('search', 17)}<input placeholder="Search" data-go-focus="c11" aria-label="Search"></label>`;
-  }
   let lastOpen = isDuoOpen();
   addEventListener('resize', () => { const o = isDuoOpen(); if (DUO && o !== lastOpen) { lastOpen = o; render(current, false); } });
   function duoShell(def, body) {
     const bag = bagTotals().count, back = def.back !== false && (def.back || H.length > 1 || !TAB_ROOTS.includes(def.id));
     const open = isDuoOpen();
-    return `<div class="dshell${open ? ' open' : ''}">${open ? `<aside class="pane master" aria-label="${def.g}">${masterPane(def)}</aside>` : ''}<div class="main${open ? ' pane detail' : ''}"><header class="top dtop">${back ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div class="ttl"><div><div class="crumb">${(typeof def.crumb === 'function' ? def.crumb() : def.crumb) || def.g}</div><span>${def.title || def.n}</span></div></div></header><div class="view" id="view">${body}</div></div>
+    return `<div class="dshell${open ? ' dwide' : ''}"><div class="main"><header class="top dtop">${back ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div class="ttl"><div><div class="crumb">${(typeof def.crumb === 'function' ? def.crumb() : def.crumb) || def.g}</div><span>${def.title || def.n}</span></div></div></header><div class="view" id="view">${body}</div></div>
       <nav class="drail" aria-label="Main"><div class="dstat"><b>9:41</b><span><svg viewBox="0 0 18 12" width="15" height="10"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 26 12" width="22" height="10"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/></svg></span></div>
       <div class="dpill">${[['search', 'c11', 'Search', 0], ['bell', 'c12', 'Notifications', 1], ['bag', 'c39', 'Bag', 0]].map(([i, g, l, d]) => `<button class="dbtn" data-go="${g}" aria-label="${l}">${ic(i)}${d ? '<i class="dot"></i>' : ''}${i === 'bag' ? bagBadge() : ''}</button>`).join('')}</div>
       <div class="dpill dtabs">${NAV.map(([i, l, go, k]) => `<button class="dtab${def.nav === k ? ' on' : ''}" data-go="${go}" aria-current="${def.nav === k ? 'page' : 'false'}">${tabIc(k)}<span>${l}</span></button>`).join('')}</div></nav></div>`;
@@ -147,7 +67,6 @@ function patchNode(x, y) {
 
   const TAB_ROOTS = ['c09', 'c35', 'c36', 'c50', 'c60'];
   function render(id, anim = true) {
-    { const o = duoAutoOpen(id); if (o !== id) { id = o; history.replaceState(null, '', hashFor(id)); } }
     const def = SC[id] || SC.c09;
     const keepScroll = !anim && document.getElementById('view')?.scrollTop;
     current = def.id;
@@ -165,12 +84,6 @@ function patchNode(x, y) {
     { const on = document.querySelector('.mp-row.on'); if (on) on.scrollIntoView({ block: 'center' }); }
     document.title = `${def.n} · BeaHub`;
     document.querySelectorAll('.seg').forEach(g => { const on = g.querySelector('.on'); if (on && g.scrollWidth > g.clientWidth) g.scrollLeft = on.offsetLeft - g.offsetLeft - 16; }); // keep the current tab in view
-    // Duo open: the left page (or the page's own headline) already names the screen, so don't print the title twice
-    { const d = document.querySelector('.dshell.open .detail'); if (d) {
-      const n = e => (e ? e.textContent : '').trim().toLowerCase().replace(/[^a-z ]/g, ''), t = n(d.querySelector('.dtop .ttl span'));
-      const h = n(d.querySelector('.view h1')).replace(' this ', ' '), m = n(document.querySelector('.dshell.open .mp-h h2'));
-      d.classList.toggle('nohd', id === 'c09' || id === 'c69' || t === m || (!!h && (h.startsWith(t) || h.endsWith(t))));
-    } }
     try { def.mount && def.mount(app); } catch (e) { console.error(e); }
     try { typeof ctaDock === 'function' && ctaDock(); } catch (e) { console.error(e); }
     try { const sh = document.querySelector('.shell.imx'), v = document.getElementById('view'), tp = sh && sh.querySelector('.top'); if (tp && v) { const f = () => tp.classList.toggle('sc', v.scrollTop > 40); v.addEventListener('scroll', f, { passive: true }); f(); } } catch (e) { console.error(e); }

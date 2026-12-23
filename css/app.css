@@ -1361,33 +1361,33 @@ background:linear-gradient(100deg,light-dark(rgb(255 255 255/.9),rgb(44 36 48/.9
 }
 /* ===== Narrow list rows (iPhone Duo, phones): title owns the first line, details + price share the next, no chevron squeeze ===== */
 .li i.mx,.li i.mo{font-style:normal}
-.cmp .li i.mx,.dshell.open .li i.mo{display:none}
-.cmp .li .t{min-width:0}
-.cmp .li.v{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px;row-gap:3px;align-items:center}
-.cmp .li.v>:first-child{grid-column:1;grid-row:1/3}
-.cmp .li.v>.art{width:56px!important;height:56px!important}
-.cmp .li.v .t{display:contents}
-.cmp .li.v .t>b{grid-column:2/-1;grid-row:1;align-self:end;font-size:15px!important;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cmp .li.v .t>span{grid-column:2;grid-row:2;align-self:start;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cmp .li.v>.vp{grid-column:3;grid-row:2;align-self:start;min-width:0!important;font-size:14.5px!important;line-height:1.4;font-variant-numeric:tabular-nums}
-.cmp .li.v>svg.i{display:none}
+:is(.cmp,.dwide .split,.shell .split>aside) .li i.mx,.dshell.open .li i.mo{display:none}
+:is(.cmp,.dwide .split,.shell .split>aside) .li .t{min-width:0}
+:is(.cmp,.dwide .split,.shell .split>aside) .li.v{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px;row-gap:3px;align-items:center}
+:is(.cmp,.dwide .split,.shell .split>aside) .li.v>:first-child{grid-column:1;grid-row:1/3}
+:is(.cmp,.dwide .split,.shell .split>aside) .li.v>.art{width:56px!important;height:56px!important}
+:is(.cmp,.dwide .split,.shell .split>aside) .li.v .t{display:contents}
+:is(.cmp,.dwide .split,.shell .split>aside) .li.v .t>b{grid-column:2/-1;grid-row:1;align-self:end;font-size:15px!important;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(.cmp,.dwide .split,.shell .split>aside) .li.v .t>span{grid-column:2;grid-row:2;align-self:start;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(.cmp,.dwide .split,.shell .split>aside) .li.v>.vp{grid-column:3;grid-row:2;align-self:start;min-width:0!important;font-size:14.5px!important;line-height:1.4;font-variant-numeric:tabular-nums}
+:is(.cmp,.dwide .split,.shell .split>aside) .li.v>svg.i{display:none}
 /* with a button on the right (add a service) */
-.cmp .li.vb{grid-template-columns:auto minmax(0,1fr) auto auto}
-.cmp .li.vb .t>b{grid-column:2/4}
-.cmp .li.vb>.ibtn{grid-column:4;grid-row:1/3}
+:is(.cmp,.dwide .split,.shell .split>aside) .li.vb{grid-template-columns:auto minmax(0,1fr) auto auto}
+:is(.cmp,.dwide .split,.shell .split>aside) .li.vb .t>b{grid-column:2/4}
+:is(.cmp,.dwide .split,.shell .split>aside) .li.vb>.ibtn{grid-column:4;grid-row:1/3}
 /* three lines: title, details, then status or quantity with the amount */
-.cmp .li.v3>:first-child{grid-row:1/4}
-.cmp .li.v3 .t>span{grid-column:2/-1}
-.cmp .li.v3>.tag,.cmp .li.v3>.qty{grid-column:2;grid-row:3;justify-self:start;margin-top:5px}
-.cmp .li.v3>.vp{grid-row:3;align-self:center;margin-top:5px}
-.cmp .li.vq>.art{width:72px!important;height:72px!important}
-.cmp .li.vq .t>span{grid-column:2}
-.cmp .li.vq .t>.link{grid-column:3;grid-row:2;justify-self:end}
-.cmp .li.vq .qty{height:36px;border-radius:12px}.cmp .li.vq .qty button{width:36px;height:36px}
+:is(.cmp,.dwide .split,.shell .split>aside) .li.v3>:first-child{grid-row:1/4}
+:is(.cmp,.dwide .split,.shell .split>aside) .li.v3 .t>span{grid-column:2/-1}
+:is(.cmp,.dwide .split,.shell .split>aside) .li.v3>.tag,:is(.cmp,.dwide .split,.shell .split>aside) .li.v3>.qty{grid-column:2;grid-row:3;justify-self:start;margin-top:5px}
+:is(.cmp,.dwide .split,.shell .split>aside) .li.v3>.vp{grid-row:3;align-self:center;margin-top:5px}
+:is(.cmp,.dwide .split,.shell .split>aside) .li.vq>.art{width:72px!important;height:72px!important}
+:is(.cmp,.dwide .split,.shell .split>aside) .li.vq .t>span{grid-column:2}
+:is(.cmp,.dwide .split,.shell .split>aside) .li.vq .t>.link{grid-column:3;grid-row:2;justify-self:end}
+:is(.cmp,.dwide .split,.shell .split>aside) .li.vq .qty{height:36px;border-radius:12px}:is(.cmp,.dwide .split,.shell .split>aside) .li.vq .qty button{width:36px;height:36px}
 .dshell.open .li.vn{flex-wrap:wrap;row-gap:4px}
 .dshell.open .li.vn .t{flex:1 1 calc(100% - 60px)}
 .dshell.open .li.vn>.col{display:flex;align-items:center;margin-left:52px}
-.cmp .li.v:not(.v3) .t>span,.cmp .li.v:not(.v3)>.vp{align-self:baseline}
+:is(.cmp,.dwide .split,.shell .split>aside) .li.v:not(.v3) .t>span,:is(.cmp,.dwide .split,.shell .split>aside) .li.v:not(.v3)>.vp{align-self:baseline}
 .dshell.open .li.vb{column-gap:9px}.dshell.open .li.vb>.art{width:48px!important;height:48px!important}
 .dshell.open .li.vb>.vp{font-size:14px!important}.dshell.open .li.vb>.ibtn{width:34px;height:34px}
 
@@ -2294,7 +2294,7 @@ button.lx-row:hover{background:color-mix(in srgb,var(--bg) 70%,transparent)}
 .opt.on .rd{border-color:light-dark(#2B1A2B,#F4EFF1)}.opt.on .rd::after{background:light-dark(#2B1A2B,#F4EFF1)}
 @media (max-width:760px){.lxb-row{display:grid!important;grid-template-columns:auto 1fr}.lxb-row>.row{grid-column:1/-1;justify-content:space-between}}
 /* ===== Lux kit at narrow widths (Duo, phones) ===== */
-i.mx{font-style:normal}.cmp i.mx{display:none}
+i.mx{font-style:normal}:is(.cmp,.dwide .split,.shell .split>aside) i.mx{display:none}
 /* stepper: the current step takes the room its label needs, the rest share what is left */
 .cmp .bk-steps{display:flex;gap:4px;padding:5px}
 .cmp .bk-steps li{flex:1 1 0;min-width:0;padding:6px 0}
@@ -2757,10 +2757,10 @@ i.nb{font-style:normal;white-space:nowrap}.cmp i.nb{display:block;font-weight:50
 .lx-list>.lx-row{padding:12px;margin-inline:-8px;width:calc(100% + 16px)}
 .lx-list>.lx-row+.lx-row::before{left:12px;right:12px}
 /* phone service rows: keep the chevron, like the specialist rows, so every tappable row reads the same */
-.cmp .li.v{grid-template-columns:auto minmax(0,1fr) auto 18px}
-.cmp .li.v>svg.i{display:block;grid-column:4;grid-row:1/3;align-self:center;color:var(--mut)}
-.cmp .li.v .t>b{grid-column:2/4}
-.cmp .li.v>.vp{grid-column:3}
+:is(.cmp,.dwide .split,.shell .split>aside) .li.v{grid-template-columns:auto minmax(0,1fr) auto 18px}
+:is(.cmp,.dwide .split,.shell .split>aside) .li.v>svg.i{display:block;grid-column:4;grid-row:1/3;align-self:center;color:var(--mut)}
+:is(.cmp,.dwide .split,.shell .split>aside) .li.v .t>b{grid-column:2/4}
+:is(.cmp,.dwide .split,.shell .split>aside) .li.v>.vp{grid-column:3}
 .li>svg.i:last-child{color:var(--mut)}
 /* ===== C61 Personal info v2: identity header, grouped inset fields, verified badges ===== */
 .pi{gap:22px}
@@ -3150,3 +3150,47 @@ button.ct-act{border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:70
 /* tablet: headline offer across, the rest two-up at the same shape */
 @media (min-width:561px){.lx-grid.lx-off>.lx-svc.wide{grid-column:1/-1}.lx-grid.lx-off>.lx-svc:not(.wide){aspect-ratio:4/3!important}}
 .lx-svc img.ph[src^="data:"],.lx-hero img.ph[src^="data:"]{object-position:50% 92%}
+
+/* ===== iPhone Duo open: one wide page. Edges 24/14 + a 24px gutter put the split exactly on the hinge ===== */
+.dshell.dwide{grid-template-columns:minmax(0,1fr) 84px;background:var(--aurora),var(--bg)}
+.dshell.dwide .dtop{padding:20px 14px 8px 24px;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.dshell.dwide .view{padding:10px 14px 24px 24px;-webkit-mask:linear-gradient(transparent,#000 12px);mask:linear-gradient(transparent,#000 12px)}
+.dwide :is(.split,.lx-split,.lxp-hero){grid-template-columns:409px minmax(0,1fr)!important;gap:18px 24px!important;align-items:start}
+.dwide .split>:first-child:nth-last-child(1){grid-column:1/-1}
+.dwide :is(.split,.lx-split)>aside{position:sticky;top:12px}
+/* paired cards also meet at the hinge */
+.dwide :is(.lx-g2,.fu-two,.hm3-picked,.pi-cols):not(.split *,.lx-split *){grid-template-columns:409px minmax(0,1fr);column-gap:24px}
+/* columns inside a half page */
+.dwide :is(.split,.lx-split) :is(.lx-g2,.lx-off){grid-template-columns:1fr}
+.dwide .split .bk-staff{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dwide .split .slots{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dwide .split .sec>.g2:has(>.card,>.lx-card){grid-template-columns:1fr}
+/* photo cards sized for a 626pt-tall screen, no leftover card on a row */
+.dwide .lx-grid:not(.split *,.lx-split *){grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.dwide .lx-grid:not(.split *,.lx-split *)>*{grid-column:auto!important;aspect-ratio:1/1.08!important;min-height:0!important;height:auto!important}
+.dwide .lx-grid.lx-off>*{aspect-ratio:1/1.15!important}
+.dwide .tm-all,.dwide .lx-sp2{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.dwide .lx-sp2{grid-template-columns:409px minmax(0,1fr);column-gap:24px}.dwide .lx-sp2>*{aspect-ratio:16/10}
+.dwide .lxp-grid{gap:14px}
+.dwide [data-sc="c36"] .lxp-grid,.dwide [data-sc="c38"] .lxp-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dwide .lx-g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dwide .lx-strip>*{max-height:190px}
+.dwide .lx-hero.tall{min-height:280px}
+.dwide .lx-addr>p{padding:0 16px}
+/* booking summary: everything down to the button fits without scrolling */
+.dwide :is(.split,.lx-split)>aside{top:0}
+.dwide .bk-sph{height:62px}
+.dwide .bk-sb{gap:9px;padding:14px 16px}
+.dwide .lx-svc.wide .lx-sb b{font-size:18px}.dwide .lx-svc.wide .lx-sdesc{display:none}
+.dwide .lx-svc.wide .lx-offbig,.dwide .lx-offbig{font-size:44px}
+.dwide .lx-off .lx-sb b{font-size:18px}
+/* gift and payment cards: two at the hinge, "add" as a slim row */
+.dwide .lx-g3{grid-template-columns:409px minmax(0,1fr);column-gap:24px}
+.dwide .lx-addcard{grid-column:1/-1;aspect-ratio:auto;min-height:0;display:flex;align-items:center;justify-content:center;gap:12px;padding:14px}
+.dwide .lx-pass{grid-template-columns:112px minmax(0,1fr)}.dwide .lx-pass .lx-code{font-size:17px;white-space:nowrap}
+.dwide .lx-prog .btn{justify-self:start}
+.dwide aside .seg{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}.dwide aside .seg button{flex:none;white-space:nowrap}
+.dwide .li i.mo{display:none}
+.dwide .lx-g3>:not(.lx-addcard){width:100%;max-width:335px}
+.dwide .lx-pass .lx-pl b{font-size:34px}
+.dwide .split .lxb-row{flex-wrap:wrap;row-gap:10px}.dwide .split .lxb-row .lx-rt{flex:1 1 calc(100% - 100px)}.dwide .split .lxb-row>.row,.dwide .split .lxb-row>:last-child{margin-left:auto}
