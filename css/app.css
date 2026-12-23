@@ -3650,3 +3650,20 @@ button.lx-fact:hover{background:color-mix(in srgb,var(--rose) 8%,var(--bg))}
   body:not(.cmp):not(.duo) .cat span{margin-top:0;font-size:12px}
 }
 @media (min-width:700px) and (max-width:900px){body:not(.cmp):not(.duo) .cats{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}}
+/* stepper: same 6px inset on every side (bar and current pill), dashed arrows between steps */
+.bk-steps,.cmp .bk-steps{padding:6px;gap:30px}
+.bk-steps li,.cmp .bk-steps li{padding:6px 0}
+.bk-steps li.cur,.cmp .bk-steps li.cur{padding:6px 14px 6px 6px}
+.bk-steps li:first-child:not(.cur){padding-left:6px}
+.bk-steps li+li::before,.cmp .bk-steps li+li::before{left:-15px;width:22px;height:10px;border:0;border-radius:0;transform:translate(-50%,-50%);
+  background:color-mix(in srgb,var(--ink) 28%,transparent);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 10'%3E%3Cpath d='M1 5h3M7 5h3M13 5h4' stroke='%23000' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3Cpath d='M16.5 1.8 20 5l-3.5 3.2' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 10'%3E%3Cpath d='M1 5h3M7 5h3M13 5h4' stroke='%23000' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3Cpath d='M16.5 1.8 20 5l-3.5 3.2' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") center/contain no-repeat}
+.bk-steps li.done+li::before{background:var(--ink)}
+.bk-steps li:first-child:not(.cur){justify-content:flex-start}
+.bk-steps li:last-child:not(.cur){justify-content:flex-end;padding-right:0}
+.bk-steps li.cur:last-child{margin-left:auto}
+/* finished steps: green tick */
+.bk-steps .done span{background:#5F9E34;color:#fff;box-shadow:0 0 0 3px var(--lsoft)}
+.bk-steps li.done+li::before{background:#5F9E34}
+.bk-steps li:last-child:not(.cur){padding-right:6px}
