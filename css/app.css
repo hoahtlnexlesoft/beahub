@@ -3211,12 +3211,6 @@ button.ct-act{border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:70
 .ofu-s{font-size:13px;font-weight:700;color:var(--link)}
 .ofu-stamp{position:absolute;right:14px;top:14px;transform:rotate(-10deg);padding:3px 10px;border:2px solid color-mix(in srgb,var(--mut) 45%,transparent);border-radius:8px;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:color-mix(in srgb,var(--mut) 70%,transparent)}
 
-/* splash on wide screens: the landscape cut fills the whole screen, no strip, no blurred copy */
-.spv{background:#1B1019}
-@media (min-aspect-ratio:3/4){
-  .spv .spv-v{inset:0!important;left:0!important;width:100%!important;height:100%!important;aspect-ratio:auto;transform:none;object-fit:cover!important;object-position:50% 50%;-webkit-mask:none!important;mask:none!important}
-}
-@media (min-aspect-ratio:17/10){.spv .spv-v{object-position:50% 70%}}
 .lx-svc:has(img.ph-dk)::after,.lx-svc:has(img.ph-dk) .lx-sph::after{opacity:.45}
 img.ph-dk{object-position:50% 50%!important}
 /* ===== Offers v3 (reference): full-width stacked cards, glass badge with icon, huge serif value, icon + description, outline pill button; light blush card with 3D gift ===== */
@@ -3247,3 +3241,24 @@ img.ph-dk{object-position:50% 50%!important}
 .cmp .of2-b{max-width:82%}
 .cmp .of2-c{aspect-ratio:auto;min-height:250px}
 .of2-art{width:52%;max-width:320px;right:-4%;bottom:2%}
+
+/* splash: live vector logo on one calm plum field; no film, no blur, no particles */
+.spv.spw{display:grid;place-items:center;background:radial-gradient(120% 95% at 50% 46%,#34202F 0%,#291826 45%,#1D111B 100%)}
+.spv.spw.out{filter:none;transform:none}
+.spw-l{display:block;width:min(76vw,600px,118vh);height:auto;overflow:visible}
+.spw-r{stroke-dasharray:1 1;animation:spw-draw 1.5s .15s cubic-bezier(.55,0,.3,1) both}
+@keyframes spw-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.spw-f{animation:spw-on .12s 1.6s linear both}
+@keyframes spw-on{from{opacity:0}}
+.spw-t{opacity:0;animation:spw-tip 1.6s .15s linear}
+@keyframes spw-tip{0%{opacity:0}10%,86%{opacity:.85}100%{opacity:0}}
+.spw-m{animation:spw-glide .95s 1.7s cubic-bezier(.65,0,.2,1) both}
+@keyframes spw-glide{from{transform:translate(525px,75px) scale(1.5)}}
+.spw-w>g{animation:spw-let .7s calc(2.22s + var(--i)*.07s) cubic-bezier(.2,.75,.2,1) both}
+@keyframes spw-let{from{opacity:0;transform:translateX(-44px)}}
+.spw-tag{animation:spw-up .8s 2.75s cubic-bezier(.2,.75,.2,1) both}
+.spw-svc{animation:spw-up .8s 3.05s cubic-bezier(.2,.75,.2,1) both}
+@keyframes spw-up{from{opacity:0;transform:translateY(26px)}}
+.spw-h{transform-box:fill-box;transform-origin:50% 50%;animation:spw-line .9s 2.95s cubic-bezier(.2,.75,.2,1) both}
+@keyframes spw-line{from{opacity:0;transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.spw-t{display:none}}
