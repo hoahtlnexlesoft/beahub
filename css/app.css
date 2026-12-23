@@ -3894,3 +3894,29 @@ button.lx-fact:hover{background:color-mix(in srgb,var(--rose) 8%,var(--bg))}
 .split>.sec:has(>.bk-head)>.flabel{margin:0}
 .split>.sec:has(>.bk-head)>.card[style*="gap:18px"]{gap:16px!important}
 .bk-card .g2{gap:16px}
+/* payment: order summary card */
+.pay-sum{display:grid;gap:16px;padding:16px}
+.ps-items{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ps-items li{display:flex;align-items:center;gap:12px}
+.ps-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:var(--rink);background:var(--rsoft)}
+.ps-t{flex:1;min-width:0;display:grid;gap:2px}.ps-t b{font-size:15px}.ps-t small{font-size:12.5px;color:var(--mut)}
+.ps-p{font-size:15px;font-variant-numeric:tabular-nums}
+.ps-meta{display:grid;gap:8px;padding:12px;border-radius:14px;background:var(--bg);font-size:13px;color:var(--ink)}
+.ps-meta span{display:flex;align-items:center;gap:8px}.ps-meta svg{color:var(--mut);flex:none}
+.ps-lines{margin:0;display:grid;gap:8px}
+.ps-lines>div{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mut)}
+.ps-lines dd{margin:0;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+.ps-lines .ok dd,.ps-lines .ok dt{color:var(--link)}
+.ps-tot{display:flex;align-items:baseline;justify-content:space-between;padding-top:16px;border-top:1px dashed var(--line)}
+.ps-tot>span{font-size:14px;font-weight:700}.ps-tot small{margin-left:4px;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--mut)}
+.ps-tot b{font:500 30px/1 var(--serif);font-variant-numeric:tabular-nums}
+/* Payment method: 16px between blocks, 8px between options in the list, 16px inside every option */
+.pay-pg{gap:16px!important}
+.pay-pg>.sec{gap:16px!important}
+.pay-pg>.sec>h1{margin:0}
+.pay-pg>.sec>.col{gap:8px!important}
+.pay-pg .opt,.pay-pg .addnew{padding:16px;margin:0}
+.pay-pg .note,.pay-pg>.sec>.note{margin:0}
+/* Booking confirmed: no outer frame — the success block sits on the page, the ticket card is the only card */
+.bk-done,body .bk-done{padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;overflow:visible;gap:24px}
+.bk-done::before,.bk-done::after{display:none!important}

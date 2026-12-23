@@ -136,14 +136,20 @@ screen('c25a', G3, 'Choose payment method', {
   nav: 'bookings', title: 'Payment method', crumb: 'Booking',
   render: () => {
     const T = bookTotals();
-    return `<div class="split"><div class="sec"><h1>Choose payment method</h1>
+    return `<div class="split pay-pg"><div class="sec"><h1>Choose payment method</h1>
       <div class="col">${opt(S.book.pay === 'card', 'Visa •••• 4242', 'Credit or debit card', 'pay:card', `${tag('Default')}<span class="ico">${ic('card')}</span>`)}
       ${opt(S.book.pay === 'salon', 'Pay at the salon', 'Pay when you arrive. No charge now.', 'pay:salon', `<span class="ico">${ic('store')}</span>`)}
       ${opt(S.book.pay === 'link', 'Payment link', "We'll text or email a secure Stripe link.", 'pay:link', `<span class="ico">${ic('mail')}</span>`)}
       ${opt(S.book.pay === 'gift', 'Gift card', `Balance $25.00 · ${money(Math.max(0, T.total - 25))} due at the salon`, 'pay:gift', `<span class="ico gold">${ic('gift')}</span>`)}</div>
       <button class="addnew" data-go="c48"><span class="addnew-i">${ic('plus', 20)}</span><span class="bk-in"><b>Add a new card</b><small>Visa, Mastercard, Amex or Apple Pay</small></span>${ic('right', 16)}</button>
       ${note('You are charged in CAD. Tip and surcharges are added at the salon.', 'info')}
-    </div><aside class="side"><div class="card col"><span class="mut sm">Total</span><span class="big-num" style="font-size:44px">CA${money(T.total)}</span><div class="list">${T.items.map(s => `<div class="li" style="padding:8px 0"><span class="t"><b>${s.name}</b><span>${s.min} min · ${staffLabel()}</span></span></div>`).join('')}</div><p class="mut sm">${salon().name} · ${when()}</p>${btn(S.book.pay === 'salon' ? 'Use this method' : `Pay CA${money(T.total)}`, { full: true, act: 'back' })}</div></aside></div>`;
+    </div><aside class="side"><div class="card pay-sum">
+      <span class="lx-ey">Order summary</span>
+      <ul class="ps-items">${T.items.map(s => `<li><span class="ps-ic">${ic('spark', 17)}</span><span class="ps-t"><b>${s.name}</b><small>${s.min} min · ${staffLabel()}</small></span><b class="ps-p">${money(s.price)}</b></li>`).join('')}</ul>
+      <div class="ps-meta"><span>${ic('cal', 15)}${when()}</span><span>${ic('pin', 15)}${salon().name}</span></div>
+      <dl class="ps-lines"><div><dt>Subtotal</dt><dd>${money(T.sub)}</dd></div>${T.disc ? `<div class="ok"><dt>Savings</dt><dd>−${money(T.disc)}</dd></div>` : ''}<div><dt>Tax</dt><dd>${money(T.tax)}</dd></div></dl>
+      <div class="ps-tot"><span>Total <small>CAD</small></span><b>${money(T.total)}</b></div>
+      ${btn(S.book.pay === 'salon' ? 'Use this method' : `Pay ${money(T.total)}`, { full: true, act: 'back' })}</div></aside></div>`;
   }
 });
 ACT.pay = v => { S.book.pay = v; rerender(); };
