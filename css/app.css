@@ -3299,3 +3299,16 @@ img.ph-dk{object-position:50% 50%!important}
 .of2-c:not(.lt)::before{background:linear-gradient(90deg,rgb(30 18 30/.94) 0%,rgb(32 19 32/.8) 42%,rgb(36 21 36/.36) 70%,rgb(43 26 43/.1) 100%),linear-gradient(0deg,rgb(30 18 30/.55),transparent 60%)}
 .lx-sph::after{background:linear-gradient(180deg,rgb(30 18 30/.4) 0%,rgb(30 18 30/.08) 30%,rgb(30 18 30/.3) 48%,rgb(30 18 30/.82) 72%,rgb(30 18 30/.97) 100%)}
 .tm-card::after{background:linear-gradient(180deg,rgb(30 18 30/.12) 0%,rgb(30 18 30/.15) 38%,rgb(30 18 30/.72) 68%,rgb(30 18 30/.96) 100%)}
+/* Offers: calmer scale */
+.of2-b{gap:1cqi;padding:5cqi 5.5cqi;max-width:66cqi}
+.of2-tag{font-size:clamp(11px,3cqi,13px);padding:1.3cqi 2.8cqi 1.3cqi 2.3cqi;margin-bottom:1cqi}
+.of2-big{font-size:clamp(34px,12cqi,68px)}
+.of2-t{font-size:clamp(17px,5.4cqi,26px)}
+.of2-d{font-size:clamp(12.5px,3.4cqi,15px)}
+.of2-btn{height:clamp(34px,9.5cqi,42px);font-size:clamp(12.5px,3.4cqi,14.5px);margin-top:1.8cqi}
+.of2-art{width:34cqi;right:3cqi}
+.cmp .of2-b{max-width:66cqi}
+.lx:has(>.of2),.of2{container-type:inline-size}
+@container (min-width:560px){.of2{grid-template-columns:repeat(2,minmax(0,1fr))}.of2-c:first-child{grid-column:1/-1}}
+.of2-big{font-size:clamp(34px,12cqi,56px)}
+.of2-t{font-size:clamp(17px,5.4cqi,24px)}
