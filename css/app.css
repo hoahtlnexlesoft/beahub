@@ -3487,3 +3487,27 @@ body:not(.cmp) .obx-grp .obx-cta.obx-cta,body.duo .obx-grp .obx-cta.obx-cta{flex
 /* Welcome logo on iPad: in scale with the headline; the small negative margin lines the mark up with the text edge (inline height needs !important) */
 body:not(.cmp):not(.duo) .obx-welcome .obx-top>svg{height:42px!important;margin-left:-4px}
 body:not(.cmp):not(.duo) .obx-welcome .obx-top{padding-top:calc(20px + var(--sat,0px))}
+
+/* ---------- Auth on tablets: same photo, logo and headline style as the phone header and Welcome ---------- */
+.auth .pane.apx{padding:0;background:#1B0F1B}
+.apx-photo,.apx-shade{position:absolute;inset:0}
+.apx-photo img{width:100%;height:100%;object-fit:cover;display:block;animation:obkb 20s ease-in-out infinite alternate}
+.apx-shade{background:linear-gradient(180deg,rgb(20 10 20/.6) 0%,rgb(20 10 20/.08) 26%,rgb(20 10 20/.12) 44%,rgb(27 15 27/.78) 74%,rgb(27 15 27/.95) 100%)}
+.apx-top{position:absolute;z-index:2;left:clamp(28px,4.4vw,56px);top:calc(20px + var(--sat,0px))}
+.apx-top svg{display:block;height:42px!important;margin-left:-4px}
+.apx-body{position:absolute;z-index:2;left:clamp(28px,4.4vw,56px);right:24px;bottom:clamp(40px,7vh,72px);display:grid;gap:16px;color:#fff}
+.apx-h{font-family:var(--serif);font-size:46px;line-height:1.08;letter-spacing:-.02em}
+.apx-h em{color:#F6CFE0;font-style:italic}
+.apx-p{font-size:17px;line-height:1.5;color:rgb(255 255 255/.8)}
+.duo .apx-top{top:16px}.duo .apx-top svg{height:28px!important;margin-left:-3px}.duo .apx-body{gap:10px;bottom:32px}.duo .apx-h{font-size:30px}.duo .apx-p{font-size:14px}
+/* the main button lines up with the fields and the Google / Apple pair, as on the phone */
+body:not(.cmp):not(.duo) .auth .form .btn.full{max-width:none;height:48px}
+body:not(.cmp):not(.duo) .auth .form h1{font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
+/* long forms start at the top instead of losing their heading above the scroll area */
+@media (min-width:861px){.auth .form{align-content:safe center;padding-top:calc(clamp(24px,4vw,48px) + var(--sat,0px))}}
+body.duo .auth .form .btn.full.full{max-width:none;width:100%;height:42px}
+/* iPad portrait: a taller photo so the sheet is balanced on the page */
+@media (min-width:700px) and (max-width:860px){
+  body:not(.cmp):not(.duo) .auth-hero{height:36vh}
+  body:not(.cmp):not(.duo) .auth .form{min-height:calc(64vh + 30px);padding-top:44px}
+}

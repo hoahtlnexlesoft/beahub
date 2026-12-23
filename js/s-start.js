@@ -1,16 +1,15 @@
 // GETTING STARTED  C01–C08
 const G1 = 'Getting started';
+// tablets: the left half shows the same photo as the phone header, with the Welcome screen's logo and serif headline over it
 function pane(o = {}) {
-  return `<aside class="pane${o.cls ? ' ' + o.cls : ''}">
-    <div class="between" style="position:relative;z-index:2;justify-content:flex-end">${o.top || ''}</div>
-    ${o.art && !o.bg ? `<div style="position:absolute;top:84px;right:0;width:min(100%,520px);height:min(56%,420px);opacity:.95" class="art">${o.art}</div>` : (o.bg ? `<div class="pane-bg">${o.bg}</div>` : ART.hiwBg() + ART.hiw())}
-    <div class="marq">calm · glow · ritual · calm · glow · ritual · calm · glow · ritual ·</div>
-    <div style="position:relative;z-index:2;display:grid;gap:14px;max-width:440px">${o.body || `<p class="big">Beauty, on your time.</p><p style="color:#D9C6D3;font-size:17px">Book, shop and earn rewards at the salon you love.</p>`}</div>
-  </aside>`;
+  return `<aside class="pane apx"><div class="apx-photo">${PH(AUTH_P[authId()] || AUTH_P.c04, 1400)}</div><div class="apx-shade"></div>
+    <header class="apx-top">${ART.logo(26, '', '#fff')}</header>
+    <div class="apx-body"><p class="obx-eb">${o.eb}</p><p class="apx-h">${o.t}</p><p class="apx-p">${o.d}</p></div></aside>`;
 }
-// phones: a photo header that fades into a sheet holding the form (same language as Onboarding); tablets keep the split pane
+// phones: a photo header that fades into a sheet holding the form (same language as Onboarding); tablets show the same photo beside the form
 const AUTH_P = { c04: 'photo-1626383137804-ff908d2753a2', c05: 'photo-1562322140-8baeececf3df', c06: 'photo-1600334129128-685c5582fd35', c07: 'photo-1570172619644-dfd03ed5d881', c08: 'photo-1604654894610-df63bc536371' };
-const auth = (p, f) => { const id = (location.hash.match(/c0\d/) || ['c04'])[0];
+const authId = () => (location.hash.match(/c0\d/) || ['c04'])[0];
+const auth = (p, f) => { const id = authId();
   return `<div class="auth">${p}<div class="auth-hero">${PH(AUTH_P[id] || AUTH_P.c04, 1200)}<span></span></div><section class="form"><div>${f}</div></section></div>`; };
 const authHead = (t, d, backTo) => `${backTo ? `<button class="row link" data-go="${backTo}" style="gap:6px">${ic('left', 18)}Back</button>` : ''}<div class="col" style="gap:8px"><h1>${t}</h1>${d ? `<p class="lead">${d}</p>` : ''}</div>`;
 
@@ -167,7 +166,7 @@ ACT.google = () => { go('c09'); toast('Signed in with Google', 'Welcome back, Sa
 
 screen('c04', G1, 'Sign in', {
   layout: 'bare',
-  render: () => auth(pane({ body: `<p class="big">Welcome back.</p><p style="color:#D9C6D3;font-size:17px">Your next visit, rewards and saved services are waiting.</p>` }),
+  render: () => auth(pane({ eb: 'Salon · Spa · Rewards', t: 'Good to see<br><em>you again.</em>', d: 'Your next visit, rewards and saved<br> services are waiting.' }),
     `${authHead('Sign in', 'Sign in to see your next visit, rewards and saved services.', 'c03')}
     <div class="banner bad" id="si-err" hidden>${ic('info')}<span>Mobile number or password doesn't match. Try again.</span></div>
     <form class="col" style="gap:16px" id="f-signin">
@@ -189,7 +188,7 @@ ACT.signin = (_, el, e) => { e.preventDefault();
 
 screen('c05', G1, 'Create account', {
   layout: 'bare',
-  render: () => auth(pane({ body: `<p class="big">A birthday treat is waiting.</p><p style="color:#D9C6D3;font-size:17px">It takes a minute. Your mobile number becomes your customer ID.</p>` }),
+  render: () => auth(pane({ eb: 'Join BeaHub', t: 'A birthday treat<br><em>is waiting.</em>', d: 'Book, shop and earn rewards<br> at the salon you love.' }),
     `${authHead('Make an account', 'It takes a minute. Your mobile number is your customer ID and a birthday reward is waiting.', 'c03')}
     <div class="banner bad" id="ca-sum" hidden>${ic('info')}<span>Check the highlighted fields and try again.</span></div>
     <form class="col" style="gap:16px" onsubmit="return false">
@@ -234,7 +233,7 @@ function resend(id, s = 30) {
 ACT.resent = () => toast('New code sent', 'Check your messages', 'mail');
 screen('c06', G1, 'Verify email', {
   layout: 'bare',
-  render: () => auth(pane({ body: `<p class="big">Almost there.</p>` }), `${authHead('Check your messages', `Enter the 6-digit code we texted to <b style="color:var(--ink)">${D.user.phone}</b>.`, 'c05')}
+  render: () => auth(pane({ eb: 'One last step', t: 'Almost<br><em>there.</em>', d: 'Enter your code and your<br> BeaHub ID is ready.' }), `${authHead('Check your messages', `Enter the 6-digit code we texted to <b style="color:var(--ink)">${D.user.phone}</b>.`, 'c05')}
     ${otp()}
     <p class="sm mut">Didn't get it? <span id="rs"></span></p>
     <div class="row">${btn('Verify', { act: 'verify', id: 'v-btn' })}${btn('Use a different number', { k: 'ghost', go: 'c05' })}</div>
@@ -258,7 +257,7 @@ screen('c07', G1, 'Reset password', {
     const body = st === 1 ? `${field('Mobile number or email', '', { id: 'rp-id', ph: '(604) 555-0101 or you@email.com', ac: 'username' })}${btn('Send code', { full: true, act: 'reset:2' })}<div class="banner ok" style="font-weight:500">${ic('shield')}<span>If an account exists, we've sent a code. For your security, this message stays the same either way.</span></div>`
       : st === 2 ? `${otp()}<p class="sm mut">Didn't get it? <span id="rs"></span></p>${btn('Continue', { full: true, act: 'reset:3' })}`
         : `${field('New password', '', { id: 'rp-n', type: 'password', ac: 'new-password', hint: 'At least 8 characters with one letter and one number.' })}${field('Confirm password', '', { id: 'rp-c', type: 'password', ac: 'new-password' })}${btn('Save new password', { full: true, act: 'reset:done' })}`;
-    return auth(pane({ body: `<p class="big">Let's get you back in.</p>` }), `${authHead(['Find your account', 'Enter the code', 'Choose a new password'][st - 1], ["We'll send a code if an account exists. We never reveal whether a number or email is registered.", 'We sent a 6-digit code to the number or email you entered.', 'Use something you have not used here before.'][st - 1], 'c04')}
+    return auth(pane({ eb: 'Account help', t: 'Let’s get you<br><em>back in.</em>', d: 'Three short steps to<br> a new password.' }), `${authHead(['Find your account', 'Enter the code', 'Choose a new password'][st - 1], ["We'll send a code if an account exists. We never reveal whether a number or email is registered.", 'We sent a 6-digit code to the number or email you entered.', 'Use something you have not used here before.'][st - 1], 'c04')}
       <div class="col" style="gap:8px"><span class="eyebrow">Step ${st} of 3</span><div class="steps">${[1, 2, 3].map(k => `<i class="${k <= st ? 'on' : ''}"></i>`).join('')}</div></div>${body}`);
   },
   mount: () => { if (+(S.tab.reset || 1) === 2) { otpMount(); resend('rs'); } }
@@ -267,7 +266,7 @@ ACT.reset = a => { if (a === 'done') { S.tab.reset = 1; go('c04'); toast('Passwo
 
 screen('c08', G1, 'Make it yours', {
   layout: 'bare',
-  render: () => auth(pane({ bg: ART.storefront(), body: `<p class="big">Your salon, your way.</p>` }),
+  render: () => auth(pane({ eb: 'Make it yours', t: 'Your salon,<br><em>your way.</em>', d: 'Pick the salon you visit most.<br> You can switch anytime.' }),
     `${authHead('Make it yours', 'Choose your usual salon. You can switch anytime.')}
     <div class="col"><span class="flabel">Preferred salon</span>${D.salons.map(s => opt(S.salon === s.id, s.name, s.addr, `salon:${s.id}`, s.open ? tag('Open now', 'ok') : tag('Closed · opens 9:00 AM', 'warn'))).join('')}</div>
     <div class="field"><span class="flabel">Language</span>${chips(['English', 'Français', 'Tiếng Việt'], 'lang', 'English')}<span class="hint">Your preference is saved. This version's screens stay in English.</span></div>
