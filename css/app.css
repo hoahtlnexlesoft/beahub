@@ -2697,3 +2697,38 @@ body:has(.cta-dock.on) #devices,body:has(.cta-dock.on) #dev{bottom:176px}
 .shell .tabs button.on:not(.mid),.dtab.on{--m1:light-dark(#F5A9CA,#B8558A);--m2:light-dark(#B5DC8C,#6E9C45)}
 .rail .nav{--m1:rgb(248 189 214/.34);--m2:rgb(195 227 160/.26)}
 .rail .nav.on{--m1:#E86AA0;--m2:#8FC25A}
+
+/* ===== Booking stepper: short dashes between steps (all devices) ===== */
+.bk-steps,.cmp .bk-steps{gap:26px}
+.bk-steps li+li::before,.cmp .bk-steps li+li::before{left:-13px;width:14px;height:2px;border-radius:2px;-webkit-mask:none;mask:none}
+
+/* ===== iPhone Duo: calmer type scale ===== */
+.duo .view h1,.duo .bk-t,.duo .hm2-hi,.duo .nt-head h1{font-size:24px;line-height:1.12;letter-spacing:-.015em}
+.duo .mp-h h2{font-size:24px;line-height:1.12}
+.duo .mp-h p{font-size:12.5px;margin-top:3px}
+.duo .view .lx-ht,.duo .view .lx-hero h1{font-size:26px;line-height:1.08}
+.duo .bk-combo .lx-ht{font-size:22px}
+.duo .view h2{font-size:20px}
+.duo .view .sech h2{font-size:18px}
+.duo .view h3{font-size:16px}
+.duo .dtop .ttl span,.dshell.open .detail .dtop .ttl span{font-size:19px}
+.duo .view .lead{font-size:14px;line-height:1.5}
+.duo .mp-t b{font-size:14px}.duo .mp-t span{font-size:12.5px}
+.duo .view .li .t>b,.duo .view .lx-rt b,.duo .view .bk-svc .lx-rt>b{font-size:14px!important}
+.duo .view .li .t>span,.duo .view .lx-rt span{font-size:12.5px}
+.duo .view .banner{font-size:13px;line-height:1.4;padding:12px 14px;gap:10px}.duo .view .banner .link{font-size:13px}
+.duo .view .slot{font-size:13px;height:38px}
+.duo .view .inp{font-size:14.5px}
+.duo .obx-h{font-size:30px}.duo .obx-p{font-size:14px}
+.duo .auth .form h1{font-size:25px}
+
+/* ===== iPhone Duo side rail: the active tab sits fully inside the capsule ===== */
+.duo .drail{overflow:visible}
+.duo .dpill{width:58px;padding:5px;border-radius:22px;justify-items:center}
+.duo .dtabs{gap:3px}
+.duo .dtab{width:48px;padding:7px 0 6px;font-size:9px;letter-spacing:-.01em;border-radius:17px}
+.duo .dtab.on{background:var(--surf2);box-shadow:none}
+.duo .dbtn{width:48px;height:38px}
+.duo .dbtn .bcnt{top:2px;right:5px;min-width:15px;height:15px;font-size:9px}
+i.nb{font-style:normal;white-space:nowrap}.cmp i.nb{display:block;font-weight:500}
+.duo .dbtn .bcnt{top:3px;right:7px}.duo .dbtn .dot{top:8px;right:12px}

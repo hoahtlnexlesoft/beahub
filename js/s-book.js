@@ -66,7 +66,7 @@ screen('c23', G3, 'Pick a time', {
   nav: 'bookings', title: 'Book a visit', crumb: 'Booking',
   render: () => `<div class="split"><div class="sec">${bookHead(3, 'Pick a time', '')}
     <div class="card" style="display:grid;gap:18px">${dateStrip(S.book.day, 'day')}
-      <div class="banner ok" style="font-weight:600">${ic('bolt')}<span>Next available · Sat 4 Apr, 10:00 AM</span><button class="link" style="margin-left:auto" data-act="slotq:4:10:00 AM">Take it</button></div>
+      <div class="banner ok" style="font-weight:600">${ic('bolt')}<span>Next available <i class="nb"><i class="mx">· </i>Sat 4 Apr, 10:00 AM</i></span><button class="link" style="margin-left:auto" data-act="slotq:4:10:00 AM">Take it</button></div>
       ${Object.entries(SLOTS).map(([g, ts]) => `<div class="col"><span class="flabel row" style="gap:8px">${ic(g === 'Evening' ? 'moon' : 'sun', 16)}${g}</span><div class="slots">${ts.map(t => { const v = ampm(g, t); return `<button class="slot${S.book.time === v ? ' on' : ''}${taken(S.book.day, t) ? ' off' : ''}" data-act="time:${v}" aria-pressed="${S.book.time === v}">${t}</button>`; }).join('')}</div></div>`).join('')}
     </div>
     ${note('Times shown in America/Vancouver (12-hour). A 5-minute hold starts at review, not when you pick.', 'clock')}
