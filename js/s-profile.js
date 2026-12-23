@@ -77,10 +77,13 @@ screen('c61', G6, 'Personal info', {
   nav: 'profile', title: 'Personal info', crumb: 'Profile',
   render: () => `${pfHead('Profile', 'Personal info')}<div class="pi-sub">${subNav('c61')}</div><div class="pi3">
     <section class="pi-card"><div class="pi-in">
-      <div class="pi-top"><button class="pi-side pi-gt" data-go="c50" aria-label="Gold member, open rewards"><span class="pi-med">${ic('crown', 18)}</span><b>Gold</b><small>Member</small></button>
-        <label class="pi-ph" title="Change photo" style="${avToneStyle(S.pi.first + S.pi.last)}">${S.userImg ? meImg(300) : `<span>${S.pi.first[0]}${S.pi.last[0]}</span>`}<i aria-hidden="true">${ic('camera', 20)}</i><input type="file" accept="image/*" hidden aria-label="Change photo"></label>
-        <button class="pi-side r pi-gp" data-go="c56" aria-label="${D.user.points.toLocaleString()} points, open points history"><span class="pi-med">${ic('star', 18)}</span><b>${D.user.points.toLocaleString()}</b><small>Points</small></button></div>
+      <div class="pi-top pi-top1"><label class="pi-ph" title="Change photo" style="${avToneStyle(S.pi.first + S.pi.last)}">${S.userImg ? meImg(300) : `<span>${S.pi.first[0]}${S.pi.last[0]}</span>`}<i aria-hidden="true">${ic('camera', 20)}</i><input type="file" accept="image/*" hidden aria-label="Change photo"></label></div>
       <h2 class="pi-nm">${esc(S.pi.first)} ${esc(S.pi.last)}</h2><p class="pi-sb">Member since ${D.user.since} · Downtown</p>
+      <div class="pi-mem" role="group" aria-label="Membership">
+        <button class="pi-mh" data-go="c50"><span class="pi-mi">${ic('crown', 16)}</span><span><b>Gold</b><small>Member</small></span></button>
+        <i aria-hidden="true"></i>
+        <button class="pi-mh" data-go="c56"><span class="pi-mi">${ic('star', 16)}</span><span><b>${D.user.points.toLocaleString('en-US')}</b><small>Points</small></span></button>
+      </div>
       <div class="pi-bar"><span>Profile complete</span><span class="pi-pc"><i style="--p:86%"></i><b>86%</b></span></div></div>
       <button class="pi-add" data-act="piEdit:phone"><span><b>Verify your phone</b><small>Finish your profile and get 50 bonus points</small></span><i>${ic('plus', 22)}</i></button>
     </section>
