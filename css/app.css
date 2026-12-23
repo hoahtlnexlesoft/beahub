@@ -4237,8 +4237,7 @@ button.lx-fact:hover{background:color-mix(in srgb,var(--rose) 8%,var(--bg))}
 .bk-staff .tm-card:hover .bk-ck{background:rgb(20 12 20/.4)}
 .bk-staff .tm-card.sel .bk-ck,.bk-any.sel .bk-ck,.lx-anysp.sel .bk-ck{color:#fff;background:var(--rose);box-shadow:0 0 0 2px #fff}
 
-/* =====================================================================
-   HARDEN · 2026-12-24 — accessibility floor (see DESIGN.md → Layer 3)
+/* ==============================================================   HARDEN · 2026-12-24 — accessibility floor (see DESIGN.md → Layer 3)
    · gold/champ text ≥ 4.5:1 on surf, bg and gsoft (was 3.33–3.95)
    · type floor 11px (was 9–10.5px)  · visible focus on wrapped inputs
    · hit areas ≥ 44px on small links/controls without changing visuals
@@ -4292,6 +4291,7 @@ button.lx-fact:hover{background:color-mix(in srgb,var(--rose) 8%,var(--bg))}
 .od-acts .btn{flex:1 1 0!important;height:46px}
 
 /* --- ported from parallel session (artifact-only edits, 2026-12-24) --- */
+=======
 /* prefixed fields (+1 phone, etc.): one outer frame only — the inner input has no border or corners of its own */
 .pre{border:1px solid var(--hair)!important;border-radius:var(--r-ctl)!important;box-shadow:none!important}
 .pre .inp,.pre input{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
