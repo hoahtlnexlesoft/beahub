@@ -86,7 +86,7 @@ function ctaDock() {
   const tot = real.closest('aside').querySelector('.bk-tot .tot'), [l, r] = tot ? tot.children : [];
   const label = (real.textContent || '').split(' · ')[0].trim();
   const bar = document.createElement('div');
-  bar.className = 'lx-bar2 dock cta-dock';
+  bar.className = 'lx-bar2 dock cta-dock' + (tot ? '' : ' solo');
   bar.innerHTML = `<div class="lx-b2in"><div class="lx-b2t"><small>${l ? l.textContent : 'Total'}</small><b>${r ? r.textContent : ''}</b></div><button class="btn"${real.disabled ? ' disabled' : ''}>${label}${ic('arrow', 18)}</button></div>`;
   bar.querySelector('button').onclick = () => real.click();
   tabs.parentElement.appendChild(bar);

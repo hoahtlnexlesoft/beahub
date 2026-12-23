@@ -38,16 +38,37 @@ ACT.signoutDo = () => { document.querySelector('.scrim')?.remove(); go('c03'); t
 
 const pfHead = (ey, t) => `<div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">${ey}</span><h1 style="font-size:34px">${t}</h1></div>`;
 const subNav = cur => `<nav class="seg" style="flex-wrap:wrap" aria-label="Profile sections">${[['c61', 'Personal info'], ['c63', 'Notifications'], ['c64', 'Security'], ['c65', 'Language & region'], ['c66', 'Help'], ['c67', 'About & legal']].map(([g, l]) => `<button class="${g === cur ? 'on' : ''}" data-go="${g}">${l}</button>`).join('')}</nav>`;
+// C61 — 2026 pattern: identity hero + inset grouped rows (label · value · chevron); every edit happens in a bottom sheet with one bold action
+S.pi = S.pi || { first: D.user.first, last: D.user.last, dob: '12 Jun 1994', gen: 'Prefer not to say', email: D.user.email, phone: D.user.phone, salon: 'Downtown', lang: 'English', phoneOk: false };
+const PI = {
+  name: { t: 'Your name', i: 'user', v: () => `${S.pi.first} ${S.pi.last}`, f: () => `<div class="sh-f"><label for="e-f">First name</label><input id="e-f" class="inp" value="${esc(S.pi.first)}" autocomplete="given-name"></div><div class="sh-f"><label for="e-l">Last name</label><input id="e-l" class="inp" value="${esc(S.pi.last)}" autocomplete="family-name"></div>`, save: () => { S.pi.first = val('e-f') || S.pi.first; S.pi.last = val('e-l') || S.pi.last; } },
+  dob: { t: 'Date of birth', i: 'gift', v: () => S.pi.dob, note: 'Unlocks a free blowdry in your birthday month. You can change it once a year.', f: () => `<div class="sh-f"><label for="e-d">Date of birth</label><input id="e-d" class="inp" type="date" value="1994-06-12" autocomplete="bday"></div>`, save: () => { const d = val('e-d'); if (d) S.pi.dob = new Date(d + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } },
+  gen: { t: 'Gender', i: 'face', v: () => S.pi.gen, opts: ['Prefer not to say', 'Woman', 'Man', 'Non-binary'] },
+  email: { t: 'Email', i: 'mail', v: () => S.pi.email, ok: () => true, note: 'We’ll send a 6-digit code to confirm a new address.', f: () => `<div class="sh-f"><label for="e-e">Email</label><input id="e-e" class="inp" type="email" value="${esc(S.pi.email)}" autocomplete="email"></div>`, save: () => { S.pi.email = val('e-e') || S.pi.email; } },
+  phone: { t: 'Phone', i: 'phone', v: () => S.pi.phone, ok: () => S.pi.phoneOk, note: 'We’ll text a 6-digit code to confirm this number.', f: () => `<div class="sh-f"><label for="e-p">Phone</label><input id="e-p" class="inp" type="tel" value="${esc(S.pi.phone)}" autocomplete="tel"></div>`, save: () => { S.pi.phone = val('e-p') || S.pi.phone; }, verify: true },
+  salon: { t: 'Home salon', i: 'pin', v: () => S.pi.salon, opts: D.salons.map(x => x.name) },
+  lang: { t: 'Language', i: 'globe', v: () => S.pi.lang, opts: ['English', 'Français', 'Tiếng Việt'] },
+};
+const val = id => (document.getElementById(id)?.value || '').trim();
+const piRow = k => { const r = PI[k], ok = r.ok ? r.ok() : null; return `<button class="pi-r" data-act="piEdit:${k}"><span class="pi-ic">${ic(ICONS[r.i] ? r.i : 'user', 18)}</span><span class="pi-l">${r.t}</span><span class="pi-v"><span>${esc(r.v())}</span>${ok === true ? `<i class="pi-ok" aria-label="Verified">${ic('check', 12)}</i>` : ok === false ? `<i class="pi-warn">Verify</i>` : ''}</span>${ic('right', 16)}</button>`; };
+ACT.piEdit = k => {
+  const r = PI[k];
+  const body = r.opts ? `<div class="sh-opts" role="radiogroup">${r.opts.map(o => `<button class="sh-o${o === r.v() ? ' on' : ''}" role="radio" aria-checked="${o === r.v()}" data-act="piPick:${k}:${o}"><span>${o}</span><i>${ic('check', 16)}</i></button>`).join('')}</div>` : `${r.f()}${r.note ? `<p class="sh-note">${r.note}</p>` : ''}<button class="btn full" data-act="piSave:${k}">${r.verify ? 'Save & send code' : 'Save'}</button>`;
+  const sc = dialog(`<div class="sh-grab"></div><header class="sh-h"><span class="pi-ic">${ic(ICONS[r.i] ? r.i : 'user', 18)}</span><h2>${r.t}</h2><button class="sh-x" data-close aria-label="Close">${ic('x', 18)}</button></header>${body}`);
+  sc.classList.add('sheet'); setTimeout(() => sc.querySelector('input')?.focus(), 250);
+};
+ACT.piPick = a => { const i = a.indexOf(':'), k = a.slice(0, i), o = a.slice(i + 1); S.pi[k] = o; document.querySelector('.scrim')?.remove(); rerender(); toast(PI[k].t + ' updated', o, 'check'); };
+ACT.piSave = k => { PI[k].save(); document.querySelector('.scrim')?.remove(); if (PI[k].verify) { go('c62'); return; } rerender(); toast(PI[k].t + ' updated', '', 'check'); };
 screen('c61', G6, 'Personal info', {
   nav: 'profile', title: 'Personal info', crumb: 'Profile',
-  render: () => `${pfHead('Profile', 'Personal info')}${subNav('c61')}<div class="split"><div class="sec">
-    <div class="row"><span class="pf2-av" style="width:84px;height:84px;font-size:32px">SJ</span><label class="btn ghost sm" style="cursor:pointer">${ic('camera', 18)}Change photo<input type="file" accept="image/*" hidden></label></div>
-    <div class="lx-card" style="gap:16px"><div class="g2">${field('First name', D.user.first, { id: 'p-f', ac: 'given-name' })}${field('Last name', D.user.last, { id: 'p-l', ac: 'family-name' })}</div>
-      <div class="col" style="gap:16px"><div class="field"><label for="p-e">Email</label><div class="pre" style="padding-right:6px"><input class="inp" id="p-e" type="email" value="${D.user.email}"><button class="link sm" style="white-space:nowrap;padding:0 8px" data-go="c62">Verify email</button></div></div><div class="field"><label for="p-p">Phone</label><div class="pre" style="padding-right:6px"><input class="inp" id="p-p" type="tel" value="${D.user.phone}"><button class="link sm" style="white-space:nowrap;padding:0 8px" data-go="c62">Verify phone</button></div></div></div>
-      ${field('Date of birth', '', { id: 'p-dob', type: 'date', hint: 'Unlocks your birthday reward. You can only change this once a year.' })}
-      <div class="field"><span class="flabel">Gender (optional)</span>${chips(['Prefer not to say', 'Woman', 'Man', 'Non-binary'], 'gen', 'Prefer not to say')}</div>
-      <div class="g2"><div class="field"><span class="flabel">Preferred location</span>${chips(D.salons.map(s => s.name), 'ploc', 'Downtown')}</div><div class="field"><span class="flabel">Preferred language</span>${chips(['English', 'Français', 'Tiếng Việt'], 'lang', 'English')}</div></div></div>
-  </div><aside class="side"><div class="lx-card">${btn('Save changes', { full: true, act: 'toast:Profile saved|Your changes are live|check' })}<p class="xs mut">Changing your email or phone requires a quick verification.</p></div></aside></div>`
+  render: () => `${pfHead('Profile', 'Personal info')}<div class="pi-sub">${subNav('c61')}</div><div class="pi3">
+    <section class="pi-hero"><label class="pi-av" title="Change photo"><span>${S.pi.first[0]}${S.pi.last[0]}</span><i>${ic('camera', 15)}</i><input type="file" accept="image/*" hidden aria-label="Change photo"></label>
+      <h2>${esc(S.pi.first)} ${esc(S.pi.last)}</h2><span class="pi-tier">${ic('crown', 14)}Gold member · since ${D.user.since}</span>
+      <div class="pi-done"><span><b>Profile 86% complete</b><small>Verify your phone to finish</small></span><i style="--p:86%"></i></div></section>
+    <div class="pi-cols"><section class="pi-grp"><h3>About you</h3><div class="pi-box">${['name', 'dob', 'gen'].map(piRow).join('')}</div></section>
+    <section class="pi-grp"><h3>Contact</h3><div class="pi-box">${['email', 'phone'].map(piRow).join('')}</div><p class="pi-foot">Used to sign in and for booking reminders.</p></section>
+    <section class="pi-grp"><h3>Preferences</h3><div class="pi-box">${['salon', 'lang'].map(piRow).join('')}</div></section></div>
+  </div>`
 });
 screen('c62', G6, 'Verify contact', {
   nav: 'profile', title: 'Verify contact', crumb: 'Profile',
