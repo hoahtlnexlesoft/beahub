@@ -3920,3 +3920,9 @@ button.lx-fact:hover{background:color-mix(in srgb,var(--rose) 8%,var(--bg))}
 /* Booking confirmed: no outer frame — the success block sits on the page, the ticket card is the only card */
 .bk-done,body .bk-done{padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;overflow:visible;gap:24px}
 .bk-done::before,.bk-done::after{display:none!important}
+/* date chips: shorter (80 → 64px), tighter inner spacing */
+.cal-d .date{height:64px;gap:2px;border-radius:16px}
+.cal-d .date b{font-size:19px}
+.cal-d .date span{font-size:11px}
+.cal-d .date i{margin-top:1px}
+.duo .view .cal-d .date{height:60px}
