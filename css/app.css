@@ -3130,3 +3130,14 @@ button.ct-act{border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:70
   .shell .lx-grid:not(.lx-off):has(>:nth-child(6):last-child)>.lx-svc.wide .lx-sdesc{display:none}
 }
 @media (min-width:761px) and (max-width:900px){.shell .lx-grid:not(.lx-off):has(>:nth-child(6):last-child)>.lx-svc.wide .lx-sb b{font-size:18px}}
+/* Duo open: content fades out under the top bar instead of being cut by a hard line */
+.dshell.open .detail:not(.nohd) .view,.dshell.open .detail.nohd:has(.dtop [data-act="back"]) .view{-webkit-mask:linear-gradient(transparent,#000 14px);mask:linear-gradient(transparent,#000 14px)}
+/* Booking bar takes no room in the page when the page ends with its own main button (the bar hides there), so no blank strip is left under it */
+.view:has(.wrap .btn.full:not(.lx-bar2 *),.lx-endcta) .lx-bar2{height:0;margin-top:-16px}
+.view:has(.wrap .btn.full:not(.lx-bar2 *),.lx-endcta) .lx-bar2 .lx-b2in{position:absolute;left:0;right:0;bottom:0}
+.dshell.open .detail .lx-sp2{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Booking bar at narrow widths: breathing room above the label, text never touches the button */
+.cmp .lx-b2in{padding:9px 8px 9px 16px;gap:12px}
+.cmp .lx-b2t b{font-size:17px;overflow:hidden;text-overflow:ellipsis}
+.cmp .lx-b2t small{font-size:9.5px;letter-spacing:.12em}.cmp .lx-b2t span{font-size:11.5px}
+.duo .lx-bar2 .btn{height:42px;padding:0 15px;font-size:13.5px}
