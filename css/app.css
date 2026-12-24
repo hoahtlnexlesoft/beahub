@@ -4427,3 +4427,8 @@ button.lx-fact:hover{background:var(--bg)!important}
 .vcx:hover{border-color:var(--rose)!important}
 .check{line-height:24px!important;padding:0!important;align-items:flex-start!important}
 .check input{margin:0!important}
+/* add-voucher tile: dashed border drawn as SVG so dashes are even all the way round, including the rounded corners */
+.vcx:not(.on){border:0!important;background-color:light-dark(#FFFAFC,#241A21)!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect width='100%25' height='100%25' fill='none' rx='14' ry='14' stroke='%23E39BBB' stroke-width='2.6' stroke-dasharray='6 5' stroke-linecap='round'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat;padding:13px 15px!important}
+.vcx:not(.on):hover{background-color:var(--rsoft)!important}
