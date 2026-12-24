@@ -4455,3 +4455,34 @@ body:not(.duo) :is(.ico,.pi-ic,.lx-ic,.ps-ic,.pl-ic,.mp-ic:not(.th)) svg.i{width
 .dlg>.row:last-child{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;margin-top:8px}
 .dlg>.row:last-child>.btn,.dlg>.row:last-child>button{width:100%;justify-content:center}
 @media (max-width:760px){.scrim:not(.sheet){padding:16px}.scrim:not(.sheet) .dlg{padding:24px;gap:16px;border-radius:22px}}
+/* =====================================================================
+   OFFERS · photo cards — chip, serif title, outline pill on the left;
+   the photo sits on the right and fades into the blush card
+   ===================================================================== */
+.ofx{position:relative;display:flex;overflow:hidden;min-height:196px;border-radius:var(--r-card);border:1px solid var(--hair);background:linear-gradient(100deg,#FCF8F6 0%,#F8EEEC 60%,#F4E4E6 100%);box-shadow:var(--lift);cursor:pointer;isolation:isolate;transition:transform .25s ease,box-shadow .25s ease}
+.ofx:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgb(80 30 50/.35)}
+.ofx:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.ofx-ph{position:absolute;inset:0 0 0 auto;width:56%;z-index:-1;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%)}
+.ofx-ph img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .6s ease}
+.ofx:hover .ofx-ph img{transform:scale(1.04)}
+.ofx-b{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:20px;width:62%}
+.ofx-tag{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap;background:rgb(255 255 255/.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--ink);box-shadow:inset 0 0 0 1px rgb(120 70 80/.08)}
+.ofx-ok .ofx-tag{color:#2F6B45;background:rgb(233 245 236/.92)}
+.ofx-gold .ofx-tag{color:#8A5A1E;background:rgb(252 241 224/.94)}
+.ofx-dot{width:7px;height:7px;border-radius:50%;background:#3FA266;box-shadow:0 0 0 3px rgb(63 162 102/.18)}
+.ofx-b h3{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(22px,2.6vw,28px);line-height:1.12;letter-spacing:-.01em;color:var(--ink);flex:1;text-wrap:balance}
+.ofx-cta{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:999px;border:1px solid rgb(60 24 40/.55);font-size:13.5px;font-weight:600;color:var(--ink);background:rgb(255 255 255/.55);transition:background .2s,color .2s}
+.ofx:hover .ofx-cta{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cmp .ofx{min-height:176px}
+.cmp .ofx-b{padding:16px;gap:10px}
+.cmp .ofx-b h3{font-size:22px}
+.hm3-row>.ofx{padding:0}
+@media (prefers-reduced-motion:reduce){.ofx,.ofx-ph img{transition:none}.ofx:hover{transform:none}.ofx:hover .ofx-ph img{transform:none}}
+/* offers keep three across on every tablet size, like the reference — no orphan card on the second row */
+@media (min-width:700px){.hm3-row:has(>.ofx){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;overflow:visible;margin:0;padding:0}
+  .hm3-row>.ofx{min-height:212px}
+  .hm3-row>.ofx .ofx-b{width:64%;padding:16px}
+  .hm3-row>.ofx .ofx-b h3{font-size:clamp(20px,2.4vw,27px)}
+  .hm3-row>.ofx .ofx-tag{font-size:11.5px;padding:0 10px;height:26px}
+  .hm3-row>.ofx .ofx-cta{height:34px;padding:0 14px;font-size:13px}}
+@media (min-width:1100px){.hm3-row>.ofx{min-height:232px}.hm3-row>.ofx .ofx-b{padding:20px;width:58%}}

@@ -1,8 +1,14 @@
 // HOME & DISCOVERY  C09–C20
 const G2 = 'Home & discovery';
-const offerCard = (o, i) => `<article class="card flat hov ofc" data-go="c20" data-set="offer=${o.id}" role="button" tabindex="0">
-  <span class="art">${ART.service(['Color', 'Hair', 'Combo'][i % 3])}</span>
-  <div class="ofc-b">${tag(o.badge, o.tone || '')}<h3>${o.title}</h3><p class="mut sm">${o.desc}</p></div></article>`;
+// Offer card: text on the left (status chip, serif title, outline pill), photo on the right fading into the blush card
+const OFX = [
+  { img: 'offer-colour', icon: '', cta: 'Book now' },
+  { img: 'offer-birthday', icon: 'gift', cta: 'Book now' },
+  { img: 'offer-friend', icon: 'user', cta: 'Learn more' }
+];
+const offerCard = (o, i) => { const x = OFX[i % 3]; return `<article class="ofx hov ofx-${o.tone || 'n'}" data-go="c20" data-set="offer=${o.id}" role="button" tabindex="0" aria-label="${o.title}, ${o.badge}">
+  <span class="ofx-ph" aria-hidden="true"><img src="/assets/${x.img}.jpg" alt="" loading="lazy" decoding="async"></span>
+  <div class="ofx-b"><span class="ofx-tag">${x.icon ? ic(x.icon, 14) : '<i class="ofx-dot"></i>'}${o.badge}</span><h3>${o.title}</h3><span class="ofx-cta">${x.cta}${ic('arrow', 14)}</span></div></article>`; };
 const quick = [['spark', 'Services', 'c13'], ['tag', 'Offers', 'c19'], ['user', 'Our team', 'c16'], ['pin', 'Location', 'c18'], ['gift', 'Gift cards', 'c57']];
 
 // C09 Home — final fb2 order: greeting > search > next appointment > promotions > gift cards > services > products > trendings
@@ -316,7 +322,7 @@ const GIFT3D = `<svg viewBox="0 0 260 240" width="100%" height="100%"><defs>
 <path d="M60 40l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#fff" opacity=".9"/>
 <path d="M226 60l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff" opacity=".8"/>
 </svg>`;
-const offerArt = ['Color', 'Hair', '']; // third offer has no photo yet: shows the branded default
+const offerImg = i => `<img class="ph" src="/assets/${OFX[i % 3].img}.jpg" alt="" decoding="async">`; // the same three photos as the Home offer cards
 const offerBig = ['20%', 'Free', '$15'];
 screen('c19', G2, 'Offers', {
   nav: 'home', title: 'Offers', crumb: salonCrumb(),
@@ -324,9 +330,9 @@ screen('c19', G2, 'Offers', {
     const t = curT('offers', 'Available');
     return `<div class="lx">
     <div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Members · Downtown</span><h1 style="font-size:34px">Little luxuries, on us.</h1></div>${seg(['Available', 'Used', 'Expired'], 'offers', 'Available')}</div>
-    ${t === 'Available' ? `<div class="of2">${D.offers.map((o, i) => { const light = !offerArt[i]; const bi = ['star', 'gift', 'lock'][i], di = ['cal', 'gift', 'gift'][i], bl = ['Exclusive', o.badge, o.badge][i];
+    ${t === 'Available' ? `<div class="of2">${D.offers.map((o, i) => { const light = false; const bi = ['star', 'gift', 'lock'][i], di = ['cal', 'gift', 'gift'][i], bl = ['Exclusive', o.badge, o.badge][i];
       return `<article class="of2-c${light ? ' lt' : ''}" data-go="c20" data-set="offer=${o.id}" tabindex="0" role="button" aria-label="${esc(o.title)}">
-        ${light ? `<span class="of2-art" aria-hidden="true"><img src="/assets/offer-gift.jpg" alt=""></span>` : `<span class="of2-ph" aria-hidden="true">${ART.service(offerArt[i])}</span>`}
+        ${light ? `<span class="of2-art" aria-hidden="true"><img src="/assets/offer-gift.jpg" alt=""></span>` : `<span class="of2-ph" aria-hidden="true">${offerImg(i)}</span>`}
         <span class="of2-b"><span class="of2-tag">${ic(bi, 15)}${bl}</span><span class="of2-big">${offerBig[i]}</span><b class="of2-t">${o.title}</b><span class="of2-d"><span>${o.desc}</span></span></span><span class="of2-go" aria-hidden="true">${ic('arrow', 16)}</span></article>`; }).join('')}</div>`
       : t === 'Used' ? `<div class="ofu">${[['$10', 'off', 'REWARD10', '20 Mar 2026', 'Color Treatment', '$10.00'], ['15%', 'off', 'WELCOME15', '2 Feb 2026', 'Glow Facial', '$14.25']].map(([v, u, code, d, what, saved]) => `<article class="ofu-t"><div class="ofu-l"><b>${v}</b><small>${u}</small></div><div class="ofu-r"><span class="ofu-code">${code}</span><b>${what}</b><span class="ofu-m">${ic('check', 13)}Used ${d} · Downtown</span><span class="ofu-s">You saved ${saved}</span></div><span class="ofu-stamp" aria-hidden="true">Used</span></article>`).join('')}</div>`
         : lxCard('', empty('ticket', 'No expired offers', 'Offers you did not use in time will show here.'))}
@@ -338,7 +344,7 @@ screen('c20', G2, 'Offer detail', {
   render: () => {
     const o = D.offers.find(x => x.id === S.cur.offer) || D.offers[0], i = Math.max(0, D.offers.indexOf(o));
     return `<div class="lx">
-    ${lxHero({ img: offerArt[i] ? ART.service(offerArt[i]) : PHD(), tall: true, eyebrow: 'Member offer', pill: lxPill(o.state, o.tone === 'ok' ? 'ok' : 'gold'), title: o.title, sub: o.desc,
+    ${lxHero({ img: offerImg(i), tall: true, eyebrow: 'Member offer', pill: lxPill(o.state, o.tone === 'ok' ? 'ok' : 'gold'), title: o.title, sub: o.desc,
       meta: `${lxM('cal', 'Valid until 30 Apr')}${lxM('pin', 'All BeaHub salons')}`, actions: btn('Use in booking', { act: 'useOffer', ar: true }),
       side: `<div class="lx-glassbox"><span class="lx-over">You save<br><span style="text-transform:none;letter-spacing:0;font-weight:500;font-size:12px">${i === 0 ? 'off the full service' : i === 1 ? 'blowdry in your birthday month' : 'off your next service'}</span></span><span class="lx-big">${offerBig[i]}</span></div>` })}
     ${lxFacts([['cal', 'Valid until', '30 Apr 2026'], ['spark', 'Applies to', 'Colour services'], ['pin', 'Where', 'All salons']])}
