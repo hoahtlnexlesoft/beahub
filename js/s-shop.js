@@ -38,18 +38,16 @@ const CC_T = {
   plum: { a: '#7B3770', b: '#4A1B42', c: '#250E22', glow: '#C46AA8', silk: '#F3C6E4' },
   gold: { a: '#E9D2AE', b: '#C8A273', c: '#8E6A43', glow: '#FFF4DE', silk: '#FFF1D6' }
 };
-const ccArt = (k, id) => { const t = CC_T[k]; return `<svg class="cc-art" viewBox="0 0 340 214" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+const ccArt = (k, id) => { const t = CC_T[k]; return `<svg class="cc-art" viewBox="0 0 340 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
   <linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${t.a}"/><stop offset=".55" stop-color="${t.b}"/><stop offset="1" stop-color="${t.c}"/></linearGradient>
-  <radialGradient id="${id}g" cx=".92" cy=".05" r=".75"><stop offset="0" stop-color="${t.glow}" stop-opacity=".6"/><stop offset="1" stop-color="${t.glow}" stop-opacity="0"/></radialGradient>
-  <linearGradient id="${id}s" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="${t.silk}" stop-opacity="0"/><stop offset=".55" stop-color="${t.silk}" stop-opacity=".3"/><stop offset=".8" stop-color="${t.silk}" stop-opacity=".05"/><stop offset="1" stop-color="${t.silk}" stop-opacity="0"/></linearGradient>
-  <linearGradient id="${id}h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-  <rect width="340" height="214" fill="url(#${id}b)"/><rect width="340" height="214" fill="url(#${id}g)"/>
-  <path d="M-20 214C70 190 120 120 190 86S300 30 360-6L360 40C300 70 250 98 200 140S100 214 40 230Z" fill="url(#${id}s)"/>
-  <path d="M60 230C130 200 170 150 230 118S320 80 360 70L360 110C320 122 280 140 240 170S170 220 130 240Z" fill="url(#${id}s)" opacity=".7"/>
-  <path d="M-10 196C80 176 130 118 196 86S300 26 352-4" fill="none" stroke="url(#${id}h)" stroke-width="1.2"/>
-  <path d="M70 228C140 196 180 148 236 120S322 82 356 74" fill="none" stroke="url(#${id}h)" stroke-width=".9" opacity=".7"/>
-  <path d="M196 -10C230 40 300 70 352 64" fill="none" stroke="url(#${id}h)" stroke-width=".8" opacity=".5"/>
-  <path d="M232 -30C178 50 206 160 372 236" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.4"/><path d="M232 -30C178 50 206 160 372 236L372 -30Z" fill="#fff" fill-opacity=".045"/></svg>`; };
+  <radialGradient id="${id}g" cx=".95" cy="0" r=".8"><stop offset="0" stop-color="${t.glow}" stop-opacity=".55"/><stop offset="1" stop-color="${t.glow}" stop-opacity="0"/></radialGradient>
+  <linearGradient id="${id}s" x1="0" y1="1" x2="1" y2="0"><stop offset=".15" stop-color="${t.silk}" stop-opacity="0"/><stop offset=".6" stop-color="${t.silk}" stop-opacity=".42"/><stop offset="1" stop-color="${t.silk}" stop-opacity="0"/></linearGradient>
+  <filter id="${id}f" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+  <filter id="${id}f2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"/></filter></defs>
+  <rect width="340" height="200" fill="url(#${id}b)"/><rect width="340" height="200" fill="url(#${id}g)"/>
+  <g filter="url(#${id}f2)"><path d="M40 230C120 190 170 120 240 90S330 60 380 70L380 140C320 130 270 150 220 190S150 240 110 250Z" fill="#000" fill-opacity="${k === 'gold' ? '.12' : '.28'}"/></g>
+  <g filter="url(#${id}f)"><path d="M-10 210C90 180 140 110 210 70S310 20 370 10L370 44C310 52 260 78 220 118S130 210 60 230Z" fill="url(#${id}s)"/>
+  <path d="M120 240C180 200 220 150 270 128S340 110 380 112L380 128C340 130 300 144 266 170S210 230 170 250Z" fill="url(#${id}s)" opacity=".7"/></g></svg>`; };
 const ccChip = `<svg class="cc-chip" viewBox="0 0 46 34" aria-hidden="true"><defs><linearGradient id="ccg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7E3A6"/><stop offset=".45" stop-color="#D7AE58"/><stop offset=".7" stop-color="#F2D58C"/><stop offset="1" stop-color="#B88A3A"/></linearGradient></defs>
   <rect x=".5" y=".5" width="45" height="33" rx="6.5" fill="url(#ccg)" stroke="#9C7430" stroke-opacity=".5"/>
   <g fill="none" stroke="#8C6526" stroke-opacity=".55" stroke-width=".9"><path d="M0 11.5h14M0 22.5h14M32 11.5h14M32 22.5h14M14 0v34M32 0v34"/><rect x="14" y="8" width="18" height="18" rx="4"/></g></svg>`;
@@ -265,10 +263,12 @@ ACT.saveAddr = () => { const s = document.getElementById('ad-s').value.trim(); i
 const cardVisOld = (brand, last, exp, bg, def) => `<div class="gc" style="background:${bg}"><div class="between"><b>${brand}</b>${def ? '<span class="tag" style="background:rgb(255 255 255/.2);color:#fff">Default</span>' : ''}</div><div><div class="serif" style="font-size:24px;letter-spacing:.12em">•••• ${last}</div><div class="between" style="opacity:.85;font-size:13px"><span>Sarah Johnson</span><span>${exp}</span></div></div></div>`;
 screen('c48', G4, 'Payment methods', {
   nav: 'profile', title: 'Payment methods', crumb: 'Profile',
-  render: () => `<div class="lx"><div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Wallet</span><h1 style="font-size:34px">Payment methods</h1></div>${btn('Add card', { ic: 'plus', act: 'addCard' })}</div>
+  render: () => `<div class="lx"><div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Wallet</span><h1 style="font-size:34px">Payment methods</h1></div></div>
     <p class="mut" style="margin:-8px 0 0">Only one default card. Removing it will ask you to choose another.</p>
-    <div class="lx-g3">${[['VISA', '4242', '08/28', 'plum', 1, 'Visa ending 4242', 'Expires 08/28 · <em>default</em>'], ['Mastercard', '1881', '02/27', 'gold', 0, 'Mastercard ending 1881', 'Expires 02/27']].map(([b, l, e, bg, d, t, x]) => `${cardVis(b, l, e, bg, d, `<button class="cc2-edit" data-act="toast:Card options|Make default or remove|card" aria-label="Options for ${t}">${ic('edit', 16)}</button>`)}`).join('')}<button class="lx-addcard" data-act="addCard">${lxIc('plus')}<b>Add card</b><span class="mut xs">Secure form by our payment partner</span></button></div>
-    ${lxCard('', lxRow({ i: 'gift', t: 'Gift cards', d: 'Use a gift card at checkout · 2 active', go: 'c57' }))}</div>`
+    <div class="lx-g3">${[['VISA', '4242', '08/28', 'plum', 1, 'Visa ending 4242', 'Expires 08/28 · <em>default</em>'], ['Mastercard', '1881', '02/27', 'gold', 0, 'Mastercard ending 1881', 'Expires 02/27']].map(([b, l, e, bg, d, t, x]) => `${cardVis(b, l, e, bg, d, `<button class="cc2-edit" data-act="toast:Card options|Make default or remove|card" aria-label="Options for ${t}">${ic('edit', 16)}</button>`)}`).join('')}</div>
+    <div class="wl-more">
+      <button class="addnew wl-add" data-act="addCard"><span class="addnew-i">${ic('plus', 18)}</span><span class="bk-in"><b>Add a new card</b><small>Visa, Mastercard, Amex or Apple Pay</small></span>${ic('right', 16)}</button>
+      <button class="wl-gift" data-go="c57"><span class="wl-gc" aria-hidden="true"><i></i>${ic('gift', 16)}</span><span class="bk-in"><b>Gift cards</b><small>Use at checkout · $25.00</small></span><span class="wl-n">2 active</span>${ic('right', 16)}</button></div></div>`
 });
 ACT.addCard = () => dialog(`<span class="ico rose" style="width:56px;height:56px;border-radius:18px">${ic('lock', 26)}</span><h2>Add a card</h2><p class="mut">Cards are entered in our payment partner's secure form, so BeaHub never sees your full number. This prototype does not open that form.</p><div class="row">${btn('Close', { k: 'ghost' }).replace('<button', '<button data-close')}</div>`);
 
