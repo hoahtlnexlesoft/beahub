@@ -33,7 +33,29 @@ function bagAside(cta, act, o = {}) {
     ${btn(cta, { full: true, act, ar: true, dis: !T.count, id: 'cta' })}${o.foot ? `<p class="xs mut" style="margin:0">${o.foot}</p>` : ''}</div></div></aside>`;
 }
 const orderMini = `<div class="lx-card bk-mini"><span class="bk-svph lxp-tile" style="width:84px;height:84px">${ART.product('shampoo')}</span><div class="lx-rt" style="gap:4px"><span class="lx-ey">Order · ORD-003</span><b style="font-family:var(--serif);font-size:18px;font-weight:500">2 × Silk Repair Shampoo</b><small class="mut" style="font-size:12.5px">Delivered · refund window open until 16 Mar</small><span>1 × Calm Hand Cream · $92.66</span></div></div>`;
-const cardVis = (brand, last, exp, bg, def) => `<div class="gc lx-cc" style="background:${bg}"><div class="between"><b>${brand}</b>${def ? '<span class="lx-pill ok"><i></i>Default</span>' : ''}</div><span class="lx-chip-ic" aria-hidden="true"></span><div><div class="serif" style="font-size:24px;letter-spacing:.12em">•••• ${last}</div><div class="between" style="opacity:.85;font-size:13px"><span>Sarah Johnson</span><span>${exp}</span></div></div></div>`;
+// Wallet card, drawn after Triet's reference: plum or champagne silk with sweeping light ribbons, a real gold chip, glass Default pill
+const CC_T = {
+  plum: { a: '#7B3770', b: '#4A1B42', c: '#250E22', glow: '#C46AA8', silk: '#F3C6E4' },
+  gold: { a: '#E9D2AE', b: '#C8A273', c: '#8E6A43', glow: '#FFF4DE', silk: '#FFF1D6' }
+};
+const ccArt = (k, id) => { const t = CC_T[k]; return `<svg class="cc-art" viewBox="0 0 340 214" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+  <linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${t.a}"/><stop offset=".55" stop-color="${t.b}"/><stop offset="1" stop-color="${t.c}"/></linearGradient>
+  <radialGradient id="${id}g" cx=".92" cy=".05" r=".75"><stop offset="0" stop-color="${t.glow}" stop-opacity=".6"/><stop offset="1" stop-color="${t.glow}" stop-opacity="0"/></radialGradient>
+  <linearGradient id="${id}s" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="${t.silk}" stop-opacity="0"/><stop offset=".55" stop-color="${t.silk}" stop-opacity=".3"/><stop offset=".8" stop-color="${t.silk}" stop-opacity=".05"/><stop offset="1" stop-color="${t.silk}" stop-opacity="0"/></linearGradient>
+  <linearGradient id="${id}h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+  <rect width="340" height="214" fill="url(#${id}b)"/><rect width="340" height="214" fill="url(#${id}g)"/>
+  <path d="M-20 214C70 190 120 120 190 86S300 30 360-6L360 40C300 70 250 98 200 140S100 214 40 230Z" fill="url(#${id}s)"/>
+  <path d="M60 230C130 200 170 150 230 118S320 80 360 70L360 110C320 122 280 140 240 170S170 220 130 240Z" fill="url(#${id}s)" opacity=".7"/>
+  <path d="M-10 196C80 176 130 118 196 86S300 26 352-4" fill="none" stroke="url(#${id}h)" stroke-width="1.2"/>
+  <path d="M70 228C140 196 180 148 236 120S322 82 356 74" fill="none" stroke="url(#${id}h)" stroke-width=".9" opacity=".7"/>
+  <path d="M196 -10C230 40 300 70 352 64" fill="none" stroke="url(#${id}h)" stroke-width=".8" opacity=".5"/>
+  <path d="M232 -30C178 50 206 160 372 236" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.4"/><path d="M232 -30C178 50 206 160 372 236L372 -30Z" fill="#fff" fill-opacity=".045"/></svg>`; };
+const ccChip = `<svg class="cc-chip" viewBox="0 0 46 34" aria-hidden="true"><defs><linearGradient id="ccg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7E3A6"/><stop offset=".45" stop-color="#D7AE58"/><stop offset=".7" stop-color="#F2D58C"/><stop offset="1" stop-color="#B88A3A"/></linearGradient></defs>
+  <rect x=".5" y=".5" width="45" height="33" rx="6.5" fill="url(#ccg)" stroke="#9C7430" stroke-opacity=".5"/>
+  <g fill="none" stroke="#8C6526" stroke-opacity=".55" stroke-width=".9"><path d="M0 11.5h14M0 22.5h14M32 11.5h14M32 22.5h14M14 0v34M32 0v34"/><rect x="14" y="8" width="18" height="18" rx="4"/></g></svg>`;
+const cardVis = (brand, last, exp, theme, def) => { const id = 'cc' + last; return `<div class="cc2 cc2-${theme}">${ccArt(theme, id)}
+  <div class="cc2-top"><b class="cc2-brand">${brand}</b>${def ? '<span class="cc2-pill"><i></i>Default</span>' : ''}</div>${ccChip}
+  <div class="cc2-num"><span>••••</span>${last}</div><div class="cc2-foot"><span>Sarah Johnson</span><span>${exp}</span></div></div>`; };
 const lxTile = kind => `<span class="bk-svph lxp-tile">${ART.product(kind)}</span>`;
 
 screen('c36', G4, 'Shop', {
@@ -245,7 +267,7 @@ screen('c48', G4, 'Payment methods', {
   nav: 'profile', title: 'Payment methods', crumb: 'Profile',
   render: () => `<div class="lx"><div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Wallet</span><h1 style="font-size:34px">Payment methods</h1></div>${btn('Add card', { ic: 'plus', act: 'addCard' })}</div>
     <p class="mut" style="margin:-8px 0 0">Only one default card. Removing it will ask you to choose another.</p>
-    <div class="lx-g3">${[['VISA', '4242', '08/28', 'linear-gradient(135deg,#3A2338,#1E121F)', 1, 'Visa ending 4242', 'Expires 08/28 · default'], ['Mastercard', '1881', '02/27', 'linear-gradient(135deg,#B89A6E,#7A5E3A)', 0, 'Mastercard ending 1881', 'Expires 02/27']].map(([b, l, e, bg, d, t, x]) => `<div class="col" style="gap:12px">${cardVis(b, l, e, bg, d)}<div class="between"><span style="display:grid"><b class="sm">${t}</b><span class="mut xs">${x}</span></span>${ibtn('edit', { act: 'toast:Card options|Make default or remove|card', aria: 'Card options' })}</div></div>`).join('')}<button class="lx-addcard" data-act="addCard">${lxIc('plus')}<b>Add card</b><span class="mut xs">Secure form by our payment partner</span></button></div>
+    <div class="lx-g3">${[['VISA', '4242', '08/28', 'plum', 1, 'Visa ending 4242', 'Expires 08/28 · <em>default</em>'], ['Mastercard', '1881', '02/27', 'gold', 0, 'Mastercard ending 1881', 'Expires 02/27']].map(([b, l, e, bg, d, t, x]) => `<div class="col cc2-wrap" style="gap:12px">${cardVis(b, l, e, bg, d)}<div class="between cc2-meta"><span style="display:grid"><b class="sm">${t}</b><span class="mut xs">${x}</span></span>${ibtn('edit', { act: 'toast:Card options|Make default or remove|card', aria: 'Card options' })}</div></div>`).join('')}<button class="lx-addcard" data-act="addCard">${lxIc('plus')}<b>Add card</b><span class="mut xs">Secure form by our payment partner</span></button></div>
     ${lxCard('', lxRow({ i: 'gift', t: 'Gift cards', d: 'Use a gift card at checkout · 2 active', go: 'c57' }))}</div>`
 });
 ACT.addCard = () => dialog(`<span class="ico rose" style="width:56px;height:56px;border-radius:18px">${ic('lock', 26)}</span><h2>Add a card</h2><p class="mut">Cards are entered in our payment partner's secure form, so BeaHub never sees your full number. This prototype does not open that form.</p><div class="row">${btn('Close', { k: 'ghost' }).replace('<button', '<button data-close')}</div>`);
