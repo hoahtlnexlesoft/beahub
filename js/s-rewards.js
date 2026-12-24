@@ -171,7 +171,13 @@ screen('c58', G5, 'Gift card details', {
         <button class="gfd-t" data-act="giftTerms">${lxIc('doc')}<span><b>Gift card terms</b><small>Version 1.0 · Accepted ${g.got}</small></span>${ic('right', 16)}</button></section></div>`;
   }
 });
-ACT.giftTerms = () => { const g = GIFTS[S.cur.gift || 0]; dialog(`<h2>Gift card terms</h2><p class="mut sm">Version 1.0 · Accepted at purchase ${g.got}</p>${lxChecks(['Use it at every BeaHub salon or online at checkout', 'Spend it over several visits until the balance is used', `Valid until ${g.exp}`, 'Not exchangeable for cash'])}<p class="mut sm">Newer terms do not change the terms saved with this card.</p>${btn('Close', { full: true, k: 'quiet' }).replace('<button', '<button data-close')}`); };
+ACT.giftTerms = () => {
+  const g = GIFTS[S.cur.gift || 0], row = (i, t, d) => `<li>${lxIc(i)}<span><b>${t}</b><small>${d}</small></span></li>`;
+  dialog(`<div class="gtm"><div class="gtm-art${g.champ ? ' champ' : ''}" aria-hidden="true"><div class="gtm-cd">${ART.logo(13, '', g.champ ? '#2E2414' : '#fff')}<b>${g.amt}</b></div></div>
+    <h2>Gift card terms</h2><p class="gtm-v">Version 1.0 · Accepted ${g.got}</p>
+    <ul>${row('pin', 'Use it anywhere', 'At every BeaHub salon, or online at checkout.')}${row('wallet', 'Spend it your way', 'Over several visits, until the balance is used.')}${row('cal', `Valid until ${g.exp}`, 'Enjoy the full balance by this day.')}${row('shield', 'Not exchangeable for cash', 'Keep the code safe, just like cash.')}</ul>
+    <p class="gtm-n">These terms stay with your card, even when newer ones come out.</p>${btn('Close', { full: true, k: 'quiet' }).replace('<button', '<button data-close')}</div>`).querySelector('.dlg').classList.add('dlg-gtm');
+};
 
 screen('c59', G5, 'Buy a gift card', {
   nav: 'rewards', title: 'Buy a gift card',
