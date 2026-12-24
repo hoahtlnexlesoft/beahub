@@ -40,7 +40,7 @@ function patchNode(x, y) {
   function duoShell(def, body) {
     const bag = bagTotals().count, back = def.back !== false && (def.back || H.length > 1 || !TAB_ROOTS.includes(def.id));
     const open = isDuoOpen();
-    return `<div class="dshell${open ? ' dwide' : ''}"><div class="main"><header class="top dtop">${back ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div class="ttl"><div><div class="crumb">${(typeof def.crumb === 'function' ? def.crumb() : def.crumb) || def.g}</div><span>${def.title || def.n}</span></div></div></header><div class="view" id="view">${body}</div></div>
+    return `<div class="dshell${open ? ' dwide' : ''}"><div class="main">${def.quiet ? `<header class="top dtop tq"><div class="ttl"></div>${ibtn('x', { go: def.close || 'c09', aria: 'Close' })}</header>` : `<header class="top dtop">${back ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div class="ttl"><div><div class="crumb">${(typeof def.crumb === 'function' ? def.crumb() : def.crumb) || def.g}</div><span>${def.title || def.n}</span></div></div></header>`}<div class="view" id="view">${body}</div></div>
       <nav class="drail" aria-label="Main"><div class="dstat"><b>9:41</b><span><svg viewBox="0 0 18 12" width="15" height="10"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 26 12" width="22" height="10"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/></svg></span></div>
       ${navPills(def)}</nav></div>`;
   }
@@ -57,7 +57,7 @@ function patchNode(x, y) {
       <button class="me" data-go="c60" style="text-align:left"><span class="av me-av" style="width:40px;height:40px;display:grid;place-items:center;font-weight:800;overflow:hidden;position:relative;${avToneStyle(u.first + u.last)}">${S.userImg ? (S.userImg.startsWith('photo-') ? PH(S.userImg, 120, '&h=120&crop=faces') : `<img class="ph" src="${S.userImg}" alt="">`) : 'SJ'}</span><span>${u.first} ${u.last}<small>${u.points.toLocaleString('en-US')} points</small></span></button>
     </nav>`;
     const back = def.back !== false && (def.back || H.length > 1 || !TAB_ROOTS.includes(def.id));
-    const top = `<header class="top">
+    const top = def.quiet ? `<header class="top tq"><div class="ttl"></div>${ibtn('x', { go: def.close || 'c09', aria: 'Close' })}</header>` : `<header class="top">
       <div class="ttl">${back ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div><div class="crumb">${(typeof def.crumb === 'function' ? def.crumb() : def.crumb) || def.g}</div><span>${def.title || def.n}</span></div></div>
       ${def.noSearch ? '' : `<label class="sbox">${ic('search', 18)}<input placeholder="Search services, team, products" data-go-focus="c11" aria-label="Search"></label>`}
       ${ibtn('bell', { go: 'c12', dot: true, aria: 'Notifications' })}

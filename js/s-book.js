@@ -153,24 +153,32 @@ screen('c25a', G3, 'Choose payment method', {
 });
 ACT.pay = v => { S.book.pay = v; rerender(); };
 
+// time helpers for the confirmation: "10:00 AM" + 90 min -> "11:30 AM"
+const addMin = (t, m) => { const [hm, ap] = t.split(' '); let [h, mi] = hm.split(':').map(Number); if (ap === 'PM' && h !== 12) h += 12; if (ap === 'AM' && h === 12) h = 0; const x = h * 60 + mi + m, H = Math.floor(x / 60) % 24, M = x % 60; return `${H % 12 || 12}:${String(M).padStart(2, '0')} ${H < 12 ? 'AM' : 'PM'}`; };
+const payDone = { card: 'Visa •••• 4242', salon: 'Pay at the salon', link: `Payment link sent to ${D.user.phone}`, gift: 'Gift card, rest at the salon' };
 screen('c26', G3, 'Confirmed', {
-  nav: 'bookings', title: 'Booking confirmed', back: false,
+  nav: 'bookings', title: 'Booking confirmed', back: false, quiet: true, close: 'c09',
   render: () => {
     const T = bookTotals(), st = S.book.staff === 'any' ? stf('er') : stf(S.book.staff) || stf('er');
-    return `<div class="lx">
-    <section class="bk-done">
-      <div class="bk-dl">${succ()}<h1 class="bk-t">You're booked, ${D.user.first}.</h1><p class="lead" style="margin:0">Your appointment is confirmed. We've texted the details to ${D.user.phone}.</p>
-        <div class="ok-acts">${btn('View booking', { go: 'c31', ar: true, cls: 'ok-main' })}${btn('Add to calendar', { k: 'ghost', ic: 'cal', act: 'toast:Added to calendar|Sat, 4 Apr · 10:00 AM|cal' })}${btn('Share', { k: 'ghost', ic: 'share', act: 'toast:Link copied|Share it with a friend|share' })}</div></div>
-      <div class="bk-tk">
-        <div class="tk-hd"><span class="tk-ph">${ART.service(T.items[0] ? T.items[0].cat : 'Color')}</span><span class="tk-ht"><span class="tk-ok"><i></i>Confirmed</span><h2>${T.items.map(s => s.name).join(' + ') || 'Color Treatment'}</h2><small>${ic('pin', 13)}BeaHub ${salon().name}</small></span></div>
-        <div class="bk-tkb">
-          <div class="bk-tkg"><span><small>Date</small><b>${when().split(' · ')[0]}</b></span><span><small>Time</small><b>${when().split(' · ')[1] || '10:00 AM'}</b></span><span><small>Duration</small><b>${T.min} min</b></span><span><small>Total</small><b>${money(T.total)}</b></span></div>
-          <div class="bk-tkf"><span class="row" style="gap:12px">${av(st, 34)}<span class="lx-rt"><b class="sm">${staffLabel()}</b><span class="xs">${payLabel[S.book.pay]} · Free cancellation</span></span></span></div></div></div>
-    </section>
-    <div class="ok-more"><button class="see" data-act="another">${ic('plus', 16)}Book another visit</button></div>
-    <p class="xs mut" style="text-align:center;max-width:56ch;margin:0 auto">Pay at the salon. Free cancellation up to 24 hours before. We'll text you 2 hours before; the 24-hour email is a backup.</p></div>`;
+    const t0 = S.book.time || '10:00 AM', t1 = addMin(t0, T.min || 90), saved = Math.round(T.disc * (1 + TAX) * 100) / 100;
+    const sal = salon(), ref = 'BH-20418';
+    return `<div class="lx cf">
+    <section class="cf-hero">${succ()}<h1 class="bk-t">You're booked, ${D.user.first}.</h1><p class="lead">We've texted the details to ${D.user.phone}.</p>
+      <div class="cf-acts">${btn('Add to calendar', { ic: 'cal', full: true, act: `toast:Added to calendar|${dayName(S.book.day)}, ${S.book.day} Apr · ${t0}|cal` })}
+        <div class="cf-2">${btn('Share', { k: 'ghost', ic: 'share', act: 'toast:Link copied|Share it with a friend|share' })}${btn('Done', { k: 'ghost', go: 'c09' })}</div></div></section>
+    <article class="cf-card">
+      <button class="cf-head" data-go="c31" aria-label="Open booking ${ref}"><span class="cf-ph">${ART.service(T.items[0] ? T.items[0].cat : 'Color')}</span><span class="cf-ht"><span class="tk-ok"><i></i>Confirmed</span><b class="cf-n">${T.items.map(s => s.name).join(' + ') || 'Color Treatment'}</b><small>Booking #${ref}</small></span>${ic('right', 18)}</button>
+      <div class="cf-rows">
+        <div class="cf-r"><span class="cf-ic">${ic('cal', 20)}</span><span class="cf-t"><small>Date and time</small><b>${dayName(S.book.day)}, ${S.book.day} Apr · ${t0.split(' ')[1] === t1.split(' ')[1] ? t0.split(' ')[0] : t0} – ${t1}</b></span></div>
+        <div class="cf-r"><span class="cf-ic cf-av">${av(st, 40)}</span><span class="cf-t"><small>Specialist</small><b>${staffLabel()}${st && st.role ? ` · <span class="mut">${st.role}</span>` : ''}</b></span></div>
+        <div class="cf-r"><span class="cf-ic">${ic('pin', 20)}</span><span class="cf-t"><small>BeaHub ${sal.name}</small><b>${sal.addr}</b></span><button class="cf-link" data-act="toast:Opening Maps|${sal.addr}|pin">Directions</button></div>
+        <div class="cf-r"><span class="cf-ic">${ic('card', 20)}</span><span class="cf-t"><small>Payment</small><b>${payDone[S.book.pay] || 'Pay at the salon'}</b></span><span class="cf-amt"><b>${money(T.total)}</b>${saved > 0 ? `<small>You saved ${money(saved)}</small>` : ''}</span></div>
+      </div>
+      <div class="cf-foot"><span>${ic('shield', 16)}Free cancellation until ${dayName(S.book.day - 1)}, ${S.book.day - 1} Apr · ${t0}</span><span class="cf-fl"><button data-go="c29">Reschedule</button><button data-go="c30">Cancel</button></span></div>
+    </article>
+    <div class="ok-more"><button class="see" data-act="another">${ic('plus', 16)}Book another visit</button></div></div>`;
   },
-  mount: () => confetti(document.querySelector('.view .bk-dl'))
+  mount: () => confetti(document.querySelector('.view .cf-hero'))
 });
 ACT.another = () => { S.book.items = []; S.book.voucher = null; S.book.usePoints = false; go('c21'); };
 
