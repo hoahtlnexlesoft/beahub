@@ -144,7 +144,15 @@ function vcSheet(ctx) {
 }
 ACT.vcOpen = ctx => { S.vcSheet = ctx; rerender(); };
 ACT.vcClose = () => { S.vcSheet = null; rerender(); };
-ACT.vcPick = a => { const [ctx, code] = a.split(':'), c = VC_CTX[ctx]; c.set(c.get() === code ? null : code); rerender(); if (c.get()) toast('Voucher applied', code, 'tag'); };
+// pick in place: no full re-render, so the sheet doesn't replay its slide-in or jump; the page behind refreshes on close
+ACT.vcPick = a => {
+  const [ctx, code] = a.split(':'), c = VC_CTX[ctx]; c.set(c.get() === code ? null : code);
+  const cur = c.get(), sh = document.querySelector('.vc-sheet');
+  if (!sh) return rerender();
+  sh.querySelectorAll('.vt').forEach(b => { const on = !!cur && b.dataset.act === `vcPick:${ctx}:${cur}`; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  const btn = sh.querySelector(':scope>.btn');
+  if (btn) { btn.className = cur ? 'btn full' : 'btn ghost full'; btn.textContent = cur ? `Use ${cur}` : 'Close'; }
+};
 ACT.vcApply = ctx => { const i = document.getElementById('vc-code'), code = (i.value || '').trim().toUpperCase(), c = VC_CTX[ctx];
   if (c.list().some(v => v.code === code) || D.vouchers.some(v => v.code === code && (ctx === 'book' ? !v.shopOnly : true))) { c.set(code); S.vcSheet = null; rerender(); toast('Voucher applied', code, 'tag'); }
   else { i.closest('.vc-in').classList.add('bad'); toast("That code doesn't work", 'Check the spelling or pick a voucher below', 'info'); } };
