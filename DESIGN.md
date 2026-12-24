@@ -101,6 +101,8 @@ so buttons use the slightly deeper `#CE3A7A`.
 | Docked CTA (phone) | Total + primary button; hides when the page's own CTA is visible. |
 | Images | Real photo or the branded default (`PH_DEF` light, `PH_DEF_DARK` on dark overlays). |
 
+- Success mark (`succ()` in js/ui.js): green tick on soft green halo rings with a ground shadow and a few small dots. Triet approved this one; do not simplify it to a plain check.
+
 ### Accessibility floor (binding)
 
 - Text contrast ≥ 4.5:1 (≥ 3:1 for 18.6 px+ or 14 px bold+). Verified pairs below.
