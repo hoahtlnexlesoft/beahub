@@ -140,18 +140,37 @@ screen('c58', G5, 'Gift card', {
 screen('c59', G5, 'Buy a gift card', {
   nav: 'rewards', title: 'Buy a gift card',
   render: () => {
-    const amt = curF('gamt', '$50');
-    return `<div class="split wide"><div class="lx"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">BeaHub gift card</span><h1 style="font-size:34px">Give a little glow.</h1><p class="lead" style="margin:0">They choose the service. You choose the amount.</p></div>
-      <div class="field"><span class="flabel">Amount</span>${chips(['$25', '$50', '$100', '$150', 'Custom'], 'gamt', '$50')}${amt === 'Custom' ? `<div class="pre" style="max-width:220px;margin-top:8px"><span>$</span><input class="inp" id="g-cust" type="number" min="10" max="500" value="75" aria-label="Custom amount"></div>` : ''}</div>
-      <div class="g2">${field('Recipient name', '', { id: 'g-name', ph: 'Alex Morgan' })}${field('Recipient email', '', { id: 'g-mail', type: 'email', ph: 'alex@email.com' })}</div>
-      ${field('Message (120 characters)', '', { id: 'g-msg', area: true, max: 120, ph: 'A little treat, just because.' })}
-      <div class="g2">${field('Send on', '2026-04-02', { id: 'g-date', type: 'date' })}<div class="field"><span class="flabel">Pay with</span><div class="opt on" style="cursor:default"><span class="ico">${ic('card')}</span><span style="display:grid"><b>Visa ending 4242</b><span class="mut sm">Default card</span></span></div></div></div>
-    </div><aside class="side"><div class="gc lx-gift" id="g-prev"><div class="between">${ART.logo(22, '', '#fff')}<span class="xs">BEAHUB GIFT CARD</span></div><div><div class="serif" style="font-size:46px;line-height:1" id="g-amt">${amt === 'Custom' ? '$75' : amt}</div><div style="opacity:.9;font-size:14px" id="g-to">For someone lovely</div><div style="opacity:.8;font-size:13px;font-style:italic" id="g-m"></div></div></div>
-      <div class="lx-card"><p class="ferr" id="g-sum" hidden>${ic('info', 14)}Add a recipient name and email to continue.</p>${btn('Pay & send', { full: true, act: 'giftBuy', ic: 'gift' })}<p class="xs mut">The recipient gets an email with the code. Gift cards don't expire for 12 months.</p></div></aside></div>`;
+    const g = S.gift = S.gift || { amt: 50, des: 'blush' };
+    const DES = [['blush', 'Blush'], ['plum', 'Midnight'], ['salon', 'Salon']];
+    const card = d => `<div class="gbc gbc-${d}" id="g-prev">${d === 'salon' ? `<span class="gbc-ph">${ART.service('Hair')}</span>` : ''}${d === 'blush' ? '<span class="gbc-art"><img src="/assets/offer-gift.jpg" alt=""></span>' : ''}
+      <div class="gbc-top">${ART.logo(20, '', d === 'blush' ? '#7BB441' : '#fff')}<span>Gift card</span></div>
+      <div class="gbc-bot"><b id="g-amt">$${g.amt}</b><span id="g-to">For someone lovely</span></div></div>`;
+    const sum = `<div class="gb-sum"><div class="gb-row"><span>Gift card</span><b id="g-sv">$${g.amt}.00</b></div><div class="gb-row"><span>Pay with</span><b>${ic('card', 16)}Visa ·· 4242</b></div>
+      <p class="ferr" id="g-sum" hidden>${ic('info', 14)}Add a recipient name and email to continue.</p>${btn(`Pay $${g.amt} & send`, { full: true, act: 'giftBuy', id: 'cta', ic: 'gift' })}<p class="gb-fine">The recipient gets an email with the code. Valid for 12 months at every BeaHub salon.</p></div>`;
+    return `<div class="gb">
+      <section class="gb-prev">${card(g.des)}
+        <div class="gb-des" role="radiogroup" aria-label="Card design">${DES.map(([k, l]) => `<button class="gb-sw gbs-${k}${k === g.des ? ' on' : ''}" role="radio" aria-checked="${k === g.des}" data-act="gDes:${k}"><i></i><span>${l}</span></button>`).join('')}</div></section>
+      <div class="gb-form">
+        <section class="gb-sec"><h3>Amount</h3><div class="gb-amts" role="radiogroup" aria-label="Amount">${[25, 50, 100, 150].map(a => `<button class="gb-amt${a === g.amt ? ' on' : ''}" role="radio" aria-checked="${a === g.amt}" data-act="gAmt:${a}"><b>$${a}</b>${a === 100 ? '<small>Popular</small>' : ''}</button>`).join('')}</div>
+          <label class="gb-cust"><span>Other amount</span><span class="gb-cin">$<input id="g-cust" type="number" inputmode="numeric" min="10" max="500" placeholder="10 – 500" aria-label="Other amount"></span></label></section>
+        <section class="gb-sec"><h3>Who's it for?</h3><div class="gb-box">
+          <label class="gb-f"><span>Name</span><input id="g-name" placeholder="Alex Morgan" autocomplete="off"></label>
+          <label class="gb-f"><span>Email</span><input id="g-mail" type="email" placeholder="alex@email.com" autocomplete="off"></label></div></section>
+        <section class="gb-sec"><h3>Add a note <small>Optional</small></h3><div class="gb-box"><label class="gb-f gb-ta"><textarea id="g-msg" maxlength="120" rows="3" placeholder="A little treat, just because." aria-label="Message"></textarea><small id="g-cnt">0/120</small></label></div></section>
+        <section class="gb-sec"><h3>Delivery</h3><div class="gb-box">
+          <label class="gb-f gb-row2"><span>${ic('cal', 18)}Send on</span><input id="g-date" type="date" value="2026-04-02"></label></div></section>
+      </div><aside class="side gb-side">${sum}</aside></div>`;
   },
   mount: () => {
-    const u = () => { const c = document.getElementById('g-cust'); if (c) document.getElementById('g-amt').textContent = '$' + (c.value || 0); const n = document.getElementById('g-name').value; document.getElementById('g-to').textContent = n ? 'For ' + n : 'For someone lovely'; document.getElementById('g-m').textContent = document.getElementById('g-msg').value; };
-    document.querySelector('.view').addEventListener('input', u);
+    const v = document.querySelector('.view'), $ = id => document.getElementById(id);
+    v.addEventListener('input', e => {
+      if (e.target.id === 'g-cust') { const n = Math.round(+e.target.value || 0); if (n) { S.gift.amt = n; document.querySelectorAll('.gb-amt').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-checked', 'false'); }); giftSync(); } }
+      if (e.target.id === 'g-name') $('g-to').textContent = e.target.value.trim() ? 'For ' + e.target.value.trim() : 'For someone lovely';
+      if (e.target.id === 'g-msg') $('g-cnt').textContent = e.target.value.length + '/120';
+    });
   }
 });
+function giftSync() { const a = S.gift.amt, $ = id => document.getElementById(id); $('g-amt').textContent = '$' + a; $('g-sv').textContent = '$' + a + '.00'; const c = $('cta'); if (c) c.lastChild.textContent !== undefined && (c.innerHTML = c.innerHTML.replace(/Pay \$\d+/, 'Pay $' + a)); }
+ACT.gAmt = a => { S.gift.amt = +a; const c = document.getElementById('g-cust'); if (c) c.value = ''; document.querySelectorAll('.gb-amt').forEach(b => { const on = b.dataset.act === 'gAmt:' + a; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); giftSync(); };
+ACT.gDes = d => { S.gift.des = d; const keep = ['g-name', 'g-mail', 'g-msg', 'g-cust', 'g-date'].map(id => [id, document.getElementById(id)?.value]); rerender(); keep.forEach(([id, val]) => { const el = document.getElementById(id); if (el && val != null) el.value = val; }); const n = document.getElementById('g-name').value.trim(); if (n) document.getElementById('g-to').textContent = 'For ' + n; giftSync(); };
 ACT.giftBuy = (_, el) => { const m = document.getElementById('g-mail'); if (!validate([['g-name', document.getElementById('g-name').value.trim(), 'Enter the recipient name.'], ['g-mail', /^\S+@\S+\.\S+$/.test(m.value.trim()), 'Enter a valid email address.']], 'g-sum')) return; el.innerHTML = '<span class="spin"></span>Sending…'; later(() => { go('c57'); toast('Gift card sent', 'To ' + m.value, 'gift'); }, 1100); };
