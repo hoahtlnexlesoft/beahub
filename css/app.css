@@ -4291,7 +4291,6 @@ button.lx-fact:hover{background:color-mix(in srgb,var(--rose) 8%,var(--bg))}
 .od-acts .btn{flex:1 1 0!important;height:46px}
 
 /* --- ported from parallel session (artifact-only edits, 2026-12-24) --- */
-=======
 /* prefixed fields (+1 phone, etc.): one outer frame only — the inner input has no border or corners of its own */
 .pre{border:1px solid var(--hair)!important;border-radius:var(--r-ctl)!important;box-shadow:none!important}
 .pre .inp,.pre input{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
@@ -4691,3 +4690,41 @@ html body .view .vc-row+*{margin-top:8px}
    ===================================================================== */
 :is(.g2,.g3,.g4,.lx-g2,.lx-g3):has(>:is(.card,.lx-card,.ofx,.lx-vch)),.of3,.ofw,.ofv,.ofu{row-gap:16px!important}
 body:not(.cmp) :is(.g2,.g3,.g4,.lx-g2,.lx-g3):has(>:is(.card,.lx-card,.ofx,.lx-vch)),body:not(.cmp) :is(.of3,.ofw,.ofv,.ofu){row-gap:24px!important;column-gap:16px}
+/* ===== Steps v2 (all "How it works" cards): pink number badges joined by a dotted line ===== */
+.lx-steps{gap:0!important}
+.lx-steps li{position:relative;grid-template-columns:36px 1fr!important;gap:14px!important;padding:0 0 18px!important;border:0!important}
+.lx-steps li:last-child{padding-bottom:0!important}
+.lx-steps li+li{border-top:0!important}
+.lx-steps li:not(:last-child)::before{content:"";position:absolute;left:17px;top:40px;bottom:4px;border-left:1.5px dotted color-mix(in srgb,var(--rose) 45%,transparent)}
+.lx-sn{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--rsoft);color:var(--rink)!important;font:700 13px/1 var(--sans)!important;letter-spacing:.02em;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rose) 18%,transparent)}
+.lx-steps li>div{padding-top:7px}
+.lx-steps b{font-size:15px;font-weight:800}
+.lx-steps p{margin:4px 0 0!important;font-size:13.5px;line-height:1.5;color:var(--mut)}
+
+/* How points work: blush card with the gift art bottom-right (matches Triet's mockup) */
+.lx-card.hpw{position:relative;overflow:hidden;background:linear-gradient(160deg,#FFFFFF 0%,#FDF3F7 55%,#F9E4EE 100%)!important;border:1px solid color-mix(in srgb,var(--rose) 14%,var(--hair))!important}
+.hpw .lx-ch h3{font-size:24px}
+.hpw .lx-steps{position:relative;z-index:1;max-width:76%}
+.hpw .lx-sn{background:#fff}
+.hpw-art{position:absolute;right:-6px;bottom:-6px;width:42%;max-width:180px;aspect-ratio:1;pointer-events:none;
+  -webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
+.hpw-art img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+
+/* ===== Visit reward v2: stamp card — 5 visit stamps, gift on the last; replaces the dark ring ===== */
+.vr2{display:grid;gap:14px;align-content:start}
+.vr2-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vr2-n{font-size:12.5px;color:var(--mut)}.vr2-n b{color:var(--ink);font-weight:800}
+.vr2-t{margin:0;font:500 21px/1.25 var(--serif);color:var(--ink);max-width:24ch}
+.vr2-st{list-style:none;margin:2px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;position:relative}
+.vr2-st::before{content:"";position:absolute;left:10%;right:10%;top:50%;border-top:1.5px dotted color-mix(in srgb,var(--rose) 40%,transparent);z-index:0}
+.vr2-st li{position:relative;z-index:1;justify-self:center;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--surf);box-shadow:inset 0 0 0 1.5px var(--hair);color:var(--mut);font-size:13px;font-weight:700}
+.vr2-st li.on{background:linear-gradient(180deg,#D8457F,#BE2D69);box-shadow:0 6px 14px -8px rgb(190 45 105/.6);color:#fff}
+.vr2-st li.gift{background:var(--gsoft);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--gold) 35%,transparent);color:var(--gold)}
+.vr2-l{justify-self:start;display:inline-flex;align-items:center;gap:4px;margin-top:2px;padding:0;border:0;background:none;font:inherit;font-size:13.5px;font-weight:700;color:var(--rink);cursor:pointer;position:relative}
+.vr2-l::before{content:"";position:absolute;inset:-12px -8px}
+.vr2-t{text-wrap:balance;max-width:none}
+.vr2{align-content:space-between!important}
+.hpw .lx-steps{max-width:84%}
+.hpw-art{width:36%;max-width:150px}
+.hpw .lx-sn{background:linear-gradient(180deg,#FDE9F1,#F8D9E6)}
+.hpw .lx-steps{max-width:none!important}.hpw .lx-steps li:last-child>div{padding-right:min(38%,150px)}

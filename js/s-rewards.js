@@ -28,13 +28,16 @@ screen('c50', G5, 'Rewards', {
   render: () => `<div class="lx">
     <div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Member since ${D.user.since}</span><h1 style="font-size:34px">Every visit glows a little more.</h1></div>
     <div class="lx-rwtop">${satin({ msg: 'Enough for a <b>Free Glow Facial</b> — 2 rewards ready to redeem.', cta: `<span class="row" style="gap:8px"><button class="hm5-go" data-go="c51">Browse rewards ${ic('arrow', 16)}</button></span>` })}
-      <div class="lx-card lx-prog"><div class="lx-ring" style="--p:60"><span><b>3</b><small>of 5 visits</small></span></div><div class="lx-rt" style="gap:8px"><span class="lx-ey">Visit reward</span><b style="font-family:var(--serif);font-size:22px;font-weight:500">Two more visits unlock a free trim.</b>${btn('Points history', { k: 'ghost', sm: true, go: 'c56' })}</div></div></div>
+      <div class="lx-card vr2"><div class="vr2-h"><span class="lx-ey">Visit reward</span><span class="vr2-n"><b>3</b> of 5 visits</span></div>
+        <h3 class="vr2-t">Two more visits unlock a free trim.</h3>
+        <ol class="vr2-st" aria-label="3 of 5 visits done">${[1, 2, 3, 4, 5].map(k => `<li class="${k <= 3 ? 'on' : k === 5 ? 'gift' : ''}">${k <= 3 ? ic('check', 16) : k === 5 ? ic('gift', 18) : `<span>${k}</span>`}</li>`).join('')}</ol>
+        <button class="vr2-l" data-go="c56">Points history ${ic('right', 14)}</button></div></div>
     <div class="lx-card lx-bday">${lxIc('gift', { tone: 'dark' })}<div class="lx-rt"><b>Birthday reward</b><span>Add your birthday to unlock a treat.</span></div>${btn('Add birthday', { sm: true, k: 'ink', go: 'c61' })}</div>
     <section class="sec">${sech('Available rewards', 'c51')}<div class="lx-grid">${['r1', 'r2', 'r4'].map(id => rwCard(D.rewards.find(r => r.id === id))).join('')}</div></section>
     <div class="lx-split"><div class="lx">
       <section class="sec">${sech('Your vouchers', 'c54')}<div class="lx-g2">${D.vouchers.filter(v => !v.offer).slice(0, 2).map(v => lxVch(v)).join('')}</div></section>
       ${lxCard('Points activity', `<div class="lx-list">${D.points.flatMap(g => g.rows).slice(0, 3).map(([t, d, p]) => lxRow({ i: p > 0 ? 'spark' : 'ticket', t, d, r: `<b class="lx-pt ${p > 0 ? 'up' : ''}">${p > 0 ? '+' : '−'}${Math.abs(p)}</b>` })).join('')}</div>`, { right: `<button class="see" data-go="c56">See all${ic('right', 16)}</button>` })}
-    </div><aside>${lxCard('How points work', lxSteps([['Earn', '1 point for every $10 after tax and discounts. Points are per salon; the earn rate comes from salon settings.'], ['Redeem', 'Points are deducted only when you confirm a redemption.'], ['Keep', 'Points expire 24 months after they are earned.']]))}</aside></div></div>`,
+    </div><aside>${lxCard('How points work', '<span class="hpw-art" aria-hidden="true"><img src="/assets/offer-gift.jpg" alt=""></span>' + lxSteps([['Earn', '1 point for every $10 after tax and discounts. Points are per salon; the earn rate comes from salon settings.'], ['Redeem', 'Points are deducted only when you confirm a redemption.'], ['Keep', 'Points expire 24 months after they are earned.']]), { cls: 'hpw' })}</aside></div></div>`,
   mount: () => countUp(document.getElementById('pts'), D.user.points)
 });
 
