@@ -4743,3 +4743,12 @@ body:not(.cmp) :is(.g2,.g3,.g4,.lx-g2,.lx-g3):has(>:is(.card,.lx-card,.ofx,.lx-v
 :is(.card,[class*="lx-card"]) :is(.li,.list>*,.timeline>*,ol>li,ul>li):first-child{padding-top:0!important}
 /* tablet: every list (options, services, vouchers) uses the same 12px row step */
 @media (min-width:761px){:is(.g2,.g3,.g4,.col,.sec,div):has(>.opt+.opt){row-gap:12px!important}}
+/* Order placed (c41): same composition as Booking confirmed; two actions share one row */
+.op-acts{display:grid;grid-template-columns:1.25fr 1fr;gap:8px;width:100%;margin-top:16px}
+.op-acts .btn{width:100%;height:48px;justify-content:center;padding:0 12px;white-space:nowrap}
+@media (min-width:700px){.op-acts{max-width:440px}}
+.op .op-ph{background:linear-gradient(160deg,#F4ECE6,#E9DED6);display:grid;place-items:center}
+.op .op-ph svg,.op .op-th svg{width:100%;height:100%;display:block}
+.op .op-th{background:linear-gradient(160deg,#F7F1EC,#EEE5DE);overflow:hidden;padding:0}
+.op-lt{flex:none;font:500 17px/1 var(--serif);color:var(--ink)}
+.op-pend{color:#8A6420;background:#F6ECD8}.op-pend i{background:#D9A93E}

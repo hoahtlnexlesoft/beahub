@@ -159,15 +159,22 @@ ACT.card = v => { S.card = v; rerender(); };
 
 screen('c41', G4, 'Order placed', {
   nav: 'shop', title: 'Order placed', back: false,
-  render: () => `<div class="lx"><section class="bk-done">
-    <div class="bk-dl">${succ()}<span class="lx-ey">Order placed</span><h1 class="bk-t">Thank you, ${D.user.first}.</h1><p class="lead" style="margin:0">Your order is pending salon confirmation.</p>
-      <div class="ok-acts two">${btn('View order', { go: 'c42', ar: true, cls: 'ok-main' })}${btn('Continue shopping', { k: 'ghost', go: 'c36' })}</div></div>
-    <div class="bk-tk"><div class="bk-tkph lxp-tkph">${['shampoo', 'cream'].map(k => `<span>${ART.product(k)}</span>`).join('')}<span class="lx-pill" style="position:absolute;top:14px;right:14px;background:rgb(30 18 30/.5)"><i style="background:#E9CD7E"></i>Pending</span></div>
-      <div class="bk-tkb"><span class="lx-ey">Order ORD-003</span><h2>2 × Silk Repair Shampoo<br>1 × Calm Hand Cream</h2>
-        <div class="bk-tkg"><span><small>Delivery</small><b>2–4 business days</b></span><span><small>Total</small><b>$92.66</b></span></div>
-        <p class="xs mut" style="margin:0">A confirmation has been sent to ${D.user.email}. Points are earned after payment clears.</p></div></div>
-  </section></div>`,
-  mount: () => confetti(document.querySelector('.view .bk-done'))
+  render: () => {
+    const items = [['sh', 2], ['hc', 1]], n = items.reduce((t, [, q]) => t + q, 0);
+    return `<div class="lx cf op">
+    <section class="cf-hero">${succ()}<h1 class="bk-t">Thank you, ${D.user.first}.</h1><p class="lead">Your order is waiting for the salon to confirm.</p>
+      <div class="op-acts">${btn('View order', { go: 'c42', ar: true })}${btn('Keep shopping', { k: 'ghost', go: 'c36' })}</div></section>
+    <article class="cf-card">
+      <button class="cf-head" data-go="c42" aria-label="Open order ORD-003"><span class="cf-ph op-ph">${ART.product(prd('sh').kind)}</span><span class="cf-ht"><span class="tk-ok op-pend"><i></i>Pending</span><b class="cf-n">Order ORD-003</b><small>${n} items · 6 Apr 2026</small></span>${ic('right', 18)}</button>
+      <div class="cf-rows">
+        ${items.map(([id, q]) => { const x = prd(id); return `<div class="cf-r"><span class="cf-ic op-th">${ART.product(x.kind)}</span><span class="cf-t"><small>${q} × ${money(x.price)} · ${x.size}</small><b>${x.name}</b></span><span class="op-lt">${money(x.price * q)}</span></div>`; }).join('')}
+        <div class="cf-r"><span class="cf-ic">${ic('truck', 20)}</span><span class="cf-t"><small>Delivery · 2–4 business days</small><b>88 Pacific Blvd, Vancouver</b></span></div>
+        <div class="cf-r"><span class="cf-ic">${ic('card', 20)}</span><span class="cf-t"><small>Payment · charged on confirmation</small><b>Visa •••• 4242</b></span><span class="cf-amt"><b>$92.66</b><small>+8 points</small></span></div>
+      </div>
+      <div class="cf-foot"><span>${ic('mail', 16)}Receipt sent to ${D.user.email}</span></div>
+    </article></div>`;
+  },
+  mount: () => confetti(document.querySelector('.view .cf-hero'))
 });
 
 screen('c42', G4, 'Order details', {
