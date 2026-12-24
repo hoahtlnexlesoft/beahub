@@ -170,7 +170,7 @@ screen('c69', G7, 'Offline', {
 ACT.retry = (_, el) => { el.innerHTML = '<span class="spin"></span>Checking…'; later(() => { go('c09'); toast('Back online', 'Everything is synced', 'wifi'); }, 1200); };
 
 const stateCard = (icn, tone, t, d, cta) => `<section class="card state-card"><div class="empty" style="padding:0">${esArt(icn, tone === 'b' ? 'bad' : tone === 'w' ? 'warn' : '')}</div><h1>${t}</h1><p class="lead">${d}</p>${cta}</section>`;
-screen('c70', G7, 'Error', {
+screen('c70', G7, 'Error', { keepH1: true,
   nav: 'home', title: 'Something went wrong',
   render: () => stateCard('alert', 'b', 'Something went wrong', 'Try again. If it keeps happening, contact support.', `<span class="kbd">Error code E-204</span><div class="row">${btn('Try again', { ic: 'refresh', act: 'retry' })}${btn('Contact support', { k: 'ghost', go: 'c66' })}</div><p class="xs mut">No technical details are shown. Your data is safe.</p>`)
 });

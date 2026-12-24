@@ -271,7 +271,7 @@ screen('c17', G2, 'Specialist', {
 ACT.bookStaff = id => { S.book.staff = id; go('c21'); };
 ACT.pickSlot = a => { const [id, d, ...t] = a.split(':'); S.book.staff = id; S.book.day = +d; S.book.time = t.join(':'); go('c23'); };
 
-screen('c18', G2, 'Location', {
+screen('c18', G2, 'Location', { keepH1: true,
   nav: 'home', title: salon().name,
   mount: () => lxBarMount(),
   render: () => {

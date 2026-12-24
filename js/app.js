@@ -89,6 +89,10 @@ function patchNode(x, y) {
     try { def.mount && def.mount(app); } catch (e) { console.error(e); }
     try { typeof ctaDock === 'function' && ctaDock(); } catch (e) { console.error(e); }
     try { typeof glassHeader === 'function' && glassHeader(); } catch (e) { console.error(e); }
+    // One title per screen (iOS/HIG): when the page's own h1 only repeats the header title, it is kept for screen readers but not shown
+    try { const t = app.querySelector('.top .ttl span'), h = app.querySelector('#view h1, .view h1');
+      if (t && h && !def.keepH1) { const w = x => x.toLowerCase().replace(/[^a-z& ]/g, ' ').split(/\s+/).filter(z => z && !['the', 'a', 'your', 'my', 'this', 'choose'].includes(z));
+        const tw = w(t.textContent), hw = w(h.textContent); h.classList.toggle('h1-dup', tw.length > 0 && hw.length <= tw.length + 1 && tw.every(z => hw.includes(z) || hw.includes(z.replace(/s$/, '')))); } } catch (e) {}
     try { const sh = document.querySelector('.shell.imx'), v = document.getElementById('view'), tp = sh && sh.querySelector('.top'); if (tp && v) { const f = () => tp.classList.toggle('sc', v.scrollTop > 40); v.addEventListener('scroll', f, { passive: true }); f(); } } catch (e) { console.error(e); }
     drawDrawer();
   }

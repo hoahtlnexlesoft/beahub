@@ -202,7 +202,7 @@ screen('c43', G4, 'Orders', {
 });
 
 const orderMiniOld = `<div class="card row"><span class="art" style="width:64px;height:64px;flex:none">${ART.product('shampoo')}</span><span style="flex:1;display:grid"><span class="eyebrow">Order</span><b>ORD-003</b><span class="mut sm">2 × Silk Repair Shampoo · 1 × Calm Hand Cream · $92.66</span></span></div>`;
-screen('c44', G4, 'Cancel order', {
+screen('c44', G4, 'Cancel order', { keepH1: true,
   nav: 'shop', title: 'Cancel order', crumb: 'Orders',
   render: () => `<div class="split"><div class="lx"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Orders</span><h1 style="font-size:34px">Cancel this order?</h1></div>${orderMini}
     <div class="col"><span class="flabel">Reason</span><div class="g2">${['Changed my mind', 'Ordered by mistake', 'Found better price', 'Other'].map(r => opt(curF('oc', 'Changed my mind') === r, r, '', `filter:oc:${r}`)).join('')}</div></div>
