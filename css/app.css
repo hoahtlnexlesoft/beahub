@@ -4390,3 +4390,4 @@ button.lx-fact:hover{background:var(--bg)!important}
 .vc-mini.vt-champ{background:var(--gsoft)!important;color:var(--gold)!important}
 .vc-mini.vt-sage{background:var(--lsoft)!important;color:var(--link)!important}
 .vc-sheet>.btn{width:100%!important;height:50px}
+.vt::before,.vt::after{display:none!important}
