@@ -194,7 +194,7 @@ ACT.bookSvc = id => { S.book.items = [id]; if (id === 'combo') S.book.staff = 'e
 ACT.addSvc = id => { if (!S.book.items.includes(id)) S.book.items.push(id); toast('Added to your booking', svc(id).name, 'plus'); go('c21'); };
 const specialistsFor = s => D.staff.filter(x => x.skills.includes(s.cat) || s.cat === 'Combo').slice(0, 3);
 
-screen('c14', G2, 'Service detail', {
+screen('c14', G2, 'Service details', {
   nav: 'home', title: 'Service',
   mount: () => lxBarMount(),
   render: () => {
@@ -218,7 +218,7 @@ screen('c14', G2, 'Service detail', {
   }
 });
 
-screen('c15', G2, 'Combo detail', {
+screen('c15', G2, 'Combo details', {
   nav: 'home', title: 'Combo',
   mount: () => lxBarMount(),
   render: () => {
@@ -251,7 +251,7 @@ screen('c16', G2, 'Our team', {
 });
 ACT.anyStaff = () => { S.book.staff = 'any'; go('c21'); };
 
-screen('c17', G2, 'Specialist', {
+screen('c17', G2, 'Specialist details', {
   nav: 'home', title: 'Specialist',
   mount: () => lxBarMount(),
   render: () => {
@@ -271,7 +271,7 @@ screen('c17', G2, 'Specialist', {
 ACT.bookStaff = id => { S.book.staff = id; go('c21'); };
 ACT.pickSlot = a => { const [id, d, ...t] = a.split(':'); S.book.staff = id; S.book.day = +d; S.book.time = t.join(':'); go('c23'); };
 
-screen('c18', G2, 'Location', { keepH1: true,
+screen('c18', G2, 'Location details', { keepH1: true,
   nav: 'home', title: salon().name,
   mount: () => lxBarMount(),
   render: () => {
@@ -340,7 +340,7 @@ screen('c19', G2, 'Offers', {
     ${note('One voucher per booking or order.')}</div>`;
   }
 });
-screen('c20', G2, 'Offer detail', {
+screen('c20', G2, 'Offer details', {
   nav: 'home', title: 'Offer',
   render: () => {
     const o = D.offers.find(x => x.id === S.cur.offer) || D.offers[0], i = Math.max(0, D.offers.indexOf(o));

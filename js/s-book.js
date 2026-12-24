@@ -214,7 +214,7 @@ ACT.cancelDo = () => { document.querySelector('.scrim')?.remove(); S.booked = fa
 
 // C31 — Booking detail: every field comes from the appointment opened on C35 (default: the next one)
 const MO_I = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
-screen('c31', G3, 'Booking detail', {
+screen('c31', G3, 'Booking details', {
   nav: 'bookings', title: 'Booking', crumb: 'Appointment',
   render: () => {
     const b = typeof apSel === 'function' ? apSel() : { d: 4, m: 'Apr', sv: 'Color Treatment', t: '10:00 – 11:30 AM', who: 'Emily R.', sk: 'er', loc: 'Downtown', pz: '$135.60', st: ['Confirmed', 'ok'], dur: 90 };

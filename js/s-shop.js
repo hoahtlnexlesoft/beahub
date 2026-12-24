@@ -128,7 +128,7 @@ screen('c37', G4, 'All products', {
 });
 ACT.more = () => { const m = document.getElementById('more'); m.innerHTML = `<div class="g4" style="width:100%">${[0, 1, 2, 3].map(() => '<div class="col"><div class="sk" style="aspect-ratio:1"></div><div class="sk" style="height:14px;width:70%"></div><div class="sk" style="height:14px;width:40%"></div></div>').join('')}</div>`; later(() => { m.innerHTML = '<p class="mut sm">You have seen everything in the shop.</p>'; }, 1200); };
 
-screen('c38', G4, 'Product', {
+screen('c38', G4, 'Product details', {
   nav: 'shop', title: 'Product',
   mount: () => lxBarMount(),
   render: () => {

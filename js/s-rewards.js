@@ -52,7 +52,7 @@ screen('c51', G5, 'Rewards catalog', {
 });
 
 const rw = () => D.rewards.find(r => r.id === S.cur.reward) || D.rewards[0];
-screen('c52', G5, 'Reward detail', {
+screen('c52', G5, 'Reward details', {
   nav: 'rewards', title: 'Reward',
   render: () => {
     const r = rw(), pts = r.unit === 'points', val = r.title.match(/\$\d+/)?.[0];
@@ -96,7 +96,7 @@ screen('c54', G5, 'My vouchers', {
 });
 
 const vxBars = code => { let x = 0, r = ''; const seq = [2, 1, 1, 2, 3, 2]; [...('*' + code + '*')].forEach((ch, i) => { const n = ch.charCodeAt(0) * 7 + i * 13; for (let k = 0; k < 6; k++) { const w = 1 + ((n >> k) + seq[k]) % 3; if (k % 2 === 0) r += `<rect x="${x}" width="${w}" height="44"/>`; x += w; } x += 1; }); return `<svg class="vx-bars" viewBox="0 0 ${x} 44" preserveAspectRatio="none" aria-hidden="true">${r}</svg>`; };
-screen('c55', G5, 'Voucher', {
+screen('c55', G5, 'Voucher details', {
   nav: 'rewards', title: 'Voucher',
   render: () => {
     const v = D.vouchers.find(x => x.code === S.cur.voucher) || D.vouchers[0];
@@ -159,7 +159,7 @@ screen('c57', G5, 'Gift cards', {
   render: () => `<div class="gfl"><div class="gfl-g">${GIFTS.map((g, i) => `<button class="lx-gbtn" data-go="c58" data-set="gift=${i}" aria-label="Gift card ${g.code}, ${g.amt}, ${g.st}">${giftCard(g)}</button>`).join('')}</div>
     <div class="gfl-a">${btn('Buy a gift card', { full: true, ic: 'gift', go: 'c59' })}<p>Gift cards can be used at the salon or online at checkout.</p></div></div>`
 });
-screen('c58', G5, 'Gift card', {
+screen('c58', G5, 'Gift card details', {
   nav: 'rewards', title: 'Gift card',
   render: () => {
     const g = GIFTS[S.cur.gift || 0];
