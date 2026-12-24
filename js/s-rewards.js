@@ -140,23 +140,38 @@ screen('c56', G5, 'Points history', {
 });
 
 const giftVis = (amt, code, st, exp, rot = 0) => `<div class="gc lx-gift" style="transform:rotate(${rot}deg)"><div class="between">${ART.logo(22, '', '#fff')}${st ? `<span class="tag" style="background:rgb(255 255 255/.2);color:#fff">${st}</span>` : ''}</div><div><div class="serif" style="font-size:42px;line-height:1">${amt}</div><div class="between" style="opacity:.85;font-size:13px"><span>${code}</span><span>${exp}</span></div></div></div>`;
+// Gift cards this customer holds. `qr` is the real QR of the code: 21 rows of 21 modules, 6 hex digits a row.
+const GIFTS = [
+  { amt: '$75.00', code: 'GC-8842-0192', st: 'Active', exp: '12 Feb 2027', got: '1 Feb 2026', qr: 'fe43f8824a08ba02e8bab2e8ba72e882aa08feabf800c000623b406999e02315c0bce7500f7d8000b028fe67d8820048ba5f28ba3720bafd9882d608fe5ef8',
+    tx: [['gift', 'Gift card purchased', '1 Feb 2026', '+$75.00', 1]] },
+  { amt: '$25.00', code: 'GC-1120-4471', st: 'Partly used', exp: '1 Jan 2027', got: '1 Jan 2026', champ: 1, qr: 'fe4bf8825a08ba9ae8ba5ae8baa2e882f208feabf80078004ac5a0d4a2d8d667f88d6b90b38e8000a7d0fe19408231c8baaea8ba5818ba52a082a6a8fe6e38',
+    tx: [['scissors', 'Haircut & Blowdry', '24 Jan 2026 · Downtown', '−$25.00', 0], ['gift', 'Gift card received', '1 Jan 2026 · from Mai', '+$50.00', 1]] }];
+const giftCard = g => { let v = giftVis(g.amt, g.code, g.st, 'Expires ' + g.exp); if (g.champ) v = v.replace('class="gc lx-gift"', 'class="gc lx-gift champ"').replace(ART.logo(22, '', '#fff'), ART.logo(22, '', '#2E2414')); return v; };
+function qrSvg(hex, label) {
+  const n = 21, on = (x, y) => (parseInt(hex.substr(y * 6, 6), 16) >> (23 - x)) & 1, eye = (x, y) => (x < 7 && y < 7) || (x > 13 && y < 7) || (x < 7 && y > 13);
+  let d = '';
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (on(x, y) && !eye(x, y)) d += `<rect x="${x + .03}" y="${y + .03}" width=".94" height=".94" rx=".3"/>`;
+  const e = (x, y) => `<rect x="${x + .5}" y="${y + .5}" width="6" height="6" rx="1.7" fill="none" stroke="currentColor"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3" rx=".9"/>`;
+  return `<svg class="gqr" viewBox="0 0 21 21" fill="currentColor" role="img" aria-label="${label}">${d}${e(0, 0)}${e(14, 0)}${e(0, 14)}</svg>`;
+}
 screen('c57', G5, 'Gift cards', {
   nav: 'rewards', title: 'Gift cards',
-  render: () => `<div class="lx"><div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">2 active cards</span><h1 style="font-size:34px">Gift cards</h1></div>${btn('Buy a gift card', { ic: 'gift', go: 'c59' })}</div>
-    <p class="mut" style="margin:-8px 0 0">Gift cards can be used at the salon or online at checkout.</p>
-    <div class="lx-g3"><button class="lx-gbtn" data-go="c58" data-set="gift=0">${giftVis('$75.00', 'GC-8842-0192', 'Active', 'Expires 12 Feb 2027')}</button><button class="lx-gbtn" data-go="c58" data-set="gift=1">${giftVis('$25.00', 'GC-1120-4471', 'Partly used', 'Expires 1 Jan 2027').replace('class="gc lx-gift"', 'class="gc lx-gift champ"')}</button>
-    <button class="lx-addcard" data-go="c59">${lxIc('plus')}<b>Give a little glow</b><span class="mut xs">They choose the service</span></button></div></div>`
+  render: () => `<div class="gfl"><div class="gfl-g">${GIFTS.map((g, i) => `<button class="lx-gbtn" data-go="c58" data-set="gift=${i}" aria-label="Gift card ${g.code}, ${g.amt}, ${g.st}">${giftCard(g)}</button>`).join('')}</div>
+    <div class="gfl-a">${btn('Buy a gift card', { full: true, ic: 'gift', go: 'c59' })}<p>Gift cards can be used at the salon or online at checkout.</p></div></div>`
 });
 screen('c58', G5, 'Gift card', {
   nav: 'rewards', title: 'Gift card',
   render: () => {
-    const g = [['$75.00', 'GC-8842-0192', 'Active', '12 Feb 2027'], ['$25.00', 'GC-1120-4471', 'Partly used', '1 Jan 2027']][S.cur.gift || 0];
-    return `<div class="split"><div class="lx"><div style="max-width:460px">${giftVis(g[0], g[1], g[2], 'Expires ' + g[3]).replace('class="gc lx-gift"', `class="gc lx-gift${S.cur.gift == 1 ? ' champ' : ''}"`)}</div>
-      <div class="lx-ticket"><div style="flex:1;display:grid;gap:4px"><span class="lx-ey">Code</span><span class="lx-code">${g[1]}</span><span class="mut sm">Show this at the salon or use the code at checkout.</span></div>${btn('Copy', { k: 'ghost', ic: 'copy', act: `copy:${g[1]}` })}</div>
-      ${lxCard('Transactions', `<div class="lx-list">${S.cur.gift ? lxRow({ i: 'gift', t: 'Gift card received', d: '1 Jan 2026 · from Mai', r: '<b class="lx-pt up">+$50.00</b>' }) + lxRow({ i: 'scissors', t: 'Haircut & Blowdry', d: '24 Jan 2026 · Downtown', r: '<b class="lx-pt">−$25.00</b>' }) : lxRow({ i: 'gift', t: 'Gift card purchased', d: '1 Feb 2026', r: '<b class="lx-pt up">+$75.00</b>' }) + lxRow({ i: 'check', t: 'Ready to use', d: 'Full balance available', r: '' })}</div>`)}</div>
-    <aside class="side"><div class="lx-card"><span class="lx-ey">Balance</span><span class="lx-big">${g[0]}</span><span class="mut sm">Gift card ${g[1]}</span>${btn('Add to Apple Wallet', { full: true, k: 'ink', ic: 'wallet', act: 'toast:Added to Wallet|' + g[1] + '|wallet' })}<p class="xs mut">Expires ${g[3]}. Treat this code like cash.</p></div></aside></div>`;
+    const g = GIFTS[S.cur.gift || 0];
+    return `<div class="gfd"><section class="gfd-a">${giftCard(g)}<div class="gfd-bal"><span class="lx-ey">Balance</span><b>${g.amt}</b><small>Gift card ${g.code}</small></div></section>
+      <section class="gfd-b"><div class="gfd-c"><div class="gfd-ch"><div><small>Code</small><b>${g.code}</b></div><button class="gfd-cp" data-act="copy:${g.code}">${ic('copy', 18)}Copy</button></div>
+        <div class="gfd-q">${qrSvg(g.qr, 'QR code for gift card ' + g.code)}<p>Show this at the salon or use the code at checkout.</p></div></div>
+        ${lxCard('Transactions', `<div class="lx-list">${g.tx.map(([i, t, d, r, up]) => lxRow({ i, t, d, r: `<b class="lx-pt${up ? ' up' : ''}">${r}</b>` })).join('')}</div>`)}</section>
+      <section class="gfd-w">${btn('Add to Apple Wallet', { full: true, k: 'ghost', ic: 'wallet', act: 'toast:Added to Wallet|' + g.code + '|wallet' })}<p>Expires ${g.exp}. Treat this code like cash.</p>
+        <button class="gfd-t" data-act="giftTerms">${lxIc('doc')}<span><b>Gift card terms</b><small>Version 1.0 · Accepted ${g.got}</small></span>${ic('right', 16)}</button></section></div>`;
   }
 });
+ACT.giftTerms = () => { const g = GIFTS[S.cur.gift || 0]; dialog(`<h2>Gift card terms</h2><p class="mut sm">Version 1.0 · Accepted at purchase ${g.got}</p>${lxChecks(['Use it at every BeaHub salon or online at checkout', 'Spend it over several visits until the balance is used', `Valid until ${g.exp}`, 'Not exchangeable for cash'])}<p class="mut sm">Newer terms do not change the terms saved with this card.</p>${btn('Close', { full: true, k: 'quiet' }).replace('<button', '<button data-close')}`); };
 
 screen('c59', G5, 'Buy a gift card', {
   nav: 'rewards', title: 'Buy a gift card',

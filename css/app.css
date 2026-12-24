@@ -5304,3 +5304,37 @@ body:not(.cmp) .ci2-wrap .seg>*{padding-inline:6px!important;font-size:13px!impo
 .dlg:focus{outline:none}
 /* side column starts level with the main column: the scroller's own padding already clears the header */
 .main.gh .side.side,.main.gh .lx-split>aside.aside,.main.gh .lx-split>aside,.main.gh .gb-prev{top:0!important}
+
+/* Gift cards (C57): the cards first, then one clear way to buy, then the note */
+.gfl{display:grid;gap:20px}
+.gfl-g{display:grid;gap:16px}
+.gfl .lx-gbtn,.gfl .gc{width:100%}
+.gfl .gc,.gfd .gc{aspect-ratio:1.9;padding:20px;border-radius:20px}
+.gfl-a{display:grid;gap:12px;justify-items:center;text-align:center}
+.gfl-a .btn.btn{width:100%!important;max-width:420px!important;height:54px!important;font-size:16px!important}
+.gfl-a p{margin:0;max-width:34ch;font-size:13.5px;line-height:1.45;color:var(--mut);text-wrap:balance}
+/* Gift card (C58): card, balance, code with its QR, history, wallet, terms */
+.gfd,.gfd>section{display:grid;gap:16px;min-width:0;align-content:start}
+.gfd-bal{display:grid;justify-items:center;gap:4px;padding:4px 0;text-align:center}
+.gfd-bal b{font-family:var(--serif);font-size:44px;font-weight:500;line-height:1.05;letter-spacing:-.01em}
+.gfd-bal small{font-size:13.5px;color:var(--mut)}
+.gfd-c{border-radius:20px;background:var(--surf);border:1px solid var(--hair,var(--line));box-shadow:var(--sh);overflow:hidden}
+.gfd-ch{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1.5px dashed var(--line)}
+.gfd-ch>div{display:grid;gap:2px}.gfd-ch small{font-size:13px;color:var(--mut)}
+.gfd-ch b{font-size:18px;font-weight:700;letter-spacing:.05em;font-variant-numeric:tabular-nums}
+.gfd-cp{display:inline-flex;align-items:center;gap:8px;height:44px;margin-right:-12px;padding:0 12px;border:0;border-radius:14px;background:none;font:inherit;font-size:14.5px;font-weight:700;color:var(--rink);cursor:pointer}
+@media (hover:hover){.gfd-cp:hover{background:var(--rsoft)}}
+.gfd-q{display:grid;justify-items:center;gap:16px;padding:24px 20px 20px;text-align:center}
+.gqr{width:min(200px,58%);height:auto;padding:14px;box-sizing:content-box;border-radius:20px;background:#fff;color:#241722}
+.gfd-q p,.gfd-w p{margin:0;font-size:13.5px;line-height:1.45;color:var(--mut)}
+.gfd-w{text-align:center}
+.gfd-w .btn.btn{width:100%!important;max-width:none!important;height:52px!important;font-size:15.5px!important}
+.gfd-t{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border-radius:20px;border:1px solid var(--hair,var(--line));background:var(--surf);box-shadow:var(--sh);font:inherit;color:inherit;text-align:left;cursor:pointer}
+.gfd-t>span:nth-of-type(2),.gfd-t>span:last-of-type{flex:1;display:grid;gap:2px}
+.gfd-t b{font-size:15px}.gfd-t small{font-size:13px;color:var(--mut)}
+@media (min-width:761px){
+  .gfl-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gfl{gap:28px}
+  .gfd{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:20px 24px}
+  .gfd-b{grid-column:2;grid-row:1/3}.gfd-a{grid-column:1;grid-row:1}.gfd-w{grid-column:1;grid-row:2}
+}
