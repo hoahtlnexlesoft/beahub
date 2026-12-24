@@ -4391,3 +4391,28 @@ button.lx-fact:hover{background:var(--bg)!important}
 .vc-mini.vt-sage{background:var(--lsoft)!important;color:var(--link)!important}
 .vc-sheet>.btn{width:100%!important;height:50px}
 .vt::before,.vt::after{display:none!important}
+
+/* ===== Offers & points v2: voucher row and points row are twin tiles with one rhythm ===== */
+.op-card{display:grid;gap:12px}
+.op-card>h3{margin:0}
+.op-list{display:grid;gap:10px}
+.op-list .col{display:contents}
+.op-list .opt{min-height:68px;padding:12px 14px!important;gap:12px!important;border-radius:var(--r-card)!important;border:1px solid var(--hair)!important;background:var(--surf)!important}
+.op-list .opt .ico{width:44px;height:44px;border-radius:12px}
+.vcx{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:12px 14px;border:1px dashed color-mix(in srgb,var(--rose) 45%,var(--hair));border-radius:var(--r-card);background:light-dark(#FFFAFC,#241A21);font:inherit;color:inherit;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.vcx:hover{border-color:var(--rose);background:var(--rsoft)}
+.vcx-ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--rsoft);color:var(--rink);--t1:#F5A9CA;--t2:#B5DC8C}
+.vcx-t{flex:1;min-width:0;display:grid;gap:3px}
+.vcx-t b{font-size:15px;font-weight:800;line-height:1.25}
+.vcx-t small{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vcx-t small.ok{display:inline-flex;align-items:center;gap:4px;color:var(--link);font-weight:700}
+.vcx-go{flex:none;display:inline-flex;align-items:center;gap:2px;height:32px;padding:0 12px;border-radius:999px;background:var(--surf);box-shadow:0 0 0 1px var(--hair);font-size:13px;font-weight:700;color:var(--rink)}
+.vcx.on{border-style:solid;border-color:var(--hair);background:var(--surf)}
+.vcx-stub{flex:none;display:grid;place-content:center;justify-items:center;width:56px;height:48px;border-radius:10px;gap:1px}
+.vcx-stub b{font:500 18px/1 var(--serif)}
+.vcx-stub small{font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.vcx-stub small{font-size:11px;letter-spacing:.1em}
+.vcx-stub.vt-rose{background:var(--rsoft);color:var(--rink)}.vcx-stub.vt-plum{background:light-dark(#F1EAF1,#2E2230);color:var(--plum2)}
+.vcx-stub.vt-champ{background:var(--gsoft);color:var(--gold)}.vcx-stub.vt-sage{background:var(--lsoft);color:var(--link)}
+.lx-card.vc-card{padding:12px!important}
+.op-list .opt .ico{display:grid!important;place-items:center;flex:none;background:var(--gsoft)!important;color:var(--gold)!important}.op-list .opt .ico svg{width:22px;height:22px}

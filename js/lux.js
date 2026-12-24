@@ -123,12 +123,12 @@ function vcTicket(v, i, on, ctx) {
     <span class="vt-ck">${ic('check', 13)}</span></button>`;
 }
 function vcRow(ctx) {
-  const c = VC_CTX[ctx], code = c.get(), v = D.vouchers.find(x => x.code === code), n = c.list().length;
+  const c = VC_CTX[ctx], code = c.get(), list = c.list(), v = D.vouchers.find(x => x.code === code), n = list.length;
   if (v) {
-    const i = Math.max(0, c.list().findIndex(x => x.code === code));
-    return `<button class="vc-row on" data-act="vcOpen:${ctx}" aria-haspopup="dialog"><span class="vc-mini vt-${VC_THEMES[i % VC_THEMES.length]}"><b>${vcBig(v)}</b></span><span class="vc-rt"><b>${v.title} · ${v.code}</b><small class="ok">You save ${money(c.save())}</small></span><span class="vc-go">Change</span></button>`;
+    const i = Math.max(0, list.findIndex(x => x.code === code));
+    return `<button class="vcx on" data-act="vcOpen:${ctx}" aria-haspopup="dialog"><span class="vcx-stub vt-${VC_THEMES[i % VC_THEMES.length]}"><b>${vcBig(v)}</b><small>off</small></span><span class="vcx-t"><b>${v.title}</b><small class="ok">${ic('check', 13)}You save ${money(c.save())}</small></span><span class="vcx-go">Change</span></button>`;
   }
-  return `<button class="vc-row" data-act="vcOpen:${ctx}" aria-haspopup="dialog"><span class="vc-mini vt-rose">${ic('tag', 18)}</span><span class="vc-rt"><b>Add a voucher</b><small>${n} available for you</small></span><span class="vc-go">${n} ${ic('right', 15)}</span></button>`;
+  return `<button class="vcx" data-act="vcOpen:${ctx}" aria-haspopup="dialog"><span class="vcx-ic">${ic('ticket', 22)}</span><span class="vcx-t"><b>Add a voucher</b><small>${n} available for you</small></span><span class="vcx-go">Choose ${ic('right', 14)}</span></button>`;
 }
 function vcSheet(ctx) {
   const c = VC_CTX[ctx], code = c.get();
