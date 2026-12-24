@@ -23,8 +23,8 @@ button), iPhone Duo (`?duo=1`, narrow right rail).
 **Direction.** *Clean, airy, quietly luxurious: nested white cards on a warm cream canvas, bold sans
 names, serif figures, one pink accent, almost no decoration.*
 
-**Exclusions.** No background patterns, stripes, sparkles, glows or aurora washes. Plum is not a
-primary button colour. No emoji as icons.
+**Exclusions.** No background patterns, stripes, sparkles, glows or aurora washes. Primary buttons are deep plum with the wave
+(see Components); pink is the accent. No emoji as icons.
 
 **Decision contract.**
 - *Outcome:* a customer completes a booking or purchase without hunting for the button.
