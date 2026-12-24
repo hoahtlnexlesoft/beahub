@@ -65,7 +65,7 @@ screen('c53', G5, 'Redeem reward', {
   render: () => {
     const r = rw(), after = D.user.points - r.cost, val = r.title.match(/\$\d+/)?.[0];
     if (S.cur.redeemed) return `<div class="lx"><section class="bk-done">
-      <div class="bk-dl">${succ('gift')}<span class="lx-ey">Reward unlocked</span><h1 class="bk-t">It's in your wallet.</h1><p class="lead" style="margin:0">A voucher for ${r.title.toLowerCase()} is ready to use.</p><div class="row" style="gap:10px;flex-wrap:wrap;justify-content:center">${btn('View my vouchers', { go: 'c54', ar: true })}${btn('Use in booking', { k: 'ghost', go: 'c21' })}</div></div>
+      <div class="bk-dl">${succ()}<span class="lx-ey">Reward unlocked</span><h1 class="bk-t">It's in your wallet.</h1><p class="lead" style="margin:0">A voucher for ${r.title.toLowerCase()} is ready to use.</p><div class="row" style="gap:10px;flex-wrap:wrap;justify-content:center">${btn('View my vouchers', { go: 'c54', ar: true })}${btn('Use in booking', { k: 'ghost', go: 'c21' })}</div></div>
       <div>${lxVch({ code: 'REWARD10', title: r.title, val: val ? val + ' off' : 'Free', exp: 'Expires in 90 days' })}</div></section></div>`;
     return `<div class="split"><div class="lx"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Confirm redemption</span><h1 style="font-size:34px">Redeem reward</h1></div>
       <div class="lx-card bk-mini"><span class="bk-svph" style="width:96px;height:96px">${ART.service(rwArt[r.id] || 'Hair')}</span><div class="lx-rt" style="gap:4px"><span class="lx-ey">${val ? val + '.00' : 'Free'} · ${r.cost} points</span><b style="font-family:var(--serif);font-size:24px;font-weight:500">${r.title}</b><span>${r.note}</span></div></div>
