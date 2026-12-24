@@ -14,7 +14,9 @@ for f in sorted(os.listdir(SRC+'/js')):
           "const PH_BASE = (document.currentScript && document.currentScript.src) ? new URL('../assets/ph/', document.currentScript.src).href : 'assets/ph/';\nconst PH = (id, w = 800, extra = '') => id ? `<img class=\"ph\" src=\"${PH_BASE}${id}")
     s=re.sub(r'(["\'(`])/assets/', r'\1../assets/', s)
     put('js/'+f, s)
-put('css/app.css', re.sub(r'url\((["\']?)/assets/', r'url(\1../assets/', open(SRC+'/css/app.css').read()))
+for f in sorted(os.listdir(SRC+'/css')):
+    if f.endswith('.css'): put('css/'+f, re.sub(r'url\((["\']?)/assets/', r'url(\1../assets/', open(f'{SRC}/css/{f}').read()))
+if os.path.isdir(SRC+'/assets'): shutil.copytree(SRC+'/assets', OUT+'/assets', dirs_exist_ok=True)
 for f in os.listdir(SRC+'/staff'):
     s=open(f'{SRC}/staff/{f}').read()
     if f.endswith('.html'):
