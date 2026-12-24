@@ -5258,3 +5258,4 @@ body:not(.cmp) .ci2-wrap .seg>*{padding-inline:6px!important;font-size:13px!impo
 /* booking detail timeline: a cancelled / no-show end step is not a success */
 .timeline .tl.end .d{background:var(--surf2)!important;border-color:var(--line)!important;color:var(--mut)!important}
 .timeline .tl.end b{color:var(--mut)}
+.obx-cta{box-shadow:0 12px 26px -12px rgb(0 0 0/.6)!important;border:0!important}
