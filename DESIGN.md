@@ -172,3 +172,8 @@ with its six-gate justification.
 
 ## Icons
 One family only: Phosphor duotone (MIT), 1.5px line drawn as fill on a 256 grid, soft layer `.t1` tinted rose via `--t1`. Chevrons, x, check, plus, arrows use the regular weight (no soft layer). Rating stars use the fill weight in gold. Icons in tiles 22px; hero icons 24px. Never hand-draw new icons; pull them from `@phosphor-icons/core`.
+
+## Updating the claude.ai artifact (BeaHub · Screens, slug 7538b717-d8ae-4438-822d-201118288da4)
+Vercel deploys from GitHub; the artifact does not. After pushing, run `python3 tools/build_art.py . /tmp/artbuild`
+(makes paths relative, drops favicon links, keeps the claude:search meta), compare sha256 with `list_files`,
+and publish every file that differs (patch mode) — not just the ones you touched.
