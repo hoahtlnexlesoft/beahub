@@ -5136,3 +5136,26 @@ body:not(.cmp) .ci2-wrap .seg>*{padding-inline:6px!important;font-size:13px!impo
 .wl-gc i{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgb(255 245 225/.55) 50%,transparent 65%)}
 .wl-gc svg.i{position:relative;--t1:rgb(255 255 255/.35)}
 .wl-n{flex:none;height:24px;padding:0 10px;border-radius:999px;display:inline-flex;align-items:center;font-size:12px;font-weight:700;color:#2F6B45;background:#E5F1E5}
+
+/* Photo heroes on phone and folded Duo: shorter, so the page below is in view. Booking detail: one action row, Directions and Calendar as round icon buttons (their labels stay for screen readers) */
+@media (max-width:760px){
+  .lx-hero.tall{min-height:300px}
+  .lx-hero.tall .lx-hin{padding-top:96px}
+  .lx-hero.tall.lx-person{min-height:340px}.lx-hero.tall.lx-person .lx-hin{padding-top:150px}
+  .lx-hero.tall.bd-hero{min-height:0}
+  .lx-hero.bd-hero .lx-hin{padding:16px!important;gap:8px}
+  .lx-hero.bd-hero .lx-htop{justify-content:space-between}
+  .lx-hero.bd-hero .lx-hmain{margin-top:24px}
+  .lx-hero.bd-hero .lx-hact{flex-wrap:nowrap;margin-top:4px}
+  .lx-hero.bd-hero .lx-hact>.btn:first-child{flex:1 1 0!important;height:44px!important}
+  .lx-hero.bd-hero .lx-hact>.btn.lite{flex:0 0 44px!important;width:44px!important;height:44px!important;padding:0!important;gap:0;font-size:0!important;border-radius:50%!important;justify-content:center}
+  .lx-hero.bd-hero .lx-hact>.btn.lite>svg{width:20px!important;height:20px!important}
+}
+@media (max-width:760px){.lx-hero.tall .lx-hs{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}}
+.lx-hero.bd-hero .lx-hph::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgb(27 15 27/.72),rgb(27 15 27/.3) 45%,transparent 70%)}
+@media (min-width:761px){
+  .lx-hero.tall.bd-hero{min-height:0!important}
+  .lx-hero.bd-hero .lx-hin{padding:24px!important;gap:12px}
+  .lx-hero.bd-hero .lx-hact{flex-wrap:nowrap}
+  .lx-hero.bd-hero .lx-hact>.btn:first-child,.lx-hero.bd-hero .lx-hact>.btn:first-child~.btn{flex:0 0 auto!important;height:44px!important;padding:0 18px!important;white-space:nowrap}
+}

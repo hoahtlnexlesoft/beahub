@@ -216,7 +216,7 @@ screen('c31', G3, 'Booking detail', {
   nav: 'bookings', title: 'Booking', crumb: 'Bookings',
   render: () => {
     const st = S.checkedIn ? 2 : 1;
-    return `${lxHero({ img: ART.service('Color'), tall: true, eyebrow: 'Booking · Downtown', pill: lxPill(S.checkedIn ? 'Checked in' : 'Confirmed', 'ok'), title: 'Sat, 4 Apr', sub: '10:00 AM – 11:30 AM · Color Treatment with Emily R.',
+    return `${lxHero({ cls: 'bd-hero', img: ART.service('Color'), tall: true, eyebrow: 'Booking · Downtown', pill: lxPill(S.checkedIn ? 'Checked in' : 'Confirmed', 'ok'), title: 'Sat, 4 Apr', sub: '10:00 AM – 11:30 AM · Color Treatment with Emily R.',
       meta: `${lxM('pin', salon().addr)}${lxM('clock', '90 min')}`,
       actions: `${btn('Show check-in code', { ic: 'qr', go: 'c32' })}${btn('Directions', { k: 'lite', ic: 'nav', go: 'c18' })}${btn('Add to calendar', { k: 'lite', ic: 'cal', act: 'toast:Added to calendar|Sat, 4 Apr · 10:00 AM|cal' })}` })}
     <div class="bd-acts">${[['cal', 'Reschedule', 'Change time', 'c29'], ['x', 'Cancel', 'Free until 24 h', 'c30'], ['receipt', 'Receipt', 'After the visit', 'c33'], ['star', 'Review', 'Rate your visit', 'c34']].map(([i, t, d, g]) => `<button data-go="${g}"><span class="pi-ic">${ic(i, 18)}</span><span class="bk-in"><b>${t}</b><small>${d}</small></span></button>`).join('')}</div>
