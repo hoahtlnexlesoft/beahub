@@ -5236,3 +5236,16 @@ body:not(.cmp) .ci2-wrap .seg>*{padding-inline:6px!important;font-size:13px!impo
 .ap-bar{display:flex;align-items:center;gap:10px}.ap-bar .ap-locs{flex:1;min-width:0}.ap-bar>.ibtn{flex:none}
 .cmp .ap-head{display:none}
 .ap-locs .chip{height:38px!important;min-height:38px!important;padding:0 14px!important;font-size:13.5px!important}.ap-bar{gap:8px}
+
+/* Product cards: one white card, shorter photo to its edges, details with real padding all round */
+.lxp-grid{align-items:stretch}
+.lxp.lxp{gap:0!important;grid-template-rows:auto 1fr;border-radius:20px;overflow:hidden;background:var(--surf);box-shadow:var(--sh)}
+.lxp .lxp-ph{aspect-ratio:1/.86;border-radius:0;box-shadow:none}
+.lxp .lxp-ph img{object-position:50% 46%}
+.lxp.lxp>.lxp-b{gap:4px!important;padding:12px 16px 16px;align-content:start;grid-template-rows:auto 1fr auto}
+.lxp .lxp-b b{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2}
+.lxp .lxp-pr{margin-top:4px}
+@media (hover:hover){.lxp:hover{box-shadow:0 2px 6px rgb(43 26 43/.05),0 14px 28px -16px rgb(43 26 43/.28)}}
+@media (max-width:760px){.lxp.lxp>.lxp-b{padding:12px 12px 14px}.lxp .lxp-add{right:8px;bottom:8px}.lxp .lxp-rt{top:8px;left:8px}}
+.lxp .lxp-ph img[src*="1597931752949"]{object-position:50% 88%}
+@media (min-width:761px){body.duo:not(.cmp) .hm3-shop{grid-template-columns:repeat(3,minmax(0,1fr))!important}}

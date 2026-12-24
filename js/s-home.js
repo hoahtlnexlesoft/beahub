@@ -72,7 +72,7 @@ screen('c09', G2, 'Home', {
       <div class="hm5-foot"><span class="hm5-id">${D.user.first} ${D.user.last[0]}. · ${D.user.code}</span><span class="hm5-go">Redeem ${ic('arrow', 16)}</span></div>
     </section>
 
-    <section class="sec">${sech('Shop bestsellers', 'c36')}<div class="g3 hm3-row hm3-shop">${sellers.map(prodCard).join('')}</div></section>`;
+    <section class="sec">${sech('Shop bestsellers', 'c36')}<div class="g3 hm3-row hm3-shop">${sellers.map(p => lxProd(p)).join('')}</div></section>`;
   }
 });
 
