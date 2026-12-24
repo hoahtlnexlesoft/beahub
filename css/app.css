@@ -4448,3 +4448,4 @@ svg.i .t1,.cat-ic .t1,.tab-ic .t1{display:inline;fill:var(--t1,color-mix(in srgb
 body:not(.duo) :is(.ico,.pi-ic,.lx-ic,.ps-ic,.pl-ic,.mp-ic:not(.th)) svg.i{width:22px!important;height:22px!important}
 .rate button svg{stroke:none!important;fill:color-mix(in srgb,var(--gold) 22%,var(--surf2))!important}
 .rate button.on svg{fill:var(--gold)!important}
+.check>span{position:relative;top:-2px}
