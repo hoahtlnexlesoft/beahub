@@ -299,7 +299,7 @@ screen('c48', G4, 'Payment methods', {
       <button class="addnew wl-add" data-act="addCard"><span class="addnew-i">${ic('plus', 18)}</span><span class="bk-in"><b>Add a new card</b><small>Visa, Mastercard, Amex or Apple Pay</small></span>${ic('right', 16)}</button>
       <button class="wl-gift" data-go="c57"><span class="wl-gc" aria-hidden="true"><i></i>${ic('gift', 16)}</span><span class="bk-in"><b>Gift cards</b><small>Use at checkout · $25.00</small></span><span class="wl-n">2 active</span>${ic('right', 16)}</button></div></div>`
 });
-ACT.addCard = () => dialog(`<span class="ico rose" style="width:56px;height:56px;border-radius:18px">${ic('lock', 26)}</span><h2>Add a card</h2><p class="mut">Cards are entered in our payment partner's secure form, so BeaHub never sees your full number. This prototype does not open that form.</p><div class="row">${btn('Close', { k: 'ghost' }).replace('<button', '<button data-close')}</div>`);
+ACT.addCard = () => dialog(`<div class="es-dlg">${esArt('card')}</div><h2>Add a card</h2><p class="mut">Cards are entered in our payment partner's secure form, so BeaHub never sees your full number. This prototype does not open that form.</p><div class="row">${btn('Close', { k: 'ghost' }).replace('<button', '<button data-close')}</div>`);
 
 screen('c49', G4, 'Payments & receipts', {
   nav: 'profile', title: 'Payments & receipts', crumb: 'Profile',

@@ -60,6 +60,7 @@ function vch(v, go = 'c55') {
 // Empty-state illustrations: thin line art, white fills, a filled badge and a few confetti dots
 const ES_BADGE = {
   plus: '<path d="M88 20v10M83 25h10"/>',
+  lock: '<rect x="83.5" y="24" width="9" height="7" rx="1.6" fill="#fff" stroke="none"/><path d="M85.6 24v-2.2a2.4 2.4 0 0 1 4.8 0V24"/>',
   check: '<path d="M83.5 25.5l3 3 5.5-6"/>',
   clock: '<circle cx="88" cy="25" r="5"/><path d="M88 22.2v3l2 1.4"/>',
   search: '<circle cx="87" cy="24" r="3.6"/><path d="M89.7 26.7l2.8 2.8"/>',
@@ -69,6 +70,7 @@ const ES_BADGE = {
   heart: '<path d="M88 29.5s-5-3-5-6.4a2.6 2.6 0 0 1 5-1 2.6 2.6 0 0 1 5 1c0 3.4-5 6.4-5 6.4z"/>'
 };
 const ES_ART = {
+  card: ['lock', `<rect x="24" y="34" width="66" height="42" rx="7" class="f"/><rect x="24.8" y="44" width="64.4" height="8" class="s" stroke="none"/><path d="M24 44h66M24 52h66"/><rect x="31" y="58" width="11" height="8" rx="2" class="l"/><path d="M50 66h14M70 66h10" class="l"/>`],
   booked: ['check', `<rect x="30" y="28" width="56" height="50" rx="7" class="f"/><path d="M30 43h56"/><rect x="30.8" y="28.8" width="54.4" height="14" rx="6.4" class="s" stroke="none"/><path d="M42 23v10M74 23v10"/>
     ${[0, 1, 2, 3].map(c => [0, 1].map(r => `<rect x="${38 + c * 11}" y="${50 + r * 11}" width="7" height="7" rx="2" class="${c === 1 && r === 1 ? 'a' : 'g'}" stroke="none"/>`).join('')).join('')}<path d="M50 64.6l1.6 1.6 3-3.4" class="ck"/>`],
   order: ['check', `<path d="M33 40h50l-3.5 37a4 4 0 0 1-4 3.6H40.5a4 4 0 0 1-4-3.6z" class="f"/><path d="M47 47v-9a11 11 0 0 1 22 0v9"/><rect x="44" y="55" width="28" height="15" rx="3" class="s" stroke="none"/><path d="M48 60h14M48 65h9" class="l"/>`],
@@ -90,7 +92,7 @@ const ES_ART = {
   user: ['search', `<rect x="30" y="30" width="54" height="46" rx="7" class="f"/><circle cx="47" cy="49" r="7" class="s"/><path d="M36 66c2-6 6-8.5 11-8.5s9 2.5 11 8.5"/><path d="M64 46h12M64 53h9M64 60h11" class="l"/>`],
   sun: ['clock', `<rect x="30" y="28" width="56" height="50" rx="7" class="f"/><path d="M30 41h56"/><path d="M42 23v10M74 23v10"/><circle cx="58" cy="59" r="7" class="a" stroke="none"/>${[0, 45, 90, 135, 180, 225, 270, 315].map(a => { const r = a * Math.PI / 180; return `<path d="M${(58 + Math.cos(r) * 11).toFixed(1)} ${(59 + Math.sin(r) * 11).toFixed(1)}L${(58 + Math.cos(r) * 14).toFixed(1)} ${(59 + Math.sin(r) * 14).toFixed(1)}" class="l"/>`; }).join('')}`]
 };
-const ES_BACK = { alert: 1, cal: 1, scissors: 1, search: 1, user: 1, sun: 1, ticket: 1 };
+const ES_BACK = { card: 1, alert: 1, cal: 1, scissors: 1, search: 1, user: 1, sun: 1, ticket: 1 };
 const esArt = (icn, tone = '', badge) => {
   let [b, body] = ES_ART[icn] || ES_ART.search; if (badge) b = badge;
   const back = ES_BACK[icn] ? '<rect x="40" y="20" width="48" height="46" rx="6" transform="rotate(9 64 43)" class="s"/>' : '';
