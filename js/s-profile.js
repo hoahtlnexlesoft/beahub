@@ -28,7 +28,7 @@ screen('c60', G6, 'Profile', {
       <path d="M-10 112C50 140 100 182 150 214" fill="none" stroke="url(#pfl)" stroke-width="1"/><path d="M410 104C350 132 306 178 278 214" fill="none" stroke="url(#pfl)" stroke-width="1"/></svg>`;
     const stat = (i, l, v, g) => `<button class="pf3-st" data-go="${g}"><span class="pf3-sl">${ic(i, 16)}${l}</span><b>${v}</b><span class="pf3-go">${ic('right', 14)}</span></button>`;
     return `<div class="lx">
-    <div class="pf3-head"><section class="pf3-hero"><img class="pf3-ph" src="/assets/ph/photo-1626383137804-ff908d2753a2.jpg" alt="" decoding="async">${heroArt}
+    <div class="pf3-head"><section class="pf3-hero">${PH('photo-1626383137804-ff908d2753a2', 1400).replace('class="ph"', 'class="ph pf3-ph"')}${heroArt}
       <div class="pf3-in"><div class="pf3-top"><span class="pf3-ey">${ic('crown', 15)}Gold member · since ${u.since}</span><button class="pf3-glass" data-go="c63" aria-label="Settings">${ic('sliders', 18)}</button></div>
         <div class="pf3-me"><span class="pf3-av">${S.userImg ? meImg(200) : `${u.first[0]}${u.last[0]}`}</span><div class="pf3-who"><h1>${u.first} ${u.last}</h1><p>${u.phone} · ${u.email}</p></div></div>
         <div class="pf3-act"><button class="pf3-pill" data-go="c61">${ic('edit', 16)}Edit profile</button><button class="pf3-pill" data-go="c50">${ic('crown', 16)}Rewards</button></div></div></section>

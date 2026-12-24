@@ -5412,3 +5412,4 @@ body:not(.cmp) .ci2-wrap .seg>*{padding-inline:6px!important;font-size:13px!impo
 .pf3-grp{display:grid;gap:10px}
 .pf3-h{margin:8px 0 0;font:500 26px/1.1 var(--serif);color:#2B1A2B}
 @media (min-width:761px){.pf3-head{gap:12px}.pf3-code{margin-top:0}}
+.pf3-hero>.pf3-ph{position:absolute;inset:0 0 0 26%;width:74%;height:100%;object-fit:cover;z-index:-2}
