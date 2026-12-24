@@ -2,7 +2,7 @@
 --bg:light-dark(#F8F4F1,#121014);--surf:light-dark(#FFFFFF,#1C191E);--surf2:light-dark(#F2ECE8,#262128);--ink:light-dark(#1E1A1F,#F4EFF1);--mut:light-dark(#6B646D,#A9A1AB);--line:light-dark(#E8E1DC,#342E36);
 --rose:light-dark(#CE3A7A,#EC5C97);--rink:light-dark(#B4245F,#F27EAD);--rsoft:light-dark(#FBEAF1,#3A1F2C);--leaf:#7BB441;--link:light-dark(#3F6E1C,#A2D46D);--lsoft:light-dark(#EDF5E4,#1F2A17);
 --plum:light-dark(#2B1A2B,#0D090E);--plum2:light-dark(#3D2540,#1E1420);--gold:light-dark(#A47A52,#D6B08A);--gsoft:light-dark(#F6EEE5,#2C241C);--warn:light-dark(#A85A00,#F2B25C);--wsoft:light-dark(#FDF1E2,#33260F);--bad:light-dark(#B3261E,#F28B82);--bsoft:light-dark(#FCEBEA,#3A1D1B);
---sh:0 1px 2px rgb(30 20 30/.05),0 8px 24px -12px rgb(30 20 30/.18);--sh2:0 24px 60px -20px rgb(30 15 35/.35);--r:20px;--serif:"Fraunces",Georgia,serif;--sans:"Manrope",system-ui,sans-serif}
+--sh:0 1px 2px rgb(30 20 30/.05),0 8px 24px -12px rgb(30 20 30/.18);--sh2:0 24px 60px -20px rgb(30 15 35/.35);--r:20px;--serif:"Noto Serif Display",Georgia,serif;--sans:"Be Vietnam Pro",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -4829,3 +4829,8 @@ body:not(.cmp) :is(.g2,.g3,.g4,.lx-g2,.lx-g3):has(>:is(.card,.lx-card,.ofx,.lx-v
 .main.gh>.top{position:absolute;top:0;left:0;right:0;z-index:40;background:transparent!important;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:1px solid transparent!important;box-shadow:none!important;transition:background-color .25s ease,border-color .25s ease,-webkit-backdrop-filter .25s ease,backdrop-filter .25s ease}
 .main.gh.scrolled>.top{background:color-mix(in srgb,var(--bg) 64%,transparent)!important;-webkit-backdrop-filter:saturate(1.8) blur(22px);backdrop-filter:saturate(1.8) blur(22px);border-bottom-color:color-mix(in srgb,var(--line) 60%,transparent)!important}
 .main.gh .side,.main.gh .lx-split>aside,.main.gh .gb-prev{top:calc(var(--hh,0px) + 12px)!important}
+
+/* ===== Type v2 (24 Dec): Noto Serif Display (display, lining figures) + Be Vietnam Pro (text/UI) — both full Vietnamese ===== */
+:root{--serif:"Noto Serif Display",Georgia,serif;--sans:"Be Vietnam Pro",system-ui,sans-serif}
+body{font-family:var(--sans);font-feature-settings:"lnum" 1,"tnum" 0;-webkit-font-smoothing:antialiased}
+.serif,h1,h2,.lx-pagehead h1{font-variant-numeric:lining-nums}

@@ -61,8 +61,9 @@ so buttons use the slightly deeper `#CE3A7A`.
 
 ### Type
 
-- Display: **Fraunces** (serif). Page titles, prices, figures, point balances.
-- Body/UI: **Manrope**. Everything else. Names in cards are Manrope 800.
+- Display: **Noto Serif Display** (high-contrast serif, lining figures). Page titles, prices, figures, point balances.
+- Body/UI: **Be Vietnam Pro**. Everything else. Names in cards are Be Vietnam Pro 800.
+- Both are self-hosted in `assets/fonts` (Latin, Latin-ext, Vietnamese) via `css/fonts.css`; no Google Fonts request.
 - Scale in use: 11 · 12 · 13 · 14 · 15 · 18 · 24 · 28 · 32 px. **Floor: 11 px.**
 - Eyebrow: 11 px, 800, `0.18em`, uppercase, `--mut` or `--gold`.
 
