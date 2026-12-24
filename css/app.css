@@ -4889,3 +4889,4 @@ html body .ci2-tip{margin:0!important;padding:12px 0!important}
 .ci2-meta div:nth-child(2){justify-items:center}
 .ci2-wrap .seg button{white-space:nowrap}
 body:not(.cmp) .ci2-wrap .seg button{padding-inline:10px;font-size:13.5px}
+.cmp .ci2-wrap .seg button{padding-inline:8px;font-size:12.5px;flex:1 1 auto}
