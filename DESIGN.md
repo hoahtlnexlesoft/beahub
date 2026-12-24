@@ -47,7 +47,7 @@ primary button colour. No emoji as icons.
 | Border | `--line` / `--hair` / `--div` | `#EAE3DE` / `#E7E1DB` / `#F2EDE9` | — | Card border / hairline / list divider |
 | Ink | `--ink` | `#1E1A1F` | `#F4EFF1` | Body and headings |
 | Muted | `--mut` | `#6B646D` | `#A9A1AB` | Secondary text |
-| **Primary** | `--rose` | `#CE3A7A` | `#EC5C97` | The one CTA per screen, active tab tint. Button gradient `#CE3A7A → #BE2D69` |
+| **Primary** | `--rose` | `#CE3A7A` | `#EC5C97` | Brand accent: active tab tint, selected states, badges, links. (Primary buttons are plum since 24 Dec — see Components.) |
 | Primary ink | `--rink` | `#B4245F` | `#F27EAD` | **Pink text on any pink tint** |
 | Primary soft | `--rsoft` | `#FBEAF1` | `#3A1F2C` | Selected option fill, focus halo |
 | Logo green | `--leaf` | `#7BB441` | — | Success dots, check fills, icons. **Never text** |
@@ -89,7 +89,7 @@ so buttons use the slightly deeper `#CE3A7A`.
 
 | Component | Rule |
 |---|---|
-| Primary button | Pink gradient, white label, 44 px (40 compact), radius pill or 12. **One per screen.** |
+| Primary button | **Deep plum** (Triet's choice, 24 Dec): `--wb-bg` gradient `#7A2E68 → #4E1C45 → #30112B` (lighter on the left), fine white wave lines on the right (`::before`), white label, 44 px (40 compact), radius pill or 12. Same on every filled button incl. small ones, onboarding (`.obx-cta`, plus a light rim on photos) and `.pq-cta`. **One per screen.** Pink stays for active tab tint, selected states, links and badges. |
 | Secondary button | White surface, 1 px `--line`, ink label. Outline pill on dark cards. |
 | Icon button | 44 × 44, round, white, `--sh`. Duo 38 px visual with a 44 px hit area. |
 | Chip / filter | 40 px tall, pill. Idle `--surf2`/transparent, selected plum fill with white text. |
