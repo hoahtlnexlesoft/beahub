@@ -9,13 +9,13 @@ screen('c35', G4, 'Bookings', {
     const hist = [[28, 'MAR', 'Color Treatment', 'Emily R. · Downtown', '$132.04'], [12, 'FEB', 'Glow Facial', 'Priya S. · Downtown', '$107.35'], [24, 'JAN', 'Haircut & Blowdry', 'Emily R. · Downtown', '$73.45']];
     return `<div class="lx">
     <div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">${t === 'Active' ? 'Upcoming' : 'Past visits'}</span><h1 style="font-size:34px">${t === 'Active' ? (S.booked ? 'Your next glow.' : 'Nothing booked yet.') : 'Your visit history'}</h1></div>
-      <div class="row" style="gap:8px">${seg(['Active', 'History'], 'bk', 'Active')}${btn('Book a visit', { ic: 'plus', go: 'c21' })}</div></div>
+      <div class="bk-segw">${seg(['Active', 'History'], 'bk', 'Active')}</div></div>
     ${t === 'Active' ? (S.booked ? `${lxHero({ img: ART.service('Color'), go: 'c31', tall: true, eyebrow: 'April 2026 · In 4 days', pill: lxPill(S.checkedIn ? 'Checked in' : 'Confirmed', 'ok'), title: 'Color Treatment', sub: `Sat, 4 Apr · 10:00 AM – 11:30 AM with Emily R. at ${salon().name}.`,
         meta: `${lxM('wallet', 'Estimated total $135.60 · pay at the salon')}${lxM('shield', 'No charge now')}`,
         actions: `${btn('View', { go: 'c31', ar: true })}${btn('Check in', { k: 'lite', ic: 'qr', go: 'c32' })}` })}
-      <div class="row" style="gap:12px;flex-wrap:wrap">${btn('Book another visit', { k: 'ghost', ic: 'plus', go: 'c21' })}</div>
+      ${btn('Book another visit', { k: 'ghost', ic: 'plus', go: 'c21', cls: 'bk-another' })}
       ${note('Check-in opens 2 hours before your visit.', 'clock')}` : lxCard('', empty('cal', 'No upcoming visits', 'Book your next appointment and it will appear here.', btn('Book now', { go: 'c21' }))))
-      : lxCard('', `<div class="lx-list">${hist.map(([d, m, sv, w, pz]) => lxRow({ lead: `<span class="bk-svph" style="width:72px;height:72px">${ART.service(D.services.find(x => x.name === sv).cat)}<span class="bk-dt"><b>${d}</b>${m}</span></span>`, t: sv, d: `${w} · ${pz} · Completed`, r: `<span class="row" style="gap:8px;flex-wrap:wrap;justify-content:flex-end">${btn('Receipt', { k: 'ghost', sm: true, go: 'c33' })}${btn('Review', { k: 'ghost', sm: true, go: 'c34' })}${btn('Book again', { k: 'ink', sm: true, act: `bookSvc:${D.services.find(x => x.name === sv).id}` })}</span>` })).join('')}</div>`)}</div>`;
+      : lxCard('', `<div class="lx-list">${hist.map(([d, m, sv, w, pz]) => lxRow({ lead: `<span class="bk-svph" style="width:72px;height:72px">${ART.service(D.services.find(x => x.name === sv).cat)}<span class="bk-dt"><b>${d}</b>${m}</span></span>`, t: sv, d: `${w} · ${pz} · Completed`, r: `<span class="row" style="gap:8px;flex-wrap:wrap;justify-content:flex-end">${btn('Receipt', { k: 'ghost', sm: true, go: 'c33' })}${btn('Review', { k: 'ghost', sm: true, go: 'c34' })}${btn('Book again', { k: 'ink', sm: true, act: `bookSvc:${D.services.find(x => x.name === sv).id}` })}</span>` })).join('')}</div>`) + btn('Book another visit', { k: 'ghost', ic: 'plus', go: 'c21', cls: 'bk-another' })}</div>`;
   }
 });
 

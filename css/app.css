@@ -5177,3 +5177,8 @@ body:not(.cmp) .ci2-wrap .seg>*{padding-inline:6px!important;font-size:13px!impo
 .rv-hint{display:flex;align-items:center;justify-content:center;gap:6px}
 .rv-hint svg{color:var(--gold)}
 .btn.btn:disabled:not(.ghost):not(.lite):not(.danger),.btn.btn[disabled]:not(.ghost):not(.lite):not(.danger){filter:none!important}
+/* Bookings (C35): one booking action only — tabs take the full width, "Book another visit" sits under the list */
+.bk-segw{width:100%}.bk-segw .seg{width:100%}.bk-segw .seg>*{flex:1}
+@media (min-width:761px){.bk-segw{width:auto}.bk-segw .seg{width:auto}}
+.btn.bk-another{width:100%;height:50px;justify-content:center}
+@media (min-width:761px){.btn.bk-another{width:auto;justify-self:start}}
