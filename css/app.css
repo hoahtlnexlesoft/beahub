@@ -4728,3 +4728,18 @@ body:not(.cmp) :is(.g2,.g3,.g4,.lx-g2,.lx-g3):has(>:is(.card,.lx-card,.ofx,.lx-v
 .hpw-art{width:36%;max-width:150px}
 .hpw .lx-sn{background:linear-gradient(180deg,#FDE9F1,#F8D9E6)}
 .hpw .lx-steps{max-width:none!important}.hpw .lx-steps li:last-child>div{padding-right:min(38%,150px)}
+/* ---------- Vertical rhythm (measured, Dec 24). Phone: a grid that collapses to one column stacks its cards 16 apart,
+   like every other card on the page (it kept the 8px tile gap before, so cards in it sat closer than cards outside it).
+   Real multi-column tile grids keep 8. Rows of one list stay 8 apart. ---------- */
+@media (max-width:760px){
+  .g2:not(.hm3-picked),.g3:not(.hm3-row),.g4:not(.hm3-row):not(.pf-help){row-gap:var(--sp,16px)!important}
+  .col:has(>.card.row+.card.row){gap:8px}
+}
+/* option lists: rows always 8 apart, whatever grid they sit in */
+:is(.g2,.g3,.g4,.col,.sec,div):has(>.opt+.opt){row-gap:8px!important}
+/* the last row of a list inside a card adds no padding of its own: the card's 16px is the only space under it,
+   so a card is as deep at the bottom as at the top */
+:is(.card,[class*="lx-card"]) :is(.li,.list>*,.timeline>*,ol>li,ul>li,.pr):last-child{padding-bottom:0!important;border-bottom:0!important}
+:is(.card,[class*="lx-card"]) :is(.li,.list>*,.timeline>*,ol>li,ul>li):first-child{padding-top:0!important}
+/* tablet: every list (options, services, vouchers) uses the same 12px row step */
+@media (min-width:761px){:is(.g2,.g3,.g4,.col,.sec,div):has(>.opt+.opt){row-gap:12px!important}}

@@ -72,6 +72,11 @@ so buttons use the slightly deeper `#CE3A7A`.
   sits on this scale — no 6/10/14/18/20/22/26/28 px. 1–2 px is allowed only for hairline nudges.
   Phone page padding 16 px; block gap 16, inside a block 8–12, card padding 16 (tablet 24).
 - Dialogs: 24 px padding on phone (same as bottom sheets), 32 on tablet; action buttons share the row in equal columns.
+- Vertical rhythm (measured on the rendered page, not just in CSS): stacked content cards are 16 apart on
+  phone and Duo, 24 on tablet, wherever they sit (a grid that collapses to one column on phone stacks at 16,
+  not its 8px tile gap). Rows of one list or option group: 8 on phone, 12 on tablet. Stacked buttons: 12.
+  Inside a card the last row adds no padding of its own, so the bottom inset equals the top (16).
+  Check with `python3 tools/spacing-audit.py 375` and `tools/card-inset-audit.py 375` (also 1180 and 466 ?duo=1).
 - Radius: tag 6 · control 12 · card 14 · panel 22 · pill 999 · round 50%.
 - Elevation: `--lift` (cards) → `--sh` (raised) → `--sh2` (sheets, dock). Static data cards prefer
   hairline + value step over shadow.
