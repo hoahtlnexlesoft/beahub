@@ -69,6 +69,7 @@ function patchNode(x, y) {
 
   const TAB_ROOTS = ['c09', 'c35', 'c36', 'c50', 'c60'];
   function render(id, anim = true) {
+    if (!['c31', 'c29', 'c30', 'c32', 'c33', 'c34'].includes(id)) S.apSel = null; // the appointment opened from C35 lasts only inside its detail flow
     const def = SC[id] || SC.c09;
     const keepScroll = !anim && document.getElementById('view')?.scrollTop;
     current = def.id;

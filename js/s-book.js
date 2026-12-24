@@ -212,20 +212,39 @@ function tip(t, d) { return `<div class="col" style="gap:4px"><b>${t}</b><p clas
 ACT.cancelAsk = () => dialog(`<div class="es-dlg">${esArt('cal', 'bad', 'bang')}</div><h2>Cancel this visit?</h2><p class="mut">Color Treatment with Emily R. on Sat, 4 Apr at 10:00 AM will be cancelled.</p><div class="row">${btn('Keep it', { k: 'ghost', cls: 'x' }).replace('<button', '<button data-close')}${btn('Yes, cancel', { k: 'danger', act: 'cancelDo' })}</div>`);
 ACT.cancelDo = () => { document.querySelector('.scrim')?.remove(); S.booked = false; go('c35'); toast('Appointment cancelled', 'No fee applies', 'check'); };
 
+// C31 — Booking detail: every field comes from the appointment opened on C35 (default: the next one)
+const MO_I = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
 screen('c31', G3, 'Booking detail', {
-  nav: 'bookings', title: 'Booking', crumb: 'Bookings',
+  nav: 'bookings', title: 'Booking', crumb: 'Appointment',
   render: () => {
-    const st = S.checkedIn ? 2 : 1;
-    return `${lxHero({ cls: 'bd-hero', img: ART.service('Color'), tall: true, eyebrow: 'Booking · Downtown', pill: lxPill(S.checkedIn ? 'Checked in' : 'Confirmed', 'ok'), title: 'Sat, 4 Apr', sub: '10:00 AM – 11:30 AM · Color Treatment with Emily R.',
-      meta: `${lxM('pin', salon().addr)}${lxM('clock', '90 min')}`,
-      actions: `${btn('Show check-in code', { ic: 'qr', go: 'c32' })}${btn('Directions', { k: 'lite', ic: 'nav', go: 'c18' })}${btn('Add to calendar', { k: 'lite', ic: 'cal', act: 'toast:Added to calendar|Sat, 4 Apr · 10:00 AM|cal' })}` })}
-    <div class="bd-acts">${[['cal', 'Reschedule', 'Change time', 'c29'], ['x', 'Cancel', 'Free until 24 h', 'c30'], ['receipt', 'Receipt', 'After the visit', 'c33'], ['star', 'Review', 'Rate your visit', 'c34']].map(([i, t, d, g]) => `<button data-go="${g}"><span class="pi-ic">${ic(i, 18)}</span><span class="bk-in"><b>${t}</b><small>${d}</small></span></button>`).join('')}</div>
+    const b = typeof apSel === 'function' ? apSel() : { d: 4, m: 'Apr', sv: 'Color Treatment', t: '10:00 – 11:30 AM', who: 'Emily R.', sk: 'er', loc: 'Downtown', pz: '$135.60', st: ['Confirmed', 'ok'], dur: 90 };
+    const dow = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(2026, MO_I[b.m], b.d).getDay()], day = `${dow}, ${b.d} ${b.m}`;
+    const time = b.future ? b.t.replace(/^Was scheduled for [^·]*· /, '') : b.t;
+    const svc = D.services.find(x => x.name === b.sv), cat = svc ? svc.cat : 'Hair', sal = D.salons.find(x => x.name === b.loc) || salon(), who = D.staff.find(x => x.id === b.sk) || stf('er');
+    const total = parseFloat(b.pz.replace('$', '')), sub = total / 1.13, tax = total - sub, money2 = n => '$' + n.toFixed(2);
+    const status = b.id === 'a1' && S.checkedIn ? ['Checked in', 'ok'] : b.st, s0 = status[0];
+    const upcoming = ['Confirmed', 'Awaiting confirmation', 'Checked in'].includes(s0), done = s0 === 'Completed', cancelled = s0 === 'Cancelled', noshow = s0 === 'No-show';
+    const toneMap = { ok: 'ok', warn: 'warn', bad: 'bad', mute: '' };
+    const actions = upcoming
+      ? `${s0 === 'Awaiting confirmation' ? btn('Directions', { ic: 'nav', go: 'c18' }) : btn('Show check-in code', { ic: 'qr', go: 'c32' }) + btn('Directions', { k: 'lite', ic: 'nav', go: 'c18' })}${btn('Add to calendar', { k: 'lite', ic: 'cal', act: `toast:Added to calendar|${day} · ${time}|cal` })}`
+      : `${btn('Book again', { ic: 'plus', act: svc ? `bookSvc:${svc.id}` : '', go: svc ? undefined : 'c21' })}${btn('Directions', { k: 'lite', ic: 'nav', go: 'c18' })}`;
+    const tiles = upcoming ? [['cal', 'Reschedule', 'Change time', 'c29'], ['x', 'Cancel', 'Free until 24 h', 'c30'], ['receipt', 'Receipt', 'After the visit', 'c33'], ['star', 'Review', 'Rate your visit', 'c34']]
+      : done ? [['receipt', 'Receipt', 'Paid ' + b.pz, 'c33'], ['star', 'Review', 'Rate your visit', 'c34'], ['plus', 'Book again', 'Same service', 'c21'], ['user', who.name, 'View profile', 'c17']]
+      : [['plus', 'Book again', 'Same service', 'c21'], ['user', who.name, 'View profile', 'c17']];
+    const steps = cancelled ? [['Booked', 'Request sent to the salon'], ['Cancelled', `Was scheduled for ${day} at ${time.split(' – ')[0]}`]]
+      : noshow ? [['Booked', 'Confirmed by the salon'], ['Confirmed', `${day} at ${time.split(' – ')[0]}`], ['No-show', 'You didn’t check in for this visit']]
+      : [['Booked', s0 === 'Awaiting confirmation' ? 'Waiting for the salon to confirm' : 'Confirmed by the salon'], ['Confirmed', `${day} at ${time.split(' – ')[0]}`], ['Checked in', 'At reception on the day'], ['Completed', 'Receipt and review follow']];
+    const reached = cancelled || noshow ? steps.length - 1 : done ? 3 : s0 === 'Checked in' ? 2 : s0 === 'Confirmed' ? 1 : 0;
+    const pay = cancelled ? ['No charge', 'This visit was cancelled in time, so nothing was charged.'] : noshow ? [`No-show fee may apply`, 'The salon may charge a late-cancellation or no-show fee under its policy.'] : done ? [`Paid at the salon · ${b.pz}`, 'Visa ·· 4242 · your receipt is ready.'] : [`Pay at the salon · ${b.pz}`, 'No payment has been taken. Your receipt will be available after the visit.'];
+    return `${lxHero({ cls: 'bd-hero', img: ART.service(cat), tall: true, eyebrow: `Booking · ${sal.name}`, pill: lxPill(s0, toneMap[status[1]] ?? ''), title: day, sub: `${time} · ${b.sv} with ${who.name}`,
+      meta: `${lxM('pin', sal.addr)}${lxM('clock', (b.dur || svc?.min || 60) + ' min')}`, actions })}
+    <div class="bd-acts">${tiles.map(([i, t, d, g]) => `<button data-go="${g}"${g === 'c17' ? ` data-set="staff=${who.id}"` : ''}><span class="pi-ic">${ic(ICONS[i] ? i : 'user', 18)}</span><span class="bk-in"><b>${t}</b><small>${d}</small></span></button>`).join('')}</div>
     <div class="split bd-pg"><div class="sec">
-      <div class="card"><h3>Services</h3>${pr('Color Treatment · 90 min', '$120.00')}${pr('Estimated tax', '$15.60')}${pr('Estimated total', '$135.60', 'tot')}</div>
-      <div class="g2"><button class="card flat hov row" data-go="c17" data-set="staff=er" style="text-align:left">${av(stf('er'), 56)}<span style="display:grid"><span class="eyebrow">Specialist</span><b>Emily R.</b><span class="mut sm">Senior Stylist · Downtown</span></span></button>
-      <div class="card flat row">${lxIc('wallet')}<span style="display:grid"><span class="eyebrow">Payment</span><b>Pay at the salon · $135.60</b><span class="mut sm">No payment has been taken. Your receipt will be available after the visit.</span></span></div></div>
+      <div class="card"><h3>Services</h3>${pr(`${b.sv} · ${b.dur || svc?.min || 60} min`, money2(sub))}${pr(done || cancelled || noshow ? 'Tax' : 'Estimated tax', money2(tax))}${pr(done ? 'Total paid' : cancelled || noshow ? 'Total (not charged)' : 'Estimated total', b.pz, 'tot')}</div>
+      <div class="g2"><button class="card flat hov row" data-go="c17" data-set="staff=${who.id}" style="text-align:left">${av(who, 56)}<span style="display:grid"><span class="eyebrow">Specialist</span><b>${who.name}</b><span class="mut sm">${who.role} · ${sal.name}</span></span></button>
+      <div class="card flat row">${lxIc('wallet')}<span style="display:grid"><span class="eyebrow">Payment</span><b>${pay[0]}</b><span class="mut sm">${pay[1]}</span></span></div></div>
       <div class="card flat"><h3>Policy</h3><p class="mut">Free cancellation until 24 hours before your visit. Late cancellations may incur a fee set by the salon.</p></div>
-    </div><aside class="side"><div class="card"><h3>Status</h3><div class="timeline">${[['Booked', 'Confirmed by the salon'], ['Confirmed', 'Sat, 4 Apr at 10:00 AM'], ['Checked in', 'At reception on the day'], ['Completed', 'Receipt and review follow']].map(([t, d], k) => `<div class="tl ${k <= st ? 'done' : k === st + 1 ? 'cur' : ''}"><span class="d">${k <= st ? ic('check') : ''}</span><div><b>${t}</b><p class="mut sm">${d}</p></div></div>`).join('')}</div></div></aside></div>`;
+    </div><aside class="side"><div class="card"><h3>Status</h3><div class="timeline">${steps.map(([t, d], k) => `<div class="tl ${k <= reached ? 'done' : k === reached + 1 ? 'cur' : ''}${(cancelled || noshow) && k === steps.length - 1 ? ' end' : ''}"><span class="d">${k <= reached ? ic((cancelled || noshow) && k === steps.length - 1 ? 'x' : 'check') : ''}</span><div><b>${t}</b><p class="mut sm">${d}</p></div></div>`).join('')}</div></div></aside></div>`;
   }
 });
 

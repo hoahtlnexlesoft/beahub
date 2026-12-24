@@ -5,19 +5,19 @@ const dateBlock = (d, m, dark) => `<div style="text-align:center;min-width:64px;
 // C35 — Appointment (spec fb2 final): Incoming on top, History below, no tabs; location filter; rows open C31
 const AP = {
   inc: [
-    { id: 'a1', d: 4, m: 'Apr', mon: 'April 2026', dow: 'Sat', sv: 'Color Treatment', t: '10:00 – 11:30 AM', who: 'Emily R.', loc: 'Downtown', pz: '$135.60', st: ['Confirmed', 'ok'], in: 'In 4 days' },
-    { id: 'a2', d: 24, m: 'Apr', mon: 'April 2026', dow: 'Fri', sv: 'Glow Facial', t: '2:00 – 3:00 PM', who: 'Priya S.', loc: 'Midtown', pz: '$95.00', st: ['Awaiting confirmation', 'warn'] },
+    { id: 'a1', sk: 'er', dur: 90, d: 4, m: 'Apr', mon: 'April 2026', dow: 'Sat', sv: 'Color Treatment', t: '10:00 – 11:30 AM', who: 'Emily R.', loc: 'Downtown', pz: '$135.60', st: ['Confirmed', 'ok'], in: 'In 4 days' },
+    { id: 'a2', sk: 'ps', dur: 60, d: 24, m: 'Apr', mon: 'April 2026', dow: 'Fri', sv: 'Glow Facial', t: '2:00 – 3:00 PM', who: 'Priya S.', loc: 'Midtown', pz: '$95.00', st: ['Awaiting confirmation', 'warn'] },
   ],
   hist: [
-    { id: 'h0', d: 18, m: 'Apr', mon: 'April 2026', sv: 'Haircut & Blowdry', t: 'Was scheduled for Sat, 18 Apr · 1:00 PM', who: 'Emily R.', loc: 'Midtown', pz: '$65.00', st: ['Cancelled', 'mute'], future: true },
-    { id: 'h1', d: 28, m: 'Mar', mon: 'March 2026', sv: 'Color Treatment', t: '10:00 – 11:30 AM', who: 'Emily R.', loc: 'Downtown', pz: '$132.04', st: ['Completed', 'ok'] },
-    { id: 'h2', d: 12, m: 'Feb', mon: 'February 2026', sv: 'Glow Facial', t: '3:00 – 4:00 PM', who: 'Priya S.', loc: 'Downtown', pz: '$107.35', st: ['Completed', 'ok'] },
-    { id: 'h3', d: 2, m: 'Feb', mon: 'February 2026', sv: 'Manicure', t: '11:00 – 11:45 AM', who: 'Mai L.', loc: 'Midtown', pz: '$42.00', st: ['No-show', 'bad'] },
-    { id: 'h4', d: 24, m: 'Jan', mon: 'January 2026', sv: 'Haircut & Blowdry', t: '9:30 – 10:30 AM', who: 'Emily R.', loc: 'Downtown', pz: '$73.45', st: ['Completed', 'ok'] },
+    { id: 'h0', sk: 'er', dur: 45, d: 18, m: 'Apr', mon: 'April 2026', sv: 'Haircut & Blowdry', t: 'Was scheduled for Sat, 18 Apr · 1:00 PM', who: 'Emily R.', loc: 'Midtown', pz: '$65.00', st: ['Cancelled', 'mute'], future: true },
+    { id: 'h1', sk: 'er', dur: 90, d: 28, m: 'Mar', mon: 'March 2026', sv: 'Color Treatment', t: '10:00 – 11:30 AM', who: 'Emily R.', loc: 'Downtown', pz: '$132.04', st: ['Completed', 'ok'] },
+    { id: 'h2', sk: 'ps', dur: 60, d: 12, m: 'Feb', mon: 'February 2026', sv: 'Glow Facial', t: '3:00 – 4:00 PM', who: 'Priya S.', loc: 'Downtown', pz: '$107.35', st: ['Completed', 'ok'] },
+    { id: 'h3', sk: 'ps', dur: 45, d: 2, m: 'Feb', mon: 'February 2026', sv: 'Gel Manicure', t: '11:00 – 11:45 AM', who: 'Priya S.', loc: 'Midtown', pz: '$42.00', st: ['No-show', 'bad'] },
+    { id: 'h4', sk: 'er', dur: 60, d: 24, m: 'Jan', mon: 'January 2026', sv: 'Haircut & Blowdry', t: '9:30 – 10:30 AM', who: 'Emily R.', loc: 'Downtown', pz: '$73.45', st: ['Completed', 'ok'] },
   ],
 };
 const apDate = (b, big) => `<span class="ap-dt${big ? ' big' : ''}"><b>${b.d}</b>${b.m}</span>`;
-const apRow = b => `<button class="ap-row" data-go="c31"><span class="ap-dt"><b>${b.d}</b>${b.m}</span><span class="ap-rt"><b>${b.sv}</b><span>${b.t}${b.future ? '' : ' · ' + b.who} · ${b.loc}</span><span class="ap-st"><i class="ap-b ${b.st[1]}">${b.st[0]}</i></span></span><span class="ap-pz">${b.pz}</span>${ic('right', 16)}</button>`;
+const apRow = b => `<button class="ap-row" data-act="apOpen:${b.id}"><span class="ap-dt"><b>${b.d}</b>${b.m}</span><span class="ap-rt"><b>${b.sv}</b><span>${b.t}${b.future ? '' : ' · ' + b.who} · ${b.loc}</span><span class="ap-st"><i class="ap-b ${b.st[1]}">${b.st[0]}</i></span></span><span class="ap-pz">${b.pz}</span>${ic('right', 16)}</button>`;
 const apGroup = list => { let out = '', last = ''; list.forEach(b => { if (b.mon !== last) { if (last) out += '</div>'; out += `<p class="ap-mon">${b.mon}</p><div class="ap-list">`; last = b.mon; } out += apRow(b); }); return out + (last ? '</div>' : ''); };
 screen('c35', G4, 'Appointment', {
   nav: 'bookings', back: false, title: 'Appointment', crumb: 'Your visits',
@@ -28,7 +28,7 @@ screen('c35', G4, 'Appointment', {
       <div class="ap-head"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Your visits</span><h1 style="font-size:34px">Appointment</h1></div></div>
       <div class="ap-bar"><div class="ap-locs" role="radiogroup" aria-label="Location">${['All locations', 'Downtown', 'Midtown'].map(l => `<button class="chip${l === loc ? ' on' : ''}" role="radio" aria-checked="${l === loc}" aria-label="${l}" data-act="apLoc:${l}">${l === 'All locations' ? 'All' : l}</button>`).join('')}</div>${ibtn('filter', { act: 'apFilter', aria: 'Filter appointments' })}</div>
       <section class="ap-sec"><h2 class="ap-h">Incoming <span>${inc.length}</span></h2>
-        ${nx ? `<button class="ap-next" data-go="c31"><span class="ap-nx-top">${apDate(nx, true)}<span class="ap-nx-t"><small>${nx.dow}, ${nx.d} ${nx.m} · ${nx.in || 'Upcoming'}</small><b>${nx.sv}</b><span>${nx.t} · ${nx.who}</span></span>${ic('right', 18)}</span>
+        ${nx ? `<button class="ap-next" data-act="apOpen:${nx.id}"><span class="ap-nx-top">${apDate(nx, true)}<span class="ap-nx-t"><small>${nx.dow}, ${nx.d} ${nx.m} · ${nx.in || 'Upcoming'}</small><b>${nx.sv}</b><span>${nx.t} · ${nx.who}</span></span>${ic('right', 18)}</span>
           <span class="ap-nx-bot"><span class="ap-nx-loc">${ic('pin', 15)}${nx.loc}</span><i class="ap-b ${nx.st[1]}">${S.checkedIn ? 'Checked in' : nx.st[0]}</i><b class="ap-nx-pz">${nx.pz}</b></span></button>
           ${rest.length ? apGroup(rest) : ''}
           <p class="ap-note">${ic('clock', 14)}Check-in opens 2 hours before your visit.</p>`
@@ -41,6 +41,10 @@ screen('c35', G4, 'Appointment', {
     </div>`;
   }
 });
+// one source of truth for the selected appointment: rows open C31 with their own date, time, staff, place, status and price
+const apAll = () => [...AP.inc, ...AP.hist];
+const apSel = () => apAll().find(b => b.id === S.apSel) || AP.inc[0];
+ACT.apOpen = id => { S.apSel = id; go('c31'); };
 ACT.apLoc = l => { S.apLoc = l; rerender(); };
 ACT.apFilter = () => { const c = document.querySelector('.ap-locs'); if (c) { c.classList.toggle('pulse'); c.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); c.querySelector('.on')?.focus(); } };
 

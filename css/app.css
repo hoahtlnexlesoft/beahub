@@ -5255,3 +5255,6 @@ body:not(.cmp) .ci2-wrap .seg>*{padding-inline:6px!important;font-size:13px!impo
 @media (min-width:761px){body:not(.duo) .prail .dpill.dtabs{width:84px;margin-left:-8px;justify-self:end}body:not(.duo) .prail .dpill.dtabs .dtab{width:76px;letter-spacing:-.015em}}
 .duo .dpill.dtabs .dtab{justify-content:center;letter-spacing:-.05em}
 @media (min-width:761px){body:not(.duo) .prail .dpill.dtabs{padding:8px 4px}body:not(.duo) .prail .dpill.dtabs .dtab{width:74px;justify-content:center}}
+/* booking detail timeline: a cancelled / no-show end step is not a success */
+.timeline .tl.end .d{background:var(--surf2)!important;border-color:var(--line)!important;color:var(--mut)!important}
+.timeline .tl.end b{color:var(--mut)}
