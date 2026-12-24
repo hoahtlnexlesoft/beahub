@@ -4592,3 +4592,11 @@ html body ol.bk-steps li:not(.cur) b{font-weight:600;color:var(--mut)}
 html body ol.bk-steps li,html body.cmp ol.bk-steps li{gap:0!important}
 html body ol.bk-steps b{margin-left:8px}
 html body ol.bk-steps li+li::before,html body.cmp ol.bk-steps li+li::before{margin:0 8px!important;min-width:10px}
+
+/* hold timer: a fine progress ring around a soft rose disc with the clock — light, like a watch complication */
+.hold-ring{width:52px!important;height:52px!important}
+.hold-ring>svg:first-child{position:absolute;inset:0;width:52px;height:52px;transform:rotate(-90deg)}
+.hold-ring .hold-dot{position:relative;width:40px!important;height:40px!important;border-radius:50%!important;font-style:normal}
+.hold-ring .hold-dot svg{width:20px!important;height:20px!important}
+/* add a voucher: the same soft rose tile as the When / With / For / Where rows */
+.vc-add-ic{flex:none}

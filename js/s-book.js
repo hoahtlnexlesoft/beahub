@@ -119,7 +119,7 @@ screen('c25', G3, 'Review booking', {
     </div>${bookAside(`Confirm · ${money(T.total)}`, 'confirm', { review: true })}</div>${S.vcSheet === 'book' ? vcSheet('book') : ''}`;
   },
   mount: () => {
-    let left = S.holdLeft ?? 300; const tick = () => { const h = document.getElementById('hold'); if (!h) return; h.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`; document.getElementById('hold-c').style.strokeDashoffset = 170 * (1 - left / 300); S.holdLeft = left; if (left-- <= 0) { S.holdLeft = 300; toast('Your hold ended', 'Pick the time again to continue', 'clock'); go('c23'); } };
+    let left = S.holdLeft ?? 300; const tick = () => { const h = document.getElementById('hold'); if (!h) return; h.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`; document.getElementById('hold-c').style.strokeDashoffset = 151 * (1 - left / 300); S.holdLeft = left; if (left-- <= 0) { S.holdLeft = 300; toast('Your hold ended', 'Pick the time again to continue', 'clock'); go('c23'); } };
     tick(); every(tick, 1000);
     document.getElementById('use-pts').addEventListener('change', e => { S.book.usePoints = e.target.checked; rerender(); });
     document.getElementById('agree').addEventListener('change', e => { S.book.agree = e.target.checked; document.getElementById('cta').disabled = !e.target.checked; document.getElementById('agree-hint').hidden = e.target.checked; });
