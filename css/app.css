@@ -5249,3 +5249,9 @@ body:not(.cmp) .ci2-wrap .seg>*{padding-inline:6px!important;font-size:13px!impo
 @media (max-width:760px){.lxp.lxp>.lxp-b{padding:12px 12px 14px}.lxp .lxp-add{right:8px;bottom:8px}.lxp .lxp-rt{top:8px;left:8px}}
 .lxp .lxp-ph img[src*="1597931752949"]{object-position:50% 88%}
 @media (min-width:761px){body.duo:not(.cmp) .hm3-shop{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+/* Side menu: wide enough for the longest label ("Appointment") */
+.duo .dpill.dtabs{width:70px;margin-left:-12px;justify-self:end}
+.duo .dpill.dtabs .dtab{width:62px;font-weight:600;letter-spacing:-.035em;white-space:nowrap}
+@media (min-width:761px){body:not(.duo) .prail .dpill.dtabs{width:84px;margin-left:-8px;justify-self:end}body:not(.duo) .prail .dpill.dtabs .dtab{width:76px;letter-spacing:-.015em}}
+.duo .dpill.dtabs .dtab{justify-content:center;letter-spacing:-.05em}
+@media (min-width:761px){body:not(.duo) .prail .dpill.dtabs{padding:8px 4px}body:not(.duo) .prail .dpill.dtabs .dtab{width:74px;justify-content:center}}
