@@ -156,8 +156,9 @@ const dayName = d => ['Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue'][(d - 1) %
 const when = () => `${dayName(S.book.day)}, ${S.book.day} Apr · ${S.book.time}`;
 
 // Success mark: soft rings, rose seal with a drawn check, sparkles
-const succ = () => `<svg class="ok-mark" viewBox="36 22 68 68" aria-hidden="true"><defs><linearGradient id="okg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8CC456"/><stop offset="1" stop-color="#5C9A2C"/></linearGradient></defs>
-  <circle cx="70" cy="56" r="27" fill="url(#okg)" class="c"/><path d="M57.5 56.5l8.5 8.5 16.5-18" class="ck"/></svg>`;
+const succ = () => `<svg class="ok-mark" viewBox="0 0 140 124" aria-hidden="true"><defs><linearGradient id="okg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8CC456"/><stop offset="1" stop-color="#5C9A2C"/></linearGradient></defs>
+  <ellipse cx="70" cy="114" rx="34" ry="4.5" class="sh"/><circle cx="18" cy="44" r="2.2" class="d1"/><circle cx="124" cy="66" r="2" class="d2"/><circle cx="26" cy="84" r="1.5" class="d2"/><circle cx="118" cy="30" r="1.4" class="d1"/>
+  <circle cx="70" cy="56" r="48" class="h2"/><circle cx="70" cy="56" r="37" class="h1"/><circle cx="70" cy="56" r="27" fill="url(#okg)" class="c"/><path d="M57.5 56.5l8.5 8.5 16.5-18" class="ck"/></svg>`;
 
 /* Inline validation, matching the prototype's error states: each rule is [inputId, isValid, message]. */
 function validate(rules, summaryId) {

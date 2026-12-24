@@ -4752,9 +4752,6 @@ body:not(.cmp) :is(.g2,.g3,.g4,.lx-g2,.lx-g3):has(>:is(.card,.lx-card,.ofx,.lx-v
 .op .op-th{background:linear-gradient(160deg,#F7F1EC,#EEE5DE);overflow:hidden;padding:0}
 .op-lt{flex:none;font:500 17px/1 var(--serif);color:var(--ink)}
 .op-pend{color:#8A6420;background:#F6ECD8}.op-pend i{background:#D9A93E}
-/* success mark: clean check only, no halo rings, ground shadow or dots behind it */
-.ok-mark{width:72px!important;margin-top:8px!important}
-.ok-mark .c{filter:drop-shadow(0 6px 10px rgb(92 154 44/.22))}
 
 /* ===== Buy a gift card v2 (C59): live card + design swatches, amount tiles, grouped inputs, summary with one CTA ===== */
 .gb{display:grid;gap:20px;grid-template-areas:"prev" "form" "sum"}
