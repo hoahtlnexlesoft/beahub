@@ -289,7 +289,7 @@ function multi(list, key) {
   return `<div class="chips">${list.map(x => `<button class="chip${sel.includes(x) ? ' on' : ''}" data-act="multi:${key}:${x}" aria-pressed="${sel.includes(x)}">${sel.includes(x) ? ic('check', 16) : ''}${x}</button>`).join('')}</div>`;
 }
 ACT.multi = a => { const [k, ...v] = a.split(':'), x = v.join(':'); const s = S.filter[k] = Array.isArray(S.filter[k]) ? S.filter[k] : []; s.includes(x) ? s.splice(s.indexOf(x), 1) : s.push(x); rerender(); };
-const photos = (lbl = 'Add photos', n = 3) => `<div class="field"><span class="flabel">${lbl} <small class="mut">· up to ${n}</small></span><div class="ph-add">${Array.from({ length: n }, (_, k) => `<label aria-label="Add photo ${k + 1}"><span class="ph-in"><span class="ph-ic">${ic('camera', 18)}</span><small>${k ? 'Add' : 'Add photo'}</small></span><input type="file" accept="image/*" hidden></label>`).join('')}</div></div>`;
+const photos = (lbl = 'Add photos', n = 3) => `<div class="field"><span class="flabel">${lbl} <small class="mut">· up to ${n}</small></span><div class="ph-add">${Array.from({ length: n }, (_, k) => `<label aria-label="Add photo ${k + 1}"><span class="ph-in"><span class="ph-ic">${ic('camera', 26)}</span><small>${k ? 'Add' : 'Add photo'}</small></span><input type="file" accept="image/*" hidden></label>`).join('')}</div></div>`;
 screen('c34', G3, 'Write review', {
   nav: 'bookings', title: 'Write a review', crumb: 'Booking',
   render: () => `<div class="split"><div class="sec">${lxHero({ img: ART.service('Color'), eyebrow: 'Your visit · 4 Apr 2026', title: 'How was your visit?', sub: 'Color Treatment with Emily R. · Downtown' })}
