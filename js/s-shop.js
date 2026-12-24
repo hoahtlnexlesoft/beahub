@@ -161,7 +161,7 @@ screen('c41', G4, 'Order placed', {
   nav: 'shop', title: 'Order placed', back: false,
   render: () => `<div class="lx"><section class="bk-done">
     <div class="bk-dl">${succ()}<span class="lx-ey">Order placed</span><h1 class="bk-t">Thank you, ${D.user.first}.</h1><p class="lead" style="margin:0">Your order is pending salon confirmation.</p>
-      <div class="row" style="gap:10px;flex-wrap:wrap;justify-content:center">${btn('View order', { go: 'c42', ar: true })}${btn('Continue shopping', { k: 'ghost', go: 'c36' })}</div></div>
+      <div class="ok-acts two">${btn('View order', { go: 'c42', ar: true, cls: 'ok-main' })}${btn('Continue shopping', { k: 'ghost', go: 'c36' })}</div></div>
     <div class="bk-tk"><div class="bk-tkph lxp-tkph">${['shampoo', 'cream'].map(k => `<span>${ART.product(k)}</span>`).join('')}<span class="lx-pill" style="position:absolute;top:14px;right:14px;background:rgb(30 18 30/.5)"><i style="background:#E9CD7E"></i>Pending</span></div>
       <div class="bk-tkb"><span class="lx-ey">Order ORD-003</span><h2>2 × Silk Repair Shampoo<br>1 × Calm Hand Cream</h2>
         <div class="bk-tkg"><span><small>Delivery</small><b>2–4 business days</b></span><span><small>Total</small><b>$92.66</b></span></div>
@@ -176,7 +176,7 @@ screen('c42', G4, 'Order details', {
     <section class="lx-card od-head"><div class="od-top"><span class="lx-ey">Order · 6 Apr 2026</span>${tag('Pending', 'warn')}</div>
       <h1 class="od-t">Waiting for the salon</h1><p class="od-s">The salon will confirm your order shortly. We'll keep you posted.</p>
       <ol class="od-steps" aria-label="Order progress">${['Placed', 'Packed', 'On the way', 'Delivered'].map((t, k) => `<li class="${k === 0 ? 'cur' : ''}"><i></i><span>${t}</span></li>`).join('')}</ol>
-      <div class="od-acts">${btn('Track shipment', { ic: 'truck', act: 'toast:Tracking opens once shipped|You will get a text with the link|truck' })}${btn('Cancel order', { k: 'ghost', go: 'c44' })}</div></section>
+      <div class="od-acts">${btn('Contact salon', { k: 'ghost', ic: 'phone', act: 'toast:Calling Downtown|(604) 555-0101|phone' })}${btn('Cancel order', { k: 'ghost', go: 'c44' })}</div></section>
     <div class="split"><div class="lx">
       ${lxCard('Items', `<div class="lx-list">${[['sh', 2], ['hc', 1]].map(([id, q]) => lxRow({ lead: lxTile(prd(id).kind), t: prd(id).name, d: `${q} × ${money(prd(id).price)} · ${prd(id).size}`, r: `<b class="lx-price">${money(prd(id).price * q)}</b>` })).join('')}</div>${pr('Total paid', '$92.66', 'tot')}`)}
       <div class="lx-g2">${lxCard('Delivery', `<p class="od-p"><b>Sarah Johnson</b><br>88 Pacific Blvd<br>Vancouver, BC V6B 5A3</p>`)}${lxCard('Payment', `<p class="od-p"><b>Visa •••• 4242</b><br>$92.66 · charged on confirmation</p><p class="mut sm" style="margin:0">You'll earn 8 points after delivery.</p>`)}</div>

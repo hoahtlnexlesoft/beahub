@@ -4256,3 +4256,86 @@ button.lx-fact:hover{background:color-mix(in srgb,var(--rose) 8%,var(--bg))}
 .lx-over :is(.lx-ey,[class*="ey"]){text-shadow:0 1px 10px rgb(20 10 20/.65)}
 
 .pf2-hero .lx-hph::after{background:linear-gradient(0deg,rgb(30 18 30/.97) 0%,rgb(36 21 36/.86) 45%,rgb(43 26 43/.5) 75%,rgb(30 18 30/.62) 100%)}
+
+/* ===== Success screens v3 (c26 booking, c41 order, c53/c74 rewards): calm check, no confetti, clear action stack ===== */
+.succ{width:88px!important;height:88px!important}
+.succ .r1,.succ .cf{display:none!important}
+.succ .r3{filter:drop-shadow(0 6px 12px rgb(206 58 122/.28))}
+.bk-dl{gap:10px!important;max-width:420px;margin-inline:auto;width:100%}
+.bk-dl .bk-t{margin:6px 0 0}
+.bk-dl .lead{font-size:15px;line-height:1.5;color:var(--mut);max-width:34ch}
+.ok-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:10px}
+.ok-acts .ok-main{grid-column:1/-1}
+.ok-acts .btn{width:100%;justify-content:center;height:48px}
+.ok-acts.two{grid-template-columns:1fr}
+.ok-more{display:flex;justify-content:center}
+.ok-more .see{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--rink)}
+/* phone: profile sub-pages are reached from Profile with a back button, so the sibling tab strip is hidden (it was cut off mid-word) */
+.cmp nav.seg[aria-label="Profile sections"]{display:none!important}
+.vc-acts{display:grid;gap:14px;justify-items:center;width:100%;max-width:360px}
+.vc-acts .btn{height:50px}
+/* gift card code: one line, mono-spaced figures */
+.lx-code{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:clamp(20px,6cqi,28px)!important;letter-spacing:.02em}
+/* buy a gift card (phone): live card preview first, then the form, then pay */
+.cmp:not(.duo) .split.wide:has(#g-prev){display:flex!important;flex-direction:column;gap:18px}
+.cmp:not(.duo) .split.wide:has(#g-prev)>aside{display:contents}
+.cmp:not(.duo) #g-prev{order:-1;min-height:0;aspect-ratio:1.7}
+.cmp:not(.duo) .split.wide:has(#g-prev)>aside>.lx-card{order:2}
+.cmp:not(.duo) #g-prev{width:100%!important;max-width:none!important}
+/* order progress v2: larger nodes, filled track up to the current step, labels one line */
+.od-steps{margin:10px 0 4px!important}
+.od-steps li{font-size:12px!important;gap:10px!important}
+.od-steps li::before{top:10px!important;height:2px}
+.od-steps i{width:22px!important;height:22px!important;border-width:2px!important;display:grid;place-items:center}
+.od-steps li.cur i{box-shadow:0 0 0 5px var(--rsoft)!important}
+.od-steps li.cur i::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.od-acts .btn{flex:1 1 0!important;height:46px}
+
+/* --- ported from parallel session (artifact-only edits, 2026-12-24) --- */
+/* prefixed fields (+1 phone, etc.): one outer frame only — the inner input has no border or corners of its own */
+.pre{border:1px solid var(--hair)!important;border-radius:var(--r-ctl)!important;box-shadow:none!important}
+.pre .inp,.pre input{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+.pre span{border-right:1px solid var(--div)!important}
+.pre:focus-within{border-color:var(--rose)!important;box-shadow:0 0 0 3px var(--rsoft)!important}
+/* hero buttons: compact and sized to their label (no stretched full-width bars); wrap to a second row only when needed */
+.lx-hact{display:flex!important;flex-wrap:wrap;gap:8px!important;align-items:center}
+.lx-hact .btn{flex:0 0 auto!important;width:auto!important;min-width:0;height:42px!important;padding:0 18px!important;font-size:14px!important;gap:8px}
+.lx-hact .btn svg{width:17px;height:17px}
+@media (min-width:761px){.lx-hact .btn{height:46px!important;padding:0 22px!important;font-size:15px!important}}
+/* shop promo: copy and buttons start on the same left edge as the eyebrow */
+.lx-hero.sh-promo .lx-hin{align-items:flex-start!important;text-align:left!important}
+/* other buttons whose labels touched their edges */
+.od-acts .btn,.cx-btns .btn{padding:0 14px!important;font-size:14px}
+.seg button{padding-inline:10px!important;min-width:0}
+/* facts v3 — one quiet spec panel: hairline grid, small muted icon beside the label, value underneath (no tiles, no pink blobs) */
+.lx-facts{display:grid!important;grid-template-columns:repeat(var(--fc,4),minmax(0,1fr));gap:0!important;padding:0!important;background:var(--surf);border:1px solid var(--hair)!important;border-radius:var(--r-card)!important;box-shadow:var(--lift)!important;overflow:hidden}
+.lx-fact,.lx-fact:nth-child(n+3){display:grid!important;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;row-gap:4px;align-items:center;padding:14px 16px!important;background:none!important;border-radius:0!important;border:0!important}
+.lx-fact .lx-fi{grid-column:1;grid-row:1;width:auto!important;height:auto!important;background:none!important;border:0!important;color:var(--champ)!important;box-shadow:none!important}
+.lx-fact .lx-fi svg{width:15px!important;height:15px!important}
+.lx-fact .lx-ft{display:contents}
+.lx-fact .lx-ft small{grid-column:2;grid-row:1;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.lx-fact .lx-ft b{grid-column:1/-1;grid-row:2;font-size:15px;font-weight:700;color:var(--ink)}
+.lx-fact+.lx-fact{box-shadow:inset 1px 0 0 var(--div)}
+@media (max-width:760px){
+  .lx-facts{--fc:2}
+  .lx-facts[data-n="3"]{--fc:3}
+  .lx-facts[data-n="3"] .lx-fact{padding:12px!important}
+  .lx-facts:not([data-n="3"]) .lx-fact:nth-child(odd){box-shadow:none}
+  .lx-facts:not([data-n="3"]) .lx-fact:nth-child(n+3){border-top:1px solid var(--div)!important}
+}
+@media (min-width:761px){.lx-facts{--fc:4}.lx-facts[data-n="3"]{--fc:3}}
+button.lx-fact:hover{background:var(--bg)!important}
+/* order detail: same 16px between the stacked Delivery / Payment cards */
+@media (max-width:760px){.lx-g2{gap:16px!important}}
+.od-acts{display:flex!important;flex-wrap:wrap;gap:8px}.od-acts .btn{flex:1 1 auto;padding:0 16px!important}
+.lx-hero.sh-promo .lx-hin>*{width:100%!important;max-width:none!important;align-self:stretch!important;justify-self:stretch!important;margin-inline:0!important}
+.lx-hero.sh-promo .lx-hside:empty{display:none}
+/* shop category bar: chips take the remaining width and scroll under a fade; the link never overlaps */
+.sh-bar>.chips{flex:1 1 0!important;min-width:0!important;overflow-x:auto!important}
+/* hero with three actions (e.g. booking): main action on its own row, the two others share the next row */
+.lx-hact>.btn:first-child:nth-last-child(3){flex:1 1 100%!important}
+.lx-hact>.btn:first-child:nth-last-child(3)~.btn{flex:1 1 0!important}
+.lx-hero.sh-promo .lx-hin{grid-template-columns:minmax(0,1fr)!important;justify-content:stretch!important;align-content:end}
+.sh-bar>.chips{margin:0!important;padding-right:12px}
+.sh-bar{gap:12px!important}
+.duo #g-prev{width:100%!important;aspect-ratio:1.7;height:auto!important;min-height:0!important;max-height:240px}

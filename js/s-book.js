@@ -160,14 +160,14 @@ screen('c26', G3, 'Confirmed', {
     return `<div class="lx">
     <section class="bk-done">
       <div class="bk-dl">${succ()}<h1 class="bk-t">You're booked, ${D.user.first}.</h1><p class="lead" style="margin:0">Your appointment is confirmed. We've texted the details to ${D.user.phone}.</p>
-        <div class="row" style="flex-wrap:wrap;gap:10px;justify-content:center">${btn('View booking', { go: 'c31', ar: true })}${btn('Add to calendar', { k: 'ghost', ic: 'cal', act: 'toast:Added to calendar|Sat, 4 Apr · 10:00 AM|cal' })}${btn('Share', { k: 'ghost', ic: 'share', act: 'toast:Link copied|Share it with a friend|share' })}</div></div>
+        <div class="ok-acts">${btn('View booking', { go: 'c31', ar: true, cls: 'ok-main' })}${btn('Add to calendar', { k: 'ghost', ic: 'cal', act: 'toast:Added to calendar|Sat, 4 Apr · 10:00 AM|cal' })}${btn('Share', { k: 'ghost', ic: 'share', act: 'toast:Link copied|Share it with a friend|share' })}</div></div>
       <div class="bk-tk">
         <div class="tk-hd"><span class="tk-ph">${ART.service(T.items[0] ? T.items[0].cat : 'Color')}</span><span class="tk-ht"><span class="tk-ok"><i></i>Confirmed</span><h2>${T.items.map(s => s.name).join(' + ') || 'Color Treatment'}</h2><small>${ic('pin', 13)}BeaHub ${salon().name}</small></span></div>
         <div class="bk-tkb">
           <div class="bk-tkg"><span><small>Date</small><b>${when().split(' · ')[0]}</b></span><span><small>Time</small><b>${when().split(' · ')[1] || '10:00 AM'}</b></span><span><small>Duration</small><b>${T.min} min</b></span><span><small>Total</small><b>${money(T.total)}</b></span></div>
           <div class="bk-tkf"><span class="row" style="gap:10px">${av(st, 34)}<span class="lx-rt"><b class="sm">${staffLabel()}</b><span class="xs">${payLabel[S.book.pay]} · Free cancellation</span></span></span></div></div></div>
     </section>
-    <div class="row" style="justify-content:center">${btn('Book another', { k: 'ghost', ic: 'plus', act: 'another' })}</div>
+    <div class="ok-more"><button class="see" data-act="another">${ic('plus', 16)}Book another visit</button></div>
     <p class="xs mut" style="text-align:center;max-width:56ch;margin:0 auto">Pay at the salon. Free cancellation up to 24 hours before. We'll text you 2 hours before; the 24-hour email is a backup.</p></div>`;
   },
   mount: () => confetti(document.querySelector('.view .bk-dl'))

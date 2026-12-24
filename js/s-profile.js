@@ -95,8 +95,8 @@ screen('c61', G6, 'Personal info', {
 screen('c62', G6, 'Verify contact', {
   nav: 'profile', title: 'Verify contact', crumb: 'Profile',
   render: () => `<section class="card" style="display:grid;justify-items:center;text-align:center;gap:18px;padding:48px 24px;max-width:620px;margin:0 auto;width:100%">
-    <span class="ico rose" style="width:72px;height:72px;border-radius:24px">${ic('shield', 32)}</span><h1>Verify your new contact</h1><p class="lead">Enter the 6-digit code we sent to your new contact.</p>${otp()}<p class="sm mut" id="rs"></p>
-    <div class="row">${btn('Verify', { act: 'vc' })}${btn('Use a different contact', { k: 'ghost', go: 'c61' })}</div></section>`,
+    <span class="ico rose" style="width:72px;height:72px;border-radius:24px">${ic('shield', 32)}</span><h1>Verify your new contact</h1><p class="lead">Enter the 6-digit code we sent to <b style="color:var(--ink)">${D.user.email}</b>.</p>${otp()}<p class="sm mut" id="rs"></p>
+    <div class="vc-acts">${btn('Verify', { act: 'vc', full: true })}<button class="see" data-go="c61">Use a different contact</button></div></section>`,
   mount: () => { otpMount(() => ACT.vc()); resend('rs', 24); }
 });
 ACT.vc = () => { if (!otpOk()) return; go('c61'); toast('Contact verified', 'You can use it to sign in', 'shield'); };
