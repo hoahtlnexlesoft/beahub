@@ -37,7 +37,7 @@ const check = (id, on, label) => `<label class="check"><input type="checkbox" id
 function svcCard(s, o = {}) {
   return `<article class="card flat hov" style="padding:0;overflow:hidden;display:grid" data-go="${s.id === 'combo' ? 'c15' : 'c14'}" data-set="svc=${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}">
   <span class="art" style="border-radius:0;height:${o.h || 140}px">${ART.service(s.cat)}</span>
-  <div class="svc-b" style="padding:16px;display:grid;gap:6px"><div class="between svc-m"><span class="tag">${s.cat}</span>${stars(s.rate, s.n)}</div><h3>${s.name}</h3>
+  <div class="svc-b" style="padding:16px;display:grid;gap:8px"><div class="between svc-m"><span class="tag">${s.cat}</span>${stars(s.rate, s.n)}</div><h3>${s.name}</h3>
   <div class="between"><span class="mut sm">${ic('clock', 15)} ${s.min} min</span><b style="font-size:17px">${s.was ? `<s class="mut sm" style="font-weight:500">${money(s.was)}</s> ` : ''}${money(s.price)}</b></div></div></article>`;
 }
 function svcRow(s) {
@@ -99,7 +99,7 @@ const esArt = (icn, tone = '', badge) => {
     <g class="ln">${back}${body}</g><circle cx="88" cy="25" r="10" class="bd ${tone}"/><g class="bg">${ES_BADGE[b]}</g></svg>`;
 };
 const empty = (icn, t, d, cta = '') => `<div class="empty">${esArt(icn)}<h3 class="es-t">${t}</h3><p class="es-d">${d}</p>${cta}</div>`;
-const note = (t, icn = 'info') => `<p class="row sm mut" style="align-items:flex-start;gap:10px">${ic(icn, 18)}<span>${t}</span></p>`;
+const note = (t, icn = 'info') => `<p class="row sm mut" style="align-items:flex-start;gap:12px">${ic(icn, 18)}<span>${t}</span></p>`;
 
 function toast(t, d = '', icn = 'check') {
   const el = document.createElement('div');

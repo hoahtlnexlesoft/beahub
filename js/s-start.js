@@ -11,7 +11,7 @@ const AUTH_P = { c04: 'photo-1626383137804-ff908d2753a2', c05: 'photo-1562322140
 const authId = () => (location.hash.match(/c0\d/) || ['c04'])[0];
 const auth = (p, f) => { const id = authId();
   return `<div class="auth">${p}<div class="auth-hero">${PH(AUTH_P[id] || AUTH_P.c04, 1200)}<span></span></div><section class="form"><div>${f}</div></section></div>`; };
-const authHead = (t, d, backTo) => `${backTo ? `<button class="row link" data-go="${backTo}" style="gap:6px">${ic('left', 18)}Back</button>` : ''}<div class="col" style="gap:8px"><h1>${t}</h1>${d ? `<p class="lead">${d}</p>` : ''}</div>`;
+const authHead = (t, d, backTo) => `${backTo ? `<button class="row link" data-go="${backTo}" style="gap:8px">${ic('left', 18)}Back</button>` : ''}<div class="col" style="gap:8px"><h1>${t}</h1>${d ? `<p class="lead">${d}</p>` : ''}</div>`;
 
 // guilloche: fans of fine lines from the top and bottom centre that sweep out to the sides; where the two fans cross they form a lattice,
 // and the space they leave in the middle is a long, slightly curved diamond (like the reference). Drawn from the element's real size
@@ -158,7 +158,7 @@ screen('c03', G1, 'Welcome', {
      <button class="obx-cta full" data-go="c04"><span>Continue with mobile or email</span><i>${ic('right', 18)}</i></button>
      <div class="obx-row"><button class="obx-glass" data-act="apple">${ic('apple')}Apple</button><button class="obx-glass" data-act="google">${G_LOGO}Google</button></div>
      <p class="obx-foot"><button data-go="c09">Continue without an account</button></p>
-     <p class="obx-legal" style="margin-top:-6px">Browsing only — points, vouchers and visit history need a customer account.</p>
+     <p class="obx-legal" style="margin-top:-8px">Browsing only — points, vouchers and visit history need a customer account.</p>
      <p class="obx-legal">By continuing you agree to our <a href="#c67">Terms</a> and <a href="#c67">Privacy Policy</a>.</p>`)
 });
 ACT.apple = () => { go('c09'); toast('Signed in with Apple', 'Welcome back, Sarah', 'spark'); };
@@ -270,7 +270,7 @@ screen('c08', G1, 'Make it yours', {
     `${authHead('Make it yours', 'Choose your usual salon. You can switch anytime.')}
     <div class="col"><span class="flabel">Preferred salon</span>${D.salons.map(s => opt(S.salon === s.id, s.name, s.addr, `salon:${s.id}`, s.open ? tag('Open now', 'ok') : tag('Closed · opens 9:00 AM', 'warn'))).join('')}</div>
     <div class="field"><span class="flabel">Language</span>${chips(['English', 'Français', 'Tiếng Việt'], 'lang', 'English')}<span class="hint">Your preference is saved. This version's screens stay in English.</span></div>
-    <div class="card tint" style="padding:16px;display:grid;gap:10px">${li('wallet', 'Currency · CAD', 'Prices are charged in Canadian dollars', '')}${li('clock', 'Timezone · America/Vancouver', 'Appointment times are shown in America/Vancouver · 12-hour', '')}</div>
+    <div class="card tint" style="padding:16px;display:grid;gap:12px">${li('wallet', 'Currency · CAD', 'Prices are charged in Canadian dollars', '')}${li('clock', 'Timezone · America/Vancouver', 'Appointment times are shown in America/Vancouver · 12-hour', '')}</div>
     <div class="row">${btn('Continue', { go: 'c72', ar: true })}${btn('Skip for now', { k: 'ghost', go: 'c09' })}</div>
     ${note("We'll ask about notifications once, so you never miss a visit.", 'bell')}`)
 });

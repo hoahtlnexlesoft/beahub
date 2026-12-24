@@ -2,7 +2,7 @@
 const G5 = 'Rewards';
 const rwCardOld = r => {
   const can = r.unit === 'points' ? D.user.points >= r.cost : false;
-  return `<article class="card flat hov" style="display:grid;gap:10px" data-go="c52" data-set="reward=${r.id}" role="button" tabindex="0">
+  return `<article class="card flat hov" style="display:grid;gap:12px" data-go="c52" data-set="reward=${r.id}" role="button" tabindex="0">
     <div class="between"><span class="ico ${r.type === 'Points' ? 'gold' : r.type === 'Birthday' ? 'rose' : 'leaf'}">${ic(r.type === 'Points' ? 'crown' : r.type === 'Birthday' ? 'gift' : 'spark')}</span>${r.unit === 'points' ? tag(r.cost + ' pts', can ? 'ok' : '') : tag(r.unit === 'visits' ? '5 visits' : 'Birthday only', 'gold')}</div>
     <h3>${r.title}</h3><p class="mut sm">${r.note}</p></article>`;
 };
@@ -28,7 +28,7 @@ screen('c50', G5, 'Rewards', {
   render: () => `<div class="lx">
     <div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Member since ${D.user.since}</span><h1 style="font-size:34px">Every visit glows a little more.</h1></div>
     <div class="lx-rwtop">${satin({ msg: 'Enough for a <b>Free Glow Facial</b> — 2 rewards ready to redeem.', cta: `<span class="row" style="gap:8px"><button class="hm5-go" data-go="c51">Browse rewards ${ic('arrow', 16)}</button></span>` })}
-      <div class="lx-card lx-prog"><div class="lx-ring" style="--p:60"><span><b>3</b><small>of 5 visits</small></span></div><div class="lx-rt" style="gap:6px"><span class="lx-ey">Visit reward</span><b style="font-family:var(--serif);font-size:22px;font-weight:500">Two more visits unlock a free trim.</b>${btn('Points history', { k: 'ghost', sm: true, go: 'c56' })}</div></div></div>
+      <div class="lx-card lx-prog"><div class="lx-ring" style="--p:60"><span><b>3</b><small>of 5 visits</small></span></div><div class="lx-rt" style="gap:8px"><span class="lx-ey">Visit reward</span><b style="font-family:var(--serif);font-size:22px;font-weight:500">Two more visits unlock a free trim.</b>${btn('Points history', { k: 'ghost', sm: true, go: 'c56' })}</div></div></div>
     <div class="lx-card lx-bday">${lxIc('gift', { tone: 'dark' })}<div class="lx-rt"><b>Birthday reward</b><span>Add your birthday to unlock a treat.</span></div>${btn('Add birthday', { sm: true, k: 'ink', go: 'c61' })}</div>
     <section class="sec">${sech('Available rewards', 'c51')}<div class="lx-grid">${['r1', 'r2', 'r4'].map(id => rwCard(D.rewards.find(r => r.id === id))).join('')}</div></section>
     <div class="lx-split"><div class="lx">
@@ -65,7 +65,7 @@ screen('c53', G5, 'Redeem reward', {
   render: () => {
     const r = rw(), after = D.user.points - r.cost, val = r.title.match(/\$\d+/)?.[0];
     if (S.cur.redeemed) return `<div class="lx"><section class="bk-done">
-      <div class="bk-dl">${succ()}<span class="lx-ey">Reward unlocked</span><h1 class="bk-t">It's in your wallet.</h1><p class="lead" style="margin:0">A voucher for ${r.title.toLowerCase()} is ready to use.</p><div class="row" style="gap:10px;flex-wrap:wrap;justify-content:center">${btn('View my vouchers', { go: 'c54', ar: true })}${btn('Use in booking', { k: 'ghost', go: 'c21' })}</div></div>
+      <div class="bk-dl">${succ()}<span class="lx-ey">Reward unlocked</span><h1 class="bk-t">It's in your wallet.</h1><p class="lead" style="margin:0">A voucher for ${r.title.toLowerCase()} is ready to use.</p><div class="row" style="gap:12px;flex-wrap:wrap;justify-content:center">${btn('View my vouchers', { go: 'c54', ar: true })}${btn('Use in booking', { k: 'ghost', go: 'c21' })}</div></div>
       <div>${lxVch({ code: 'REWARD10', title: r.title, val: val ? val + ' off' : 'Free', exp: 'Expires in 90 days' })}</div></section></div>`;
     return `<div class="split"><div class="lx"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Confirm redemption</span><h1 style="font-size:34px">Redeem reward</h1></div>
       <div class="lx-card bk-mini"><span class="bk-svph" style="width:96px;height:96px">${ART.service(rwArt[r.id] || 'Hair')}</span><div class="lx-rt" style="gap:4px"><span class="lx-ey">${val ? val + '.00' : 'Free'} · ${r.cost} points</span><b style="font-family:var(--serif);font-size:24px;font-weight:500">${r.title}</b><span>${r.note}</span></div></div>
@@ -108,7 +108,7 @@ screen('c56', G5, 'Points history', {
   render: () => {
     const t = curT('ph', 'All');
     return `<div class="lx">${satin({ msg: 'Earn 1 point for every $10 spent at BeaHub.', cta: `<button class="hm5-go" data-go="c51">Redeem ${ic('arrow', 16)}</button>` })}
-    <div class="between" style="flex-wrap:wrap;gap:10px"><h2>Activity</h2>${seg(['All', 'Earned', 'Redeemed'], 'ph', 'All')}</div>
+    <div class="between" style="flex-wrap:wrap;gap:12px"><h2>Activity</h2>${seg(['All', 'Earned', 'Redeemed'], 'ph', 'All')}</div>
     ${D.points.map(g => { const rows = g.rows.filter(r => t === 'All' || (t === 'Earned' ? r[2] > 0 : r[2] < 0)); return rows.length ? lxCard(g.m, `<div class="lx-list">${rows.map(([a, b, p]) => lxRow({ i: p > 0 ? 'spark' : 'ticket', t: a, d: b, r: `<b class="lx-pt ${p > 0 ? 'up' : ''}">${p > 0 ? '+' : '−'}${Math.abs(p)}</b>` })).join('')}</div>`) : ''; }).join('')}
     ${note("Points expire 24 months after they're earned.", 'clock')}</div>`;
   },

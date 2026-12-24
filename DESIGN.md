@@ -68,7 +68,10 @@ so buttons use the slightly deeper `#CE3A7A`.
 
 ### Space, radius, elevation, motion
 
-- Spacing 4 · 8 · 12 · 16 · 24 · 32. Phone page padding 16 px.
+- Spacing 4 · 8 · 12 · 16 · 24 · 32 (40 · 48 for large section breaks only). Every gap, padding and margin
+  sits on this scale — no 6/10/14/18/20/22/26/28 px. 1–2 px is allowed only for hairline nudges.
+  Phone page padding 16 px; block gap 16, inside a block 8–12, card padding 16 (tablet 24).
+- Dialogs: 24 px padding on phone (same as bottom sheets), 32 on tablet; action buttons share the row in equal columns.
 - Radius: tag 6 · control 12 · card 14 · panel 22 · pill 999 · round 50%.
 - Elevation: `--lift` (cards) → `--sh` (raised) → `--sh2` (sheets, dock). Static data cards prefer
   hairline + value step over shadow.

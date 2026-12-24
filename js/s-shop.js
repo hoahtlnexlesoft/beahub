@@ -1,6 +1,6 @@
 // BOOKINGS & SHOP  C35–C49
 const G4 = 'Bookings & shop';
-const dateBlock = (d, m, dark) => `<div style="text-align:center;min-width:64px;border-radius:18px;padding:10px 12px;background:${dark ? 'var(--plum)' : 'var(--rsoft)'};color:${dark ? '#fff' : 'var(--rink)'}"><div class="serif" style="font-size:30px;line-height:1">${d}</div><div class="xs b">${m}</div></div>`;
+const dateBlock = (d, m, dark) => `<div style="text-align:center;min-width:64px;border-radius:18px;padding:12px 12px;background:${dark ? 'var(--plum)' : 'var(--rsoft)'};color:${dark ? '#fff' : 'var(--rink)'}"><div class="serif" style="font-size:30px;line-height:1">${d}</div><div class="xs b">${m}</div></div>`;
 
 screen('c35', G4, 'Bookings', {
   nav: 'bookings', back: false, title: 'Bookings',
@@ -13,9 +13,9 @@ screen('c35', G4, 'Bookings', {
     ${t === 'Active' ? (S.booked ? `${lxHero({ img: ART.service('Color'), go: 'c31', tall: true, eyebrow: 'April 2026 · In 4 days', pill: lxPill(S.checkedIn ? 'Checked in' : 'Confirmed', 'ok'), title: 'Color Treatment', sub: `Sat, 4 Apr · 10:00 AM – 11:30 AM with Emily R. at ${salon().name}.`,
         meta: `${lxM('wallet', 'Estimated total $135.60 · pay at the salon')}${lxM('shield', 'No charge now')}`,
         actions: `${btn('View', { go: 'c31', ar: true })}${btn('Check in', { k: 'lite', ic: 'qr', go: 'c32' })}` })}
-      <div class="row" style="gap:10px;flex-wrap:wrap">${btn('Book another visit', { k: 'ghost', ic: 'plus', go: 'c21' })}</div>
+      <div class="row" style="gap:12px;flex-wrap:wrap">${btn('Book another visit', { k: 'ghost', ic: 'plus', go: 'c21' })}</div>
       ${note('Check-in opens 2 hours before your visit.', 'clock')}` : lxCard('', empty('cal', 'No upcoming visits', 'Book your next appointment and it will appear here.', btn('Book now', { go: 'c21' }))))
-      : lxCard('', `<div class="lx-list">${hist.map(([d, m, sv, w, pz]) => lxRow({ lead: `<span class="bk-svph" style="width:72px;height:72px">${ART.service(D.services.find(x => x.name === sv).cat)}<span class="bk-dt"><b>${d}</b>${m}</span></span>`, t: sv, d: `${w} · ${pz} · Completed`, r: `<span class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end">${btn('Receipt', { k: 'ghost', sm: true, go: 'c33' })}${btn('Review', { k: 'ghost', sm: true, go: 'c34' })}${btn('Book again', { k: 'ink', sm: true, act: `bookSvc:${D.services.find(x => x.name === sv).id}` })}</span>` })).join('')}</div>`)}</div>`;
+      : lxCard('', `<div class="lx-list">${hist.map(([d, m, sv, w, pz]) => lxRow({ lead: `<span class="bk-svph" style="width:72px;height:72px">${ART.service(D.services.find(x => x.name === sv).cat)}<span class="bk-dt"><b>${d}</b>${m}</span></span>`, t: sv, d: `${w} · ${pz} · Completed`, r: `<span class="row" style="gap:8px;flex-wrap:wrap;justify-content:flex-end">${btn('Receipt', { k: 'ghost', sm: true, go: 'c33' })}${btn('Review', { k: 'ghost', sm: true, go: 'c34' })}${btn('Book again', { k: 'ink', sm: true, act: `bookSvc:${D.services.find(x => x.name === sv).id}` })}</span>` })).join('')}</div>`)}</div>`;
   }
 });
 
@@ -90,9 +90,9 @@ screen('c38', G4, 'Product', {
       <div class="lxp-info"><span class="lx-ey">${p.cat} · ${p.size}</span><h1 class="bk-t">${p.name}</h1>
         <div class="row" style="gap:12px;flex-wrap:wrap">${stars(p.rate, p.n + ' reviews')}<span class="mut">${p.size}</span></div>
         <p class="lead" style="margin:0">${p.desc}</p>
-        <div class="row" style="align-items:baseline;gap:10px"><span class="lx-big" style="color:var(--ink)">${money(price)}</span><span class="mut sm">CAD · earn ${Math.floor(price / 10)} points</span></div>
+        <div class="row" style="align-items:baseline;gap:12px"><span class="lx-big" style="color:var(--ink)">${money(price)}</span><span class="mut sm">CAD · earn ${Math.floor(price / 10)} points</span></div>
         <div class="field"><span class="flabel">Size</span><div class="lxp-sizes"><button class="${!refill ? 'on' : ''}" data-act="refill:0"><b>${p.size}</b><span>${money(p.price)}</span></button>${p.kind === 'shampoo' ? `<button class="${refill ? 'on' : ''}" data-act="refill:1"><b>Refill</b><span>$26.00</span></button>` : ''}</div></div>
-        <div class="row" style="gap:10px"><div class="qty"><button data-act="pq:-1" aria-label="Fewer">${ic('minus', 18)}</button><span>${q}</span><button data-act="pq:1" aria-label="More">${ic('plus', 18)}</button></div>${btn('Add to bag', { ic: 'bag', act: `addq:${p.id}`, cls: 'grow' })}${ibtn('heart', { act: 'toast:Saved|We will remind you when it is back on offer|heart', aria: 'Save for later' })}</div>
+        <div class="row" style="gap:12px"><div class="qty"><button data-act="pq:-1" aria-label="Fewer">${ic('minus', 18)}</button><span>${q}</span><button data-act="pq:1" aria-label="More">${ic('plus', 18)}</button></div>${btn('Add to bag', { ic: 'bag', act: `addq:${p.id}`, cls: 'grow' })}${ibtn('heart', { act: 'toast:Saved|We will remind you when it is back on offer|heart', aria: 'Save for later' })}</div>
         ${note('Free pickup at Downtown. Standard delivery estimated 2–4 days.', 'truck')}</div></div>
       ${lxFacts([['leaf', 'Formula', 'Sulfate-free'], ['drop', 'Colour', 'Colour-safe'], ['sun', 'Routine', 'Daily use'], ['store', 'Pickup', 'Free at Downtown']])}
       <div class="lx-g2">${lxCard('How to use', lxSteps([['Massage', 'Into wet hair and scalp.'], ['Leave', 'For one minute.'], ['Rinse', 'Follow with conditioner on the ends.']]))}
@@ -107,7 +107,7 @@ ACT.addq = id => { S.bag[id] = (S.bag[id] || 0) + (S.cur.q || 1); S.cur.q = 1; t
 function bagAsideOld(cta, act, o = {}) {
   const T = bagTotals();
   return `<aside class="side"><div class="card col">${o.top || ''}${pr('Subtotal', money(T.sub))}${T.disc ? pr(`Voucher ${S.shopVoucher}`, money(-T.disc)) : ''}${pr(o.est ? 'Estimated shipping' : S.mode === 'pickup' ? 'Pickup' : 'Shipping', T.ship ? money(T.ship) : S.mode === 'pickup' || o.est ? 'Free pickup' : 'Free')}${pr('Estimated tax (13%)', money(T.tax))}${pr('Total', money(T.total), 'tot')}
-    <div class="banner ok" style="padding:10px 14px;font-size:13px">${ic('crown', 18)}<span>You'll earn ${T.pts} point${T.pts === 1 ? "" : "s"} after payment.</span></div>${o.mid || ''}
+    <div class="banner ok" style="padding:12px 16px;font-size:13px">${ic('crown', 18)}<span>You'll earn ${T.pts} point${T.pts === 1 ? "" : "s"} after payment.</span></div>${o.mid || ''}
     ${btn(cta, { full: true, act, ar: true, dis: !T.count, id: 'cta' })}${o.foot ? `<p class="xs mut">${o.foot}</p>` : ''}</div></aside>`;
 }
 screen('c39', G4, 'Your bag', {
@@ -116,7 +116,7 @@ screen('c39', G4, 'Your bag', {
     const T = bagTotals();
     if (!T.count) return lxCard('', empty('bag', 'Your bag is empty', 'Salon-favourite care, ready for pickup or delivery.', btn('Go to the shop', { go: 'c36' })));
     return `<div class="split"><div class="lx"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">${T.count} item${T.count > 1 ? 's' : ''}</span><h1 style="font-size:34px">Your bag</h1></div>
-      ${lxCard('', `<div class="lx-list">${T.rows.map(({ p, q }) => lxRow({ cls: 'lxb-row', lead: lxTile(p.kind), t: p.name, d: `${p.size} · In stock · <button class="link sm" data-act="rm:${p.id}">Remove</button>`, r: `<span class="row" style="gap:14px"><div class="qty"><button data-act="bq:${p.id}:-1" aria-label="Fewer">${ic('minus', 18)}</button><span>${q}</span><button data-act="bq:${p.id}:1" aria-label="More">${ic('plus', 18)}</button></div><b style="min-width:72px;text-align:right">${money(p.price * q)}</b></span>` })).join('')}</div>`)}
+      ${lxCard('', `<div class="lx-list">${T.rows.map(({ p, q }) => lxRow({ cls: 'lxb-row', lead: lxTile(p.kind), t: p.name, d: `${p.size} · In stock · <button class="link sm" data-act="rm:${p.id}">Remove</button>`, r: `<span class="row" style="gap:16px"><div class="qty"><button data-act="bq:${p.id}:-1" aria-label="Fewer">${ic('minus', 18)}</button><span>${q}</span><button data-act="bq:${p.id}:1" aria-label="More">${ic('plus', 18)}</button></div><b style="min-width:72px;text-align:right">${money(p.price * q)}</b></span>` })).join('')}</div>`)}
       ${lxCard('', vcRow('shop'), { cls: 'vc-card' })}
       ${note('Quantity is limited by stock. Shipping and tax are estimates until checkout.')}
     </div>${bagAside('Checkout', 'next:c40', { est: 1 })}</div>${S.vcSheet === 'shop' ? vcSheet('shop') : ''}`;
@@ -135,7 +135,7 @@ screen('c40', G4, 'Checkout', {
       : `<div class="card row"><span class="ico rose">${ic('pin')}</span><span style="flex:1;display:grid"><span class="eyebrow">Ship to</span><b>Sarah Johnson · Home</b><span class="mut sm">88 Pacific Blvd, Vancouver, BC V6B 5A3</span></span>${btn('Edit', { k: 'ghost', sm: true, go: 'c47' })}</div>
       <div class="col"><span class="flabel">Shipping</span><div class="g2">${opt(S.ship === 'std', 'Standard', '2–4 business days · Free', 'ship:std')}${opt(S.ship === 'exp', 'Express', 'Next business day · $12.00', 'ship:exp')}</div></div>`}
     <button class="card flat hov row" data-go="c40a" style="text-align:left"><span class="ico">${ic('card')}</span><span style="flex:1;display:grid"><span class="eyebrow">Payment</span><b>${S.card === 'gift' ? 'Gift card' : 'Credit or debit card'}</b><span class="mut sm">${cardLabel[S.card || 'visa']}</span></span><span class="link sm">Change</span></button>
-    <div class="card flat col" style="gap:12px"><span class="eyebrow">Offers</span><div class="row" style="gap:10px"><input class="inp" id="bag-v" placeholder="Promo or voucher" value="${S.shopVoucher || ''}" aria-label="Promo or voucher" style="flex:1">${btn(S.shopVoucher ? 'Remove' : 'Apply', { k: 'ghost', act: 'shopV' })}</div>${S.shopVoucher ? '' : `<button class="chip" data-act="shopQ:WELCOME10" style="justify-self:start">${ic('tag', 16)}WELCOME10 · 10% off</button>`}</div>
+    <div class="card flat col" style="gap:12px"><span class="eyebrow">Offers</span><div class="row" style="gap:12px"><input class="inp" id="bag-v" placeholder="Promo or voucher" value="${S.shopVoucher || ''}" aria-label="Promo or voucher" style="flex:1">${btn(S.shopVoucher ? 'Remove' : 'Apply', { k: 'ghost', act: 'shopV' })}</div>${S.shopVoucher ? '' : `<button class="chip" data-act="shopQ:WELCOME10" style="justify-self:start">${ic('tag', 16)}WELCOME10 · 10% off</button>`}</div>
     ${check('terms', true, 'I agree to the terms of sale and return policy.')}
     ${note('Charged in CAD. Payment does not advance your order. It stays pending until the salon confirms.')}
   </div>${bagAside('Place order & pay', 'place', { foot: 'Payment does not advance your order. It stays pending until the salon confirms.' })}</div>`,
@@ -216,7 +216,7 @@ ACT.rfDo = () => { go('c43'); toast('Refund requested', 'The salon will reply wi
 screen('c46', G4, 'Review product', {
   nav: 'shop', title: 'Review product', crumb: 'Orders',
   render: () => `<div class="split"><div class="lx"><div class="lx-card bk-mini">${lxTile('shampoo')}<div class="lx-rt" style="gap:4px"><span class="lx-ey">Delivered 14 Feb · ORD-001</span><b style="font-family:var(--serif);font-size:26px;font-weight:500">Silk Repair Shampoo</b></div></div>
-    <div class="card col" style="gap:20px">${rateBlock('prod')}<div class="field"><span class="flabel">What stood out?</span>${multi(['Great quality', 'As described', 'Fast delivery', 'Good value', 'Would buy again'], 'pr')}</div>${field('Tell us more (optional)', '', { id: 'pr-t', area: true, ph: 'How does it feel? Would you buy it again?' })}</div></div>
+    <div class="card col" style="gap:24px">${rateBlock('prod')}<div class="field"><span class="flabel">What stood out?</span>${multi(['Great quality', 'As described', 'Fast delivery', 'Good value', 'Would buy again'], 'pr')}</div>${field('Tell us more (optional)', '', { id: 'pr-t', area: true, ph: 'How does it feel? Would you buy it again?' })}</div></div>
     <aside class="side"><div class="lx-card">${btn('Post review', { full: true, act: 'postP', dis: !S.rating.prod })}</div></aside></div>`
 });
 ACT.postP = () => { go('c43'); toast('Review posted', 'Thank you for your feedback.', 'star'); };
@@ -238,7 +238,7 @@ screen('c48', G4, 'Payment methods', {
   nav: 'profile', title: 'Payment methods', crumb: 'Profile',
   render: () => `<div class="lx"><div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Wallet</span><h1 style="font-size:34px">Payment methods</h1></div>${btn('Add card', { ic: 'plus', act: 'addCard' })}</div>
     <p class="mut" style="margin:-8px 0 0">Only one default card. Removing it will ask you to choose another.</p>
-    <div class="lx-g3">${[['VISA', '4242', '08/28', 'linear-gradient(135deg,#3A2338,#1E121F)', 1, 'Visa ending 4242', 'Expires 08/28 · default'], ['Mastercard', '1881', '02/27', 'linear-gradient(135deg,#B89A6E,#7A5E3A)', 0, 'Mastercard ending 1881', 'Expires 02/27']].map(([b, l, e, bg, d, t, x]) => `<div class="col" style="gap:10px">${cardVis(b, l, e, bg, d)}<div class="between"><span style="display:grid"><b class="sm">${t}</b><span class="mut xs">${x}</span></span>${ibtn('edit', { act: 'toast:Card options|Make default or remove|card', aria: 'Card options' })}</div></div>`).join('')}<button class="lx-addcard" data-act="addCard">${lxIc('plus')}<b>Add card</b><span class="mut xs">Secure form by our payment partner</span></button></div>
+    <div class="lx-g3">${[['VISA', '4242', '08/28', 'linear-gradient(135deg,#3A2338,#1E121F)', 1, 'Visa ending 4242', 'Expires 08/28 · default'], ['Mastercard', '1881', '02/27', 'linear-gradient(135deg,#B89A6E,#7A5E3A)', 0, 'Mastercard ending 1881', 'Expires 02/27']].map(([b, l, e, bg, d, t, x]) => `<div class="col" style="gap:12px">${cardVis(b, l, e, bg, d)}<div class="between"><span style="display:grid"><b class="sm">${t}</b><span class="mut xs">${x}</span></span>${ibtn('edit', { act: 'toast:Card options|Make default or remove|card', aria: 'Card options' })}</div></div>`).join('')}<button class="lx-addcard" data-act="addCard">${lxIc('plus')}<b>Add card</b><span class="mut xs">Secure form by our payment partner</span></button></div>
     ${lxCard('', lxRow({ i: 'gift', t: 'Gift cards', d: 'Use a gift card at checkout · 2 active', go: 'c57' }))}</div>`
 });
 ACT.addCard = () => dialog(`<span class="ico rose" style="width:56px;height:56px;border-radius:18px">${ic('lock', 26)}</span><h2>Add a card</h2><p class="mut">Cards are entered in our payment partner's secure form, so BeaHub never sees your full number. This prototype does not open that form.</p><div class="row">${btn('Close', { k: 'ghost' }).replace('<button', '<button data-close')}</div>`);

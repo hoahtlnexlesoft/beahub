@@ -38,7 +38,7 @@ screen('c09', G2, 'Home', {
           <div class="hm4-date"><span>SAT</span><b>4</b><span>APR</span></div>
           <div class="hm4-when"><span class="hm4-cd">In 4 days</span><b>10:00 – 11:30 AM</b><span class="hm4-svc">Color Treatment</span></div>
         </div>
-        <div class="hm4-who"><span class="row" style="gap:8px">${av(st, 28)}<span>${st.name} · ${st.role}</span></span><span class="row" style="gap:6px">${ic('pin', 15)}${salon().name}</span></div>
+        <div class="hm4-who"><span class="row" style="gap:8px">${av(st, 28)}<span>${st.name} · ${st.role}</span></span><span class="row" style="gap:8px">${ic('pin', 15)}${salon().name}</span></div>
         <div class="hm4-act">${btn('View booking', { k: 'hm4-pri', go: 'c31', ar: true })}${btn('Directions', { k: 'lite', ic: 'nav', go: 'c18' })}</div>
       </div>
     </section>` : `<section class="hm2-next empty"><div class="hm2-nb"><span class="hm2-over">No upcoming visits</span><h2>Treat yourself this week</h2><p class="mut">Book a service and your next appointment will show here.</p><div>${btn('Book a visit', { go: 'c21', ar: true })}</div></div></section>`}
@@ -49,13 +49,13 @@ screen('c09', G2, 'Home', {
     <div class="hm3-cats">${chips(['All', 'Hair', 'Color', 'Skin', 'Nails', 'Grooming', 'Massage'], 'hmcat', 'All')}</div>
 
     <section class="sec">${sech('Picked from your visits', 'c13')}
-      <p class="mut sm" style="margin:-6px 0 2px">${cat === 'All' ? `Across your last two visits at ${salon().name} — not a paid placement.` : `${cat} services at ${salon().name}.`}</p>
+      <p class="mut sm" style="margin:-8px 0 2px">${cat === 'All' ? `Across your last two visits at ${salon().name} — not a paid placement.` : `${cat} services at ${salon().name}.`}</p>
       ${picked.length ? `<div class="${picked.length > 2 ? 'g4' : 'g2'} hm3-picked">${picked.map(x => svcCard(x, { h: 150 })).join('')}</div>` : empty('spark', `No ${cat.toLowerCase()} services here yet`, 'Try another category.')}</section>
 
     <section class="sec">${sech('Offers for you', 'c19')}<div class="g3 hm3-row">${D.offers.slice(0, 3).map(offerCard).join('')}</div></section>
 
     <section class="sec">${sech('Our team', 'c16')}
-      <p class="mut sm" style="margin:-6px 0 2px">Everyone at ${salon().name}. “Your team” is the specialists you've visited.</p>
+      <p class="mut sm" style="margin:-8px 0 2px">Everyone at ${salon().name}. “Your team” is the specialists you've visited.</p>
       <div class="g4 hm3-row">${D.staff.slice(0, 4).map(x => staffCard(x)).join('')}</div></section>
 
     <section class="hm5-pts" data-go="c50" role="button" tabindex="0" aria-label="${D.user.points.toLocaleString('en-US')} points. Open rewards">
@@ -237,7 +237,7 @@ screen('c16', G2, 'Our team', {
     return `<div class="lx">
     <div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">${t === 'Our team' ? 'Everyone at Downtown' : 'People who know you'}</span><h1 style="font-size:34px">${t === 'Our team' ? 'The hands you trust.' : 'Your team'}</h1></div>${seg(['Your team', 'Our team'], 'team', 'Our team')}</div>
     <p class="mut" style="margin:-8px 0 0">${t === 'Our team' ? 'Everyone at this salon. Choose one, or let us match you with the best available.' : 'People who know you — specialists from your past visits.'}</p>
-    <div class="between" style="flex-wrap:wrap;gap:10px">${chips(['All', 'Hair', 'Color', 'Skin', 'Nails', 'Grooming'], 'team', 'All')}<label class="sbox" style="display:flex">${ic('search', 18)}<input placeholder="Search the team" aria-label="Search the team"></label></div>
+    <div class="between" style="flex-wrap:wrap;gap:12px">${chips(['All', 'Hair', 'Color', 'Skin', 'Nails', 'Grooming'], 'team', 'All')}<label class="sbox" style="display:flex">${ic('search', 18)}<input placeholder="Search the team" aria-label="Search the team"></label></div>
     <button class="lx-anysp" data-act="anyStaff"><span class="lx-anyav">${D.staff.slice(0, 3).map(x => `<span>${ART.portrait(x.p)}</span>`).join('')}<i>${ic('spark', 16)}</i></span><span class="lx-rt"><span class="lx-ey" style="color:#D8C4D2">Easiest</span><b>Any available specialist</b><span>We'll match you with the best person free at your time.</span></span><span class="lx-anygo">${ic('arrow', 18)}</span></button>
     <div class="tm-all">${list.map(s => staffCard(s)).join('')}</div>
     ${list.length ? '' : empty('user', 'No one with that skill', 'Try another category, or choose Any staff.')}</div>`;

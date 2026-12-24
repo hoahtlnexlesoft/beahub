@@ -131,7 +131,7 @@ function patchNode(x, y) {
   const drawer = document.getElementById('drawer');
   function drawDrawer() {
     const groups = [...new Set(ORDER.map(i => SC[i].g))];
-    drawer.innerHTML = `<div class="between"><div>${ART.logo(26)}<p class="mut xs" style="margin-top:6px">${ORDER.length} screens · tap to jump</p></div>${ibtn('x', { act: 'drawer', aria: 'Close' })}</div>` +
+    drawer.innerHTML = `<div class="between"><div>${ART.logo(26)}<p class="mut xs" style="margin-top:8px">${ORDER.length} screens · tap to jump</p></div>${ibtn('x', { act: 'drawer', aria: 'Close' })}</div>` +
       groups.map(g => `<h4>${g}</h4>` + ORDER.filter(i => SC[i].g === g).map(i => `<button class="s${i === current ? ' on' : ''}" data-go="${i}"><small>${i.toUpperCase()}</small>${SC[i].n}</button>`).join('')).join('');
     document.querySelector('#dev span').textContent = ORDER.length + ' screens';
   }

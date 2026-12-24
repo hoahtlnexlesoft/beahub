@@ -94,7 +94,7 @@ screen('c61', G6, 'Personal info', {
 });
 screen('c62', G6, 'Verify contact', {
   nav: 'profile', title: 'Verify contact', crumb: 'Profile',
-  render: () => `<section class="card" style="display:grid;justify-items:center;text-align:center;gap:18px;padding:48px 24px;max-width:620px;margin:0 auto;width:100%">
+  render: () => `<section class="card" style="display:grid;justify-items:center;text-align:center;gap:16px;padding:48px 24px;max-width:620px;margin:0 auto;width:100%">
     <span class="ico rose" style="width:72px;height:72px;border-radius:24px">${ic('shield', 32)}</span><h1>Verify your new contact</h1><p class="lead">Enter the 6-digit code we sent to <b style="color:var(--ink)">${D.user.email}</b>.</p>${otp()}<p class="sm mut" id="rs"></p>
     <div class="vc-acts">${btn('Verify', { act: 'vc', full: true })}<button class="see" data-go="c61">Use a different contact</button></div></section>`,
   mount: () => { otpMount(() => ACT.vc()); resend('rs', 24); }
@@ -104,8 +104,8 @@ ACT.vc = () => { if (!otpOk()) return; go('c61'); toast('Contact verified', 'You
 screen('c63', G6, 'Notifications settings', {
   nav: 'profile', title: 'Notifications', crumb: 'Profile',
   render: () => `${pfHead('Preferences', 'Notifications')}${subNav('c63')}<div class="split"><div class="sec">
-    <div class="lx-card"><h3 style="margin-bottom:6px">Channels</h3><div class="list">${[['bell', 'Push notifications', 'Reminders, order updates and rewards', 1], ['mail', 'Email', 'Booking and order confirmations', 1], ['chat', 'SMS', 'Day-of reminders', 1]].map(([i, t, d, on], k) => li(i, t, d, sw('n-c' + k, on, t))).join('')}</div></div>
-    <div class="lx-card"><h3 style="margin-bottom:6px">Choose what you get</h3><div class="list">${[['cal', 'Appointment reminders', '24 hours and 2 hours before', 1], ['truck', 'Order updates', 'Processing and delivery', 1], ['crown', 'Rewards', 'Points and vouchers', 1], ['tag', 'Offers and promotions', 'Salon news and seasonal offers', 0]].map(([i, t, d, on], k) => li(i, t, d, sw('n-t' + k, on, t))).join('')}</div></div>
+    <div class="lx-card"><h3 style="margin-bottom:8px">Channels</h3><div class="list">${[['bell', 'Push notifications', 'Reminders, order updates and rewards', 1], ['mail', 'Email', 'Booking and order confirmations', 1], ['chat', 'SMS', 'Day-of reminders', 1]].map(([i, t, d, on], k) => li(i, t, d, sw('n-c' + k, on, t))).join('')}</div></div>
+    <div class="lx-card"><h3 style="margin-bottom:8px">Choose what you get</h3><div class="list">${[['cal', 'Appointment reminders', '24 hours and 2 hours before', 1], ['truck', 'Order updates', 'Processing and delivery', 1], ['crown', 'Rewards', 'Points and vouchers', 1], ['tag', 'Offers and promotions', 'Salon news and seasonal offers', 0]].map(([i, t, d, on], k) => li(i, t, d, sw('n-t' + k, on, t))).join('')}</div></div>
     ${note('Booking confirmations and order updates may still arrive by email even when marketing is off.')}
   </div><aside class="side"><div class="lx-card"><div class="row"><span class="ico leaf">${ic('check')}</span><span style="display:grid"><b>System permissions</b><span class="mut sm">Notifications are allowed for BeaHub</span></span></div>${btn('Save preferences', { full: true, act: 'toast:Preferences saved||bell' })}</div></aside></div>`
 });
@@ -114,7 +114,7 @@ screen('c64', G6, 'Security', {
   nav: 'profile', title: 'Security', crumb: 'Profile',
   render: () => `${pfHead('Preferences', 'Security')}${subNav('c64')}<div class="split"><div class="sec">
     <div class="lx-card"><div class="list">${li('lock', 'Change password', 'Last changed 3 months ago', ic('right', 18), { act: 'pw' })}${li('face', 'Biometric unlock', 'Use Face ID on this device', sw('bio', true, 'Biometric unlock'))}</div></div>
-    <div class="lx-card"><h3 style="margin-bottom:6px">Active devices</h3><div class="list">${li('device', 'iPad Air · this device', 'Vancouver, BC · now', tag('Current', 'ok'))}${(S.devs ?? 1) ? li('laptop', 'MacBook Air', 'Vancouver, BC · 2 days ago', btn('Sign out', { k: 'ghost', sm: true, act: 'devOut' })) : ''}</div></div>
+    <div class="lx-card"><h3 style="margin-bottom:8px">Active devices</h3><div class="list">${li('device', 'iPad Air · this device', 'Vancouver, BC · now', tag('Current', 'ok'))}${(S.devs ?? 1) ? li('laptop', 'MacBook Air', 'Vancouver, BC · 2 days ago', btn('Sign out', { k: 'ghost', sm: true, act: 'devOut' })) : ''}</div></div>
     ${btn('Sign out all devices', { k: 'ghost', ic: 'out', act: 'devOut' })}
   </div><aside class="side"><div class="lx-card" style="border-color:var(--bsoft)"><span class="eyebrow" style="color:var(--bad)">Danger zone</span><b>Delete account</b><p class="mut sm">Permanently remove your account and data.</p>${btn('Delete account', { k: 'ghost', full: true, go: 'c68' })}</div></aside></div>`
 });
@@ -133,8 +133,8 @@ screen('c65', G6, 'Language & region', {
 screen('c66', G6, 'Help & support', {
   nav: 'profile', title: 'Help & support', crumb: 'Profile',
   render: () => `${pfHead('Support', 'How can we help?')}${subNav('c66')}<label class="sbox" style="width:100%;display:flex;height:56px">${ic('search')}<input placeholder="Search help articles" aria-label="Search help articles"></label>
-    <div class="g4 pf-help">${[['cal', 'Bookings'], ['card', 'Payments'], ['crown', 'Rewards'], ['user', 'Account']].map(([i, t]) => `<button class="card flat hov" style="display:grid;gap:10px;text-align:left" data-act="toast:${t} articles|Opening the help centre|${i}">${lxIc(i)}<b>${t}</b><span class="mut sm">Browse articles</span></button>`).join('')}</div>
-    <div class="split"><div class="lx-card"><h3 style="margin-bottom:6px">Contact</h3><div class="list">${li('phone', 'Call Downtown', D.user.phone, '')}${li('mail', 'Email the salon', 'hello@beahub.ca', '')}${li('nav', 'Directions', '1188 Robson St', ic('right', 18), { go: 'c18' })}</div></div>
+    <div class="g4 pf-help">${[['cal', 'Bookings'], ['card', 'Payments'], ['crown', 'Rewards'], ['user', 'Account']].map(([i, t]) => `<button class="card flat hov" style="display:grid;gap:12px;text-align:left" data-act="toast:${t} articles|Opening the help centre|${i}">${lxIc(i)}<b>${t}</b><span class="mut sm">Browse articles</span></button>`).join('')}</div>
+    <div class="split"><div class="lx-card"><h3 style="margin-bottom:8px">Contact</h3><div class="list">${li('phone', 'Call Downtown', D.user.phone, '')}${li('mail', 'Email the salon', 'hello@beahub.ca', '')}${li('nav', 'Directions', '1188 Robson St', ic('right', 18), { go: 'c18' })}</div></div>
     <div class="lx-card">${btn('Chat with support', { full: true, ic: 'chat', act: 'toast:Support chat|A team member will reply in a few minutes|chat' })}${btn('Report a problem', { full: true, k: 'ghost', ic: 'alert', go: 'c70' })}<p class="xs mut" style="text-align:center">BeaHub 1.0.0 · build 742</p></div></div>`
 });
 
@@ -162,8 +162,8 @@ screen('c69', G7, 'Offline', {
   nav: 'home', title: 'Home', crumb: 'Offline',
   render: () => `<div class="banner" style="justify-content:space-between">${ic('wifioff')}<span style="flex:1"><b>You're offline.</b> Some features are unavailable.</span>${btn('Retry', { sm: true, k: 'ink', act: 'retry', ic: 'refresh' })}</div>
     <p class="mut">Cached appointments, orders and vouchers stay readable. Booking, payment, reviews and redemption are paused.</p>
-    <div class="col" style="gap:6px"><h1>Good morning, Sarah</h1><p class="lead">Your saved visit is still here.</p></div>
-    <div class="g2"><div class="lx-card bk-mini"><span style="filter:grayscale(.6)">${dateBlock(4, 'APR', true)}</span><span style="display:grid;gap:2px"><span class="row" style="gap:8px"><span class="eyebrow">Next appointment</span>${tag('Confirmed', 'ok')}</span><b>Color Treatment · Emily R.</b><span class="mut sm">Sat, 4 Apr · 10:00–11:30 · Downtown</span><span class="row xs mut" style="gap:6px">${ic('doc', 14)}Details saved offline</span></span></div>
+    <div class="col" style="gap:8px"><h1>Good morning, Sarah</h1><p class="lead">Your saved visit is still here.</p></div>
+    <div class="g2"><div class="lx-card bk-mini"><span style="filter:grayscale(.6)">${dateBlock(4, 'APR', true)}</span><span style="display:grid;gap:2px"><span class="row" style="gap:8px"><span class="eyebrow">Next appointment</span>${tag('Confirmed', 'ok')}</span><b>Color Treatment · Emily R.</b><span class="mut sm">Sat, 4 Apr · 10:00–11:30 · Downtown</span><span class="row xs mut" style="gap:8px">${ic('doc', 14)}Details saved offline</span></span></div>
     <div class="lx-card bk-mini">${lxIc('ticket')}<span style="display:grid"><b>WELCOME10</b><span class="mut sm">Voucher · available offline</span></span></div></div>
     <div>${btn('Book now · offline', { dis: true, ic: 'wifioff' })}</div>${note("We won't retry payments automatically. Reconnect and try again.", 'card')}`
 });
@@ -188,7 +188,7 @@ screen('c72', G7, 'Permission', {
         <div class="pq-n back"><span class="pq-app">${ART.mark(16, '#fff')}</span><span class="pq-tx"><b>Order ready</b><span>Silk Repair Shampoo is waiting at Downtown.</span></span><i>2h</i></div>
         <div class="pq-n front"><span class="pq-app">${ART.mark(16, '#fff')}</span><span class="pq-tx"><b>See you tomorrow, Sarah</b><span>Color Treatment with Emily R. · 10:00 AM</span></span><i>now</i></div>
       </div>
-      <p class="pq-eye">Notifications · Reminders and updates <span class="tag ok" style="margin-left:6px;text-transform:none;letter-spacing:0">Suggested</span></p>
+      <p class="pq-eye">Notifications · Reminders and updates <span class="tag ok" style="margin-left:8px;text-transform:none;letter-spacing:0">Suggested</span></p>
       <h1 id="pqT" class="pq-t">Never miss a visit</h1>
       <p class="pq-d">Get appointment reminders, order updates and reward alerts. We'll only send what matters.</p>
       <ul class="pq-list">
