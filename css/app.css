@@ -4834,3 +4834,58 @@ body:not(.cmp) :is(.g2,.g3,.g4,.lx-g2,.lx-g3):has(>:is(.card,.lx-card,.ofx,.lx-v
 :root{--serif:"Noto Serif Display",Georgia,serif;--sans:"Be Vietnam Pro",system-ui,sans-serif}
 body{font-family:var(--sans);font-feature-settings:"lnum" 1,"tnum" 0;-webkit-font-smoothing:antialiased}
 .serif,h1,h2,.lx-pagehead h1{font-variant-numeric:lining-nums}
+/* =====================================================================
+   CHECK-IN PASS v2 — light pass card like a wallet ticket: brand + status,
+   serif headline, the code as four engraved tiles, a fine countdown line,
+   one pink action, then guest / time / specialist. Spacing: 24 outer, 20
+   between blocks, 12 inside groups.
+   ===================================================================== */
+.ci2-wrap{align-items:start}
+.ci2{display:grid;gap:20px;padding:24px;border-radius:20px;background:var(--surf);border:1px solid var(--hair);box-shadow:0 1px 2px rgb(43 26 43/.04),0 20px 40px -24px rgb(43 26 43/.22)}
+.ci2-hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ci2-chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;color:var(--mut);background:var(--bg)}
+.ci2-chip i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.ci2-chip.ok{color:#2F6B45;background:rgb(233 245 236)}
+.ci2-chip.ok i{background:#3FA266;box-shadow:0 0 0 3px rgb(63 162 102/.18)}
+.ci2-chip.warn{color:#8A5A1E;background:rgb(252 241 224)}
+.ci2-tt{display:grid;gap:4px;text-align:center}
+.ci2-tt h1{margin:0;font:500 30px/1.1 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+.ci2-tt p{margin:0;font-size:14px;color:var(--mut)}
+.ci2-view{display:grid;gap:20px}
+.ci2-code{display:flex;justify-content:center;gap:12px}
+.ci2-code span{width:64px;height:80px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(180deg,#FBF7F4,#F4EDE8);box-shadow:inset 0 0 0 1px rgb(43 26 43/.06),inset 0 -2px 0 rgb(43 26 43/.04);font:500 44px/1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+.ci2-timer{display:grid;gap:8px}
+.ci2-bar{height:4px;border-radius:4px;background:rgb(43 26 43/.07);overflow:hidden}
+.ci2-bar i{display:block;height:100%;width:100%;border-radius:4px;background:linear-gradient(90deg,#CE3A7A,#E58AB0);transition:width 1s linear}
+.ci2-tl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.ci2-state{display:grid;justify-items:center;gap:8px;text-align:center}
+.ci2-state h2{margin:0;font:500 24px/1.15 var(--serif);color:var(--ink)}
+.ci2-state p{margin:0;font-size:14px;color:var(--mut)}
+.ci2-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding-top:20px;border-top:1px solid var(--div)}
+.ci2-meta div{display:grid;gap:4px;min-width:0}
+.ci2-meta div:nth-child(2){text-align:center}.ci2-meta div:nth-child(3){text-align:right;justify-items:end}
+.ci2-meta dt{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.ci2-meta dd{margin:0;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci2-meta dd>*:first-child:not(:only-child){flex:none;width:24px!important;height:24px!important}
+.ci2-info{display:grid;gap:0;padding:4px 16px!important}
+.ci2-r{display:flex;align-items:center;gap:12px;padding:12px 0}
+.ci2-r+.ci2-r{border-top:1px solid var(--div)}
+.ci2-r>span:nth-child(2){flex:1;display:grid;gap:2px;min-width:0}
+.ci2-r small{font-size:12px;color:var(--mut)}
+.ci2-r b{font-size:15px;font-weight:700;color:var(--ink)}
+.ci2-r em{font-style:normal;font-size:13px;color:var(--mut)}
+.ci2-tip{display:flex;align-items:flex-start;gap:8px;margin:0 -16px;padding:12px 16px;border-top:1px solid var(--div);font-size:12.5px;line-height:1.45;color:var(--mut)}
+.ci2-tip svg{flex:none;color:#B98A2E;margin-top:1px}
+.cmp .ci2{padding:20px;gap:20px}
+.cmp .ci2-code{gap:8px}.cmp .ci2-code span{width:58px;height:72px;font-size:40px}
+.cmp .ci2-tt h1{font-size:26px}
+.card.ci2-info{gap:0!important;padding:4px 16px 0!important}
+.ci2-meta{display:flex!important;justify-content:space-between}
+.ci2-meta div{flex:0 1 auto}
+.ci2-wrap .seg{overflow-x:auto;scrollbar-width:none}
+.cmp .ci2-wrap .seg button{padding-inline:10px;font-size:13px;white-space:nowrap}
+html body .card.ci2-info{padding:4px 20px!important;min-height:0!important}
+html body .ci2-tip{margin:0!important;padding:12px 0!important}
+.ci2-meta div:nth-child(2){justify-items:center}
+.ci2-wrap .seg button{white-space:nowrap}
+body:not(.cmp) .ci2-wrap .seg button{padding-inline:10px;font-size:13.5px}

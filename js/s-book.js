@@ -232,26 +232,32 @@ screen('c31', G3, 'Booking detail', {
 screen('c32', G3, 'Check-in', {
   nav: 'bookings', title: 'Check in', crumb: 'Booking',
   render: () => {
-    const mode = curT('ci', S.checkedIn ? 'Checked in' : 'Ready');
+    const mode = curT('ci', S.checkedIn ? 'Checked in' : 'Ready'), st = stf('er'), sal = salon();
+    const code = (S.ciCode || '5708').split('');
     const view = {
-      Ready: `<div style="position:relative;width:220px;height:220px;display:grid;place-items:center"><svg class="ring" width="220" height="220" viewBox="0 0 220 220" style="position:absolute;inset:0"><circle cx="110" cy="110" r="100" stroke="rgb(255 255 255/.14)"/><circle id="ci-r" cx="110" cy="110" r="100" stroke="#E9CD7E" stroke-dasharray="628" stroke-linecap="round" style="transition:stroke-dashoffset 1s linear"/></svg><div class="col" style="justify-items:center;gap:4px"><span class="code" id="ci-code">5708</span><span class="xs mut" id="ci-t">refreshes in 60s</span></div></div>
-        <p class="mut sm">One-time code · refreshes every 60 seconds</p>${btn("I'm at reception", { act: 'checkin', ic: 'check' })}`,
-      'Checked in': `${succ()}<h2>You're checked in</h2><p class="mut">Take a seat — Emily will be with you shortly.</p>`,
-      Expired: `<div class="es-dlg">${esArt('qr')}</div><h2>This code has expired</h2><p class="mut">Codes last 60 seconds. Get a fresh one.</p>${btn('Get a new code', { act: 'tab:ci:Ready', ic: 'refresh' })}`,
-      'Too early': `<div class="es-dlg">${esArt('sun')}</div><h2>Check-in opens 2 hours before</h2><p class="mut">Come back on Sat, 4 Apr from 8:00 AM.</p>`
+      Ready: `<div class="ci2-code" id="ci-code" aria-label="Check-in code ${code.join(' ')}">${code.map(d => `<span>${d}</span>`).join('')}</div>
+        <div class="ci2-timer"><div class="ci2-bar"><i id="ci-r"></i></div><div class="ci2-tl"><span>One-time code</span><span id="ci-t">Refreshes in 60s</span></div></div>
+        ${btn("I'm at reception", { act: 'checkin', ic: 'check', full: true })}`,
+      'Checked in': `<div class="ci2-state">${succ()}<h2>You're checked in</h2><p>Take a seat. ${st.name} will be with you shortly.</p></div>`,
+      Expired: `<div class="ci2-state"><div class="es-dlg">${esArt('qr')}</div><h2>This code has expired</h2><p>Codes last 60 seconds. Get a fresh one.</p></div>${btn('Get a new code', { act: 'tab:ci:Ready', ic: 'refresh', full: true })}`,
+      'Too early': `<div class="ci2-state"><div class="es-dlg">${esArt('sun')}</div><h2>Check-in opens at 8:00 AM</h2><p>Come back on Sat, 4 Apr, two hours before your visit.</p></div>`
     }[mode];
-    return `<div class="split"><section class="ci-pass">
-      <div class="ci-top"><span class="row" style="gap:12px">${ART.logo(22, '', '#fff')}</span><span class="lx-pill ok"><i></i>Check-in open</span></div>
-      <div class="col" style="gap:8px;justify-items:center"><h1 class="bk-t" style="color:#fff">Check in at reception</h1><p style="margin:0;color:#E3D3DD">Show this screen at the front desk. Check-in is open.</p></div>
-      <div class="ci-view">${view}</div>
-      <div class="ci-foot"><span><small>Guest</small><b>Sarah Johnson</b></span><span><small>Time</small><b>10:00 AM</b></span><span><small>With</small><b>Emily R.</b></span></div></section>
-      <aside class="side"><div class="card">${pr('<span class="mut">Customer</span>', '<b>Sarah Johnson</b>')}${pr('<span class="mut">Appointment</span>', '<b>Sat, 4 Apr · 10:00 AM</b>')}${pr('<span class="mut">Location</span>', '<b>Downtown</b>')}<hr class="hr" style="margin:12px 0">${note('Turn up your brightness for a faster scan. Your code is single-use.', 'sun')}</div>
+    const chip = { Ready: '<span class="ci2-chip ok"><i></i>Check-in open</span>', 'Checked in': '<span class="ci2-chip ok"><i></i>Checked in</span>', Expired: '<span class="ci2-chip warn"><i></i>Code expired</span>', 'Too early': '<span class="ci2-chip"><i></i>Opens 8:00 AM</span>' }[mode];
+    return `<div class="split ci2-wrap"><section class="ci2" aria-label="Check-in pass">
+      <header class="ci2-hd">${ART.logo(22)}${chip}</header>
+      ${mode === 'Ready' ? '<div class="ci2-tt"><h1>Show this at reception</h1><p>Your one-time code for today\'s visit.</p></div>' : ''}
+      <div class="ci2-view">${view}</div>
+      <dl class="ci2-meta"><div><dt>Guest</dt><dd>${D.user.first} ${D.user.last || 'Johnson'}</dd></div><div><dt>Time</dt><dd>10:00 AM</dd></div><div><dt>With</dt><dd>${av(st, 24)}${st.name}</dd></div></dl></section>
+      <aside class="side"><div class="card ci2-info">
+        <div class="ci2-r"><span class="pi-ic">${ic('cal', 22)}</span><span><small>Appointment</small><b>Sat, 4 Apr · 10:00 – 11:30 AM</b><em>Color Treatment</em></span></div>
+        <div class="ci2-r"><span class="pi-ic">${ic('pin', 22)}</span><span><small>BeaHub ${sal.name}</small><b>${sal.addr}</b></span><button class="cf-link" data-act="toast:Opening Maps|${sal.addr}|pin">Directions</button></div>
+        <div class="ci2-tip">${ic('sun', 18)}<span>Turn up your brightness for a faster scan. Each code works once.</span></div></div>
       <div class="card tint col"><span class="flabel">Check-in states (preview)</span>${seg(['Ready', 'Checked in', 'Expired', 'Too early'], 'ci', 'Ready')}</div>${btn('Back to booking', { k: 'ghost', go: 'c31', full: true })}</aside></div>`;
   },
   mount: () => {
     if (!document.getElementById('ci-code')) return;
     let t = 60; const r = document.getElementById('ci-r');
-    every(() => { if (!document.getElementById("ci-t")) return; t--; if (t <= 0) { t = 60; document.getElementById("ci-code").textContent = String(1000 + Math.floor(Math.random() * 9000)); } document.getElementById('ci-t').textContent = `refreshes in ${t}s`; r.style.strokeDashoffset = 628 * (1 - t / 60); }, 1000);
+    every(() => { const el = document.getElementById('ci-t'); if (!el) return; t--; if (t <= 0) { t = 60; S.ciCode = String(1000 + Math.floor(Math.random() * 9000)); document.getElementById('ci-code').innerHTML = S.ciCode.split('').map(d => `<span>${d}</span>`).join(''); } el.textContent = `Refreshes in ${t}s`; r.style.width = `${(t / 60) * 100}%`; }, 1000);
   }
 });
 ACT.checkin = () => { S.checkedIn = true; S.tab.ci = 'Checked in'; rerender(); toast('Checked in', 'Emily knows you are here', 'check'); };
