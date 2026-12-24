@@ -4522,3 +4522,25 @@ body:not(.duo) :is(.ico,.pi-ic,.lx-ic,.ps-ic,.pl-ic,.mp-ic:not(.th)) svg.i{width
 .ofv-m svg{flex:none;opacity:.8}
 .ofv-s{align-self:flex-start;margin-top:2px;font-size:12.5px;color:#2F6B45;background:rgb(233 245 236);padding:4px 10px;border-radius:999px}
 .ofv-s b{font-weight:800}
+
+/* Used offers: a quiet redemption history (statement style, like wallet and beauty-rewards apps) — one summary figure, then muted rows by month */
+.ofh{display:grid;gap:16px}
+.ofh-sum{display:grid;gap:4px;padding:20px;border-radius:var(--r-card);background:var(--surf);box-shadow:var(--lift);border:1px solid var(--hair)}
+.ofh-ey{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.ofh-sum b{font:500 40px/1.05 var(--serif);letter-spacing:-.02em;color:var(--ink)}
+.ofh-sum small{font-size:13px;color:var(--mut)}
+.ofh-list{border-radius:var(--r-card);background:var(--surf);border:1px solid var(--hair);box-shadow:var(--lift);padding:4px 16px 8px}
+.ofh-m{padding:14px 0 6px;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.ofh-row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:14px;padding:10px 0 14px}
+.ofh-m:not(:first-child){border-top:1px solid var(--div)}
+.ofh-th{width:52px;height:52px;border-radius:12px;overflow:hidden;display:block;filter:saturate(.75)}
+.ofh-th .ph,.ofh-th img,.ofh-th svg{width:100%;height:100%;object-fit:cover;display:block}
+.ofh-b{display:grid;gap:3px;min-width:0}
+.ofh-b b{font-size:15px;font-weight:800;color:var(--ink)}
+.ofh-b span{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ofh-b em{font-style:normal;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;letter-spacing:.08em;color:var(--ink)}
+.ofh-amt{display:grid;justify-items:end;gap:4px}
+.ofh-amt b{font:500 18px/1 var(--serif);color:var(--ink)}
+.ofh-amt small{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#2F6B45}
+.ofh-amt small svg{stroke-width:3}
+@media (min-width:700px){.ofh{grid-template-columns:280px minmax(0,1fr);align-items:start}}
