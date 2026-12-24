@@ -4339,3 +4339,9 @@ button.lx-fact:hover{background:var(--bg)!important}
 .sh-bar>.chips{margin:0!important;padding-right:12px}
 .sh-bar{gap:12px!important}
 .duo #g-prev{width:100%!important;aspect-ratio:1.7;height:auto!important;min-height:0!important;max-height:240px}
+/* success icon v4 — same line-art family as the empty states, green "done" badge */
+.es-art.succ-art{width:150px;height:auto;margin:0 auto 2px;overflow:visible;--es-line:light-dark(#A497AA,#8B7F92);--es-fill:light-dark(#FFFFFF,#231E26);--es-soft:light-dark(#F5EEF3,#2D2630);--es-acc:light-dark(#F7D7E5,#4A2638)}
+.es-art .bd.ok{fill:#5E9A2E}
+.es-art .ln .ck{stroke:var(--rose);stroke-width:1.8}
+.es-art.succ-art .bd,.es-art.succ-art .bg{transform-origin:88px 25px;animation:okpop .5s .25s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes okpop{from{transform:scale(0)}to{transform:scale(1)}}

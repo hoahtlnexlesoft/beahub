@@ -160,7 +160,7 @@ ACT.card = v => { S.card = v; rerender(); };
 screen('c41', G4, 'Order placed', {
   nav: 'shop', title: 'Order placed', back: false,
   render: () => `<div class="lx"><section class="bk-done">
-    <div class="bk-dl">${succ()}<span class="lx-ey">Order placed</span><h1 class="bk-t">Thank you, ${D.user.first}.</h1><p class="lead" style="margin:0">Your order is pending salon confirmation.</p>
+    <div class="bk-dl">${succ('order')}<span class="lx-ey">Order placed</span><h1 class="bk-t">Thank you, ${D.user.first}.</h1><p class="lead" style="margin:0">Your order is pending salon confirmation.</p>
       <div class="ok-acts two">${btn('View order', { go: 'c42', ar: true, cls: 'ok-main' })}${btn('Continue shopping', { k: 'ghost', go: 'c36' })}</div></div>
     <div class="bk-tk"><div class="bk-tkph lxp-tkph">${['shampoo', 'cream'].map(k => `<span>${ART.product(k)}</span>`).join('')}<span class="lx-pill" style="position:absolute;top:14px;right:14px;background:rgb(30 18 30/.5)"><i style="background:#E9CD7E"></i>Pending</span></div>
       <div class="bk-tkb"><span class="lx-ey">Order ORD-003</span><h2>2 × Silk Repair Shampoo<br>1 × Calm Hand Cream</h2>

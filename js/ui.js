@@ -69,6 +69,10 @@ const ES_BADGE = {
   heart: '<path d="M88 29.5s-5-3-5-6.4a2.6 2.6 0 0 1 5-1 2.6 2.6 0 0 1 5 1c0 3.4-5 6.4-5 6.4z"/>'
 };
 const ES_ART = {
+  booked: ['check', `<rect x="30" y="28" width="56" height="50" rx="7" class="f"/><path d="M30 43h56"/><rect x="30.8" y="28.8" width="54.4" height="14" rx="6.4" class="s" stroke="none"/><path d="M42 23v10M74 23v10"/>
+    ${[0, 1, 2, 3].map(c => [0, 1].map(r => `<rect x="${38 + c * 11}" y="${50 + r * 11}" width="7" height="7" rx="2" class="${c === 1 && r === 1 ? 'a' : 'g'}" stroke="none"/>`).join('')).join('')}<path d="M50 64.6l1.6 1.6 3-3.4" class="ck"/>`],
+  order: ['check', `<path d="M33 40h50l-3.5 37a4 4 0 0 1-4 3.6H40.5a4 4 0 0 1-4-3.6z" class="f"/><path d="M47 47v-9a11 11 0 0 1 22 0v9"/><rect x="44" y="55" width="28" height="15" rx="3" class="s" stroke="none"/><path d="M48 60h14M48 65h9" class="l"/>`],
+  gift: ['check', `<rect x="30" y="46" width="56" height="32" rx="5" class="f"/><rect x="27" y="36" width="62" height="12" rx="4" class="s"/><path d="M58 36v42"/><path d="M58 36c-4-9-15-10-15-3 0 3 6 3 15 3zM58 36c4-9 15-10 15-3 0 3-6 3-15 3z" class="a"/>`],
   cal: ['plus', `<rect x="30" y="28" width="56" height="50" rx="7" class="f"/><path d="M30 43h56" /><rect x="30.8" y="28.8" width="54.4" height="14" rx="6.4" class="s" stroke="none"/><path d="M42 23v10M74 23v10"/>
     ${[0, 1, 2, 3].map(c => [0, 1].map(r => `<rect x="${38 + c * 11}" y="${50 + r * 11}" width="7" height="7" rx="2" class="${c === 2 && r === 0 ? 'a' : 'g'}" stroke="none"/>`).join('')).join('')}`],
   alert: ['bang', `<rect x="28" y="28" width="60" height="48" rx="7" class="f"/><path d="M28 39h60"/><circle cx="35" cy="33.5" r="1.3"/><circle cx="40" cy="33.5" r="1.3"/><circle cx="45" cy="33.5" r="1.3"/>
@@ -152,10 +156,7 @@ const dayName = d => ['Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue'][(d - 1) %
 const when = () => `${dayName(S.book.day)}, ${S.book.day} Apr · ${S.book.time}`;
 
 // Success mark: soft rings, rose seal with a drawn check, sparkles
-const succ = () => `<svg class="succ" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="60" class="r1"/><circle cx="70" cy="70" r="45" class="r2"/><circle cx="70" cy="70" r="31" class="r3"/>
-  <path d="M56 71l10 10 19-21" class="ck"/>
-  <g class="cf"><circle cx="18" cy="52" r="2.6" class="g"/><circle cx="122" cy="40" r="2.2" class="b"/><circle cx="116" cy="104" r="2.8" class="r"/><circle cx="28" cy="108" r="1.8" class="b"/><circle cx="70" cy="6" r="1.8" class="g"/>
-  <path d="M30 22v8M26 26h8M112 70v7M108.5 73.5h7M48 128v6M45 131h6" class="sp"/></g></svg>`;
+const succ = (kind = 'booked') => esArt(kind, 'ok').replace('es-art', 'es-art succ-art');
 
 /* Inline validation, matching the prototype's error states: each rule is [inputId, isValid, message]. */
 function validate(rules, summaryId) {
