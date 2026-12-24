@@ -175,3 +175,15 @@ ACT.dsel = (id, el) => {
   const h = document.getElementById(id), [a, b] = el.dataset.y.split('-').map(Number);
   dateSheet({ t: el.dataset.t, value: h.value, years: [a, b], note: el.dataset.n, onSave: v => { h.value = v; el.classList.remove('empty'); el.querySelector('.dsel-v').textContent = fmtDay(v); h.dispatchEvent(new Event('input', { bubbles: true })); } });
 };
+
+// ===== Glass header (iOS style): the page scrolls under the header; the header is clear at the top and turns frosted once content passes beneath =====
+function glassHeader() {
+  const m = document.querySelector('.main'), tp = m && m.querySelector(':scope>.top'), v = document.getElementById('view');
+  if (!tp || !v) return;
+  m.classList.add('gh');
+  if (!v.dataset.pt) v.dataset.pt = parseFloat(getComputedStyle(v).paddingTop) || 0;
+  const fit = () => { const h = tp.offsetHeight; m.style.setProperty('--hh', h + 'px'); v.style.paddingTop = (h + +v.dataset.pt) + 'px'; v.style.scrollPaddingTop = h + 'px'; };
+  fit(); if (!tp._ro) { tp._ro = new ResizeObserver(fit); tp._ro.observe(tp); }
+  const on = () => m.classList.toggle('scrolled', v.scrollTop > 4);
+  on(); v.addEventListener('scroll', on, { passive: true });
+}

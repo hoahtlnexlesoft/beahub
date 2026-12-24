@@ -88,6 +88,7 @@ function patchNode(x, y) {
     document.querySelectorAll('.seg').forEach(g => { const on = g.querySelector('.on'); if (on && g.scrollWidth > g.clientWidth) g.scrollLeft = on.offsetLeft - g.offsetLeft - 16; }); // keep the current tab in view
     try { def.mount && def.mount(app); } catch (e) { console.error(e); }
     try { typeof ctaDock === 'function' && ctaDock(); } catch (e) { console.error(e); }
+    try { typeof glassHeader === 'function' && glassHeader(); } catch (e) { console.error(e); }
     try { const sh = document.querySelector('.shell.imx'), v = document.getElementById('view'), tp = sh && sh.querySelector('.top'); if (tp && v) { const f = () => tp.classList.toggle('sc', v.scrollTop > 40); v.addEventListener('scroll', f, { passive: true }); f(); } } catch (e) { console.error(e); }
     drawDrawer();
   }

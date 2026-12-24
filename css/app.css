@@ -4823,3 +4823,9 @@ body:not(.cmp) :is(.g2,.g3,.g4,.lx-g2,.lx-g3):has(>:is(.card,.lx-card,.ofx,.lx-v
 .gb-dt b{justify-self:end;font-size:15px;font-weight:700;color:var(--ink)}
 .gb-dt>svg{color:var(--mut)}
 .inp.dsel{padding:0 16px!important}
+
+/* ===== Glass header (all devices): content scrolls beneath; clear at rest, frosted when scrolled (iOS large-title bar) ===== */
+.main.gh{position:relative}
+.main.gh>.top{position:absolute;top:0;left:0;right:0;z-index:40;background:transparent!important;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:1px solid transparent!important;box-shadow:none!important;transition:background-color .25s ease,border-color .25s ease,-webkit-backdrop-filter .25s ease,backdrop-filter .25s ease}
+.main.gh.scrolled>.top{background:color-mix(in srgb,var(--bg) 64%,transparent)!important;-webkit-backdrop-filter:saturate(1.8) blur(22px);backdrop-filter:saturate(1.8) blur(22px);border-bottom-color:color-mix(in srgb,var(--line) 60%,transparent)!important}
+.main.gh .side,.main.gh .lx-split>aside,.main.gh .gb-prev{top:calc(var(--hh,0px) + 12px)!important}
