@@ -1,0 +1,161 @@
+# BeaHub Customer App — Design System
+
+Extracted 2026-12-24 from `css/app.css` (≈4,250 lines, 7 `:root` blocks) in Extract mode, then hardened.
+Machine-readable mirror: `tokens.json`. Runtime source: CSS custom properties in `css/app.css`.
+Keep all three in step; when a value changes, change it everywhere.
+
+> **Layer 1 is provisional — confirm with the team.** It is inferred from the screens Triet approved
+> during the redesign, not from a written brief.
+
+---
+
+## Layer 1 — Intent (provisional)
+
+**Product.** A salon customer app: book visits, buy products, use offers, earn rewards. It is also a
+sales tool shown to customers, so every screen should feel premium, calm and professional.
+
+**Platforms.** Tablet first (1180 px, side rail), phone (375 px, bottom tab bar with raised Shop
+button), iPhone Duo (`?duo=1`, narrow right rail).
+
+**Registers.** *Operate* for booking, checkout, profile and settings (density serves the task).
+*Persuade* for Home, Offers and Rewards (a little more ambition is allowed, still restrained).
+
+**Direction.** *Clean, airy, quietly luxurious: nested white cards on a warm cream canvas, bold sans
+names, serif figures, one pink accent, almost no decoration.*
+
+**Exclusions.** No background patterns, stripes, sparkles, glows or aurora washes. Plum is not a
+primary button colour. No emoji as icons.
+
+**Decision contract.**
+- *Outcome:* a customer completes a booking or purchase without hunting for the button.
+- *Trade-off:* we accept more white space (more scrolling) to get a premium, unhurried feel. The
+  docked CTA bar on phone pays that cost back.
+- *Human control:* cancelling a visit, paying, redeeming points and sharing details with someone
+  else always need an explicit tap on a confirm step.
+
+---
+
+## Layer 2 — Tokens
+
+### Colour roles
+
+| Role | Token | Light | Dark | Use |
+|---|---|---|---|---|
+| Canvas | `--bg` | `#F7F3EF` | `#121014` | Page background |
+| Card | `--surf` | `#FFFFFF` | `#1C191E` | Cards, sheets (value step to canvas 1.10:1) |
+| Card alt | `--surf2` | `#F2ECE8` | `#262128` | Nested inner panels, chips idle |
+| Border | `--line` / `--hair` / `--div` | `#EAE3DE` / `#E7E1DB` / `#F2EDE9` | — | Card border / hairline / list divider |
+| Ink | `--ink` | `#1E1A1F` | `#F4EFF1` | Body and headings |
+| Muted | `--mut` | `#6B646D` | `#A9A1AB` | Secondary text |
+| **Primary** | `--rose` | `#CE3A7A` | `#EC5C97` | The one CTA per screen, active tab tint. Button gradient `#CE3A7A → #BE2D69` |
+| Primary ink | `--rink` | `#B4245F` | `#F27EAD` | **Pink text on any pink tint** |
+| Primary soft | `--rsoft` | `#FBEAF1` | `#3A1F2C` | Selected option fill, focus halo |
+| Logo green | `--leaf` | `#7BB441` | — | Success dots, check fills, icons. **Never text** |
+| Link / success text | `--link` | `#3F6E1C` | `#A2D46D` | Green text and links |
+| Selected | `--plum` / `--plum2` | `#2B1A2B` / `#3D2540` | — | Selected day/slot, dark hero cards |
+| Premium | `--gold` (alias `--champ`) | `#84602F` | `#D6B08A` | Tier badge, eyebrows on cards |
+| Warning / Error | `--warn` / `--bad` (+ `-soft`) | `#A85A00` / `#B3261E` | — | States only |
+
+Brand logo colours for reference: pink `#DC3B7F`, green `#7BB441`. `#DC3B7F` gives 4.1:1 with white,
+so buttons use the slightly deeper `#CE3A7A`.
+
+### Type
+
+- Display: **Fraunces** (serif). Page titles, prices, figures, point balances.
+- Body/UI: **Manrope**. Everything else. Names in cards are Manrope 800.
+- Scale in use: 11 · 12 · 13 · 14 · 15 · 18 · 24 · 28 · 32 px. **Floor: 11 px.**
+- Eyebrow: 11 px, 800, `0.18em`, uppercase, `--mut` or `--gold`.
+
+### Space, radius, elevation, motion
+
+- Spacing 4 · 8 · 12 · 16 · 24 · 32. Phone page padding 16 px.
+- Radius: tag 6 · control 12 · card 14 · panel 22 · pill 999 · round 50%.
+- Elevation: `--lift` (cards) → `--sh` (raised) → `--sh2` (sheets, dock). Static data cards prefer
+  hairline + value step over shadow.
+- Motion: 150–250 ms, `cubic-bezier(.25,1,.5,1)`. Collapses under `prefers-reduced-motion`.
+
+---
+
+## Layer 3 — Component rules
+
+| Component | Rule |
+|---|---|
+| Primary button | Pink gradient, white label, 44 px (40 compact), radius pill or 12. **One per screen.** |
+| Secondary button | White surface, 1 px `--line`, ink label. Outline pill on dark cards. |
+| Icon button | 44 × 44, round, white, `--sh`. Duo 38 px visual with a 44 px hit area. |
+| Chip / filter | 40 px tall, pill. Idle `--surf2`/transparent, selected plum fill with white text. |
+| Card | `--surf`, radius 14–22, `--lift`. Nested inner panel uses `--surf2`, never a second shadow. |
+| Option row (`.opt`) | Selected = `--rose` border + `--rsoft` fill. Text inside stays ink or `--rink`. |
+| Input | 52 px, radius 14, `--line` border. Focus = `--rose` border + 4 px `--rsoft` halo. |
+| Bottom sheet | Grab handle, title, content, docked primary action. Dismiss by handle drag, backdrop tap or Cancel. |
+| Tab bar (phone) | Grey duotone icons idle, pink + green active on soft pink pill. Raised pink Shop button. |
+| Tablet rail | White, icon + label, active = soft pink pill. |
+| Docked CTA (phone) | Total + primary button; hides when the page's own CTA is visible. |
+| Images | Real photo or the branded default (`PH_DEF` light, `PH_DEF_DARK` on dark overlays). |
+
+### Accessibility floor (binding)
+
+- Text contrast ≥ 4.5:1 (≥ 3:1 for 18.6 px+ or 14 px bold+). Verified pairs below.
+- Type never below 11 px.
+- Hit area ≥ 44 × 44 px. Small links and controls get an invisible `::before` expansion.
+- Visible focus on every control: global `:focus-visible` outline in `--rose`; wrapped inputs show the
+  ring on their wrapper.
+- State never by colour alone: selected uses fill + weight or a check; errors carry text.
+
+### Validator summary (done by hand, plugin edition)
+
+| Pair | Ratio | Result |
+|---|---|---|
+| Ink / canvas | 15.56 | PASS |
+| Muted / canvas · Muted / surf2 | 5.18 · 4.89 | PASS |
+| White / primary button | 4.66 | PASS (tight) |
+| `--rink` / `--rsoft` | 5.40 | PASS |
+| Gold / gsoft · Gold / canvas | 4.95 · 5.15 | PASS (was 3.33 / 3.95) |
+| Link green / white | 6.07 | PASS |
+| Warn / wsoft · Error / bsoft | 4.57 · 5.67 | PASS |
+| Canvas ↔ card value step | 1.10 | PASS (1.05–1.12) |
+| Dark: ink/bg · mut/surf · rose/surf | 16.63 · 6.94 · 5.42 | PASS |
+| `--rose` text / `--rsoft` | 4.02 | **FAIL by design → use `--rink`** |
+| `--leaf` text / white | 2.49 | **FAIL by design → icons only** |
+
+---
+
+## Layer 4 — Decisions, drift and backlog
+
+### Usage inventory (2026-12-24)
+
+| Decision | Values found | Reading |
+|---|---|---|
+| Radius | 50% ×114, 999 ×61, 16 ×42, 14 ×37, 20 ×33, 18 ×29, 24 ×28, 22 ×22, 28 ×20, 12 ×17, 10 ×13, 6 ×11 | 14 / 22 / 999 / 50% are the system; 16, 18, 20, 24, 28 are drift from earlier passes |
+| Font size | 14 ×68, 13 ×65, 12 ×57, 15 ×53, 11 ×42, 12.5 ×37, 14.5 ×24, 11.5 ×21, 13.5 ×19 | Integer steps are the system; half-steps are drift; 9–10.5 px (24 uses) raised to 11 |
+| Weight | 700 ×114, 600 ×45, 800 ×43, 500 ×43, 400 ×8, 450 ×1 | 450 is an outlier |
+| Gap | 12 ×110, 8 ×103, 10 ×80, 6 ×63, 16 ×62, 14 ×57 | 8/12/16 system; 6/10/14 tolerated half-steps |
+| Control height | 40 ×33, 44 ×31, 36 ×21, 42 ×20, 38 ×20, 48 ×16, 52 ×14 | 44/40/52 system; 36/38/42 drift |
+| Colour literals | 574 hex literals; `#2B1A2B` hard-coded 79× | Should be `var(--plum)` |
+| Root tokens | Defined in 7 `:root` blocks; `--bg`, `--line`, `--gold`, `--r` redefined | Last-wins cascade; consolidate into one block |
+
+Inferred from majority (provisional): radius 14/22, type steps, gap half-steps.
+Unambiguous in code: colour tokens, fonts, focus ring, control 44/52.
+
+### Drift backlog
+
+| Token expected | Value found | Where | Priority |
+|---|---|---|---|
+| `var(--plum)` | `#2B1A2B` literal ×79 | `css/app.css` throughout | P3 |
+| One `:root` | 7 blocks redefining tokens | lines 1, 304, 1274, 1671, 1716, 4063, 4190 | P3 |
+| Radius 14 / 22 | 16, 18, 20, 24, 28 | card variants across screens | P3 |
+| Font 12 / 13 / 14 / 15 | 12.5, 13.5, 14.5, 11.5 | ≈100 rules | P3 |
+| Control 44 / 40 | 36, 38, 42 | small buttons, slots, `.bk-take`, `.hm5-go` | P3 (hit area already ≥ 44) |
+| One page-title style | Serif (Rewards, Offers, Book) vs sans 800 (Personal info, Notifications) | screen headers | P2, needs a decision |
+
+### Change log
+
+- **2026-12-24 Harden.** `--gold` `#9C7448 → #84602F`; `--champ` now aliases `--gold`; all 9–10.5 px
+  text raised to 11 px; input focus halo restored; focus ring on wrapped search inputs and the date
+  wheel; 44 px hit areas on `.see`, `.crumb-loc`, `.slot`, `.add`, `.lxp-add`, `.hm3-flt`,
+  `.bk-take`; chips min 40 px; global reduced-motion rule.
+
+### Override log
+
+None yet. A Tier-2 pattern (gradient, glow, texture) ships only after Triet approves it, recorded here
+with its six-gate justification.
