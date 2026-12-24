@@ -91,16 +91,33 @@ screen('c54', G5, 'My vouchers', {
   }
 });
 
+const vxBars = code => { let x = 0, r = ''; const seq = [2, 1, 1, 2, 3, 2]; [...('*' + code + '*')].forEach((ch, i) => { const n = ch.charCodeAt(0) * 7 + i * 13; for (let k = 0; k < 6; k++) { const w = 1 + ((n >> k) + seq[k]) % 3; if (k % 2 === 0) r += `<rect x="${x}" width="${w}" height="44"/>`; x += w; } x += 1; }); return `<svg class="vx-bars" viewBox="0 0 ${x} 44" preserveAspectRatio="none" aria-hidden="true">${r}</svg>`; };
 screen('c55', G5, 'Voucher', {
   nav: 'rewards', title: 'Voucher',
   render: () => {
     const v = D.vouchers.find(x => x.code === S.cur.voucher) || D.vouchers[0];
-    return `<div class="split"><div class="lx">
-      <section class="lx-pass"><div class="lx-pl"><span class="lx-ey" style="color:#7A5A12">Voucher</span><b>${v.val.replace(' off', '')}</b><small>off</small></div>
-        <div class="lx-pr2"><div class="between"><span class="lx-pill ok lt"><i></i>Active</span><span class="mut xs">${v.exp}</span></div><h2 class="bk-t" style="font-size:30px">${v.title}</h2><span class="mut sm">Ready to use</span>
-        <div class="lx-code-row"><span class="lx-code">${v.code}</span>${btn('Copy', { k: 'ghost', sm: true, ic: 'copy', act: `copy:${v.code}` })}</div><div class="lx-bar" aria-hidden="true"></div></div></section>
-      ${lxCard('Terms', `<p class="mut" style="margin:0">One voucher per booking or order. ${v.title} cannot be exchanged for cash. Valid at all BeaHub salons on eligible services.</p><span class="flabel" style="margin:0">Applies to</span><div class="row" style="gap:8px">${tag('All services')}${tag('Colour')}</div>`)}</div>
-    <aside class="side"><div class="lx-card">${btn('Use in booking', { full: true, act: `useV:${v.code}`, ar: true })}${btn('Shop now', { full: true, k: 'ghost', go: 'c36' })}</div></aside></div>`;
+    const val = v.val.replace(' off', ''), until = v.exp.replace(/^(Expires|Valid until)\s*/, '');
+    const scope = v.shopOnly ? 'Shop products' : /colour/i.test(v.title) ? 'Colour services' : 'All services';
+    const sub = v.shopOnly ? 'On your next order in the BeaHub shop' : 'On any eligible service · one per booking';
+    const step = (n, t, d) => `<li><span class="vx-n">${n}</span><div><b>${t}</b><span>${d}</span></div></li>`;
+    return `<div class="split"><div class="lx vx">
+      <section class="vx-pass" aria-label="${v.title} voucher">
+        <div class="vx-top">
+          <div class="vx-hd"><span class="vx-brand">${ic('crown', 15)}BeaHub · Voucher</span><span class="vx-st"><i></i>Active</span></div>
+          <div class="vx-val"><b>${val}</b><span>off</span></div>
+          <h2 class="vx-t">${v.title}</h2><p class="vx-sub">${sub}</p>
+        </div>
+        <div class="vx-cut" aria-hidden="true"></div>
+        <div class="vx-stub">
+          <dl class="vx-meta"><div><dt>Valid until</dt><dd>${until}</dd></div><div><dt>Applies to</dt><dd>${scope}</dd></div></dl>
+          <div class="vx-code"><div><span>Voucher code</span><b>${v.code}</b></div><button class="vx-copy" data-act="copy:${v.code}" aria-label="Copy code ${v.code}">${ic('copy', 16)}Copy</button></div>
+          <div class="vx-bc">${vxBars(v.code)}<small>Or show this at reception</small></div>
+        </div>
+      </section>
+      ${lxCard('How to use', `<ol class="vx-steps">${step(1, v.shopOnly ? 'Add products to your bag' : 'Book a service', v.shopOnly ? 'Anything in the BeaHub shop qualifies.' : 'Pick any eligible service, stylist and time.')}${step(2, 'Applied at review', 'We add the voucher before you confirm — no code to type.')}${step(3, 'Or show it in salon', 'Reception scans the barcode at checkout.')}</ol>`)}
+      ${lxCard('Terms', `<p class="vx-terms">One voucher per ${v.shopOnly ? 'order' : 'booking'}. ${v.title} cannot be exchanged for cash or combined with other vouchers. Valid at all BeaHub salons until ${until}.</p>`)}
+    </div>
+    <aside class="side"><div class="lx-card vx-act">${v.shopOnly ? btn('Shop now', { full: true, go: 'c36', ar: true }) : btn('Use in booking', { full: true, act: `useV:${v.code}`, ar: true }) + btn('Shop now', { full: true, k: 'ghost', go: 'c36' })}</div></aside></div>`;
   }
 });
 ACT.copy = t => { try { navigator.clipboard.writeText(t).then(() => toast('Copied', t, 'copy'), () => toast('Copy this code', t, 'copy')); } catch (e) { toast('Copy this code', t, 'copy'); } };

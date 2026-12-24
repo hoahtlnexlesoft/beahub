@@ -5030,3 +5030,74 @@ body:not(.cmp) .ci2-wrap .seg>*{padding-inline:6px!important;font-size:13px!impo
 .cc2-meta em{font-style:normal;color:var(--rink);font-weight:700}
 .cc2-wrap{gap:12px!important}
 #dev span{max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- Voucher (c55) — a wallet pass: silk top with the value, perforated tear line, white stub with code and barcode ---------- */
+.vx{gap:var(--sp,16px)}
+.vx-pass{position:relative;overflow:hidden;border-radius:24px;background:var(--surf);box-shadow:0 24px 44px -30px rgb(80 50 30/.55),0 0 0 1px light-dark(rgb(201 168 119/.28),rgb(255 255 255/.08))}
+.vx-top{position:relative;display:grid;gap:4px;padding:20px 20px 24px;color:#2B1A12;background:#EFE3D3 url(/assets/rewards-silk.jpg) center/cover no-repeat}
+.vx-top::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,rgb(250 243 233/.82) 0%,rgb(250 243 233/.45) 55%,rgb(250 243 233/0) 100%)}
+.vx-top>*{position:relative;z-index:1}
+.vx-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.vx-brand{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#5A4126}
+.vx-brand svg{color:#B08A4E}
+.vx-st{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:600;color:#2F5A17;background:rgb(255 255 255/.72);box-shadow:inset 0 0 0 1px rgb(255 255 255/.9),0 4px 10px -6px rgb(80 60 30/.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.vx-st i{width:7px;height:7px;border-radius:50%;background:#6FAE3A;box-shadow:0 0 0 3px rgb(111 174 58/.18)}
+.vx-val{display:flex;align-items:baseline;gap:8px;line-height:1}
+.vx-val b{font:400 76px/.9 var(--serif);letter-spacing:-.03em;color:#24160E}
+.vx-val span{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#5A4126}
+.vx-t{margin:12px 0 0;font:500 26px/1.15 var(--serif);letter-spacing:-.01em;color:#24160E}
+.vx-sub{margin:0;font-size:14px;color:#5E4A38}
+.vx-cut{position:relative;height:24px;background:var(--surf)}
+.vx-cut::before{content:"";position:absolute;left:24px;right:24px;top:50%;border-top:1.5px dashed light-dark(rgb(43 26 43/.16),rgb(255 255 255/.16))}
+.vx-cut::after{content:"";position:absolute;inset:0;background:radial-gradient(circle 12px at 0 50%,var(--bg) 11.5px,transparent 12px),radial-gradient(circle 12px at 100% 50%,var(--bg) 11.5px,transparent 12px)}
+.vx-stub{display:grid;gap:16px;padding:4px 20px 20px}
+.vx-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}
+.vx-meta>div{display:grid;gap:4px}
+.vx-meta dt{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.vx-meta dd{margin:0;font-size:15px;font-weight:600;color:var(--ink)}
+.vx-code{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 16px;border-radius:16px;background:light-dark(#F7F2EE,#2A232D);box-shadow:inset 0 0 0 1px light-dark(rgb(43 26 43/.06),rgb(255 255 255/.06))}
+.vx-code>div{display:grid;gap:2px;min-width:0}
+.vx-code span{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.vx-code b{font:500 22px/1.2 var(--serif);letter-spacing:.14em;color:var(--ink);overflow:hidden;text-overflow:ellipsis}
+.vx-copy{flex:none;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;font-size:14px;font-weight:600;color:var(--ink);background:var(--surf);box-shadow:0 0 0 1px var(--line),0 6px 14px -10px rgb(43 26 43/.4);cursor:pointer;transition:transform .15s}
+.vx-copy:active{transform:scale(.96)}
+.vx-bc{display:grid;justify-items:center;gap:8px;padding-top:4px}
+.vx-bars{display:block;width:100%;max-width:300px;height:56px;fill:light-dark(#24160E,#F1E9E4)}
+.vx-bc small{font-size:12.5px;color:var(--mut)}
+.vx-steps{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.vx-steps li{display:flex;gap:12px;align-items:flex-start}
+.vx-n{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:13px;font-weight:700;color:#fff;background:var(--orb);box-shadow:var(--orb-sh)}
+.vx-steps li>div{display:grid;gap:2px;padding-top:3px}
+.vx-steps b{font-size:15px;font-weight:600}
+.vx-steps span{font-size:14px;line-height:1.45;color:var(--mut)}
+.vx-terms{margin:0;font-size:14px;line-height:1.55;color:var(--mut)}
+.vx-act{display:grid;gap:12px}
+@media (min-width:761px){
+  .vx-top{padding:28px 32px 32px}
+  .vx-val b{font-size:92px}
+  .vx-t{font-size:30px}
+  .vx-cut::before{left:32px;right:32px}
+  .vx-stub{padding:8px 32px 28px;gap:20px}
+  .vx-code b{font-size:24px}
+}
+.cmp .vx-top{padding:16px 16px 20px}
+.cmp .vx-val b{font-size:60px}
+.cmp .vx-t{font-size:22px}
+.cmp .vx-stub{padding:4px 16px 16px;gap:12px}
+.cmp .vx-code b{font-size:18px}
+/* voucher pass: real cut-outs on the tear line (masked, so they show the page behind whatever its colour) */
+.vx-pass{background:transparent}
+.vx-stub{background:var(--surf)}
+.vx-cut::after{content:none}
+.vx-cut{-webkit-mask:radial-gradient(circle 12px at 0 50%,transparent 11.5px,#000 12px) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 50%,transparent 11.5px,#000 12px) right/51% 100% no-repeat;mask:radial-gradient(circle 12px at 0 50%,transparent 11.5px,#000 12px) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 50%,transparent 11.5px,#000 12px) right/51% 100% no-repeat}
+.vx-bars{max-width:260px;height:48px}
+.vx-n{color:#fff!important}
+/* voucher on Duo / narrow phones: one-line brand, code never truncates */
+.vx-brand{white-space:nowrap}
+.cmp .vx-brand{font-size:10.5px;letter-spacing:.12em;gap:6px}
+.cmp .vx-code{padding:12px}
+.cmp .vx-code span{font-size:10.5px}
+.cmp .vx-code b{font-size:17px;letter-spacing:.06em}
+.cmp .vx-copy{height:36px;padding:0 12px;font-size:13px;gap:6px}
+.cmp .vx-meta dd{font-size:14px}
+@media (max-width:359px){.vx-brand{font-size:10.5px;letter-spacing:.12em}.vx-code b{font-size:18px;letter-spacing:.06em}.vx-val b{font-size:64px}}
