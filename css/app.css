@@ -4931,9 +4931,3 @@ body:not(.cmp) .ci2-wrap .seg>*{padding-inline:6px!important;font-size:13px!impo
 /* on the dark pass the floor shadow under the marks reads as a cream blob: make it a soft dark shadow */
 .ci3 .ok-mark ellipse,.ci3 .es-art .sh{fill:rgb(0 0 0/.28)!important;opacity:1}
 .ci3 .ok-mark [class*="sh"],.ci3 .ok-mark ellipse:last-of-type{fill:rgb(0 0 0/.28)!important}
-/* the code as four ivory tiles (as in pass v2), sitting inside the gold ring */
-.ci3 .ci3-ring{width:240px;height:240px}
-.ci3 .ci3-code.ci2-code{display:flex;gap:6px;letter-spacing:0;text-shadow:none}
-.ci3 .ci3-code.ci2-code span{width:44px;height:58px;border-radius:10px;font:500 34px/1 var(--serif);color:var(--ink);background:linear-gradient(180deg,#FDFAF7,#F1E8E2);box-shadow:inset 0 0 0 1px rgb(255 255 255/.6),inset 0 -2px 0 rgb(43 26 43/.06),0 6px 14px -6px rgb(0 0 0/.45)}
-.cmp .ci3 .ci3-ring{width:220px;height:220px}
-.cmp .ci3 .ci3-code.ci2-code span{width:40px;height:54px;font-size:31px}
