@@ -4544,3 +4544,31 @@ body:not(.duo) :is(.ico,.pi-ic,.lx-ic,.ps-ic,.pl-ic,.mp-ic:not(.th)) svg.i{width
 .ofh-amt small{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#2F6B45}
 .ofh-amt small svg{stroke-width:3}
 @media (min-width:700px){.ofh{grid-template-columns:280px minmax(0,1fr);align-items:start}}
+
+/* Used offers: the same cards as Available, quietened — photo desaturated, figure in mauve, no arrow; a one-line saving above */
+.ofu2-sum{margin:0 0 4px;font-size:14px;color:var(--mut)}
+.ofu2-sum b{font:500 18px/1 var(--serif);color:var(--ink)}
+.of3-c.is-used{cursor:default}
+.of3-c.is-used:hover{transform:none;box-shadow:var(--lift)}
+.of3-c.is-used:hover .ofx-ph img{transform:none}
+.of3-c.is-used .ofx-ph img,.of3-c.is-used .ofx-ph .ph{filter:grayscale(.6);opacity:.8}
+.of3-c.is-used .of3-big{color:#9C8A93}
+.of3-c.is-used .ofx-tag{color:#5E5359;background:rgb(255 255 255/.85)}
+.of3-c.is-used .ofx-tag svg{stroke-width:3;color:#2F6B45}
+
+/* Used offers: same voucher card as "Your vouchers", in its redeemed state — champagne stub softened, green Redeemed line, the saving on the right */
+.ofw{display:grid;gap:12px}
+@media (min-width:700px){.ofw{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+.ofw-c{cursor:default;border-radius:var(--r-card);border-color:var(--hair);box-shadow:var(--lift);padding:10px 18px 10px 10px;gap:18px}
+.ofw-c:hover{transform:none}
+.ofw-c .lx-vl{width:88px;height:88px;border-radius:12px;background:linear-gradient(135deg,#F6F0E8 0%,#E8DCCB 100%);color:#6E5A45}
+.ofw-c .lx-vl small{color:#8C7458}
+.ofw-c .lx-vl::after{right:-10px;top:6px;bottom:6px;border-right:1.5px dashed rgb(140 116 88/.35)}
+.ofw-c .lx-vr{gap:4px;padding-left:6px;min-width:0}
+.ofw-c .lx-vr b{font-size:19px;line-height:1.15}
+.ofw-m{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ofw-m svg{flex:none;width:16px;height:16px;padding:2px;border-radius:50%;background:rgb(233 245 236);color:#2F6B45;stroke-width:3.2}
+.ofw-s{flex:none;display:grid;justify-items:end;gap:3px}
+.ofw-s small{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.ofw-s b{font:500 18px/1 var(--serif);color:#2F6B45}
+.cmp .ofw-c{gap:14px;padding-right:14px}.cmp .ofw-c .lx-vl{width:76px;height:76px}.cmp .ofw-c .lx-vl b{font-size:24px}.cmp .ofw-c .lx-vr b{font-size:17px}

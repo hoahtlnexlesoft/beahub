@@ -334,9 +334,8 @@ screen('c19', G2, 'Offers', {
       return `<article class="ofx of3-c ofx-${['ok', 'gold', 'n'][i]}" data-go="c20" data-set="offer=${o.id}" tabindex="0" role="button" aria-label="${esc(o.title)}">
         <span class="ofx-ph" aria-hidden="true">${offerImg(i)}</span>
         <div class="ofx-b"><span class="ofx-tag">${bi ? ic(bi, 14) : '<i class="ofx-dot"></i>'}${bl}</span><span class="of3-big">${offerBig[i]}</span><h3>${o.title}</h3><p class="of3-d">${o.desc}</p></div><span class="of3-go" aria-hidden="true">${ic('arrow', 18)}</span></article>`; }).join('')}</div>`
-      : t === 'Used' ? (() => { const used = [['March 2026', 'Color Treatment', 'Color', 'REWARD10', '$10 off', '20 Mar', '$10.00'], ['February 2026', 'Glow Facial', 'Skin', 'WELCOME15', '15% off', '2 Feb', '$14.25']];
-        return `<div class="ofh"><div class="ofh-sum"><span class="ofh-ey">Saved with offers</span><b>$24.25</b><small>${used.length} offers used at Downtown</small></div>
-        <div class="ofh-list">${used.map(([m, what, cat, code, off, d, saved]) => `<div class="ofh-m">${m}</div><article class="ofh-row"><span class="ofh-th" aria-hidden="true">${ART.service(cat)}</span><div class="ofh-b"><b>${what}</b><span><em>${code}</em> · ${off}</span><span>${d} · Downtown</span></div><div class="ofh-amt"><b>−${saved}</b><small>${ic('check', 11)}Redeemed</small></div></article>`).join('')}</div></div>`; })()
+      : t === 'Used' ? (() => { const used = [['$10', 'REWARD10', 'Colour reward', 'Color Treatment', '20 Mar', '$10.00'], ['15%', 'WELCOME15', 'Welcome offer', 'Glow Facial', '2 Feb', '$14.25']];
+        return `<p class="ofu2-sum">You have saved <b>$24.25</b> with ${used.length} offers.</p><div class="ofw">${used.map(([v, code, title, what, d, saved]) => `<article class="lx-vch ofw-c" aria-label="${title}, redeemed ${d}"><span class="lx-vl"><b>${v}</b><small>off</small></span><span class="lx-vr"><span class="lx-ey">${code}</span><b>${title}</b><span class="ofw-m">${ic('check', 12)}Redeemed ${d}</span></span><span class="ofw-s"><small>Saved</small><b>${saved}</b></span></article>`).join('')}</div>`; })()
         : lxCard('', empty('ticket', 'No expired offers', 'Offers you did not use in time will show here.'))}
     ${note('One voucher per booking or order.')}</div>`;
   }
