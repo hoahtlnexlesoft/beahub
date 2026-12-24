@@ -53,9 +53,9 @@ const ccArt = (k, id) => { const t = CC_T[k]; return `<svg class="cc-art" viewBo
 const ccChip = `<svg class="cc-chip" viewBox="0 0 46 34" aria-hidden="true"><defs><linearGradient id="ccg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7E3A6"/><stop offset=".45" stop-color="#D7AE58"/><stop offset=".7" stop-color="#F2D58C"/><stop offset="1" stop-color="#B88A3A"/></linearGradient></defs>
   <rect x=".5" y=".5" width="45" height="33" rx="6.5" fill="url(#ccg)" stroke="#9C7430" stroke-opacity=".5"/>
   <g fill="none" stroke="#8C6526" stroke-opacity=".55" stroke-width=".9"><path d="M0 11.5h14M0 22.5h14M32 11.5h14M32 22.5h14M14 0v34M32 0v34"/><rect x="14" y="8" width="18" height="18" rx="4"/></g></svg>`;
-const cardVis = (brand, last, exp, theme, def) => { const id = 'cc' + last; return `<div class="cc2 cc2-${theme}">${ccArt(theme, id)}
-  <div class="cc2-top"><b class="cc2-brand">${brand}</b>${def ? '<span class="cc2-pill"><i></i>Default</span>' : ''}</div>${ccChip}
-  <div class="cc2-num"><span>••••</span>${last}</div><div class="cc2-foot"><span>Sarah Johnson</span><span>${exp}</span></div></div>`; };
+const cardVis = (brand, last, exp, theme, def, more = '') => { const id = 'cc' + last; return `<div class="cc2 cc2-${theme}">${ccArt(theme, id)}
+  <div class="cc2-top"><b class="cc2-brand">${brand}</b><span class="cc2-tr">${def ? '<span class="cc2-pill"><i></i>Default</span>' : ''}${more}</span></div>${ccChip}
+  <div class="cc2-num"><span>••••</span>${last}</div><div class="cc2-foot"><span>Sarah Johnson</span><span><small>Exp</small>${exp}</span></div></div>`; };
 const lxTile = kind => `<span class="bk-svph lxp-tile">${ART.product(kind)}</span>`;
 
 screen('c36', G4, 'Shop', {
@@ -267,7 +267,7 @@ screen('c48', G4, 'Payment methods', {
   nav: 'profile', title: 'Payment methods', crumb: 'Profile',
   render: () => `<div class="lx"><div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Wallet</span><h1 style="font-size:34px">Payment methods</h1></div>${btn('Add card', { ic: 'plus', act: 'addCard' })}</div>
     <p class="mut" style="margin:-8px 0 0">Only one default card. Removing it will ask you to choose another.</p>
-    <div class="lx-g3">${[['VISA', '4242', '08/28', 'plum', 1, 'Visa ending 4242', 'Expires 08/28 · <em>default</em>'], ['Mastercard', '1881', '02/27', 'gold', 0, 'Mastercard ending 1881', 'Expires 02/27']].map(([b, l, e, bg, d, t, x]) => `<div class="col cc2-wrap" style="gap:12px">${cardVis(b, l, e, bg, d)}<div class="between cc2-meta"><span style="display:grid"><b class="sm">${t}</b><span class="mut xs">${x}</span></span>${ibtn('edit', { act: 'toast:Card options|Make default or remove|card', aria: 'Card options' })}</div></div>`).join('')}<button class="lx-addcard" data-act="addCard">${lxIc('plus')}<b>Add card</b><span class="mut xs">Secure form by our payment partner</span></button></div>
+    <div class="lx-g3">${[['VISA', '4242', '08/28', 'plum', 1, 'Visa ending 4242', 'Expires 08/28 · <em>default</em>'], ['Mastercard', '1881', '02/27', 'gold', 0, 'Mastercard ending 1881', 'Expires 02/27']].map(([b, l, e, bg, d, t, x]) => `${cardVis(b, l, e, bg, d, `<button class="cc2-edit" data-act="toast:Card options|Make default or remove|card" aria-label="Options for ${t}">${ic('edit', 16)}</button>`)}`).join('')}<button class="lx-addcard" data-act="addCard">${lxIc('plus')}<b>Add card</b><span class="mut xs">Secure form by our payment partner</span></button></div>
     ${lxCard('', lxRow({ i: 'gift', t: 'Gift cards', d: 'Use a gift card at checkout · 2 active', go: 'c57' }))}</div>`
 });
 ACT.addCard = () => dialog(`<span class="ico rose" style="width:56px;height:56px;border-radius:18px">${ic('lock', 26)}</span><h2>Add a card</h2><p class="mut">Cards are entered in our payment partner's secure form, so BeaHub never sees your full number. This prototype does not open that form.</p><div class="row">${btn('Close', { k: 'ghost' }).replace('<button', '<button data-close')}</div>`);
