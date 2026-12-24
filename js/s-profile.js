@@ -18,13 +18,15 @@ screen('c60', G6, 'Profile', {
   render: () => {
     const u = D.user;
     const group = (t, rows) => lxCard(t, `<div class="lx-list">${rows.map(([i, l, d, g]) => lxRow({ i, t: l, d, go: g })).join('')}</div>`);
+    const silk = (c1, c2) => `<svg class="pf3-silk" viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="pfs${c1.slice(1)}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c1}" stop-opacity="0"/><stop offset=".5" stop-color="${c1}" stop-opacity=".9"/><stop offset="1" stop-color="${c2}" stop-opacity="0"/></linearGradient></defs><g fill="none" stroke="url(#pfs${c1.slice(1)})" stroke-linecap="round"><path d="M-10 200C60 170 120 210 190 236" stroke-width="1.6"/><path d="M-10 214C70 186 130 222 200 246" stroke-width="1" opacity=".6"/><path d="M250 236C310 206 360 200 414 160" stroke-width="1.6"/><path d="M270 246C330 220 370 214 414 178" stroke-width="1" opacity=".6"/></g></svg>`;
+    const stat = (i, l, v, g) => `<button class="pf3-st" data-go="${g}"><span class="pf3-sl">${ic(i, 16)}${l}</span><b>${v}</b><span class="pf3-go">${ic('right', 14)}</span></button>`;
     return `<div class="lx">
-    <section class="lx-hero pf2-hero"><div class="lx-hph" aria-hidden="true">${ART.scene()}</div>
-      <div class="lx-hin"><div class="lx-htop"><span class="lx-over">Gold member · since ${u.since}</span><button class="pf2-gear" data-go="c63" aria-label="Settings">${ic('sliders', 18)}</button></div>
-        <div class="pf2-me"><span class="pf2-av" style="${avToneStyle(u.first + u.last)}">${S.userImg ? meImg(200) : `${u.first[0]}${u.last[0]}`}</span><div class="lx-hmain"><h1 class="lx-ht">${u.first} ${u.last}</h1><p class="lx-hs">${u.phone} · ${u.email}</p></div></div>
-        <div class="lx-hact">${btn('Edit profile', { go: 'c61', ic: 'edit' })}${btn('Rewards', { k: 'lite', ic: 'crown', go: 'c50' })}</div></div>
-      <div class="lx-hside"><button class="pf2-pass" data-go="c60" aria-label="Customer code"><span class="lx-ey" style="color:#7A5A12">Customer code</span>${barcode(u.code)}<b>${u.code}</b><small>Show at reception to check in</small></button></div></section>
-    ${lxFacts([['crown', 'Points', u.points.toLocaleString('en-US'), 'c56'], ['cal', 'Bookings', String(u.bookings).padStart(2, '0'), 'c35'], ['ticket', 'Vouchers', '03', 'c54'], ['wallet', 'Total spent', '$' + u.spent, 'c49']])}
+    <div class="pf3-head"><section class="pf3-hero"><img class="pf3-ph" src="/assets/ph/photo-1626383137804-ff908d2753a2.jpg" alt="" decoding="async">${silk('#D9B074', '#F3DDB4')}
+      <div class="pf3-in"><div class="pf3-top"><span class="pf3-ey">${ic('crown', 15)}Gold member · since ${u.since}</span><button class="pf3-glass" data-go="c63" aria-label="Settings">${ic('sliders', 18)}</button></div>
+        <div class="pf3-me"><span class="pf3-av">${S.userImg ? meImg(200) : `${u.first[0]}${u.last[0]}`}</span><div class="pf3-who"><h1>${u.first} ${u.last}</h1><p>${u.phone} · ${u.email}</p></div></div>
+        <div class="pf3-act"><button class="pf3-pill" data-go="c61">${ic('edit', 16)}Edit profile</button><button class="pf3-pill" data-go="c50">${ic('crown', 16)}Rewards</button></div></div></section>
+    <button class="pf3-code" data-go="c60" aria-label="Customer code ${u.code}">${silk('#C9A064', '#E8CFA0')}<span class="pf3-cl">Customer code</span><span class="pf3-bc">${barcode(u.code)}</span><b>${u.code.replace(/-/g, ' ')}</b><small>${ic('eye', 15)}Show at reception to check in</small></button></div>
+    <div class="pf3-stats">${stat('star', 'Points', u.points.toLocaleString('en-US'), 'c56')}${stat('cal', 'Bookings', String(u.bookings).padStart(2, '0'), 'c35')}${stat('ticket', 'Vouchers', '03', 'c54')}${stat('wallet', 'Total spent', '$' + u.spent, 'c49')}</div>
     <div class="lx-g2"><div class="lx">
       ${group('Account', [['user', 'Personal info', 'Name, email, phone, birthday', 'c61'], ['pin', 'Addresses', 'Delivery addresses', 'c47'], ['card', 'Payment methods', 'Visa ending 4242', 'c48']])}
       ${group('Activity', [['cal', 'Appointments', 'Active and history', 'c35'], ['bag', 'Orders', 'Shop orders and refunds', 'c43'], ['crown', 'Rewards', `${u.points.toLocaleString('en-US')} points · 3 vouchers`, 'c50'], ['gift', 'Gift cards', '2 active cards', 'c57'], ['receipt', 'Payments & receipts', 'All transactions', 'c49']])}
