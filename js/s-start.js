@@ -271,7 +271,7 @@ screen('c08', G1, 'Make it yours', {
     <div class="col"><span class="flabel">Preferred salon</span>${D.salons.map(s => opt(S.salon === s.id, s.name, s.addr, `salon:${s.id}`, s.open ? tag('Open now', 'ok') : tag('Closed · opens 9:00 AM', 'warn'))).join('')}</div>
     <div class="field"><span class="flabel">Language</span>${chips(['English', 'Français', 'Tiếng Việt'], 'lang', 'English')}<span class="hint">Your preference is saved. This version's screens stay in English.</span></div>
     <div class="card tint" style="padding:16px;display:grid;gap:12px">${li('wallet', 'Currency · CAD', 'Prices are charged in Canadian dollars', '')}${li('clock', 'Timezone · America/Vancouver', 'Appointment times are shown in America/Vancouver · 12-hour', '')}</div>
-    <div class="row">${btn('Continue', { go: 'c72', ar: true })}${btn('Skip for now', { k: 'ghost', go: 'c09' })}</div>
+    <div class="row">${btn('Continue', { go: 'c72', ar: true })}${btn('Skip for now', { k: 'quiet', go: 'c09' })}</div>
     ${note("We'll ask about notifications once, so you never miss a visit.", 'bell')}`)
 });
 ACT.salon = id => { S.salon = id; rerender(); toast('Salon changed', `${salon().name} is now your salon.`, 'store'); };

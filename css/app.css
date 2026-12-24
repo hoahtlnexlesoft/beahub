@@ -5292,8 +5292,15 @@ body:not(.cmp) .ci2-wrap .seg>*{padding-inline:6px!important;font-size:13px!impo
 .rdm-n{display:flex;gap:12px;margin:0;padding:14px 16px;border-radius:16px;font-size:13.5px;line-height:1.45;color:light-dark(#5E4A2A,#E2D3B8);background:light-dark(#FAF3E6,#332B20);border:1px solid light-dark(#EFE2C9,#4A3F2C)}
 .rdm-n svg{flex:none;color:light-dark(#8A5A1E,#E2B866)}
 .rdm-a{display:grid;gap:4px}
-.rdm-a .btn.btn{width:100%!important;max-width:none!important;height:54px!important;font-size:16px!important}
-.rdm-x{height:48px;border:0;background:none;border-radius:16px;font:inherit;font-size:15px;font-weight:700;color:var(--rink);cursor:pointer}
-@media (hover:hover){.rdm-x:hover{background:var(--rsoft)}}
+.rdm-a .btn.btn:not(.quiet){width:100%!important;max-width:none!important;height:54px!important;font-size:16px!important}
 @media (max-width:760px){.rdm-c{padding:16px}}
 .rdm-n span{text-wrap:balance}
+
+/* Quiet button — Not now, Cancel, Keep, Close: words only, no box, no border, everywhere */
+.btn.btn.btn.quiet{border:0!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--rink)!important;font-weight:700;text-shadow:none!important}
+.btn.btn.quiet::before,.btn.btn.quiet::after{display:none!important}
+.btn.btn.btn.quiet:is(:has(~.danger),.danger~*){color:var(--ink)!important}
+@media (hover:hover){.btn.btn.btn.quiet:hover{background:var(--surf2)!important}}
+.dlg:focus{outline:none}
+/* side column starts level with the main column: the scroller's own padding already clears the header */
+.main.gh .side.side,.main.gh .lx-split>aside.aside,.main.gh .lx-split>aside,.main.gh .gb-prev{top:0!important}

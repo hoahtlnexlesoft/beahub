@@ -78,7 +78,7 @@ screen('c53', G5, 'Redeem reward', {
         <div><dt>Points cost</dt><dd>−${pts(r.cost)}</dd></div>
         <div class="tot"><dt>Balance after</dt><dd>${pts(after)}</dd></div></dl></section>
       <p class="rdm-n">${ic('info', 18)}<span>Points are taken only once. If anything goes wrong, your balance stays the same.</span></p>
-      <div class="rdm-a">${btn(`Redeem for ${pts(r.cost)}`, { full: true, act: 'redeem' })}<button class="rdm-x" data-act="back">Not now</button></div></div>`;
+      <div class="rdm-a">${btn(`Redeem for ${pts(r.cost)}`, { full: true, act: 'redeem' })}${btn('Not now', { full: true, k: 'quiet', act: 'back' })}</div></div>`;
   },
   mount: () => { if (S.cur.redeemed) { confetti(document.querySelector('.view .bk-done')); S.cur.redeemed = false; } }
 });

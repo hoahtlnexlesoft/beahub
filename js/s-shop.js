@@ -232,7 +232,7 @@ screen('c42', G4, 'Order details', {
     <section class="lx-card od-head"><div class="od-top"><span class="lx-ey">Order · 6 Apr 2026</span>${tag('Pending', 'warn')}</div>
       <h1 class="od-t">Waiting for the salon</h1><p class="od-s">The salon will confirm your order shortly. We'll keep you posted.</p>
       <ol class="od-steps" aria-label="Order progress">${['Placed', 'Packed', 'On the way', 'Delivered'].map((t, k) => `<li class="${k === 0 ? 'cur' : ''}"><i></i><span>${t}</span></li>`).join('')}</ol>
-      <div class="od-acts">${btn('Contact salon', { k: 'ghost', ic: 'phone', act: 'toast:Calling Downtown|(604) 555-0101|phone' })}${btn('Cancel order', { k: 'ghost', go: 'c44' })}</div></section>
+      <div class="od-acts">${btn('Contact salon', { k: 'ghost', ic: 'phone', act: 'toast:Calling Downtown|(604) 555-0101|phone' })}${btn('Cancel order', { k: 'quiet', go: 'c44' })}</div></section>
     <div class="split"><div class="lx">
       ${lxCard('Items', `<div class="lx-list">${[['sh', 2], ['hc', 1]].map(([id, q]) => lxRow({ lead: lxTile(prd(id).kind), t: prd(id).name, d: `${q} × ${money(prd(id).price)} · ${prd(id).size}`, r: `<b class="lx-price">${money(prd(id).price * q)}</b>` })).join('')}</div>${pr('Total paid', '$92.66', 'tot')}`)}
       <div class="lx-g2">${lxCard('Delivery', `<p class="od-p"><b>Sarah Johnson</b><br>88 Pacific Blvd<br>Vancouver, BC V6B 5A3</p>`)}${lxCard('Payment', `<p class="od-p"><b>Visa •••• 4242</b><br>$92.66 · charged on confirmation</p><p class="mut sm" style="margin:0">You'll earn 8 points after delivery.</p>`)}</div>
@@ -256,7 +256,7 @@ screen('c44', G4, 'Cancel order', { keepH1: true,
   render: () => `<div class="split"><div class="lx"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Orders</span><h1 style="font-size:34px">Cancel this order?</h1></div>${orderMini}
     <div class="col"><span class="flabel">Reason</span><div class="g2">${['Changed my mind', 'Ordered by mistake', 'Found better price', 'Other'].map(r => opt(curF('oc', 'Changed my mind') === r, r, '', `filter:oc:${r}`)).join('')}</div></div>
     ${field('Note (optional)', '', { id: 'oc-n', area: true, ph: 'Anything the salon should know?' })}${note("If you've already paid, the salon will process your refund after the order is cancelled.")}</div>
-    <aside class="side"><div class="lx-card">${btn('Keep order', { full: true, k: 'ghost', act: 'back' })}${btn('Cancel order', { full: true, k: 'danger', act: 'ocDo' })}</div></aside></div>`
+    <aside class="side"><div class="lx-card">${btn('Cancel order', { full: true, k: 'danger', act: 'ocDo' })}${btn('Keep order', { full: true, k: 'quiet', act: 'back' })}</div></aside></div>`
 });
 ACT.ocDo = () => { D.orders[0].st = 'Cancelled'; S.tab.ord = 'Cancelled'; go('c43'); toast('Order cancelled', 'ORD-003 · refund in 3–5 days', 'check'); };
 
@@ -286,7 +286,7 @@ screen('c47', G4, 'Addresses', {
 S.addrs = [['Home', '88 Pacific Blvd', 'Vancouver, BC V6B 5A3', 1], ['Work', '1055 West Georgia St', 'Vancouver, BC V6E 3P3', 0]];
 ACT.defAddr = i => { S.addrs.forEach((a, k) => a[3] = +(k == i)); rerender(); toast('Default address updated', S.addrs[i][0], 'pin'); };
 ACT.delAddr = i => { S.addrs.splice(i, 1); rerender(); toast('Address deleted', '', 'trash'); };
-ACT.addAddr = () => { const d = dialog(`<h2>Address</h2>${field('Label', 'Home', { id: 'ad-l' })}${field('Street', '', { id: 'ad-s', ac: 'street-address' })}<div class="g2">${field('City', 'Vancouver', { id: 'ad-c' })}${field('Postal code', '', { id: 'ad-p', ac: 'postal-code' })}</div><div class="row">${btn('Cancel', { k: 'ghost' }).replace('<button', '<button data-close')}${btn('Save address', { act: 'saveAddr' })}</div>`); };
+ACT.addAddr = () => { const d = dialog(`<h2>Address</h2>${field('Label', 'Home', { id: 'ad-l' })}${field('Street', '', { id: 'ad-s', ac: 'street-address' })}<div class="g2">${field('City', 'Vancouver', { id: 'ad-c' })}${field('Postal code', '', { id: 'ad-p', ac: 'postal-code' })}</div><div class="row">${btn('Cancel', { k: 'quiet' }).replace('<button', '<button data-close')}${btn('Save address', { act: 'saveAddr' })}</div>`); };
 ACT.saveAddr = () => { const s = document.getElementById('ad-s').value.trim(); if (!s) { document.getElementById('ad-s').focus(); return; } S.addrs.push([document.getElementById('ad-l').value || 'Other', s, `${document.getElementById('ad-c').value}, BC ${document.getElementById('ad-p').value}`, 0]); document.querySelector('.scrim').remove(); rerender(); toast('Address saved', s, 'pin'); };
 
 const cardVisOld = (brand, last, exp, bg, def) => `<div class="gc" style="background:${bg}"><div class="between"><b>${brand}</b>${def ? '<span class="tag" style="background:rgb(255 255 255/.2);color:#fff">Default</span>' : ''}</div><div><div class="serif" style="font-size:24px;letter-spacing:.12em">•••• ${last}</div><div class="between" style="opacity:.85;font-size:13px"><span>Sarah Johnson</span><span>${exp}</span></div></div></div>`;
@@ -299,7 +299,7 @@ screen('c48', G4, 'Payment methods', {
       <button class="addnew wl-add" data-act="addCard"><span class="addnew-i">${ic('plus', 18)}</span><span class="bk-in"><b>Add a new card</b><small>Visa, Mastercard, Amex or Apple Pay</small></span>${ic('right', 16)}</button>
       <button class="wl-gift" data-go="c57"><span class="wl-gc" aria-hidden="true"><i></i>${ic('gift', 16)}</span><span class="bk-in"><b>Gift cards</b><small>Use at checkout · $25.00</small></span><span class="wl-n">2 active</span>${ic('right', 16)}</button></div></div>`
 });
-ACT.addCard = () => dialog(`<div class="es-dlg">${esArt('card')}</div><h2>Add a card</h2><p class="mut">Cards are entered in our payment partner's secure form, so BeaHub never sees your full number. This prototype does not open that form.</p><div class="row">${btn('Close', { k: 'ghost' }).replace('<button', '<button data-close')}</div>`);
+ACT.addCard = () => dialog(`<div class="es-dlg">${esArt('card')}</div><h2>Add a card</h2><p class="mut">Cards are entered in our payment partner's secure form, so BeaHub never sees your full number. This prototype does not open that form.</p><div class="row">${btn('Close', { k: 'quiet' }).replace('<button', '<button data-close')}</div>`);
 
 screen('c49', G4, 'Payments & receipts', {
   nav: 'profile', title: 'Payments & receipts', crumb: 'Profile',

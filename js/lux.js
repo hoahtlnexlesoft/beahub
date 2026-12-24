@@ -139,7 +139,7 @@ function vcSheet(ctx) {
     <label class="vc-in">${ic('tag', 18)}<input id="vc-code" placeholder="Have a code? Enter it here" aria-label="Voucher code" autocapitalize="characters" autocomplete="off"><button type="button" data-act="vcApply:${ctx}">Apply</button></label>
     <div class="vt-list">${c.list().map((v, i) => vcTicket(v, i, v.code === code, ctx)).join('')}</div>
     <p class="vt-note">One voucher per ${ctx === 'shop' ? 'order' : 'booking'}.${ctx === 'book' ? ' Points can be combined with a voucher.' : ''}</p>
-    ${code ? `<button class="btn full" data-act="vcClose">Use ${code}</button>` : `<button class="btn ghost full" data-act="vcClose">Close</button>`}
+    ${code ? `<button class="btn full" data-act="vcClose">Use ${code}</button>` : `<button class="btn quiet full" data-act="vcClose">Close</button>`}
   </div>`;
 }
 ACT.vcOpen = ctx => { S.vcSheet = ctx; rerender(); };

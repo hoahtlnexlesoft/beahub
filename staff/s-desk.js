@@ -24,7 +24,7 @@ function apDetail(a) {
     ${c.note ? `<div class="banner" style="padding:12px 14px;font-size:13px;font-weight:600;${/llerg|ensitive/.test(c.note) ? '' : 'background:var(--surf2);color:var(--ink)'}">${ic(/llerg|ensitive/.test(c.note) ? 'alert' : 'doc', 18)}<span>${c.note}</span></div>` : ''}
     <div class="between sm"><span class="mut">${c.pts.toLocaleString('en-US')} points · ${c.visits} visits</span><b>${money(tot)}</b></div>
     <div class="col" style="gap:8px">${acts.map(([l, to, i], k) => btn(l, { full: true, k: k ? 'ghost' : '', ic: i, act: `apst:${a.id}:${to}` })).join('')}
-      ${['booked', 'confirmed', 'checked'].includes(a.st) ? `<div class="row" style="gap:8px">${btn('Reschedule', { sm: true, k: 'ghost', act: `resch:${a.id}` })}${btn('No-show', { sm: true, k: 'ghost', act: `apst:${a.id}:noshow` })}${btn('Cancel', { sm: true, k: 'ghost', act: `cancelAp:${a.id}` })}</div>` : ''}</div></div>`;
+      ${['booked', 'confirmed', 'checked'].includes(a.st) ? `<div class="row" style="gap:8px">${btn('Reschedule', { sm: true, k: 'ghost', act: `resch:${a.id}` })}${btn('No-show', { sm: true, k: 'ghost', act: `apst:${a.id}:noshow` })}${btn('Cancel', { sm: true, k: 'quiet', act: `cancelAp:${a.id}` })}</div>` : ''}</div></div>`;
 }
 ACT.apst = a => {
   const [id, to] = a.split(':'), x = ap(id), c = cl(x.client);
@@ -34,9 +34,9 @@ ACT.apst = a => {
   x.st = to; rerender();
   toast({ checked: `${c.name.split(' ')[0]} is checked in`, service: 'Service started', completed: 'Ready for payment', noshow: 'Marked as no-show', confirmed: 'Confirmation sent' }[to] || 'Updated', `${svc(x.items[0]).name} · ${hm(x.start)}`, { checked: 'check', service: 'scissors', completed: 'card', noshow: 'x', confirmed: 'chat' }[to]);
 };
-ACT.cancelAp = id => dialog(`<h2>Cancel this appointment?</h2><p class="mut">${cl(ap(id).client).name} · ${svc(ap(id).items[0]).name} at ${hm(ap(id).start)}. The client gets a text and the slot opens up.</p><div class="row">${btn('Keep', { k: 'ghost' }).replace('<button', '<button data-close')}${btn('Cancel appointment', { k: 'danger', act: `cancelDo:${id}` })}</div>`);
+ACT.cancelAp = id => dialog(`<h2>Cancel this appointment?</h2><p class="mut">${cl(ap(id).client).name} · ${svc(ap(id).items[0]).name} at ${hm(ap(id).start)}. The client gets a text and the slot opens up.</p><div class="row">${btn('Keep', { k: 'quiet' }).replace('<button', '<button data-close')}${btn('Cancel appointment', { k: 'danger', act: `cancelDo:${id}` })}</div>`);
 ACT.cancelDo = id => { closeDlg(); ap(id).st = 'cancelled'; rerender(); toast('Appointment cancelled', 'Client notified by text', 'x'); };
-ACT.resch = id => { const a = ap(id); dialog(`<h2>Move ${cl(a.client).name.split(' ')[0]}'s appointment</h2><p class="mut sm">Same specialist · ${a.dur} min</p><div class="slots">${[T(14, 30), T(15), T(15, 30), T(16), T(16, 30), T(17)].map(t => `<button class="slot${conflict(a.staff, t, a.dur, a.id) ? ' off' : ''}" data-act="reschDo:${id}:${t}">${hm(t).replace(' PM', '')}</button>`).join('')}</div><div class="row">${btn('Close', { k: 'ghost' }).replace('<button', '<button data-close')}</div>`); };
+ACT.resch = id => { const a = ap(id); dialog(`<h2>Move ${cl(a.client).name.split(' ')[0]}'s appointment</h2><p class="mut sm">Same specialist · ${a.dur} min</p><div class="slots">${[T(14, 30), T(15), T(15, 30), T(16), T(16, 30), T(17)].map(t => `<button class="slot${conflict(a.staff, t, a.dur, a.id) ? ' off' : ''}" data-act="reschDo:${id}:${t}">${hm(t).replace(' PM', '')}</button>`).join('')}</div><div class="row">${btn('Close', { k: 'quiet' }).replace('<button', '<button data-close')}</div>`); };
 ACT.reschDo = v => { const [id, t] = v.split(':'); ap(id).start = +t; closeDlg(); ST.sel = id; rerender(); toast('Appointment moved', `${cl(ap(id).client).name} · ${hm(+t)}`, 'cal'); };
 const conflict = (staff, t, dur, skip) => t < NOW || t + dur > H1 || AP.some(a => a.staff === staff && a.id !== skip && !['cancelled', 'noshow'].includes(a.st) && t < a.start + a.dur && a.start < t + dur) || BREAKS.some(([s, b, d]) => s === staff && t < b + d && b < t + dur);
 ACT.openClient = id => { ST.client = id; go('s09'); };
@@ -115,7 +115,7 @@ screen('s03', GD, 'Appointment', {
       <div class="card col"><h3>Note for the team</h3><textarea class="inp" id="ap-note" placeholder="Add a note the next specialist will see">${esc(c.note)}</textarea>${btn('Save note', { k: 'ghost', sm: true, act: 'toast:Note saved|Visible to the team|doc' })}</div></div>
       <aside class="side">${apDetail(a)}${btn('Message client', { full: true, k: 'ghost', ic: 'chat', act: `msg:${c.id}` })}</aside></div>`; }
 });
-ACT.msg = id => dialog(`<h2>Text ${cl(id).name.split(' ')[0]}</h2><div class="chips">${['Running 10 min late', 'Your table is ready', 'See you soon!'].map(t => `<button class="chip" data-act="msgT:${t}">${t}</button>`).join('')}</div><textarea class="inp" id="msg-t" placeholder="Write a message"></textarea><div class="row">${btn('Cancel', { k: 'ghost' }).replace('<button', '<button data-close')}${btn('Send text', { act: `msgSend:${id}`, ic: 'chat' })}</div>`);
+ACT.msg = id => dialog(`<h2>Text ${cl(id).name.split(' ')[0]}</h2><div class="chips">${['Running 10 min late', 'Your table is ready', 'See you soon!'].map(t => `<button class="chip" data-act="msgT:${t}">${t}</button>`).join('')}</div><textarea class="inp" id="msg-t" placeholder="Write a message"></textarea><div class="row">${btn('Cancel', { k: 'quiet' }).replace('<button', '<button data-close')}${btn('Send text', { act: `msgSend:${id}`, ic: 'chat' })}</div>`);
 ACT.msgT = t => { document.getElementById('msg-t').value = t; };
 ACT.msgSend = id => { const t = document.getElementById('msg-t').value.trim(); if (!t) { document.getElementById('msg-t').focus(); return; } closeDlg(); toast('Text sent', `To ${cl(id).phone}`, 'chat'); };
 
@@ -166,7 +166,7 @@ screen('s05', GD, 'New booking', {
   mount: () => { const i = document.getElementById('cq'); if (i) { i.addEventListener('input', () => { ST.cq = i.value; rerender(); const n = document.getElementById('cq'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }); } }
 });
 ACT.nbClient = id => { ST.newb.client = id || null; ST.cq = ''; rerender(); };
-ACT.nbNew = () => dialog(`<h2>New client</h2>${field('Full name', '', { id: 'nc-n', ac: 'name' })}${field('Mobile', '', { id: 'nc-p', type: 'tel', pre: '+1' })}${check('nc-o', true, 'Send them a link to the BeaHub app')}<div class="row">${btn('Cancel', { k: 'ghost' }).replace('<button', '<button data-close')}${btn('Add client', { act: 'ncDo' })}</div>`);
+ACT.nbNew = () => dialog(`<h2>New client</h2>${field('Full name', '', { id: 'nc-n', ac: 'name' })}${field('Mobile', '', { id: 'nc-p', type: 'tel', pre: '+1' })}${check('nc-o', true, 'Send them a link to the BeaHub app')}<div class="row">${btn('Cancel', { k: 'quiet' }).replace('<button', '<button data-close')}${btn('Add client', { act: 'ncDo' })}</div>`);
 ACT.ncDo = () => { const n = document.getElementById('nc-n').value.trim(); if (!n) { document.getElementById('nc-n').focus(); return; } const id = 'n' + CL.length; CL.push({ id, name: n, phone: document.getElementById('nc-p').value || '—', tag: 'New', pts: 0, visits: 0, spent: 0, last: '—', note: '', col: '#D6377A' }); ST.newb.client = id; closeDlg(); rerender(); toast('Client added', n, 'user'); };
 ACT.nbSvc = id => { const it = ST.newb.items, i = it.indexOf(id); if (id === 'combo') ST.newb.items = i < 0 ? ['combo'] : []; else { ST.newb.items = it.filter(x => x !== 'combo'); i < 0 ? ST.newb.items.push(id) : ST.newb.items.splice(ST.newb.items.indexOf(id), 1); } ST.newb.time = null; rerender(); };
 ACT.nbStaff = id => { ST.newb.staff = id; ST.newb.time = null; rerender(); };
@@ -195,7 +195,7 @@ screen('s06', GD, 'Checkout', {
   nav: 'today', title: 'Checkout', crumb: 'Front desk',
   render: () => {
     const B = bill();
-    if (ST.processing) return `<section class="card" style="display:grid;justify-items:center;text-align:center;gap:18px;padding:56px 24px"><div class="term">${ic('card', 56)}</div><h1>${money(B.total)}</h1><p class="lead">Ask ${B.c.name.split(' ')[0]} to tap, insert or swipe on the card reader.</p><p class="mut sm row" style="gap:8px"><span class="spin" style="border-color:var(--line);border-top-color:var(--rose)"></span>Waiting for card reader…</p>${btn('Cancel payment', { k: 'ghost', act: 'payCancel' })}</section>`;
+    if (ST.processing) return `<section class="card" style="display:grid;justify-items:center;text-align:center;gap:18px;padding:56px 24px"><div class="term">${ic('card', 56)}</div><h1>${money(B.total)}</h1><p class="lead">Ask ${B.c.name.split(' ')[0]} to tap, insert or swipe on the card reader.</p><p class="mut sm row" style="gap:8px"><span class="spin" style="border-color:var(--line);border-top-color:var(--rose)"></span>Waiting for card reader…</p>${btn('Cancel payment', { k: 'quiet', act: 'payCancel' })}</section>`;
     const toPay = AP.filter(a => a.st === 'completed');
     return `${toPay.length > 1 ? `<div class="chips">${toPay.map(a => `<button class="chip${a.id === B.a.id ? ' on' : ''}" data-act="coPick:${a.id}">${cl(a.client).name}</button>`).join('')}</div>` : ''}
     <div class="split wide"><div class="sec">

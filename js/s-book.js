@@ -192,7 +192,7 @@ screen('c29', G3, 'Reschedule', {
       <div class="card" style="display:grid;gap:16px">${dateStrip(nd, 'rd')}
         <div class="col"><span class="flabel">Afternoon</span><div class="slots">${['1:00', '1:30', '2:00', '2:30', '3:00', '3:30'].map(t => `<button class="slot${nt === t + ' PM' ? ' on' : ''}${taken(nd, t) ? ' off' : ''}" data-act="rt:${t} PM">${t}</button>`).join('')}</div></div></div>
       ${note('Same service, same duration. Times subject to availability.', 'clock')}
-    </div><aside class="side"><div class="lx-card"><span class="lx-ey">New time</span><h2 class="bk-t" style="font-size:28px">${dayName(nd)}, ${nd} Apr<br>${nt}</h2><p class="mut sm">Color Treatment · Emily R. · 90 min</p>${btn('Confirm new time', { full: true, act: 'resched' })}${btn('Keep current time', { full: true, k: 'ghost', act: 'back' })}</div></aside></div>`;
+    </div><aside class="side"><div class="lx-card"><span class="lx-ey">New time</span><h2 class="bk-t" style="font-size:28px">${dayName(nd)}, ${nd} Apr<br>${nt}</h2><p class="mut sm">Color Treatment · Emily R. · 90 min</p>${btn('Confirm new time', { full: true, act: 'resched' })}${btn('Keep current time', { full: true, k: 'quiet', act: 'back' })}</div></aside></div>`;
   }
 });
 ACT.rd = d => { S.cur.rd = +d; rerender(); };
@@ -206,10 +206,10 @@ screen('c30', G3, 'Cancel appointment', {
     <div class="col"><span class="flabel">Why are you cancelling?</span><div class="cx-r" role="radiogroup">${[['cal', 'Change of plans'], ['clock', 'Found another time'], ['heart', 'Feeling unwell'], ['chat', 'Other']].map(([i, r]) => { const on = curF('cr', 'Change of plans') === r; return `<button class="${on ? 'on' : ''}" role="radio" aria-checked="${on}" data-act="filter:cr:${r}"><span class="pi-ic">${ic(ICONS[i] ? i : 'info', 17)}</span><b>${r}</b><i class="sh-rd">${ic('check', 12)}</i></button>`; }).join('')}</div></div>
     ${field('Anything else? (optional)', '', { id: 'c-note', area: true, ph: 'Tell the salon what happened.' })}
     <p class="cx-note">${ic('info', 16)}<span>Cancelling is final. It's free until 24 hours before; after that the salon may charge a late fee.</span></p>
-  </div><aside class="side"><div class="lx-card cx-act"><button class="cx-alt" data-go="c29"><span class="pi-ic">${ic('cal', 18)}</span><span class="bk-in"><b>Reschedule instead</b><small>Keep Emily and your points</small></span>${ic('right', 16)}</button><div class="cx-btns">${btn('Keep booking', { k: 'ghost', act: 'back' })}${btn('Cancel visit', { k: 'danger', act: 'cancelAsk' })}</div></div></aside></div>`
+  </div><aside class="side"><div class="lx-card cx-act"><button class="cx-alt" data-go="c29"><span class="pi-ic">${ic('cal', 18)}</span><span class="bk-in"><b>Reschedule instead</b><small>Keep Emily and your points</small></span>${ic('right', 16)}</button><div class="cx-btns">${btn('Keep booking', { k: 'quiet', act: 'back' })}${btn('Cancel visit', { k: 'danger', act: 'cancelAsk' })}</div></div></aside></div>`
 });
 function tip(t, d) { return `<div class="col" style="gap:4px"><b>${t}</b><p class="mut sm">${d}</p></div>`; }
-ACT.cancelAsk = () => dialog(`<div class="es-dlg">${esArt('cal', 'bad', 'bang')}</div><h2>Cancel this visit?</h2><p class="mut">Color Treatment with Emily R. on Sat, 4 Apr at 10:00 AM will be cancelled.</p><div class="row">${btn('Keep it', { k: 'ghost', cls: 'x' }).replace('<button', '<button data-close')}${btn('Yes, cancel', { k: 'danger', act: 'cancelDo' })}</div>`);
+ACT.cancelAsk = () => dialog(`<div class="es-dlg">${esArt('cal', 'bad', 'bang')}</div><h2>Cancel this visit?</h2><p class="mut">Color Treatment with Emily R. on Sat, 4 Apr at 10:00 AM will be cancelled.</p><div class="row">${btn('Keep it', { k: 'quiet', cls: 'x' }).replace('<button', '<button data-close')}${btn('Yes, cancel', { k: 'danger', act: 'cancelDo' })}</div>`);
 ACT.cancelDo = () => { document.querySelector('.scrim')?.remove(); S.booked = false; go('c35'); toast('Appointment cancelled', 'No fee applies', 'check'); };
 
 // C31 — Booking detail: every field comes from the appointment opened on C35 (default: the next one)

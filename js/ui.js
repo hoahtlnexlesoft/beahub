@@ -115,7 +115,7 @@ function dialog(html) {
   s.className = 'scrim'; s.innerHTML = `<div class="dlg" role="dialog" aria-modal="true">${html}</div>`;
   s.addEventListener('click', e => { if (e.target === s || e.target.closest('[data-close]')) s.remove(); });
   document.body.appendChild(s);
-  s.querySelector('button')?.focus();
+  const d = s.firstElementChild; d.tabIndex = -1; d.focus({ preventScroll: true }); // focus the dialog itself, so no button opens with a ring
   return s;
 }
 function confetti(host) { return; // retired: Triet rejects confetti/sparkles over content

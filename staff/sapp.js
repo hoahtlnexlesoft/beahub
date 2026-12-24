@@ -5,7 +5,7 @@
   const NAV = [['today', 'cal', 'Today', 's02'], ['checkin', 'qr', 'Check-in', 's04'], ['clients', 'user', 'Clients', 's08'], ['orders', 'bag', 'Orders', 's10'], ['team', 'grid', 'Team', 's12'], ['reports', 'sliders', 'Reports', 's13'], ['inventory', 'tag', 'Stock', 's14'], ['settings', 'store', 'Salon', 's15']];
   window.current = () => cur;
   // dialogs + toasts live inside the iPad screen
-  window.dialog = html => { const s = document.createElement('div'); s.className = 'scrim'; s.innerHTML = `<div class="dlg" role="dialog" aria-modal="true">${html}</div>`; s.addEventListener('click', e => { if (e.target === s || e.target.closest('[data-close]')) s.remove(); }); screenEl.appendChild(s); s.querySelector('button,input')?.focus(); return s; };
+  window.dialog = html => { const s = document.createElement('div'); s.className = 'scrim'; s.innerHTML = `<div class="dlg" role="dialog" aria-modal="true">${html}</div>`; s.addEventListener('click', e => { if (e.target === s || e.target.closest('[data-close]')) s.remove(); }); screenEl.appendChild(s); const d = s.firstElementChild; d.tabIndex = -1; (d.querySelector('input:not([type=checkbox])') || d).focus({ preventScroll: true }); return s; };
   window.closeDlg = () => screenEl.querySelector('.scrim')?.remove();
 
   function shell(def, body) {

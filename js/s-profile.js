@@ -36,7 +36,7 @@ screen('c60', G6, 'Profile', {
     </div></div></div>`;
   }
 });
-ACT.signout = () => dialog(`<h2>Sign out?</h2><p class="mut">You can sign back in with your mobile number.</p><div class="row">${btn('Stay', { k: 'ghost' }).replace('<button', '<button data-close')}${btn('Sign out', { act: 'signoutDo' })}</div>`);
+ACT.signout = () => dialog(`<h2>Sign out?</h2><p class="mut">You can sign back in with your mobile number.</p><div class="row">${btn('Stay', { k: 'quiet' }).replace('<button', '<button data-close')}${btn('Sign out', { act: 'signoutDo' })}</div>`);
 ACT.signoutDo = () => { document.querySelector('.scrim')?.remove(); go('c03'); toast('Signed out', 'See you soon', 'out'); };
 
 const pfHead = (ey, t) => `<div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">${ey}</span><h1 style="font-size:34px">${t}</h1></div>`;
@@ -119,7 +119,7 @@ screen('c64', G6, 'Security', {
   </div><aside class="side"><div class="lx-card" style="border-color:var(--bsoft)"><span class="eyebrow" style="color:var(--bad)">Danger zone</span><b>Delete account</b><p class="mut sm">Permanently remove your account and data.</p>${btn('Delete account', { k: 'ghost', full: true, go: 'c68' })}</div></aside></div>`
 });
 ACT.devOut = () => { S.devs = 0; rerender(); toast('Signed out', 'MacBook Air', 'out'); };
-ACT.pw = () => dialog(`<h2>Change password</h2><div class="field"><label for="pw-o">Current password</label><input class="inp" id="pw-o" type="password" autocomplete="current-password"></div><div class="field"><label for="pw-n">New password</label><input class="inp" id="pw-n" type="password" autocomplete="new-password"><span class="hint">At least 8 characters with one letter and one number.</span></div><div class="row">${btn('Cancel', { k: 'ghost' }).replace('<button', '<button data-close')}${btn('Update', { act: 'pwDo' })}</div>`);
+ACT.pw = () => dialog(`<h2>Change password</h2><div class="field"><label for="pw-o">Current password</label><input class="inp" id="pw-o" type="password" autocomplete="current-password"></div><div class="field"><label for="pw-n">New password</label><input class="inp" id="pw-n" type="password" autocomplete="new-password"><span class="hint">At least 8 characters with one letter and one number.</span></div><div class="row">${btn('Cancel', { k: 'quiet' }).replace('<button', '<button data-close')}${btn('Update', { act: 'pwDo' })}</div>`);
 ACT.pwDo = () => { document.querySelector('.scrim')?.remove(); toast('Password updated', 'Other devices stay signed in', 'lock'); };
 
 screen('c65', G6, 'Language & region', {
@@ -152,7 +152,7 @@ screen('c68', G6, 'Delete account', {
     <div class="col"><span class="flabel">Reason</span><div class="g2">${["I don't use it anymore", 'Privacy concerns', 'Too many emails', 'Other'].map(r => opt(curF('del', "I don't use it anymore") === r, r, '', `filter:del:${r}`)).join('')}</div></div>
     <div class="field"><label for="del-pw">Password</label><input class="inp" id="del-pw" type="password" autocomplete="current-password" placeholder="Re-enter your password"><span class="hint">Enter your password to continue.</span></div>
     ${note('If you have active bookings or orders, deletion is blocked. Contact support first.', 'lock')}
-  </div><aside class="side">${S.booked ? `<div class="banner bad dl-block"><span class="ico">${ic('lock', 20)}</span><span>You have an active booking. Deletion is blocked — cancel it or contact support first.</span></div>` : ''}<div class="lx-card">${btn('Delete my account', { full: true, k: 'danger', dis: S.booked, act: 'delAcc' })}${btn('Keep my account', { full: true, k: 'ghost', act: 'back' })}</div></aside></div>`
+  </div><aside class="side">${S.booked ? `<div class="banner bad dl-block"><span class="ico">${ic('lock', 20)}</span><span>You have an active booking. Deletion is blocked — cancel it or contact support first.</span></div>` : ''}<div class="lx-card">${btn('Delete my account', { full: true, k: 'danger', dis: S.booked, act: 'delAcc' })}${btn('Keep my account', { full: true, k: 'quiet', act: 'back' })}</div></aside></div>`
 });
 
 ACT.delAcc = () => { if (!validate([['del-pw', document.getElementById('del-pw').value, 'Enter your password to continue.']])) return; toast('Request received', 'We will email you to confirm', 'trash'); };
