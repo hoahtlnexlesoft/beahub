@@ -5182,3 +5182,7 @@ body:not(.cmp) .ci2-wrap .seg>*{padding-inline:6px!important;font-size:13px!impo
 @media (min-width:761px){.bk-segw{width:auto}.bk-segw .seg{width:auto}}
 .btn.bk-another{width:100%;height:50px;justify-content:center}
 @media (min-width:761px){.btn.bk-another{width:auto;justify-self:start}}
+
+/* Cards never move on hover or tap: a lifted card makes the gaps above and below it look uneven. The shadow answers instead. */
+:is(.hov,.hm2-promo,.hm3-qa button,.hm3-pts,.hm4-pts,.hm5-pts,.tm-card,.lx-svc,.lx-slot,.lc2,.lx-vch,.lx-gbtn,.lx-anysp,.pi-stats button,.pi-gt,.pi-gp,.of2-c,.ofx,.bd-acts button,.pf-tile,.hm-act,.soc):hover:not(:active){transform:none!important}
+@media (hover:hover){:is(.lx-svc,.lx-anysp,.pi-stats button,.bd-acts button,.pf-tile,.hm-act,.lx-vch,.card.hov):hover{box-shadow:0 2px 6px rgb(43 26 43/.05),0 14px 28px -16px rgb(43 26 43/.28)!important}}
