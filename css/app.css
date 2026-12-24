@@ -4572,3 +4572,23 @@ body:not(.duo) :is(.ico,.pi-ic,.lx-ic,.ps-ic,.pl-ic,.mp-ic:not(.th)) svg.i{width
 .ofw-s small{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 .ofw-s b{font:500 18px/1 var(--serif);color:#2F6B45}
 .cmp .ofw-c{gap:14px;padding-right:14px}.cmp .ofw-c .lx-vl{width:76px;height:76px}.cmp .ofw-c .lx-vl b{font-size:24px}.cmp .ofw-c .lx-vr b{font-size:17px}
+
+/* =====================================================================
+   BOOKING STEPPER v3 — calm progress line: done = green tick, current = rose
+   with its name, upcoming = hairline outline; steps joined by a thin line that
+   fills green behind you and stays a soft dotted line ahead
+   ===================================================================== */
+html body ol.bk-steps,html body.cmp ol.bk-steps{display:flex!important;align-items:center;gap:0!important;padding:10px 16px!important;margin:0;border-radius:999px!important;background:var(--surf)!important;border:1px solid var(--hair)!important;box-shadow:0 1px 2px rgb(43 26 43/.04)}
+html body ol.bk-steps li,html body.cmp ol.bk-steps li{position:static!important;flex:0 0 auto!important;display:flex!important;align-items:center;gap:8px;padding:0!important;margin:0!important;background:none!important;border-radius:0!important;justify-content:flex-start!important;min-width:0}
+html body ol.bk-steps li+li,html body.cmp ol.bk-steps li+li{flex:1 1 auto!important}
+html body ol.bk-steps li+li::before,html body.cmp ol.bk-steps li+li::before{content:""!important;display:block!important;position:static!important;transform:none!important;flex:1 1 auto!important;min-width:14px;width:auto!important;height:2px!important;margin:0 10px!important;border:0!important;border-radius:2px!important;-webkit-mask:none!important;mask:none!important;background:radial-gradient(circle,rgb(43 26 43/.25) 1px,transparent 1.3px) 0 50%/6px 2px repeat-x!important}
+html body ol.bk-steps li.done+li::before,html body.cmp ol.bk-steps li.done+li::before{background:linear-gradient(90deg,#5F9E34,#7BB352)!important}
+html body ol.bk-steps span,html body.cmp ol.bk-steps span{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--mut);background:var(--surf);box-shadow:inset 0 0 0 1.5px rgb(43 26 43/.14)!important;transition:background .25s,box-shadow .25s}
+html body ol.bk-steps .done span{background:#5F9E34!important;color:#fff;box-shadow:0 0 0 3px rgb(95 158 52/.14)!important}
+html body ol.bk-steps .done span svg{stroke-width:3}
+html body ol.bk-steps .cur span{background:linear-gradient(135deg,#CE3A7A,#BE2D69)!important;color:#fff;box-shadow:0 0 0 4px var(--rsoft),0 4px 10px -4px rgb(190 45 105/.6)!important}
+html body ol.bk-steps b{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}
+html body ol.bk-steps li:not(.cur) b{font-weight:600;color:var(--mut)}
+html body ol.bk-steps li,html body.cmp ol.bk-steps li{gap:0!important}
+html body ol.bk-steps b{margin-left:8px}
+html body ol.bk-steps li+li::before,html body.cmp ol.bk-steps li+li::before{margin:0 8px!important;min-width:10px}
