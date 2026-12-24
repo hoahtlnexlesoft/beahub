@@ -23,7 +23,7 @@ function patchNode(x, y) {
   if (window.top !== window) document.body.classList.add('embed');
   const H = [];
   let current = null;
-  const NAV = [['home', 'Home', 'c09', 'home'], ['cal', 'Bookings', 'c35', 'bookings'], ['bag', 'Shop', 'c36', 'shop'], ['gift', 'Rewards', 'c50', 'rewards'], ['user', 'Profile', 'c60', 'profile']];
+  const NAV = [['home', 'Home', 'c09', 'home'], ['cal', 'Appointment', 'c35', 'bookings'], ['bag', 'Shop', 'c36', 'shop'], ['gift', 'Rewards', 'c50', 'rewards'], ['user', 'Profile', 'c60', 'profile']];
 
   const DUO = /[?&]duo=1/.test(location.search);
   { const m = location.search.match(/[?&]sat=(\d+)/); if (m) document.documentElement.style.setProperty('--sat', m[1] + 'px'); }

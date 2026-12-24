@@ -2,22 +2,47 @@
 const G4 = 'Bookings & shop';
 const dateBlock = (d, m, dark) => `<div style="text-align:center;min-width:64px;border-radius:18px;padding:12px 12px;background:${dark ? 'var(--plum)' : 'var(--rsoft)'};color:${dark ? '#fff' : 'var(--rink)'}"><div class="serif" style="font-size:30px;line-height:1">${d}</div><div class="xs b">${m}</div></div>`;
 
-screen('c35', G4, 'Bookings', {
-  nav: 'bookings', back: false, title: 'Bookings',
+// C35 — Appointment (spec fb2 final): Incoming on top, History below, no tabs; location filter; rows open C31
+const AP = {
+  inc: [
+    { id: 'a1', d: 4, m: 'Apr', mon: 'April 2026', dow: 'Sat', sv: 'Color Treatment', t: '10:00 – 11:30 AM', who: 'Emily R.', loc: 'Downtown', pz: '$135.60', st: ['Confirmed', 'ok'], in: 'In 4 days' },
+    { id: 'a2', d: 24, m: 'Apr', mon: 'April 2026', dow: 'Fri', sv: 'Glow Facial', t: '2:00 – 3:00 PM', who: 'Priya S.', loc: 'Midtown', pz: '$95.00', st: ['Awaiting confirmation', 'warn'] },
+  ],
+  hist: [
+    { id: 'h0', d: 18, m: 'Apr', mon: 'April 2026', sv: 'Haircut & Blowdry', t: 'Was scheduled for Sat, 18 Apr · 1:00 PM', who: 'Emily R.', loc: 'Midtown', pz: '$65.00', st: ['Cancelled', 'mute'], future: true },
+    { id: 'h1', d: 28, m: 'Mar', mon: 'March 2026', sv: 'Color Treatment', t: '10:00 – 11:30 AM', who: 'Emily R.', loc: 'Downtown', pz: '$132.04', st: ['Completed', 'ok'] },
+    { id: 'h2', d: 12, m: 'Feb', mon: 'February 2026', sv: 'Glow Facial', t: '3:00 – 4:00 PM', who: 'Priya S.', loc: 'Downtown', pz: '$107.35', st: ['Completed', 'ok'] },
+    { id: 'h3', d: 2, m: 'Feb', mon: 'February 2026', sv: 'Manicure', t: '11:00 – 11:45 AM', who: 'Mai L.', loc: 'Midtown', pz: '$42.00', st: ['No-show', 'bad'] },
+    { id: 'h4', d: 24, m: 'Jan', mon: 'January 2026', sv: 'Haircut & Blowdry', t: '9:30 – 10:30 AM', who: 'Emily R.', loc: 'Downtown', pz: '$73.45', st: ['Completed', 'ok'] },
+  ],
+};
+const apDate = (b, big) => `<span class="ap-dt${big ? ' big' : ''}"><b>${b.d}</b>${b.m}</span>`;
+const apRow = b => `<button class="ap-row" data-go="c31"><span class="ap-dt"><b>${b.d}</b>${b.m}</span><span class="ap-rt"><b>${b.sv}</b><span>${b.t}${b.future ? '' : ' · ' + b.who} · ${b.loc}</span><span class="ap-st"><i class="ap-b ${b.st[1]}">${b.st[0]}</i></span></span><span class="ap-pz">${b.pz}</span>${ic('right', 16)}</button>`;
+const apGroup = list => { let out = '', last = ''; list.forEach(b => { if (b.mon !== last) { if (last) out += '</div>'; out += `<p class="ap-mon">${b.mon}</p><div class="ap-list">`; last = b.mon; } out += apRow(b); }); return out + (last ? '</div>' : ''); };
+screen('c35', G4, 'Appointment', {
+  nav: 'bookings', back: false, title: 'Appointment', crumb: 'Your visits',
   render: () => {
-    const t = curT('bk', 'Active');
-    const hist = [[28, 'MAR', 'Color Treatment', 'Emily R. · Downtown', '$132.04'], [12, 'FEB', 'Glow Facial', 'Priya S. · Downtown', '$107.35'], [24, 'JAN', 'Haircut & Blowdry', 'Emily R. · Downtown', '$73.45']];
-    return `<div class="lx">
-    <div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">${t === 'Active' ? 'Upcoming' : 'Past visits'}</span><h1 style="font-size:34px">${t === 'Active' ? (S.booked ? 'Your next glow.' : 'Nothing booked yet.') : 'Your visit history'}</h1></div>
-      <div class="bk-segw">${seg(['Active', 'History'], 'bk', 'Active')}</div></div>
-    ${t === 'Active' ? (S.booked ? `${lxHero({ img: ART.service('Color'), go: 'c31', tall: true, eyebrow: 'April 2026 · In 4 days', pill: lxPill(S.checkedIn ? 'Checked in' : 'Confirmed', 'ok'), title: 'Color Treatment', sub: `Sat, 4 Apr · 10:00 AM – 11:30 AM with Emily R. at ${salon().name}.`,
-        meta: `${lxM('wallet', 'Estimated total $135.60 · pay at the salon')}${lxM('shield', 'No charge now')}`,
-        actions: `${btn('View', { go: 'c31', ar: true })}${btn('Check in', { k: 'lite', ic: 'qr', go: 'c32' })}` })}
+    const loc = S.apLoc || 'All locations', f = b => loc === 'All locations' || b.loc === loc;
+    const inc = S.booked ? AP.inc.filter(f) : [], hist = AP.hist.filter(f), [nx, ...rest] = inc;
+    return `<div class="ap">
+      <div class="ap-head"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Your visits</span><h1 style="font-size:34px">Appointment</h1></div></div>
+      <div class="ap-bar"><div class="ap-locs" role="radiogroup" aria-label="Location">${['All locations', 'Downtown', 'Midtown'].map(l => `<button class="chip${l === loc ? ' on' : ''}" role="radio" aria-checked="${l === loc}" aria-label="${l}" data-act="apLoc:${l}">${l === 'All locations' ? 'All' : l}</button>`).join('')}</div>${ibtn('filter', { act: 'apFilter', aria: 'Filter appointments' })}</div>
+      <section class="ap-sec"><h2 class="ap-h">Incoming <span>${inc.length}</span></h2>
+        ${nx ? `<button class="ap-next" data-go="c31"><span class="ap-nx-top">${apDate(nx, true)}<span class="ap-nx-t"><small>${nx.dow}, ${nx.d} ${nx.m} · ${nx.in || 'Upcoming'}</small><b>${nx.sv}</b><span>${nx.t} · ${nx.who}</span></span>${ic('right', 18)}</span>
+          <span class="ap-nx-bot"><span class="ap-nx-loc">${ic('pin', 15)}${nx.loc}</span><i class="ap-b ${nx.st[1]}">${S.checkedIn ? 'Checked in' : nx.st[0]}</i><b class="ap-nx-pz">${nx.pz}</b></span></button>
+          ${rest.length ? apGroup(rest) : ''}
+          <p class="ap-note">${ic('clock', 14)}Check-in opens 2 hours before your visit.</p>`
+        : `<div class="ap-empty">${ic('cal', 22)}<b>No active appointments</b><span>${loc === 'All locations' ? 'Book your next visit and it will show up here.' : 'Nothing booked at ' + loc + '.'}</span></div>`}
+      </section>
+      <section class="ap-sec"><h2 class="ap-h">History <span>${hist.length}</span></h2>
+        ${hist.length ? apGroup(hist) : `<div class="ap-empty">${ic('clock', 22)}<b>No history yet</b><span>Completed and cancelled visits will appear here.</span></div>`}
+      </section>
       ${btn('Book another visit', { k: 'ghost', ic: 'plus', go: 'c21', cls: 'bk-another' })}
-      ${note('Check-in opens 2 hours before your visit.', 'clock')}` : lxCard('', empty('cal', 'No upcoming visits', 'Book your next appointment and it will appear here.', btn('Book now', { go: 'c21' }))))
-      : lxCard('', `<div class="lx-list">${hist.map(([d, m, sv, w, pz]) => lxRow({ lead: `<span class="bk-svph" style="width:72px;height:72px">${ART.service(D.services.find(x => x.name === sv).cat)}<span class="bk-dt"><b>${d}</b>${m}</span></span>`, t: sv, d: `${w} · ${pz} · Completed`, r: `<span class="row" style="gap:8px;flex-wrap:wrap;justify-content:flex-end">${btn('Receipt', { k: 'ghost', sm: true, go: 'c33' })}${btn('Review', { k: 'ghost', sm: true, go: 'c34' })}${btn('Book again', { k: 'ink', sm: true, act: `bookSvc:${D.services.find(x => x.name === sv).id}` })}</span>` })).join('')}</div>`) + btn('Book another visit', { k: 'ghost', ic: 'plus', go: 'c21', cls: 'bk-another' })}</div>`;
+    </div>`;
   }
 });
+ACT.apLoc = l => { S.apLoc = l; rerender(); };
+ACT.apFilter = () => { const c = document.querySelector('.ap-locs'); if (c) { c.classList.toggle('pulse'); c.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); c.querySelector('.on')?.focus(); } };
 
 // ---------- Shop C36–C49 · Lux kit (references: Aesop-style beauty e-commerce shots on Dribbble/Behance) ----------
 function lxProd(p, o = {}) {
