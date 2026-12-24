@@ -4890,3 +4890,44 @@ html body .ci2-tip{margin:0!important;padding:12px 0!important}
 .ci2-wrap .seg button{white-space:nowrap}
 body:not(.cmp) .ci2-wrap .seg button{padding-inline:10px;font-size:13.5px}
 .cmp .ci2-wrap .seg button{padding-inline:8px;font-size:12.5px;flex:1 1 auto}
+
+/* =====================================================================
+   CHECK-IN PASS v3 — matches the approved reference: deep plum card with a
+   soft plum wave and a gold light streak, gold countdown ring round the
+   code, glossy plum pill, guest / time / with split by fine dividers
+   ===================================================================== */
+.ci2.ci3{position:relative;overflow:hidden;isolation:isolate;border:0;border-radius:24px;color:#fff;gap:20px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 600' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' x2='1'><stop offset='0' stop-color='%23E9C27A' stop-opacity='0'/><stop offset='.55' stop-color='%23F2D08E' stop-opacity='.9'/><stop offset='1' stop-color='%23FFE7B0'/></linearGradient><linearGradient id='w' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%238E3A72' stop-opacity='.55'/><stop offset='1' stop-color='%238E3A72' stop-opacity='0'/></linearGradient></defs><path d='M0 150 C 70 300 190 330 400 205 L400 0 L0 0Z' fill='url(%23w)'/><path d='M0 330 C 120 300 230 330 400 250 L400 600 L0 600Z' fill='%231E0818' fill-opacity='.35'/><path d='M130 360 C 230 330 300 290 400 255' stroke='url(%23g)' stroke-width='5' fill='none' opacity='.35' filter='blur(4px)'/><path d='M130 360 C 230 330 300 290 400 255' stroke='url(%23g)' stroke-width='1.4' fill='none'/><path d='M40 120 C 130 230 270 250 400 170' stroke='%23F3C9DE' stroke-opacity='.12' stroke-width='1' fill='none'/></svg>") center/100% 100% no-repeat,radial-gradient(120% 70% at 0% 0%,rgb(150 62 120/.55),transparent 60%),linear-gradient(165deg,#5E2450 0%,#43183A 46%,#26091F 100%);
+  box-shadow:0 2px 4px rgb(43 26 43/.12),0 24px 48px -20px rgb(60 15 45/.55)}
+.ci3 .ci2-chip{color:#fff!important;background:rgb(255 255 255/.10)!important;box-shadow:inset 0 0 0 1px rgb(255 255 255/.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.ci3 .ci2-chip.ok i{background:#6BD48F;box-shadow:0 0 0 3px rgb(107 212 143/.25)}
+.ci3 .ci2-view{justify-items:center;gap:16px}
+.ci3-ring{position:relative;width:220px;height:220px;display:grid;place-items:center}
+.ci3-ring svg{position:absolute;inset:0;width:100%;height:100%}
+.ci3-in{display:grid;justify-items:center;gap:6px}
+.ci3-code{font:500 64px/1 var(--serif);letter-spacing:.04em;color:#fff;font-variant-numeric:lining-nums tabular-nums;text-shadow:0 2px 12px rgb(0 0 0/.25)}
+.ci3-t{font-size:13px;color:rgb(255 255 255/.8);font-variant-numeric:tabular-nums}
+.ci3-cap{margin:0;font-size:13.5px;color:rgb(255 255 255/.82);text-align:center}
+.ci3-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 32px;border-radius:999px;border:1px solid rgb(255 255 255/.18);cursor:pointer;font:700 16px/1 inherit;color:#fff;
+  background:linear-gradient(180deg,#93427A 0%,#6A2654 55%,#55193F 100%);box-shadow:inset 0 1px 0 rgb(255 255 255/.28),inset 0 -2px 6px rgb(0 0 0/.2),0 10px 22px -10px rgb(0 0 0/.55);transition:transform .15s,filter .15s}
+.ci3-btn:hover{filter:brightness(1.08)}.ci3-btn:active{transform:translateY(1px)}
+.ci3-btn:focus-visible{outline:2px solid #F2D08E;outline-offset:3px}
+.ci3 .ci2-meta{border-top:1px solid rgb(255 255 255/.16);display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.ci3 .ci2-meta div{text-align:center!important;justify-items:center!important;padding:0 8px}
+.ci3 .ci2-meta div+div{border-left:1px solid rgb(255 255 255/.16)}
+.ci3 .ci2-meta dt{color:rgb(255 255 255/.62);letter-spacing:.1em}
+.ci3 .ci2-meta dd{color:#fff;font-size:15px}
+.ci3 .ci2-meta dd>img,.ci3 .ci2-meta dd>span:not(:only-child):first-child{display:none}
+.ci3 .ci2-state h2{color:#fff}.ci3 .ci2-state p{color:rgb(255 255 255/.8)}
+.cmp .ci3-ring{width:200px;height:200px}.cmp .ci3-code{font-size:58px}
+/* preview tabs: fill the card, four equal segments */
+.ci2-wrap .seg{display:flex!important;width:100%}
+.ci2-wrap .seg>*{flex:1 1 0!important;min-width:0;justify-content:center;text-align:center}
+.cmp .ci2-wrap .seg>*{padding-inline:4px!important;font-size:12.5px!important}
+.ci3 .ci2-meta dd>*{display:none!important}
+.cmp .ci3 .ci2-meta dd{font-size:14px}
+.ci3-btn{font-weight:600}
+body:not(.cmp) .ci2-wrap .seg>*{padding-inline:6px!important;font-size:13px!important}
+/* on the dark pass the floor shadow under the marks reads as a cream blob: make it a soft dark shadow */
+.ci3 .ok-mark ellipse,.ci3 .es-art .sh{fill:rgb(0 0 0/.28)!important;opacity:1}
+.ci3 .ok-mark [class*="sh"],.ci3 .ok-mark ellipse:last-of-type{fill:rgb(0 0 0/.28)!important}

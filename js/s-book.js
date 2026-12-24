@@ -235,17 +235,17 @@ screen('c32', G3, 'Check-in', {
     const mode = curT('ci', S.checkedIn ? 'Checked in' : 'Ready'), st = stf('er'), sal = salon();
     const code = (S.ciCode || '5708').split('');
     const view = {
-      Ready: `<div class="ci2-code" id="ci-code" aria-label="Check-in code ${code.join(' ')}">${code.map(d => `<span>${d}</span>`).join('')}</div>
-        <div class="ci2-timer"><div class="ci2-bar"><i id="ci-r"></i></div><div class="ci2-tl"><span>One-time code</span><span id="ci-t">Refreshes in 60s</span></div></div>
-        ${btn("I'm at reception", { act: 'checkin', ic: 'check', full: true })}`,
+      Ready: `<div class="ci3-ring"><svg viewBox="0 0 220 220" aria-hidden="true"><defs><linearGradient id="ci3g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6DFA0"/><stop offset=".55" stop-color="#E2B866"/><stop offset="1" stop-color="#C99645"/></linearGradient></defs><circle cx="110" cy="110" r="100" stroke="rgb(255 255 255/.12)" stroke-width="5" fill="none"/><circle id="ci-r" cx="110" cy="110" r="100" stroke="url(#ci3g)" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="628" stroke-dashoffset="0" transform="rotate(-90 110 110)" style="transition:stroke-dashoffset 1s linear;filter:drop-shadow(0 0 6px rgb(233 196 120/.55))"/></svg><div class="ci3-in"><span class="ci3-code" id="ci-code" aria-label="Check-in code">${code.join('')}</span><span class="ci3-t" id="ci-t">refreshes in 60s</span></div></div>
+        <p class="ci3-cap">One-time code · refreshes every 60 seconds</p>
+        <button class="ci3-btn" data-act="checkin">${ic('check', 20)}I'm at reception</button>`,
       'Checked in': `<div class="ci2-state">${succ()}<h2>You're checked in</h2><p>Take a seat. ${st.name} will be with you shortly.</p></div>`,
-      Expired: `<div class="ci2-state"><div class="es-dlg">${esArt('qr')}</div><h2>This code has expired</h2><p>Codes last 60 seconds. Get a fresh one.</p></div>${btn('Get a new code', { act: 'tab:ci:Ready', ic: 'refresh', full: true })}`,
+      Expired: `<div class="ci2-state"><div class="es-dlg">${esArt('qr')}</div><h2>This code has expired</h2><p>Codes last 60 seconds. Get a fresh one.</p></div><button class="ci3-btn" data-act="tab:ci:Ready">${ic('refresh', 20)}Get a new code</button>`,
       'Too early': `<div class="ci2-state"><div class="es-dlg">${esArt('sun')}</div><h2>Check-in opens at 8:00 AM</h2><p>Come back on Sat, 4 Apr, two hours before your visit.</p></div>`
     }[mode];
     const chip = { Ready: '<span class="ci2-chip ok"><i></i>Check-in open</span>', 'Checked in': '<span class="ci2-chip ok"><i></i>Checked in</span>', Expired: '<span class="ci2-chip warn"><i></i>Code expired</span>', 'Too early': '<span class="ci2-chip"><i></i>Opens 8:00 AM</span>' }[mode];
-    return `<div class="split ci2-wrap"><section class="ci2" aria-label="Check-in pass">
-      <header class="ci2-hd">${ART.logo(22)}${chip}</header>
-      ${mode === 'Ready' ? '<div class="ci2-tt"><h1>Show this at reception</h1><p>Your one-time code for today\'s visit.</p></div>' : ''}
+    return `<div class="split ci2-wrap"><section class="ci2 ci3" aria-label="Check-in pass">
+      <header class="ci2-hd">${ART.logo(22, '', '#fff')}${chip}</header>
+      
       <div class="ci2-view">${view}</div>
       <dl class="ci2-meta"><div><dt>Guest</dt><dd>${D.user.first} ${D.user.last || 'Johnson'}</dd></div><div><dt>Time</dt><dd>10:00 AM</dd></div><div><dt>With</dt><dd>${av(st, 24)}${st.name}</dd></div></dl></section>
       <aside class="side"><div class="card ci2-info">
@@ -257,7 +257,7 @@ screen('c32', G3, 'Check-in', {
   mount: () => {
     if (!document.getElementById('ci-code')) return;
     let t = 60; const r = document.getElementById('ci-r');
-    every(() => { const el = document.getElementById('ci-t'); if (!el) return; t--; if (t <= 0) { t = 60; S.ciCode = String(1000 + Math.floor(Math.random() * 9000)); document.getElementById('ci-code').innerHTML = S.ciCode.split('').map(d => `<span>${d}</span>`).join(''); } el.textContent = `Refreshes in ${t}s`; r.style.width = `${(t / 60) * 100}%`; }, 1000);
+    every(() => { const el = document.getElementById('ci-t'); if (!el) return; t--; if (t <= 0) { t = 60; S.ciCode = String(1000 + Math.floor(Math.random() * 9000)); document.getElementById('ci-code').textContent = S.ciCode; } el.textContent = `refreshes in ${t}s`; r.style.strokeDashoffset = 628 * (1 - t / 60); }, 1000);
   }
 });
 ACT.checkin = () => { S.checkedIn = true; S.tab.ci = 'Checked in'; rerender(); toast('Checked in', 'Emily knows you are here', 'check'); };
