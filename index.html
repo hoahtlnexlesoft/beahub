@@ -360,7 +360,8 @@ function darkUnder(doc, x) {
   const y = 10;
   for (const e of doc.elementsFromPoint(x, y)) {
     if (e.matches(DARK_UNDER) || (e.tagName === 'IMG' && e.closest(DARK_UNDER))) return true;
-    const c = (doc.defaultView.getComputedStyle(e).backgroundColor.match(/[\d.]+/g) || []).map(Number);
+    const bg = doc.defaultView.getComputedStyle(e).backgroundColor, c = (bg.match(/[\d.]+/g) || []).map(Number);
+    if (bg.startsWith('color(')) { c.splice(0, 3, ...c.slice(0, 3).map(v => v * 255)); } // color(srgb r g b / a) uses 0–1 channels
     if (c.length === 3 || c[3] > .6) return (c[0] * .299 + c[1] * .587 + c[2] * .114) < 120;
   }
   return [...doc.querySelectorAll('.sph,.spl2,.spl3,.spl5,.spv')].some(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.top <= y && r.left <= x && r.right >= x; });

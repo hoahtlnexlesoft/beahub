@@ -137,9 +137,9 @@ screen('c25a', G3, 'Choose payment method', {
     const T = bookTotals();
     return `<div class="split pay-pg"><div class="sec"><h1>Choose payment method</h1>
       <div class="col">${opt(S.book.pay === 'card', 'Visa •••• 4242', 'Credit or debit card', 'pay:card', `${tag('Default')}<span class="ico">${ic('card')}</span>`)}
-      ${opt(S.book.pay === 'salon', 'Pay at the salon', 'Pay when you arrive. No charge now.', 'pay:salon', `<span class="ico">${ic('store')}</span>`)}
-      ${opt(S.book.pay === 'link', 'Payment link', "We'll text or email a secure Stripe link.", 'pay:link', `<span class="ico">${ic('mail')}</span>`)}
-      ${opt(S.book.pay === 'gift', 'Gift card', `Balance $25.00 · ${money(Math.max(0, T.total - 25))} due at the salon`, 'pay:gift', `<span class="ico gold">${ic('gift')}</span>`)}</div>
+      ${opt(S.book.pay === 'salon', 'Pay at the salon', 'Pay when you arrive, no charge now', 'pay:salon', `<span class="ico">${ic('store')}</span>`)}
+      ${opt(S.book.pay === 'link', 'Payment link', "A secure Stripe link by text or email", 'pay:link', `<span class="ico">${ic('mail')}</span>`)}
+      ${opt(S.book.pay === 'gift', 'Gift card', `Balance $25.00 · ${money(Math.max(0, T.total - 25))} due`, 'pay:gift', `<span class="ico gold">${ic('gift')}</span>`)}</div>
       <button class="addnew" data-go="c48"><span class="addnew-i">${ic('plus', 20)}</span><span class="bk-in"><b>Add a new card</b><small>Visa, Mastercard, Amex or Apple Pay</small></span>${ic('right', 16)}</button>
       ${note('You are charged in CAD. Tip and surcharges are added at the salon.', 'info')}
     </div><aside class="side"><div class="card pay-sum">
