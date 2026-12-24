@@ -142,9 +142,9 @@ screen('c56', G5, 'Points history', {
 const giftVis = (amt, code, st, exp, rot = 0) => `<div class="gc lx-gift" style="transform:rotate(${rot}deg)"><div class="between">${ART.logo(22, '', '#fff')}${st ? `<span class="tag" style="background:rgb(255 255 255/.2);color:#fff">${st}</span>` : ''}</div><div><div class="serif" style="font-size:42px;line-height:1">${amt}</div><div class="between" style="opacity:.85;font-size:13px"><span>${code}</span><span>${exp}</span></div></div></div>`;
 // Gift cards this customer holds. `qr` is the real QR of the code: 21 rows of 21 modules, 6 hex digits a row.
 const GIFTS = [
-  { amt: '$75.00', code: 'GC-8842-0192', st: 'Active', exp: '12 Feb 2027', got: '1 Feb 2026', qr: 'fe43f8824a08ba02e8bab2e8ba72e882aa08feabf800c000623b406999e02315c0bce7500f7d8000b028fe67d8820048ba5f28ba3720bafd9882d608fe5ef8',
+  { amt: '$75.00', code: 'GC-8842-0192', st: 'Active', exp: '12 Feb 2027', left: 'Full balance available', got: '1 Feb 2026', qr: 'fe43f8824a08ba02e8bab2e8ba72e882aa08feabf800c000623b406999e02315c0bce7500f7d8000b028fe67d8820048ba5f28ba3720bafd9882d608fe5ef8',
     tx: [['gift', 'Gift card purchased', '1 Feb 2026', '+$75.00', 1]] },
-  { amt: '$25.00', code: 'GC-1120-4471', st: 'Partly used', exp: '1 Jan 2027', got: '1 Jan 2026', champ: 1, qr: 'fe4bf8825a08ba9ae8ba5ae8baa2e882f208feabf80078004ac5a0d4a2d8d667f88d6b90b38e8000a7d0fe19408231c8baaea8ba5818ba52a082a6a8fe6e38',
+  { amt: '$25.00', code: 'GC-1120-4471', st: 'Partly used', exp: '1 Jan 2027', left: 'Left of $50.00', got: '1 Jan 2026', champ: 1, qr: 'fe4bf8825a08ba9ae8ba5ae8baa2e882f208feabf80078004ac5a0d4a2d8d667f88d6b90b38e8000a7d0fe19408231c8baaea8ba5818ba52a082a6a8fe6e38',
     tx: [['scissors', 'Haircut & Blowdry', '24 Jan 2026 · Downtown', '−$25.00', 0], ['gift', 'Gift card received', '1 Jan 2026 · from Mai', '+$50.00', 1]] }];
 const giftCard = g => { let v = giftVis(g.amt, g.code, g.st, 'Expires ' + g.exp); if (g.champ) v = v.replace('class="gc lx-gift"', 'class="gc lx-gift champ"').replace(ART.logo(22, '', '#fff'), ART.logo(22, '', '#2E2414')); return v; };
 function qrSvg(hex, label) {
@@ -163,11 +163,11 @@ screen('c58', G5, 'Gift card details', {
   nav: 'rewards', title: 'Gift card',
   render: () => {
     const g = GIFTS[S.cur.gift || 0];
-    return `<div class="gfd"><section class="gfd-a">${giftCard(g)}<div class="gfd-bal"><span class="lx-ey">Balance</span><b>${g.amt}</b><small>Gift card ${g.code}</small></div></section>
+    return `<div class="gfd"><section class="gfd-a">${giftCard(g).replace('<div class="serif"', '<small class="gc-l">Balance</small><div class="serif"').replace(`<span>${g.code}</span>`, `<span>${g.left}</span>`)}</section>
       <section class="gfd-b"><div class="gfd-c"><div class="gfd-ch"><div><small>Code</small><b>${g.code}</b></div><button class="gfd-cp" data-act="copy:${g.code}">${ic('copy', 18)}Copy</button></div>
         <div class="gfd-q">${qrSvg(g.qr, 'QR code for gift card ' + g.code)}<p>Show this at the salon or use the code at checkout.</p></div></div>
         ${lxCard('Transactions', `<div class="lx-list">${g.tx.map(([i, t, d, r, up]) => lxRow({ i, t, d, r: `<b class="lx-pt${up ? ' up' : ''}">${r}</b>` })).join('')}</div>`)}</section>
-      <section class="gfd-w">${btn('Add to Apple Wallet', { full: true, k: 'ghost', ic: 'wallet', act: 'toast:Added to Wallet|' + g.code + '|wallet' })}<p>Expires ${g.exp}. Treat this code like cash.</p>
+      <section class="gfd-w">${btn('Add to Apple Wallet', { full: true, k: 'ghost', ic: 'wallet', act: 'toast:Added to Wallet|' + g.code + '|wallet' })}<p>Treat this code like cash.</p>
         <button class="gfd-t" data-act="giftTerms">${lxIc('doc')}<span><b>Gift card terms</b><small>Version 1.0 · Accepted ${g.got}</small></span>${ic('right', 16)}</button></section></div>`;
   }
 });
