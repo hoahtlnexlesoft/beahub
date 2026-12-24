@@ -196,7 +196,7 @@ screen('c05', G1, 'Create account', {
       ${field('Mobile number', '', { id: 'ca-p', pre: '+1', type: 'tel', ac: 'tel', ph: '(604) 555-0101', hint: 'This is your BeaHub ID. We use it for reminders and sign-in.' })}
       ${field('Email (optional)', '', { id: 'ca-e', type: 'email', ac: 'email', ph: 'sarah@email.com', hint: 'For receipts and confirmations. You can add it later.' })}
       <div class="field"><label for="ca-pw">Password</label><input class="inp" id="ca-pw" type="password" autocomplete="new-password" placeholder="8+ characters, letters and numbers"><div class="steps" id="pw-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="hint" id="pw-hint">At least 8 characters with one letter and one number.</span></div>
-      ${field('Date of birth (optional)', '', { id: 'ca-dob', type: 'date', hint: 'We use this for your birthday reward.' })}
+      ${dateField('Date of birth (optional)', 'ca-dob', '', { t: 'Date of birth', years: [1940, 2010], ph: 'Select your birthday', note: 'Unlocks a free blowdry in your birthday month.', hint: 'We use this for your birthday reward.' })}
       <div class="field"><span class="flabel">Preferred location</span>${chips(D.salons.map(s => s.name), 'loc', 'Downtown')}</div>
       ${check('ca-t', false, 'I agree to the <a href="#c67">Terms</a> and <a href="#c67">Privacy Policy</a>.')}
       ${check('ca-o', true, 'Send me offers and salon news. You can change this anytime.')}

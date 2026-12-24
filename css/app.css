@@ -4815,3 +4815,11 @@ body:not(.cmp) :is(.g2,.g3,.g4,.lx-g2,.lx-g3):has(>:is(.card,.lx-card,.ofx,.lx-v
 .gb-fine{margin:0;font-size:12px;line-height:1.5;color:var(--mut);text-align:center}
 .gb-sec h3{font-family:var(--sans)!important;font-size:15px!important;font-weight:800!important;letter-spacing:0}
 .duo .gb-prev{max-width:440px;width:100%}
+/* date field (app-wide): looks like an input, opens the wheel sheet */
+.dsel{display:flex!important;align-items:center;justify-content:space-between;gap:12px;min-height:52px!important;height:52px!important;text-align:left;font:inherit;font-size:16px;font-weight:600;color:var(--ink);cursor:pointer}
+.dsel.empty{color:color-mix(in srgb,var(--mut) 75%,transparent);font-weight:500}
+.dsel svg{color:var(--mut);flex:none}
+.gb-dt{width:100%;border:0;background:none;font:inherit;text-align:left;cursor:pointer;grid-template-columns:auto 1fr auto!important}
+.gb-dt b{justify-self:end;font-size:15px;font-weight:700;color:var(--ink)}
+.gb-dt>svg{color:var(--mut)}
+.inp.dsel{padding:0 16px!important}

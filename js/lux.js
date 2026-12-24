@@ -156,3 +156,22 @@ ACT.vcPick = a => {
 ACT.vcApply = ctx => { const i = document.getElementById('vc-code'), code = (i.value || '').trim().toUpperCase(), c = VC_CTX[ctx];
   if (c.list().some(v => v.code === code) || D.vouchers.some(v => v.code === code && (ctx === 'book' ? !v.shopOnly : true))) { c.set(code); S.vcSheet = null; rerender(); toast('Voucher applied', code, 'tag'); }
   else { i.closest('.vc-in').classList.add('bad'); toast("That code doesn't work", 'Check the spelling or pick a voucher below', 'info'); } };
+
+// ===== One date picker for the whole app: a bottom sheet with the iOS-style wheel (same as Personal info → Date of birth) =====
+const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const fmtDay = v => { const [d, m, y] = (v || '').split(' '); const i = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].indexOf(m); if (i < 0) return v; return `${DOW[new Date(+y, i, +d).getDay()]}, ${+d} ${m} ${y}`; };
+function dateSheet(o) {
+  const MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], [a, b] = o.years;
+  const [d, m, y] = (o.value || `1 ${MO[0]} ${Math.round((a + b) / 2)}`).split(' ');
+  const sc = dialog(`<div class="sh-grab"></div><header class="sh-h"><span class="pi-ic">${ic(o.icon || 'cal', 18)}</span><h2>${o.t}</h2><button class="sh-x" data-close aria-label="Close">${ic('x', 18)}</button></header>
+    <div class="wh" role="group" aria-label="${o.t}">${whCol('d', Array.from({ length: 31 }, (_, i) => String(i + 1)), d)}${whCol('m', MO, m)}${whCol('y', Array.from({ length: b - a + 1 }, (_, i) => String(a + i)), y)}<i class="wh-band"></i></div>
+    ${o.note ? `<p class="sh-note">${o.note}</p>` : ''}<button class="btn full" data-ds>${o.cta || 'Save'}</button>`);
+  sc.classList.add('sheet'); whMount(sc);
+  sc.querySelector('[data-ds]').addEventListener('click', () => { const g = k => sc.querySelector(`.wh-c[data-k="${k}"] .wh-i.on`).textContent; const v = `${g('d')} ${g('m')} ${g('y')}`; sc.remove(); o.onSave(v); });
+}
+// a form field that opens the date sheet: <button> shows the value, a hidden input keeps it for forms
+const dateField = (label, id, value, o = {}) => `<div class="field"><label for="${id}-b">${label}</label><button type="button" class="inp dsel${value ? '' : ' empty'}" id="${id}-b" data-act="dsel:${id}" data-t="${esc(o.t || label)}" data-y="${o.years.join('-')}" data-n="${esc(o.note || '')}"><span class="dsel-v">${value ? fmtDay(value) : (o.ph || 'Select a date')}</span>${ic('cal', 18)}</button><input type="hidden" id="${id}" value="${esc(value || '')}">${o.hint ? `<span class="hint">${o.hint}</span>` : ''}</div>`;
+ACT.dsel = (id, el) => {
+  const h = document.getElementById(id), [a, b] = el.dataset.y.split('-').map(Number);
+  dateSheet({ t: el.dataset.t, value: h.value, years: [a, b], note: el.dataset.n, onSave: v => { h.value = v; el.classList.remove('empty'); el.querySelector('.dsel-v').textContent = fmtDay(v); h.dispatchEvent(new Event('input', { bubbles: true })); } });
+};

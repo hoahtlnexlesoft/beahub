@@ -158,7 +158,7 @@ screen('c59', G5, 'Buy a gift card', {
           <label class="gb-f"><span>Email</span><input id="g-mail" type="email" placeholder="alex@email.com" autocomplete="off"></label></div></section>
         <section class="gb-sec"><h3>Add a note <small>Optional</small></h3><div class="gb-box"><label class="gb-f gb-ta"><textarea id="g-msg" maxlength="120" rows="3" placeholder="A little treat, just because." aria-label="Message"></textarea><small id="g-cnt">0/120</small></label></div></section>
         <section class="gb-sec"><h3>Delivery</h3><div class="gb-box">
-          <label class="gb-f gb-row2"><span>${ic('cal', 18)}Send on</span><input id="g-date" type="date" value="2026-04-02"></label></div></section>
+          <button type="button" class="gb-f gb-row2 gb-dt" data-act="dsel:g-date" data-t="Send on" data-y="2026-2027" data-n="We email the card at 9:00 AM on this day."><span>${ic('cal', 18)}Send on</span><b class="dsel-v">${fmtDay(S.gift.date || '2 Apr 2026')}</b>${ic('right', 16)}</button><input type="hidden" id="g-date" value="${S.gift.date || '2 Apr 2026'}"></div></section>
       </div><aside class="side gb-side">${sum}</aside></div>`;
   },
   mount: () => {
@@ -166,11 +166,12 @@ screen('c59', G5, 'Buy a gift card', {
     v.addEventListener('input', e => {
       if (e.target.id === 'g-cust') { const n = Math.round(+e.target.value || 0); if (n) { S.gift.amt = n; document.querySelectorAll('.gb-amt').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-checked', 'false'); }); giftSync(); } }
       if (e.target.id === 'g-name') $('g-to').textContent = e.target.value.trim() ? 'For ' + e.target.value.trim() : 'For someone lovely';
+      if (e.target.id === 'g-date') S.gift.date = e.target.value;
       if (e.target.id === 'g-msg') $('g-cnt').textContent = e.target.value.length + '/120';
     });
   }
 });
 function giftSync() { const a = S.gift.amt, $ = id => document.getElementById(id); $('g-amt').textContent = '$' + a; $('g-sv').textContent = '$' + a + '.00'; const c = $('cta'); if (c) c.lastChild.textContent !== undefined && (c.innerHTML = c.innerHTML.replace(/Pay \$\d+/, 'Pay $' + a)); }
 ACT.gAmt = a => { S.gift.amt = +a; const c = document.getElementById('g-cust'); if (c) c.value = ''; document.querySelectorAll('.gb-amt').forEach(b => { const on = b.dataset.act === 'gAmt:' + a; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); giftSync(); };
-ACT.gDes = d => { S.gift.des = d; const keep = ['g-name', 'g-mail', 'g-msg', 'g-cust', 'g-date'].map(id => [id, document.getElementById(id)?.value]); rerender(); keep.forEach(([id, val]) => { const el = document.getElementById(id); if (el && val != null) el.value = val; }); const n = document.getElementById('g-name').value.trim(); if (n) document.getElementById('g-to').textContent = 'For ' + n; giftSync(); };
+ACT.gDes = d => { S.gift.des = d; const keep = ['g-name', 'g-mail', 'g-msg', 'g-cust'].map(id => [id, document.getElementById(id)?.value]); rerender(); keep.forEach(([id, val]) => { const el = document.getElementById(id); if (el && val != null) el.value = val; }); const n = document.getElementById('g-name').value.trim(); if (n) document.getElementById('g-to').textContent = 'For ' + n; giftSync(); };
 ACT.giftBuy = (_, el) => { const m = document.getElementById('g-mail'); if (!validate([['g-name', document.getElementById('g-name').value.trim(), 'Enter the recipient name.'], ['g-mail', /^\S+@\S+\.\S+$/.test(m.value.trim()), 'Enter a valid email address.']], 'g-sum')) return; el.innerHTML = '<span class="spin"></span>Sending…'; later(() => { go('c57'); toast('Gift card sent', 'To ' + m.value, 'gift'); }, 1100); };
