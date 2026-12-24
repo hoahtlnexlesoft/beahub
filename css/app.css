@@ -5261,3 +5261,15 @@ body:not(.cmp) .ci2-wrap .seg>*{padding-inline:6px!important;font-size:13px!impo
 .obx-cta{box-shadow:0 12px 26px -12px rgb(0 0 0/.6)!important;border:0!important}
 /* dialogs that open with a spot illustration read centred, like the empty states */
 .dlg:has(>.es-dlg)>:is(h2,p){text-align:center}
+
+/* Rewards: birthday reward — the gift itself in a photo that melts into the card, one line of promise, one button */
+.bdy{position:relative;display:flex;align-items:center;min-height:184px;border-radius:20px;overflow:hidden;isolation:isolate;border:1px solid var(--hair,var(--line));background:light-dark(linear-gradient(100deg,#FFFDFB 0%,#FBF1EE 55%,#F6E3E4 100%),linear-gradient(100deg,#2A2028,#3A2833));background:linear-gradient(100deg,light-dark(#FFFDFB,#2A2028) 0%,light-dark(#FBF1EE,#33252F) 55%,light-dark(#F6E3E4,#3A2833) 100%);box-shadow:var(--sh)}
+.bdy-ph{position:absolute;inset:0 0 0 auto;width:52%;z-index:-1;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgb(0 0 0/.5) 24%,#000 52%);mask-image:linear-gradient(90deg,transparent 0,rgb(0 0 0/.5) 24%,#000 52%)}
+.bdy-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.bdy-b{display:grid;justify-items:start;gap:4px;width:62%;padding:20px 0 20px 20px}
+.bdy-b h3{margin:4px 0 0;font-family:var(--serif);font-weight:500;font-size:24px;line-height:1.14;letter-spacing:-.01em;text-wrap:balance}
+.bdy-b p{margin:0;font-size:14px;line-height:1.45;color:var(--mut);text-wrap:balance}
+.bdy-b .btn{margin-top:12px;height:44px;padding:0 18px}
+@media (min-width:761px){.bdy{min-height:200px}.bdy-b{padding:24px 0 24px 28px;width:56%}.bdy-b h3{font-size:30px}.bdy-b p{font-size:15px}.bdy-ph{width:46%}.bdy-ph img{object-position:50% 42%}}
+@media (max-width:760px){.bdy{min-height:172px}.bdy .bdy-b{padding:16px 0 16px 16px;width:66%}.bdy .bdy-b h3{font-size:21px!important;white-space:nowrap}.bdy .bdy-ph{width:46%}}
+@media (min-width:761px){.bdy .bdy-b h3{font-size:28px!important}.bdy .bdy-ph img{object-position:50% 6%}}

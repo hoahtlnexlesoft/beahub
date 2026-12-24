@@ -32,7 +32,8 @@ screen('c50', G5, 'Rewards', {
         <h3 class="vr2-t">Two more visits unlock a free trim.</h3>
         <ol class="vr2-st" aria-label="3 of 5 visits done">${[1, 2, 3, 4, 5].map(k => `<li class="${k <= 3 ? 'on' : k === 5 ? 'gift' : ''}">${k <= 3 ? ic('check', 16) : k === 5 ? ic('gift', 18) : `<span>${k}</span>`}</li>`).join('')}</ol>
         <button class="vr2-l" data-go="c56">Points history ${ic('right', 14)}</button></div></div>
-    <div class="lx-card lx-bday">${lxIc('gift', { tone: 'dark' })}<div class="lx-rt"><b>Birthday reward</b><span>Add your birthday to unlock a treat.</span></div>${btn('Add birthday', { sm: true, k: 'ink', go: 'c61' })}</div>
+    <section class="bdy" aria-label="Birthday reward"><span class="bdy-ph" aria-hidden="true"><img src="/assets/offer-birthday.jpg" alt="" decoding="async"></span>
+      <div class="bdy-b"><span class="lx-ey">Birthday reward</span><h3>A free blowdry, on us.</h3><p>Yours all through your birthday month.</p>${btn('Add birthday', { sm: true, k: 'ink', ic: 'gift', go: 'c61' })}</div></section>
     <section class="sec">${sech('Available rewards', 'c51')}<div class="lx-grid">${['r1', 'r2', 'r4'].map(id => rwCard(D.rewards.find(r => r.id === id))).join('')}</div></section>
     <div class="lx-split"><div class="lx">
       <section class="sec">${sech('Your vouchers', 'c54')}<div class="lx-g2">${D.vouchers.filter(v => !v.offer).slice(0, 2).map(v => lxVch(v)).join('')}</div></section>
