@@ -296,7 +296,7 @@ screen('c34', G3, 'Write review', {
     <div class="card col rv-card">${rateBlock('visit')}<div class="field"><span class="flabel">What stood out?</span>${multi(['Great service', 'On time', 'Friendly', 'Clean', 'Good value'], 'rv')}</div>
     ${field('Tell us more (optional)', '', { id: 'rv-t', area: true, ph: 'What did you love? What could be better?', hint: 'Up to 500 characters. Reviews are public with your first name and last initial.' })}${photos()}</div>
     ${note('You can edit or delete your review within 24 hours of posting.')}</div>
-    <aside class="side"><div class="card rv-post"><div class="rv-who">${av(stf('er'), 44)}<span><small>Your review for</small><b>Emily R. · Senior Stylist</b></span></div>${btn('Post review', { full: true, act: 'post', dis: !S.rating.visit })}${S.rating.visit ? '<p class="rv-hint">Posts as Sarah J.</p>' : ''}</div></aside></div>`
+    <aside class="side"><div class="card rv-post"><div class="rv-who">${av(stf('er'), 44)}<span><small>Your review for</small><b>Emily R. · Senior Stylist</b></span></div>${btn('Post review', { full: true, act: 'post', dis: !S.rating.visit })}${S.rating.visit ? '<p class="rv-hint">Posts as Sarah J.</p>' : `<p class="rv-hint">${ic('star', 13)}Tap a star rating above to post</p>`}</div></aside></div>`
 });
 ACT.post = () => { go('c35'); toast('Review posted', 'Thank you for your feedback.', 'star'); };
 document.addEventListener('change', e => { const f = e.target; if (f.type === 'file' && f.files[0]) { const lab = f.closest('label'); const u = URL.createObjectURL(f.files[0]); lab.style.background = `center/cover url(${u})`; lab.firstElementChild.style.display = 'none'; } });

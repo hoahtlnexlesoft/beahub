@@ -5172,3 +5172,8 @@ body:not(.cmp) .ci2-wrap .seg>*{padding-inline:6px!important;font-size:13px!impo
 /* a disabled primary never looks active: flat neutral, whatever gradient the primary uses */
 .btn.btn:disabled:not(.ghost):not(.lite):not(.danger),.btn.btn[disabled]:not(.ghost):not(.lite):not(.danger){background:var(--surf2)!important;color:color-mix(in srgb,var(--mut) 85%,transparent)!important;box-shadow:none!important}
 .btn:disabled::before,.btn:disabled::after{display:none!important}
+/* disabled primary: visible as a button (not a ghost), clearly inactive */
+.btn.btn:disabled:not(.ghost):not(.lite):not(.danger),.btn.btn[disabled]:not(.ghost):not(.lite):not(.danger){background:light-dark(#ECE5E0,#2E2830)!important;color:color-mix(in srgb,var(--mut) 90%,transparent)!important}
+.rv-hint{display:flex;align-items:center;justify-content:center;gap:6px}
+.rv-hint svg{color:var(--gold)}
+.btn.btn:disabled:not(.ghost):not(.lite):not(.danger),.btn.btn[disabled]:not(.ghost):not(.lite):not(.danger){filter:none!important}
