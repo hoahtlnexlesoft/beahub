@@ -4603,3 +4603,23 @@ html body ol.bk-steps li+li::before,html body.cmp ol.bk-steps li+li::before{marg
 .vc-add-ic{display:grid;place-items:center;width:40px;height:40px;background:none!important;color:var(--ink);--t1:#F5A9CA;--t2:#B5DC8C}
 .vc-add-ic svg{width:30px!important;height:30px!important}
 .vc-add-ic svg{stroke-width:1.5}
+
+/* =====================================================================
+   ICON SCALE · 2026-12-24 — audit showed icons ~15–25% under common practice
+   (HIG/Material and premium apps use 24 for nav, 22–24 in tiles, 16–18 beside small text).
+   Ratings stars, radio dots and tick badges keep their sizes.
+   ===================================================================== */
+.view svg.i[style*="width:14px"]:not(.stars *,.lxp-rt *,.tm-rt *,[class*="rd"] *,.lc2-ring *,.bk-ck *){width:16px!important;height:16px!important}
+.view svg.i[style*="width:15px"]:not(.stars *,.lxp-rt *,.tm-rt *,[class*="rd"] *){width:17px!important;height:17px!important}
+.view svg.i[style*="width:16px"]:not(.stars *,[class*="rd"] *){width:18px!important;height:18px!important}
+.view svg.i[style*="width:18px"]{width:20px!important;height:20px!important}
+.view svg.i[style*="width:20px"]:not(.btn *,button.btn *){width:22px!important;height:22px!important}
+/* icon tiles: 40px tile, 22px glyph */
+.pi-ic{width:40px!important;height:40px!important;border-radius:12px!important}
+.pi-ic>svg.i,[class$="-ic"]>svg.i{width:22px!important;height:22px!important}
+.hold-ring .hold-dot>svg.i{width:22px!important;height:22px!important}
+.vc-add-ic>svg.i{width:30px!important;height:30px!important}
+/* header and tab bar */
+.top svg.i[style*="width:20px"],.top button>svg.i{width:22px!important;height:22px!important}
+.top .crumb-loc svg.i{width:14px!important;height:14px!important}
+.tabs svg.i{width:24px!important;height:24px!important}
