@@ -10,7 +10,7 @@ function btn(label, o = {}) {
 }
 const ibtn = (icn, o = {}) => `<button class="ibtn"${at({ 'data-go': o.go, 'data-act': o.act, 'aria-label': o.aria || icn })}>${ic(icn)}${o.dot ? '<i class="dot"></i>' : ''}</button>`;
 const tag = (t, k = '') => `<span class="tag ${k}">${t}</span>`;
-const stars = (r, n) => `<span class="stars"><svg viewBox="0 0 24 24">${ICONS.star}</svg>${r}${n != null ? `<span class="mut" style="font-weight:500">(${n})</span>` : ''}</span>`;
+const stars = (r, n) => `<span class="stars"><svg viewBox="0 0 256 256">${ICONS.starf}</svg>${r}${n != null ? `<span class="mut" style="font-weight:500">(${n})</span>` : ''}</span>`;
 const sech = (t, go, lbl = 'See all', sub = '') => `<div class="sech"><div class="col" style="gap:2px"><h2>${t}</h2>${sub ? `<p class="mut sm">${sub}</p>` : ''}</div>${go ? `<button class="see" data-go="${go}">${lbl}${ic('right', 16)}</button>` : ''}</div>`;
 function chips(list, key, def) {
   const cur = S.filter[key] ?? def ?? list[0];

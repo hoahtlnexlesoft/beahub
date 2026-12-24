@@ -4432,3 +4432,19 @@ button.lx-fact:hover{background:var(--bg)!important}
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect width='100%25' height='100%25' fill='none' rx='14' ry='14' stroke='%23E39BBB' stroke-width='2.6' stroke-dasharray='6 5' stroke-linecap='round'/%3E%3C/svg%3E")!important;
   background-repeat:no-repeat;padding:13px 15px!important}
 .vcx:not(.on):hover{background-color:var(--rsoft)!important}
+/* ===== Icon family v3: Phosphor duotone (filled 1.5px line + soft rose layer). Lines are fills, never strokes ===== */
+svg.i,.cat-ic,.tab-ic{fill:currentColor!important;stroke:none!important}
+svg.i .t1,.cat-ic .t1,.tab-ic .t1{display:inline;fill:var(--t1,color-mix(in srgb,currentColor 18%,transparent))}
+.tab-ic .t1{fill:var(--m1,light-dark(#ECE6E8,#4A424F))}
+.ob-coin .i,.ob-gi .i,.obx-cta i .i,.obx-round .i,.pi-ring i svg,.toast .i{color:#fff}
+.ob-gk .i{color:#E2A23B}
+.obx-glass .i{color:#fff}
+.btn:not(.ghost):not(.lite) svg.i .t1{fill:rgb(255 255 255/.28)}
+.cat-ic{color:var(--ink)}
+.hold-ring{width:54px!important;height:54px!important}
+.hold-ring::before{content:"";position:absolute;inset:7px;border-radius:50%;background:linear-gradient(160deg,var(--rsoft),color-mix(in srgb,var(--rsoft) 45%,var(--surf)))}
+.hold-ring>svg:first-child{width:54px;height:54px}
+.hold-ring>svg:last-child{width:24px!important;height:24px!important;--t1:#F6B8D2}
+body:not(.duo) :is(.ico,.pi-ic,.lx-ic,.ps-ic,.pl-ic,.mp-ic:not(.th)) svg.i{width:22px!important;height:22px!important}
+.rate button svg{stroke:none!important;fill:color-mix(in srgb,var(--gold) 22%,var(--surf2))!important}
+.rate button.on svg{fill:var(--gold)!important}

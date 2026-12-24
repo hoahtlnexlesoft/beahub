@@ -88,7 +88,7 @@ so buttons use the slightly deeper `#CE3A7A`.
 | Option row (`.opt`) | Selected = `--rose` border + `--rsoft` fill. Text inside stays ink or `--rink`. |
 | Input | 52 px, radius 14, `--line` border. Focus = `--rose` border + 4 px `--rsoft` halo. |
 | Bottom sheet | Grab handle, title, content, docked primary action. Dismiss by handle drag, backdrop tap or Cancel. |
-| Tab bar (phone) | Grey duotone icons idle, pink + green active on soft pink pill. Raised pink Shop button. |
+| Tab bar (phone) | Phosphor duotone icons: grey soft layer idle, rose line + pink layer active on soft pink pill. Raised Shop button. |
 | Tablet rail | White, icon + label, active = soft pink pill. |
 | Docked CTA (phone) | Total + primary button; hides when the page's own CTA is visible. |
 | Images | Real photo or the branded default (`PH_DEF` light, `PH_DEF_DARK` on dark overlays). |
@@ -159,3 +159,6 @@ Unambiguous in code: colour tokens, fonts, focus ring, control 44/52.
 
 None yet. A Tier-2 pattern (gradient, glow, texture) ships only after Triet approves it, recorded here
 with its six-gate justification.
+
+## Icons
+One family only: Phosphor duotone (MIT), 1.5px line drawn as fill on a 256 grid, soft layer `.t1` tinted rose via `--t1`. Chevrons, x, check, plus, arrows use the regular weight (no soft layer). Rating stars use the fill weight in gold. Icons in tiles 22px; hero icons 24px. Never hand-draw new icons; pull them from `@phosphor-icons/core`.

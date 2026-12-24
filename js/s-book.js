@@ -105,7 +105,7 @@ screen('c25', G3, 'Review booking', {
   render: () => {
     const T = bookTotals();
     return `<div class="split wide"><div class="sec">${bookHead(5, 'Review booking', '')}
-      <div class="card hold bk-hold"><span class="hold-ring" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" stroke="var(--rsoft)" stroke-width="6" fill="none"/><circle id="hold-c" cx="32" cy="32" r="27" stroke="var(--rose)" stroke-width="6" fill="none" stroke-dasharray="170" stroke-dashoffset="0" stroke-linecap="round" style="transition:stroke-dashoffset 1s linear"/></svg>${ic('clock', 18)}</span>
+      <div class="card hold bk-hold"><span class="hold-ring" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" stroke="var(--rsoft)" stroke-width="3.5" fill="none"/><circle id="hold-c" cx="32" cy="32" r="27" stroke="var(--rose)" stroke-width="3.5" fill="none" stroke-dasharray="170" stroke-dashoffset="0" stroke-linecap="round" style="transition:stroke-dashoffset 1s linear"/></svg>${ic('hourglass', 24)}</span>
         <div style="flex:1"><b>Your time is held</b><p class="mut sm">Confirm before it runs out.</p></div><span class="bk-hold-t" id="hold">5:00</span></div>
       <div class="pi-box bk-appt"><button class="pi-r" data-go="c23"><span class="pi-ic">${ic('cal', 18)}</span><span class="pi-l">When</span><span class="pi-v"><span>${when()}</span></span>${ic('right', 16)}</button><button class="pi-r" data-go="c22"><span class="pi-ic">${ic('user', 18)}</span><span class="pi-l">With</span><span class="pi-v"><span>${staffLabel()}</span></span>${ic('right', 16)}</button><button class="pi-r" data-go="c24"><span class="pi-ic">${ic('heart', 18)}</span><span class="pi-l">For</span><span class="pi-v"><span>${S.book.forWho === 'me' ? D.user.first + ' ' + D.user.last : 'Your guest'}</span></span>${ic('right', 16)}</button><button class="pi-r" data-go="c18"><span class="pi-ic">${ic('pin', 18)}</span><span class="pi-l">Where</span><span class="pi-v"><span>${salon().name}</span></span>${ic('right', 16)}</button></div>
       <div class="card op-card"><h3>Offers and points</h3>
@@ -267,7 +267,7 @@ screen('c33', G3, 'Receipt', {
 
 function rateBlock(key) {
   const r = S.rating[key] || 0;
-  return `<div class="field"><span class="flabel">Your rating</span><div class="rate" role="radiogroup" aria-label="Rating">${[1, 2, 3, 4, 5].map(k => `<button class="${k <= r ? 'on' : ''}" data-act="rate:${key}:${k}" role="radio" aria-checked="${k === r}" aria-label="${k} star${k > 1 ? 's' : ''}"><svg viewBox="0 0 24 24">${ICONS.star}</svg></button>`).join('')}<span class="serif" style="font-size:20px;align-self:center;margin-left:8px">${['', 'Not great', 'Okay', 'Good', 'Great', 'Loved it'][r]}</span></div>${r ? '' : '<span class="hint">Choose a rating to post.</span>'}</div>`;
+  return `<div class="field"><span class="flabel">Your rating</span><div class="rate" role="radiogroup" aria-label="Rating">${[1, 2, 3, 4, 5].map(k => `<button class="${k <= r ? 'on' : ''}" data-act="rate:${key}:${k}" role="radio" aria-checked="${k === r}" aria-label="${k} star${k > 1 ? 's' : ''}"><svg viewBox="0 0 256 256">${ICONS.starf}</svg></button>`).join('')}<span class="serif" style="font-size:20px;align-self:center;margin-left:8px">${['', 'Not great', 'Okay', 'Good', 'Great', 'Loved it'][r]}</span></div>${r ? '' : '<span class="hint">Choose a rating to post.</span>'}</div>`;
 }
 ACT.rate = a => { const [k, v] = a.split(':'); S.rating[k] = +v; rerender(); };
 function multi(list, key) {
