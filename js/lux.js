@@ -119,7 +119,7 @@ const vcBig = v => v.pct ? v.pct + '%' : '$' + v.amt;
 function vcTicket(v, i, on, ctx) {
   return `<button class="vt vt-${VC_THEMES[i % VC_THEMES.length]}${on ? ' on' : ''}" data-act="vcPick:${ctx}:${v.code}" aria-pressed="${on}">
     <span class="vt-stub"><b>${vcBig(v)}</b><small>off</small></span>
-    <span class="vt-b"><b>${v.title}</b><span class="vt-code">${v.code}</span><small>${v.exp}</small></span>
+    <span class="vt-b"><b>${v.title}</b><span class="vt-meta"><span class="vt-code">${v.code}</span><small>${v.exp.replace(/^(Expires|Valid until) /, "Until ")}</small></span></span>
     <span class="vt-ck">${ic('check', 13)}</span></button>`;
 }
 function vcRow(ctx) {
@@ -139,7 +139,7 @@ function vcSheet(ctx) {
     <label class="vc-in">${ic('tag', 18)}<input id="vc-code" placeholder="Have a code? Enter it here" aria-label="Voucher code" autocapitalize="characters" autocomplete="off"><button type="button" data-act="vcApply:${ctx}">Apply</button></label>
     <div class="vt-list">${c.list().map((v, i) => vcTicket(v, i, v.code === code, ctx)).join('')}</div>
     <p class="vt-note">One voucher per ${ctx === 'shop' ? 'order' : 'booking'}.${ctx === 'book' ? ' Points can be combined with a voucher.' : ''}</p>
-    <button class="btn full" data-act="vcClose">${code ? 'Done' : 'Close'}</button>
+    ${code ? `<button class="btn full" data-act="vcClose">Use ${code}</button>` : `<button class="btn ghost full" data-act="vcClose">Close</button>`}
   </div>`;
 }
 ACT.vcOpen = ctx => { S.vcSheet = ctx; rerender(); };

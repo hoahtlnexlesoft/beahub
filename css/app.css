@@ -4357,3 +4357,36 @@ button.lx-fact:hover{background:var(--bg)!important}
 .ok-mark .h1{animation-delay:.08s}.ok-mark .c{animation-delay:.16s}
 @keyframes okdraw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.ok-mark .ck{stroke-dashoffset:0}}
+
+/* ===== Voucher sheet v3 — one 8-pt rhythm, soft brand tints instead of loud gradients ===== */
+.vc-sheet{gap:16px!important;padding:8px 20px 20px!important}
+.vc-sheet>.between{min-height:40px}
+.vc-sheet .sh-t{font-size:24px;line-height:1.15}
+.vc-sheet .vc-in{height:52px;padding:0 6px 0 16px;gap:10px;background:var(--surf2)!important;border-color:transparent!important}
+.vc-sheet .vc-in button{height:40px;padding:0 18px;border-radius:10px;background:var(--surf);color:var(--rink);box-shadow:0 0 0 1px var(--hair)}
+.vt-list{gap:12px!important;padding:2px 2px 4px!important}
+.vt{min-height:84px!important;border-radius:16px!important;box-shadow:0 0 0 1px var(--hair)!important;transition:box-shadow .2s,background .2s}
+.vt-stub{width:88px!important;gap:4px!important}
+.vt-stub::before{display:none!important}
+.vt-stub b{font-size:28px!important;letter-spacing:-.01em}
+.vt-stub small{font-size:11px!important;letter-spacing:.14em!important;opacity:1!important}
+.vt-rose .vt-stub{background:var(--rsoft)!important;color:var(--rink)}
+.vt-plum .vt-stub{background:light-dark(#F1EAF1,#2E2230)!important;color:var(--plum2)}
+.vt-champ .vt-stub{background:var(--gsoft)!important;color:var(--gold)}
+.vt-sage .vt-stub{background:var(--lsoft)!important;color:var(--link)}
+.vt::before,.vt::after{left:80px!important;width:16px!important;height:16px!important;background:var(--surf)!important;box-shadow:inset 0 0 0 1px var(--hair)!important}
+.vt-b{gap:8px!important;padding:16px!important;border-left:1.5px dashed var(--hair)!important;align-content:center}
+.vt-b>b{font-size:15px;font-weight:800;line-height:1.25}
+.vt-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.vt-meta small{font-size:12px;color:var(--mut)}
+.vt-code{padding:3px 8px!important;font-size:11px!important;letter-spacing:.08em!important;background:var(--surf2)!important;border-radius:var(--r-tag)!important}
+.vt-ck{width:24px!important;height:24px!important;margin:0 16px 0 0!important;border:1.5px solid var(--line)!important}
+.vt.on{box-shadow:0 0 0 2px var(--rose)!important;background:light-dark(#FFF9FB,#241A21)!important}
+.vt.on .vt-ck{background:var(--rose)!important;border-color:var(--rose)!important;color:#fff!important}
+.vt-note{font-size:12.5px;line-height:1.5}
+/* compact row on the booking/checkout page uses the same soft stubs */
+.vc-mini.vt-rose{background:var(--rsoft)!important;color:var(--rink)!important}
+.vc-mini.vt-plum{background:light-dark(#F1EAF1,#2E2230)!important;color:var(--plum2)!important}
+.vc-mini.vt-champ{background:var(--gsoft)!important;color:var(--gold)!important}
+.vc-mini.vt-sage{background:var(--lsoft)!important;color:var(--link)!important}
+.vc-sheet>.btn{width:100%!important;height:50px}
