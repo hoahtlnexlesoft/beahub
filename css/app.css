@@ -4422,3 +4422,8 @@ button.lx-fact:hover{background:var(--bg)!important}
 .check input::after{width:14px!important;height:14px!important}
 .check input:checked{background:var(--rose)!important;border-color:var(--rose)!important}
 .check.bad>.ferr{padding-left:36px!important}
+/* offers & points: both tiles share one solid hairline border; checkbox text line centred on the 24px box */
+.vcx,.vcx.on{border:1px solid var(--hair)!important;background:var(--surf)!important}
+.vcx:hover{border-color:var(--rose)!important}
+.check{line-height:24px!important;padding:0!important;align-items:flex-start!important}
+.check input{margin:0!important}
