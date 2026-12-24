@@ -4600,3 +4600,6 @@ html body ol.bk-steps li+li::before,html body.cmp ol.bk-steps li+li::before{marg
 .hold-ring .hold-dot svg{width:20px!important;height:20px!important}
 /* add a voucher: the same soft rose tile as the When / With / For / Where rows */
 .vc-add-ic{flex:none}
+.vc-add-ic{display:grid;place-items:center;width:40px;height:40px;background:none!important;color:var(--ink);--t1:#F5A9CA;--t2:#B5DC8C}
+.vc-add-ic svg{width:30px!important;height:30px!important}
+.vc-add-ic svg{stroke-width:1.5}
