@@ -4682,3 +4682,12 @@ html body .view .vc-row+*{margin-top:8px}
 .cf-fl button{border:0;background:none;padding:4px 0;font:700 13px/1 inherit;color:var(--rink);cursor:pointer}
 .cf-fl button:last-child{color:var(--mut)}
 @media (min-width:700px){.cf-acts{grid-template-columns:2fr 1fr 1fr;max-width:560px}.cf-2{display:contents}}
+
+/* =====================================================================
+   CARD STACK RHYTHM — cards stacked one under another always sit the same
+   distance apart as the sections around them (16 on phone and Duo, 24 on
+   tablet). Grids of cards (g2/g3/offers/vouchers) used 8–12 when they
+   collapse to one column, which made a tight pair inside an even stack.
+   ===================================================================== */
+:is(.g2,.g3,.g4,.lx-g2,.lx-g3):has(>:is(.card,.lx-card,.ofx,.lx-vch)),.of3,.ofw,.ofv,.ofu{row-gap:16px!important}
+body:not(.cmp) :is(.g2,.g3,.g4,.lx-g2,.lx-g3):has(>:is(.card,.lx-card,.ofx,.lx-vch)),body:not(.cmp) :is(.of3,.ofw,.ofv,.ofu){row-gap:24px!important;column-gap:16px}
