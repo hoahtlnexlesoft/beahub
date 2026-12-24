@@ -4251,3 +4251,8 @@ button.lx-fact:hover{background:color-mix(in srgb,var(--rose) 8%,var(--bg))}
 :is(.see,.crumb-loc,.slot,.add,.lxp-add,.hm3-flt,.bk-take)::before{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
 .chip:not(.duo .chip){min-height:40px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* gold text on dark heroes/photos uses the light-on-dark gold (the darkened token is for light surfaces) */
+.lx-over :is(.lx-ey,[class*="ey"]),.lx-over{--gold:#D6B08A;--champ:#D6B08A}
+.lx-over :is(.lx-ey,[class*="ey"]){text-shadow:0 1px 10px rgb(20 10 20/.65)}
+
+.pf2-hero .lx-hph::after{background:linear-gradient(0deg,rgb(30 18 30/.97) 0%,rgb(36 21 36/.86) 45%,rgb(43 26 43/.5) 75%,rgb(30 18 30/.62) 100%)}
