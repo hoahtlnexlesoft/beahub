@@ -330,10 +330,10 @@ screen('c19', G2, 'Offers', {
     const t = curT('offers', 'Available');
     return `<div class="lx">
     <div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Members · Downtown</span><h1 style="font-size:34px">Little luxuries, on us.</h1></div>${seg(['Available', 'Used', 'Expired'], 'offers', 'Available')}</div>
-    ${t === 'Available' ? `<div class="of2">${D.offers.map((o, i) => { const light = false; const bi = ['star', 'gift', 'lock'][i], di = ['cal', 'gift', 'gift'][i], bl = ['Exclusive', o.badge, o.badge][i];
-      return `<article class="of2-c${light ? ' lt' : ''}" data-go="c20" data-set="offer=${o.id}" tabindex="0" role="button" aria-label="${esc(o.title)}">
-        ${light ? `<span class="of2-art" aria-hidden="true"><img src="/assets/offer-gift.jpg" alt=""></span>` : `<span class="of2-ph" aria-hidden="true">${offerImg(i)}</span>`}
-        <span class="of2-b"><span class="of2-tag">${ic(bi, 15)}${bl}</span><span class="of2-big">${offerBig[i]}</span><b class="of2-t">${o.title}</b><span class="of2-d"><span>${o.desc}</span></span></span><span class="of2-go" aria-hidden="true">${ic('arrow', 16)}</span></article>`; }).join('')}</div>`
+    ${t === 'Available' ? `<div class="of3">${D.offers.map((o, i) => { const bi = ['', 'gift', 'lock'][i], bl = ['Exclusive', o.badge, o.badge][i];
+      return `<article class="ofx of3-c ofx-${['ok', 'gold', 'n'][i]}" data-go="c20" data-set="offer=${o.id}" tabindex="0" role="button" aria-label="${esc(o.title)}">
+        <span class="ofx-ph" aria-hidden="true">${offerImg(i)}</span>
+        <div class="ofx-b"><span class="ofx-tag">${bi ? ic(bi, 14) : '<i class="ofx-dot"></i>'}${bl}</span><span class="of3-big">${offerBig[i]}</span><h3>${o.title}</h3><p class="of3-d">${o.desc}</p></div><span class="of3-go" aria-hidden="true">${ic('arrow', 18)}</span></article>`; }).join('')}</div>`
       : t === 'Used' ? `<div class="ofu">${[['$10', 'off', 'REWARD10', '20 Mar 2026', 'Color Treatment', '$10.00'], ['15%', 'off', 'WELCOME15', '2 Feb 2026', 'Glow Facial', '$14.25']].map(([v, u, code, d, what, saved]) => `<article class="ofu-t"><div class="ofu-l"><b>${v}</b><small>${u}</small></div><div class="ofu-r"><span class="ofu-code">${code}</span><b>${what}</b><span class="ofu-m">${ic('check', 13)}Used ${d} · Downtown</span><span class="ofu-s">You saved ${saved}</span></div><span class="ofu-stamp" aria-hidden="true">Used</span></article>`).join('')}</div>`
         : lxCard('', empty('ticket', 'No expired offers', 'Offers you did not use in time will show here.'))}
     ${note('One voucher per booking or order.')}</div>`;

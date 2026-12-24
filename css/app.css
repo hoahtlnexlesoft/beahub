@@ -4486,3 +4486,18 @@ body:not(.duo) :is(.ico,.pi-ic,.lx-ic,.ps-ic,.pl-ic,.mp-ic:not(.th)) svg.i{width
   .hm3-row>.ofx .ofx-tag{font-size:11.5px;padding:0 10px;height:26px}
   .hm3-row>.ofx .ofx-cta{height:34px;padding:0 14px;font-size:13px}}
 @media (min-width:1100px){.hm3-row>.ofx{min-height:232px}.hm3-row>.ofx .ofx-b{padding:20px;width:58%}}
+/* Offers page: the same light photo cards as Home, larger, with the saving as a serif figure */
+.of3{display:grid;gap:12px}
+@media (min-width:700px){.of3{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.of3-c{min-height:280px}.of3-c .ofx-ph{width:62%}.of3-c .ofx-b{width:66%}}
+.of3-c{min-height:184px}
+.of3-c .ofx-ph{width:52%}
+.of3-c .ofx-b{gap:6px;width:60%;padding:18px 20px}
+.of3-c .ofx-tag{margin-bottom:6px}
+.of3-big{font-family:var(--serif);font-weight:500;font-size:40px;line-height:1;letter-spacing:-.02em;color:var(--rose)}
+.of3-c .ofx-b h3{flex:0 0 auto;font-size:22px}
+.of3-d{margin:0;font-size:13px;line-height:1.45;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.of3-go{position:absolute;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgb(255 255 255/.92);color:var(--ink);box-shadow:0 6px 16px -8px rgb(60 24 40/.45);transition:background .2s,color .2s}
+.of3-c:hover .of3-go{background:var(--ink);color:#fff}
+.cmp .of3-big{font-size:34px}.cmp .of3-c .ofx-b{padding:16px}.cmp .of3-c .ofx-b h3{font-size:20px}
+@media (min-width:700px){.of3 .of3-c{min-height:240px}.of3 .of3-c .ofx-b{width:74%;padding:20px}.of3 .of3-c .ofx-ph{width:60%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%)}.of3 .of3-d{font-size:12.5px;max-width:200px}}
+@media (min-width:700px){.of3 .of3-c::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgb(252 247 245/.94) 0%,rgb(252 247 245/.8) 50%,rgb(252 247 245/0) 72%)}}
