@@ -4416,3 +4416,9 @@ button.lx-fact:hover{background:var(--bg)!important}
 .vcx-stub.vt-champ{background:var(--gsoft);color:var(--gold)}.vcx-stub.vt-sage{background:var(--lsoft);color:var(--link)}
 .lx-card.vc-card{padding:12px!important}
 .op-list .opt .ico{display:grid!important;place-items:center;flex:none;background:var(--gsoft)!important;color:var(--gold)!important}.op-list .opt .ico svg{width:22px;height:22px}
+/* checkbox v2: 24px box, 14px tick, aligned with the first text line; whole row is the tap target */
+.check{gap:12px!important;align-items:flex-start!important;font-size:14px;line-height:1.5;padding:4px 0}
+.check input{width:24px!important;height:24px!important;min-width:24px;border-radius:7px!important;border:1.5px solid color-mix(in srgb,var(--mut) 55%,transparent)!important;display:grid!important;place-items:center;margin:-1px 0 0!important}
+.check input::after{width:14px!important;height:14px!important}
+.check input:checked{background:var(--rose)!important;border-color:var(--rose)!important}
+.check.bad>.ferr{padding-left:36px!important}
