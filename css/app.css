@@ -4345,11 +4345,11 @@ button.lx-fact:hover{background:var(--bg)!important}
 .es-art.succ-art .bd,.es-art.succ-art .bg{transform-origin:88px 25px;animation:okpop .5s .25s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes okpop{from{transform:scale(0)}to{transform:scale(1)}}
 /* success mark v5 — big, clear green tick on soft green halos; same soft shadow + tiny dots as the empty-state art */
-.ok-mark{width:132px;height:auto;margin:0 auto;overflow:visible;display:block}
-.ok-mark .sh{fill:light-dark(#EEE8E3,#2A232D)}
-.ok-mark .h2{fill:light-dark(#F3F8EC,#1D2617)}
-.ok-mark .h1{fill:light-dark(#E3F0D4,#26331C)}
-.ok-mark .c{filter:drop-shadow(0 8px 14px rgb(92 154 44/.35))}
+.ok-mark{width:148px;height:auto;margin:0 auto;overflow:visible;display:block}
+.ok-mark .sh{fill:light-dark(#E6DFD9,#2A232D)}
+.ok-mark .h2{fill:light-dark(#EAF3DE,#1D2617)}
+.ok-mark .h1{fill:light-dark(#D6E9C1,#26331C)}
+.ok-mark .c{filter:drop-shadow(0 6px 10px rgb(70 120 30/.28))}
 .ok-mark .ck{fill:none;stroke:#fff;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:okdraw .45s .45s ease-out forwards}
 .ok-mark .d1{fill:#C9A36B}.ok-mark .d2{fill:light-dark(#9FB6D8,#6C83A8)}
 .ok-mark .h2,.ok-mark .h1,.ok-mark .c{transform-origin:70px 56px;animation:okpop .55s cubic-bezier(.2,1.35,.4,1) both}
