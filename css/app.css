@@ -5029,3 +5029,4 @@ body:not(.cmp) .ci2-wrap .seg>*{padding-inline:6px!important;font-size:13px!impo
 .cc2-foot{display:flex;justify-content:space-between;font-size:13px;font-weight:600;opacity:.92}
 .cc2-meta em{font-style:normal;color:var(--rink);font-weight:700}
 .cc2-wrap{gap:12px!important}
+#dev span{max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

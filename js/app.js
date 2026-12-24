@@ -103,6 +103,7 @@ function patchNode(x, y) {
     clearTimers();
     if (push) H.push(id);
     if (location.hash !== hashFor(id)) history.replaceState(null, '', hashFor(id));
+    { const t = document.querySelector('#dev span'); if (t) { t.textContent = id.toUpperCase() + ' · ' + SC[id].n; t.parentElement.title = 'Screen ' + id.toUpperCase() + ' — tap to browse all ' + ORDER.length + ' screens'; } } // the demo pill always shows which screen this is
     render(id);
   }
   window.go = go;
@@ -138,7 +139,7 @@ function patchNode(x, y) {
     const groups = [...new Set(ORDER.map(i => SC[i].g))];
     drawer.innerHTML = `<div class="between"><div>${ART.logo(26)}<p class="mut xs" style="margin-top:8px">${ORDER.length} screens · tap to jump</p></div>${ibtn('x', { act: 'drawer', aria: 'Close' })}</div>` +
       groups.map(g => `<h4>${g}</h4>` + ORDER.filter(i => SC[i].g === g).map(i => `<button class="s${i === current ? ' on' : ''}" data-go="${i}"><small>${i.toUpperCase()}</small>${SC[i].n}</button>`).join('')).join('');
-    document.querySelector('#dev span').textContent = ORDER.length + ' screens';
+    document.querySelector('#dev span').textContent = current && SC[current] ? current.toUpperCase() + ' · ' + SC[current].n : ORDER.length + ' screens'; // pill names the screen you are on
   }
   ACT.drawer = () => drawer.classList.toggle('open');
   document.getElementById('dev').addEventListener('click', () => drawer.classList.toggle('open'));
