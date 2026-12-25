@@ -6448,3 +6448,7 @@ img.es-bea{display:block;width:150px;height:auto;max-height:170px;object-fit:con
 @media (prefers-reduced-motion:reduce){img.es-bea,.ok-badge{animation:none!important}}
 .hpw-art.hpw-bea{background:none!important;overflow:visible!important;box-shadow:none!important;border:0!important}
 .hpw-art.hpw-bea img.es-bea{width:100%!important;height:100%!important;max-height:none;object-fit:contain!important;border-radius:0!important}
+/* Home: the search bar no longer tucks up under the next-visit card — every block on Home sits the same 28px apart (phone) */
+html body .hm7 .hm7-search{margin-top:0!important}
+html body .hm7 .hm7-offers{margin-top:-2px!important}
+@media (min-width:761px){html body .hm7 .hm7-offers{margin-top:0!important}}
