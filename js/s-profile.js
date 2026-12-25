@@ -95,11 +95,14 @@ screen('c61', G6, 'Personal info', {
     <section class="pi-grp"><h3>Preferences</h3><div class="pi-box">${['salon', 'lang'].map(piRow).join('')}</div></section></div>
   </div>`
 });
-screen('c62', G6, 'Verify contact', {
+// C62: left = where the code went, right = enter it. One column on phones and folded Duo, two halves on open Duo and wide iPad (css: .vf)
+screen('c62', G6, 'Verify contact', { keepH1: true,
   nav: 'profile', title: 'Verify contact', crumb: 'Profile',
-  render: () => `<section class="card" style="display:grid;justify-items:center;text-align:center;gap:16px;padding:48px 24px;max-width:620px;margin:0 auto;width:100%">
-    <span class="vc-ic" aria-hidden="true"><svg viewBox="0 0 120 120" class="vc-art"><defs><linearGradient id="vcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EC6AA0"/><stop offset=".55" stop-color="#CE3A7A"/><stop offset="1" stop-color="#9E2160"/></linearGradient><linearGradient id="vch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="vcr" cx=".5" cy=".5" r=".5"><stop offset=".55" stop-color="#F7D3E2" stop-opacity=".0"/><stop offset=".56" stop-color="#F9DCE8"/><stop offset="1" stop-color="#FDF0F5" stop-opacity=".2"/></radialGradient></defs><circle cx="60" cy="60" r="56" class="vc-h2"/><circle cx="60" cy="60" r="44" class="vc-h1"/><ellipse cx="60" cy="98" rx="20" ry="4" class="vc-sh"/><path d="M60 24c9 6 18 9 27 9.5v22c0 18-11 30-27 37-16-7-27-19-27-37v-22c9-.5 18-3.5 27-9.5Z" fill="url(#vcg)"/><path d="M60 28c8 5.2 16 8 23.5 8.6V46c-12 1-28-4-47 3V36.6C44 36 52 33.2 60 28Z" fill="url(#vch)"/><path d="m48 59 8.5 8.5L73 51" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="38" r="2.6" class="vc-dot"/><circle cx="98" cy="30" r="2" class="vc-dot"/><circle cx="100" cy="78" r="2.8" class="vc-dot"/><path d="M92 46l1.6 3.4L97 51l-3.4 1.6L92 56l-1.6-3.4L87 51l3.4-1.6Z" class="vc-spk"/></svg></span><h1>Verify your new contact</h1><p class="lead">Enter the 6-digit code we sent to <b style="color:var(--ink)">${S.piVc === 'phone' ? S.pi.phone : D.user.email}</b>.</p>${otp()}<p class="sm mut" id="rs"></p>
-    <div class="vc-acts">${btn('Verify', { act: 'vc', full: true })}<button class="see" data-go="c61">Use a different contact</button></div></section>`,
+  render: () => { const ph = S.piVc === 'phone', to = ph ? S.pi.phone : S.pi.email;
+    return `<section class="vf" data-duo-grid><div class="vf-l">${bea('search')}<h1>${ph ? 'Check your messages' : 'Check your email'}</h1><p>We sent a 6-digit code to<b>${esc(to)}</b></p></div>
+    <div class="vf-r"><div class="vf-h"><b id="vf-t">Enter the code</b><span id="rs"></span></div>${otp()}
+      <div class="vf-a">${btn(ph ? 'Change number' : 'Change email', { k: 'ghost', go: 'c61' })}${btn('Verify', { act: 'vc' })}</div>
+      <p class="vf-n">${ic('clock', 16)}<span>Works for 10 minutes. ${ph ? 'Text rates may apply.' : 'Not there? Check spam.'}</span></p></div></section>`; },
   mount: () => { otpMount(() => ACT.vc()); resend('rs', 24); }
 });
 ACT.vc = () => { if (!otpOk()) return; if (S.piVc === 'phone') { S.pi.phoneOk = true; S.piVc = ''; } go('c61'); toast('Contact verified', 'You can use it to sign in', 'shield'); };
