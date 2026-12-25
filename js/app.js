@@ -32,6 +32,7 @@ function patchNode(x, y) {
     if (innerWidth > 760 && !document.querySelector('.dtwo')) return;
     root.querySelectorAll('.lx-hero.tall:not(.bd-hero) .lx-hin').forEach(h => {
       const hero = h.closest('.lx-hero'), person = hero.classList.contains('lx-person');
+      if (getComputedStyle(hero).getPropertyValue('--hero-auto').trim()) { h.style.removeProperty('padding-top'); return; } // the page sizes this hero itself
       h.style.removeProperty('padding-top');
       const pt = parseFloat(getComputedStyle(h).paddingTop) || 0, content = hero.getBoundingClientRect().height - pt;
       const target = person ? 300 : 272, pad = Math.max(person ? 88 : 20, Math.round(target - content));

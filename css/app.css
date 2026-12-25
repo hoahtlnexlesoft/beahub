@@ -6830,3 +6830,8 @@ html body:is(.duo,.cmp) .view .split>aside.ab3>.pf3-grp:first-child,.dtwo .dcol>
 /* Bea above a page heading (C62, C70, C71): 28 between the medallion and the heading (Triet 25 Dec) */
 html body .view .vf-l .bea-medal.bea-medal{margin-bottom:22px}
 html body .view .state-card>.empty:first-child{margin-bottom:14px!important}html body .dtwo .view .state-card>.empty:first-child{margin-bottom:0!important}
+
+/* ===== Combo on Duo open: shorter hero, Included services under it on the left ===== */
+html body [data-sc="c15"] .dtwo .lx-hero.tall:not(#_c15){--hero-auto:1;height:auto!important;min-height:0!important;aspect-ratio:auto!important}
+html body [data-sc="c15"] .dtwo .dcol>.lx-split:not(#_c15){display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;margin:0!important}
+html body [data-sc="c15"] .dtwo .lx-hero.tall .lx-hin:not(#_c15){padding-top:24px!important;padding-bottom:16px!important;min-height:0!important;height:auto!important}

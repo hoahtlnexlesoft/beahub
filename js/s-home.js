@@ -249,7 +249,7 @@ screen('c15', G2, 'Combo details', {
     <div class="lx-split"><div class="lx">
       ${lxCard('Included services', `<div class="lx-list">${[['cut', 65], ['col', 90]].map(([id, p], k) => lxRow({ lead: `<span class="art" style="width:72px;height:60px;flex:none;border-radius:14px;overflow:hidden">${ART.service(svc(id).cat)}</span>`, t: `${String(k + 1).padStart(2, '0')} · ${svc(id).name}`, d: `${svc(id).min} min · ${k ? 'to finish' : 'then the next step'}`, r: `<b>${money(p)}</b>` })).join('')}</div>${pr('Combo price', `<b>${money(c.price)}</b>`, 'tot')}`)}
       ${note('Booked with one specialist for the full 135 minutes. Only specialists with both skills are shown.', 'user')}
-    </div><aside>${lxCard('Why a combo', lxChecks(['Signature haircut & blowdry', 'Full colour and finishing gloss', 'One specialist, one chair', 'Free cancellation up to 24 hours before. Pay at the salon.']))}</aside></div>${lxBar('Combo price', money(c.price), `<s>${money(c.was)}</s> · 135 min`, btn('Book combo', { act: 'bookSvc:combo', ar: true }))}</div>`;
+    </div><aside data-duo-right>${lxCard('Why a combo', lxChecks(['Signature haircut & blowdry', 'Full colour and finishing gloss', 'One specialist, one chair', 'Free cancellation up to 24 hours before. Pay at the salon.']))}</aside></div>${lxBar('Combo price', money(c.price), `<s>${money(c.was)}</s> · 135 min`, btn('Book combo', { act: 'bookSvc:combo', ar: true }))}</div>`;
   }
 });
 
@@ -263,7 +263,7 @@ screen('c16', G2, 'Our team', {
     <p class="mut" style="margin:-8px 0 0">${t === 'Our team' ? 'Everyone at this salon. Choose one, or let us match you with the best available.' : 'People who know you — specialists from your past visits.'}</p>
     <div class="between" style="flex-wrap:wrap;gap:12px">${chips(['All', 'Hair', 'Color', 'Skin', 'Nails', 'Grooming'], 'team', 'All')}<label class="sbox" style="display:flex">${ic('search', 18)}<input placeholder="Search the team" aria-label="Search the team"></label></div>
     <button class="lx-anysp" data-act="anyStaff"><span class="lx-anyav">${D.staff.slice(0, 3).map(x => `<span>${ART.portrait(x.p)}</span>`).join('')}<i>${ic('spark', 16)}</i></span><span class="lx-rt"><span class="lx-ey" style="color:#D8C4D2">Easiest</span><b>Any available specialist</b><span>We'll match you with the best person free at your time.</span></span><span class="lx-anygo">${ic('arrow', 18)}</span></button>
-    <div class="tm-all">${list.map(s => staffCard(s)).join('')}</div>
+    <div class="tm-all">${list.map((s, i) => i ? staffCard(s) : staffCard(s).replace(/^(\s*<\w+)/, '$1 data-duo-right')).join('')}</div>
     ${list.length ? '' : empty('user', 'No one with that skill', 'Try another category, or choose Any staff.')}</div>`;
   }
 });
