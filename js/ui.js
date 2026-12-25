@@ -96,7 +96,11 @@ const ES_ART = {
   sun: ['clock', `<rect x="30" y="28" width="56" height="50" rx="7" class="f"/><path d="M30 41h56"/><path d="M42 23v10M74 23v10"/><circle cx="58" cy="59" r="7" class="a" stroke="none"/>${[0, 45, 90, 135, 180, 225, 270, 315].map(a => { const r = a * Math.PI / 180; return `<path d="M${(58 + Math.cos(r) * 11).toFixed(1)} ${(59 + Math.sin(r) * 11).toFixed(1)}L${(58 + Math.cos(r) * 14).toFixed(1)} ${(59 + Math.sin(r) * 14).toFixed(1)}" class="l"/>`; }).join('')}`]
 };
 const ES_BACK = { card: 1, alert: 1, cal: 1, scissors: 1, search: 1, user: 1, sun: 1, ticket: 1 };
+// Bea the bee: the brand mascot stands in for the line illustrations wherever a pose fits the moment
+const BEA = { cal: 'sleepy', bag: 'sleepy', bell: 'sleepy', moon: 'sleepy', sun: 'sleepy', scissors: 'search', search: 'search', user: 'search', qr: 'search', spark: 'honey', ticket: 'honey', gift: 'honey', alert: 'confused', trash: 'confused', card: 'confused', offline: 'confused', home: 'wave', signout: 'wave', permission: 'wave', booked: 'celebrate', order: 'celebrate' };
+const bea = (pose, cls = '') => `<img class="es-art es-bea bea-${pose}${cls ? ' ' + cls : ''}" src="/assets/bea/${pose}.webp" alt="" aria-hidden="true" decoding="async">`;
 const esArt = (icn, tone = '', badge) => {
+  if (BEA[icn]) return bea(badge === 'lock' ? 'confused' : BEA[icn]);
   let [b, body] = ES_ART[icn] || ES_ART.search; if (badge) b = badge;
   const back = ES_BACK[icn] ? '<rect x="40" y="20" width="48" height="46" rx="6" transform="rotate(9 64 43)" class="s"/>' : '';
   return `<svg class="es-art" viewBox="0 0 120 96" aria-hidden="true"><ellipse cx="58" cy="86" rx="34" ry="4.5" class="sh"/>
@@ -171,9 +175,7 @@ const dayName = d => ['Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue'][(d - 1) %
 const when = () => `${dayName(S.book.day)}, ${S.book.day} Apr · ${S.book.time}`;
 
 // Success mark: soft rings, rose seal with a drawn check, sparkles
-const succ = () => `<svg class="ok-mark" viewBox="0 0 140 124" aria-hidden="true"><defs><linearGradient id="okg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#84B853"/><stop offset="1" stop-color="#5A9431"/></linearGradient></defs>
-  <ellipse cx="70" cy="114" rx="34" ry="4.5" class="sh"/><circle cx="18" cy="44" r="2.2" class="d1"/><circle cx="124" cy="66" r="2" class="d2"/><circle cx="26" cy="84" r="1.5" class="d2"/><circle cx="118" cy="30" r="1.4" class="d1"/>
-  <circle cx="70" cy="56" r="48" class="h2"/><circle cx="70" cy="56" r="37" class="h1"/><circle cx="70" cy="56" r="27" fill="url(#okg)" class="c"/><path d="M57.5 56.5l8.5 8.5 16.5-18" class="ck"/></svg>`;
+const succ = () => `<span class="ok-bea" aria-hidden="true">${bea('celebrate')}<i class="ok-badge"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span>`;
 
 /* Inline validation, matching the prototype's error states: each rule is [inputId, isValid, message]. */
 function validate(rules, summaryId) {

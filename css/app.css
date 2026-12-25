@@ -6424,3 +6424,27 @@ html .dtwo .hm7.hm7 .hm7-a-team{display:none!important}
 .dtwo .hm7 .hm7-a-list{padding-top:6px}
 .dtwo .hm7 .hm7-offers .ofx-b{width:72%}
 .duo.cmp .dtwo .hm7 .hm7-search.hm7-search{margin:-12px 0!important;max-width:none}
+/* ==== Bea the bee — brand mascot (25 Dec) ====
+   Replaces the line illustrations in empty states, errors, dialogs and success screens.
+   Each pose breathes with its own gentle loop; all motion stops for reduced-motion users. */
+img.es-bea{display:block;width:150px;height:auto;max-height:170px;object-fit:contain;margin:0 auto;filter:drop-shadow(0 14px 18px rgb(120 60 40/.16));transform-origin:50% 92%;animation:beaFloat 3.6s ease-in-out infinite}
+.empty img.es-bea{width:140px}
+.es-dlg img.es-bea,.dl2-art img.es-bea{width:132px}
+.scrim.sheet .dls img.es-bea{width:116px}
+.bea-sleepy{animation-name:beaBreathe!important;animation-duration:4.2s!important}
+.bea-confused{animation-name:beaTilt!important;animation-duration:3.2s!important}
+.bea-search{animation-name:beaPeek!important;animation-duration:3.8s!important}
+.bea-celebrate{animation-name:beaHop!important;animation-duration:1.6s!important}
+@keyframes beaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes beaBreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.025,.985)}}
+@keyframes beaTilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-4deg)}60%{transform:rotate(3deg)}}
+@keyframes beaPeek{0%,100%{transform:translateX(0) rotate(0)}35%{transform:translateX(-4px) rotate(-2deg)}70%{transform:translateX(4px) rotate(2deg)}}
+@keyframes beaHop{0%,100%{transform:translateY(0) scale(1)}15%{transform:translateY(2px) scale(1.03,.96)}45%{transform:translateY(-12px) scale(.98,1.03)}70%{transform:translateY(0) scale(1.02,.98)}}
+.ok-bea{position:relative;display:inline-grid;place-items:center;justify-self:center;margin:0 auto 4px}
+.ok-bea img.es-bea{width:168px;max-height:190px}
+.ok-badge{position:absolute;right:6px;top:22px;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(180deg,#8CC456,#5C9A2C);box-shadow:0 0 0 4px #fff,0 8px 16px -6px rgb(60 120 30/.55);animation:beaPop .5s .2s both cubic-bezier(.2,1.4,.4,1)}
+.ok-badge svg{width:22px;height:22px}
+@keyframes beaPop{from{transform:scale(0)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){img.es-bea,.ok-badge{animation:none!important}}
+.hpw-art.hpw-bea{background:none!important;overflow:visible!important;box-shadow:none!important;border:0!important}
+.hpw-art.hpw-bea img.es-bea{width:100%!important;height:100%!important;max-height:none;object-fit:contain!important;border-radius:0!important}

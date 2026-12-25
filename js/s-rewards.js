@@ -38,7 +38,7 @@ screen('c50', G5, 'Rewards', {
     <div class="lx-split"><div class="lx">
       <section class="sec">${sech('Your vouchers', 'c54')}<div class="lx-g2">${D.vouchers.filter(v => !v.offer).slice(0, 2).map(v => lxVch(v)).join('')}</div></section>
       ${lxCard('Points activity', `<div class="lx-list">${D.points.flatMap(g => g.rows).slice(0, 3).map(([t, d, p]) => lxRow({ i: p > 0 ? 'spark' : 'ticket', t, d, r: `<b class="lx-pt ${p > 0 ? 'up' : ''}">${p > 0 ? '+' : '−'}${Math.abs(p)}</b>` })).join('')}</div>`, { right: `<button class="see" data-go="c56">See all${ic('right', 16)}</button>` })}
-    </div><aside>${lxCard('How points work', '<span class="hpw-art" aria-hidden="true"><img src="/assets/offer-gift.jpg" alt=""></span>' + lxSteps([['Earn', '1 point for every $10 after tax and discounts. Points are per salon; the earn rate comes from salon settings.'], ['Redeem', 'Points are deducted only when you confirm a redemption.'], ['Keep', 'Points expire 24 months after they are earned.']]), { cls: 'hpw' })}</aside></div></div>`,
+    </div><aside>${lxCard('How points work', `<span class="hpw-art hpw-bea" aria-hidden="true">${bea('honey')}</span>` + lxSteps([['Earn', '1 point for every $10 after tax and discounts. Points are per salon; the earn rate comes from salon settings.'], ['Redeem', 'Points are deducted only when you confirm a redemption.'], ['Keep', 'Points expire 24 months after they are earned.']]), { cls: 'hpw' })}</aside></div></div>`,
   mount: () => countUp(document.getElementById('pts'), D.user.points)
 });
 
