@@ -6864,3 +6864,13 @@ html body [data-sc="c20"] .dtwo .dcol>.lx-split>aside:not(#_c20){order:-1}
 html body [data-sc="c20"] .dtwo .dcol>.lx-split>aside>.btn.full:not(#_c20){display:none!important}
 /* offer codes: calmer size everywhere */
 html body .view .lx-ticket .lx-code:not(#_code){font-size:22px!important;letter-spacing:.06em;line-height:1.15}
+/* Duo folded, pages with a floating bottom bar (Book with Emily, Continue…): the bar keeps the 24pt edge insets and the page
+   ends 12pt above it instead of running under it (Triet 25 Dec) */
+body.dfold .dshell:not(.dtwo) .lx-bar2.dock{left:28px!important;right:14px!important;bottom:28px!important}
+body.dfold .dshell:not(.dtwo)>.main>.view.view.view:has(.lx-bar2.dock),body.dfold .dshell:not(.dtwo)>.main>.view.view.view:has(~.cta-dock){padding-bottom:var(--dockpad,124px)!important}
+body.dfold .dshell:not(.dtwo) .lx-bar2:not(.dock){bottom:28px!important;margin-top:14px!important}
+body.dfold .dshell:not(.dtwo) .view .lx-bar2:not(.dock){height:auto!important}
+body.dfold .dshell:not(.dtwo) .view .lx-bar2:not(.dock) .lx-b2in{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important}
+body.dfold .dshell:not(.dtwo)>.main>.view.view.view:has(.lx-bar2:not(.dock)){padding-bottom:0!important}
+body.dfold .dshell:not(.dtwo) .view .lx-bar2:not(.dock){margin-bottom:28px!important}
+body.dfold .dshell:not(.dtwo) .view .wrap:has(.lx-bar2:not(.dock))>:last-child:not(:has(.lx-bar2)):not(.lx-bar2){margin-bottom:116px!important}
