@@ -6752,3 +6752,23 @@ html body .view :is(.hm7-sh>h2,.col>h2,.nt-sec>h2,.ap-h,.lr-h>h2,.between>h2,.gb
   letter-spacing:.12em!important;text-transform:uppercase!important;color:var(--mut)!important;margin:0}
 html body .view :is(.hm7-sh,.lr-h,.between):has(>:is(h2,.eyebrow)){align-items:center}
 html body .view .ap-h *:not(svg):not(path){font-size:inherit}
+/* Duo folded: headings the same on-screen size as iPhone 16 (sizes here = iPhone size / 0.86 scale) (Triet 25 Dec) */
+body.dfold .view .col>h1,body.dfold .view .col>h1.h1-dup{font-size:31.4px!important}
+body.dfold .view :is(.lx-ch,.card)>h3{font-size:18.4px!important}
+body.dfold .view .nt-sec>h2{font-size:14px!important}
+body.dfold .view .lx-card>h2.bk-t{font-size:20.5px!important}
+body.dfold .view .pi-grp>h3{font-size:12.9px!important}
+/* Duo folded: headings that were still larger than on iPhone 16, brought to the same on-screen size (x0.86 drawing scale) (Triet 25 Dec) */
+body.dfold .view .col>h1{font-size:29.1px!important}
+body.dfold .view .nt-sec>h2{font-size:14px!important}
+body.dfold .view .lx-card>h2.bk-t{font-size:20.5px!important}
+body.dfold .view .pi-grp>h3{font-size:12.9px!important}
+body.dfold .view :is(.lx-ch,.card)>h3{font-size:18.4px!important}
+/* Duo, folded and open: no text larger than on iPhone 16 / iPad (folded checked against iPad portrait, open against iPad landscape) */
+body.duo .view .col>h1,body.duo .view .col>h1.bk-t{font-size:28px!important}
+body.duo .view .lx-big{font-size:31.3px!important}
+body.duo .view .hm5-num>b{font-size:41px!important}
+body.duo .view .lx-sb>b{font-size:19.4px!important}
+body.duo .view .pih-id>h2{font-size:21.6px!important}
+body.duo .view .lx-card>h2.bk-t{font-size:20.5px!important}
+body.duo .view .pi-grp>h3{font-size:12.9px!important}
