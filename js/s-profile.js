@@ -127,10 +127,23 @@ ACT.pwDo = () => { document.querySelector('.scrim')?.remove(); toast('Password u
 
 screen('c65', G6, 'Language & region', {
   nav: 'profile', title: 'Language & region', crumb: 'Profile',
-  render: () => `${pfHead('Preferences', 'Language & region')}${subNav('c65')}<div class="split"><div class="sec">
-    <div class="lx-card"><span class="flabel">Language</span><div class="g3">${['English', 'Français', 'Tiếng Việt'].map(l => opt(curF('lang', 'English') === l, l, '', `filter:lang:${l}`)).join('')}</div><span class="hint">Your preference is saved. This version's screens stay in English.</span></div>
-    <div class="lx-card"><div class="list">${li('wallet', 'Currency · CAD · Canadian dollars', 'Prices and charges. Downtown charges in Canadian dollars. Prices are never converted at checkout.', '')}${li('clock', 'Salon timezone · America/Vancouver', 'Appointment times are always shown in the salon\'s timezone, so a 10:00 AM slot means 10:00 AM at Downtown.', '')}${li('sun', 'Time format · 12-hour · 10:00 AM', 'Displayed format. Times use the salon\'s 12-hour format.', '')}</div></div>
-  </div><aside class="side"><div class="lx-card acts">${btn('Save', { full: true, act: 'toast:Saved|Language & region updated|globe' })}</div></aside></div>`
+  render: () => {
+    const langs = [['EN', 'English', 'English · Canada'], ['FR', 'Français', 'French · Canada'], ['VI', 'Tiếng Việt', 'Vietnamese']];
+    const cur = curF('lang', 'English'), tf = curT('tfmt', '12-hour');
+    const pick = n => `this.parentElement.querySelectorAll('.lr-o').forEach(b=>{const on=b===this;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});S.filter.lang='${n}'`;
+    return `<div class="lr">
+    <section class="lr-sec"><div class="lr-h"><h2>Language</h2><span>App text and messages</span></div>
+      <div class="lr-langs" role="radiogroup" aria-label="Language">${langs.map(([c, n, d]) => `<button type="button" class="lr-o${cur === n ? ' on' : ''}" role="radio" aria-checked="${cur === n}" onclick="${pick(n)}"><span class="lr-badge">${c}</span><span class="lr-t"><b>${n}</b><small>${d}</small></span><span class="lr-ck" aria-hidden="true">${ic('check', 14)}</span></button>`).join('')}</div>
+      <p class="lr-note">${ic('info', 15)}<span>This preview stays in English for now.</span></p></section>
+    <section class="lr-sec"><div class="lr-h"><h2>Region</h2><span>Set by your salon</span></div>
+      <div class="lr-card">
+        <div class="lr-row"><span class="lr-ic">${ic('wallet', 20)}</span><span class="lr-rt"><b>Currency</b><small>Prices are never converted at checkout</small></span><span class="lr-v">CAD $</span></div>
+        <div class="lr-row"><span class="lr-ic">${ic('globe', 20)}</span><span class="lr-rt"><b>Time zone</b><small>A 10:00 AM slot means 10:00 AM at Downtown</small></span><span class="lr-v">Vancouver</span></div>
+        <div class="lr-row"><span class="lr-ic">${ic('clock', 20)}</span><span class="lr-rt"><b>Time format</b><small>${tf === '12-hour' ? 'e.g. 2:30 PM' : 'e.g. 14:30'}</small></span>${seg(['12-hour', '24-hour'], 'tfmt', '12-hour').replace('class="seg"', 'class="seg lr-seg"')}</div>
+      </div></section>
+    <div class="lr-dock">${btn('Save changes', { full: true, act: 'toast:Saved|Language & region updated|globe' })}</div>
+    </div>`;
+  }
 });
 
 screen('c66', G6, 'Help & support', {
