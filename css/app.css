@@ -6772,3 +6772,19 @@ body.duo .view .lx-sb>b{font-size:19.4px!important}
 body.duo .view .pih-id>h2{font-size:21.6px!important}
 body.duo .view .lx-card>h2.bk-t{font-size:20.5px!important}
 body.duo .view .pi-grp>h3{font-size:12.9px!important}
+
+/* ===== SECTION TITLE → CONTENT: 8px everywhere (like C61) ===== */
+html body .view .hm7-sec:not(#_t2s){row-gap:6px!important}
+html body:not(.dtwo) .view .hm7 .hm7-offers:not(#_t2s){margin-top:-8px!important}
+html body .view .sec>.sech:not(#_t2s){margin-bottom:0!important}
+html body .view .sec>.flabel:not(#_t2s){margin-bottom:-8px!important}
+html body:not(.cmp) .view .sec>.flabel:not(#_t2s){margin-bottom:-16px!important}
+html body:not(.cmp) .view .sec>.sech:not(#_t2s){margin-bottom:-4px!important}
+html body:not(.cmp) .view .between:has(>.eyebrow):not(#_t2s){margin-bottom:-4px}
+html body .view .lr-sec:not(#_t2s){row-gap:8px!important}
+html body .view .col>.flabel:first-child:not(#_t2s){margin-bottom:-4px}
+html body .view :is(.ap-sec,.pf3-grp,.gb-sec,.pi-grp,.nt-sec):not(#_t2s){row-gap:8px!important}
+html body .view .ap-h+.ap-mon:not(#_t2s){margin-top:0!important}
+html body .view .sec>.sech+:is(.lx-grid,.lxp-grid,.g2,.lx-g2):not(#_t2s),html body .view .lr-h+*:not(#_t2s),html body .view .between:has(>.eyebrow)+.lc2-list:not(#_t2s){margin-top:-1px}
+html body:not(.cmp) .view .sec>.sech+:is(.lx-grid,.lxp-grid,.g2,.lx-g2):not(#_t2s){margin-top:-2px}
+html body.duo .view .sec>.flabel:not(#_t2s){margin-bottom:-4px!important}
