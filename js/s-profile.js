@@ -73,7 +73,7 @@ const PI = {
   lang: { t: 'Language', i: 'globe', v: () => S.pi.lang, opts: ['English', 'Français', 'Tiếng Việt'] },
 };
 const val = id => (document.getElementById(id)?.value || '').trim();
-const piRow = k => { const r = PI[k], ok = r.ok ? r.ok() : null; return `<button class="pi-r" data-act="piEdit:${k}"><span class="pi-ic">${ic(ICONS[r.i] ? r.i : 'user', 18)}</span><span class="pi-l">${r.t}</span><span class="pi-v"><span>${esc(r.v())}</span>${ok === true ? `<i class="pi-ok" aria-label="Verified">${ic('check', 12)}</i>` : ok === false ? `<i class="pi-warn">Verify</i>` : ''}</span>${ic('right', 16)}</button>`; };
+const piRow = k => { const r = PI[k], ok = r.ok ? r.ok() : null; return `<button class="pi-r" data-act="piEdit:${k}"><span class="pi-ic">${ic(ICONS[r.i] ? r.i : 'user', 18)}</span><span class="pi-l">${r.t}</span><span class="pi-v"><span>${esc(r.v())}</span>${ok === true ? `<i class="pi-ok" aria-label="Verified">${ic('check', 12)}</i>` : ok === false ? `<i class="pi-no" role="img" aria-label="Not verified yet">!</i>` : ''}</span>${ic('right', 16)}</button>`; };
 ACT.piEdit = k => {
   const r = PI[k];
   const body = r.opts ? `<div class="sh-opts" role="radiogroup">${r.opts.map(o => { const sub = r.sub && r.sub(o); return `<button class="sh-o${o === r.v() ? ' on' : ''}" role="radio" aria-checked="${o === r.v()}" data-act="piPick:${k}:${o}"><span class="sh-ot"><b>${o}</b>${sub ? `<small>${sub}</small>` : ''}</span><i class="sh-rd">${ic('check', 14)}</i></button>`; }).join('')}</div>` : `${r.f()}${r.note ? `<p class="sh-note">${r.note}</p>` : ''}<button class="btn full" data-act="piSave:${k}">${r.verify ? 'Save & send code' : 'Save'}</button>`;
@@ -81,20 +81,14 @@ ACT.piEdit = k => {
   sc.classList.add('sheet'); r.mount && r.mount(sc); setTimeout(() => sc.querySelector('input')?.focus(), 250);
 };
 ACT.piPick = a => { const i = a.indexOf(':'), k = a.slice(0, i), o = a.slice(i + 1); S.pi[k] = o; document.querySelector('.scrim')?.remove(); rerender(); toast(PI[k].t + ' updated', o, 'check'); };
-ACT.piSave = k => { PI[k].save(); document.querySelector('.scrim')?.remove(); if (PI[k].verify) { go('c62'); return; } rerender(); toast(PI[k].t + ' updated', '', 'check'); };
+ACT.piSave = k => { PI[k].save(); document.querySelector('.scrim')?.remove(); if (PI[k].verify) { S.piVc = k; go('c62'); return; } rerender(); toast(PI[k].t + ' updated', '', 'check'); };
 screen('c61', G6, 'Personal info', {
   nav: 'profile', title: 'Personal info', crumb: 'Profile',
   render: () => `${pfHead('Profile', 'Personal info')}<div class="pi-sub">${subNav('c61')}</div><div class="pi3">
-    <section class="pi-card"><div class="pi-in">
-      <div class="pi-top pi-top1"><label class="pi-ph" title="Change photo" style="${avToneStyle(S.pi.first + S.pi.last)}">${S.userImg ? meImg(300) : `<span>${S.pi.first[0]}${S.pi.last[0]}</span>`}<i aria-hidden="true">${ic('camera', 20)}</i><input type="file" accept="image/*" hidden aria-label="Change photo"></label></div>
-      <h2 class="pi-nm">${esc(S.pi.first)} ${esc(S.pi.last)}</h2><p class="pi-sb">Member since ${D.user.since} · Downtown</p>
-      <div class="pi-mem" role="group" aria-label="Membership">
-        <button class="pi-mh" data-go="c50"><span class="pi-mi">${ic('crown', 16)}</span><span><b>Gold</b><small>Member</small></span></button>
-        <i aria-hidden="true"></i>
-        <button class="pi-mh" data-go="c56"><span class="pi-mi">${ic('star', 16)}</span><span><b>${D.user.points.toLocaleString('en-US')}</b><small>Points</small></span></button>
-      </div>
-      <div class="pi-bar"><span>Profile complete</span><span class="pi-pc"><i style="--p:86%"></i><b>86%</b></span></div></div>
-      <button class="pi-add" data-act="piEdit:phone"><span><b>Verify your phone</b><small>Finish your profile and get 50 bonus points</small></span><i>${ic('plus', 22)}</i></button>
+    <section class="pih" aria-label="Your profile"><span class="pih-cv" aria-hidden="true"></span>
+      <label class="pih-av" style="--p:${S.pi.phoneOk ? 100 : 86};${avToneStyle(S.pi.first + S.pi.last)}" title="Change photo"><span class="pih-in">${S.userImg ? meImg(300) : `<span>${esc(S.pi.first[0])}${esc(S.pi.last[0])}</span>`}</span><i aria-hidden="true">${ic('camera', 18)}</i><input type="file" accept="image/*" hidden aria-label="Change photo"></label>
+      <div class="pih-id"><h2>${esc(S.pi.first)} ${esc(S.pi.last)}</h2><p>${ic('crown', 16)}Gold member since ${D.user.since}</p></div>
+      ${S.pi.phoneOk ? `<div class="pih-go done"><span><b>Your profile is complete</b><small>Thank you. 50 bonus points are yours.</small></span><em>${ic('check', 18)}</em></div>` : `<button class="pih-go" data-act="piEdit:phone"><span><b>One step left</b><small>Verify your phone for 50 bonus points</small></span><em>Verify</em></button>`}
     </section>
     <div class="pi-cols"><section class="pi-grp"><h3>About you</h3><div class="pi-box">${['name', 'dob', 'gen'].map(piRow).join('')}</div></section>
     <section class="pi-grp"><h3>Contact</h3><div class="pi-box">${['email', 'phone'].map(piRow).join('')}</div><p class="pi-foot">Used to sign in and for booking reminders.</p></section>
@@ -104,11 +98,11 @@ screen('c61', G6, 'Personal info', {
 screen('c62', G6, 'Verify contact', {
   nav: 'profile', title: 'Verify contact', crumb: 'Profile',
   render: () => `<section class="card" style="display:grid;justify-items:center;text-align:center;gap:16px;padding:48px 24px;max-width:620px;margin:0 auto;width:100%">
-    <span class="ico rose" style="width:72px;height:72px;border-radius:24px">${ic('shield', 32)}</span><h1>Verify your new contact</h1><p class="lead">Enter the 6-digit code we sent to <b style="color:var(--ink)">${D.user.email}</b>.</p>${otp()}<p class="sm mut" id="rs"></p>
+    <span class="ico rose" style="width:72px;height:72px;border-radius:24px">${ic('shield', 32)}</span><h1>Verify your new contact</h1><p class="lead">Enter the 6-digit code we sent to <b style="color:var(--ink)">${S.piVc === 'phone' ? S.pi.phone : D.user.email}</b>.</p>${otp()}<p class="sm mut" id="rs"></p>
     <div class="vc-acts">${btn('Verify', { act: 'vc', full: true })}<button class="see" data-go="c61">Use a different contact</button></div></section>`,
   mount: () => { otpMount(() => ACT.vc()); resend('rs', 24); }
 });
-ACT.vc = () => { if (!otpOk()) return; go('c61'); toast('Contact verified', 'You can use it to sign in', 'shield'); };
+ACT.vc = () => { if (!otpOk()) return; if (S.piVc === 'phone') { S.pi.phoneOk = true; S.piVc = ''; } go('c61'); toast('Contact verified', 'You can use it to sign in', 'shield'); };
 
 screen('c63', G6, 'Notifications settings', {
   nav: 'profile', title: 'Notifications', crumb: 'Profile',
@@ -259,7 +253,7 @@ screen('c75', G7, 'Toasts', {
 
 // Picking a file on the avatar (Personal info) shows it as the profile photo; without a photo the initials stay
 document.addEventListener('change', e => {
-  const inp = e.target.closest && e.target.closest('.pi-ph input[type=file]');
+  const inp = e.target.closest && e.target.closest('.pih-av input[type=file]');
   if (!inp) return;
   const f = inp.files && inp.files[0];
   S.userImg = f ? URL.createObjectURL(f) : D.user.img;
