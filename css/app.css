@@ -5798,3 +5798,13 @@ html.th-brand .pf3-ey svg.i{color:#F7C3DA}
 /* C10 salon names: quieter size so the row reads name → address → status, not a shouted title (Triet 25 Dec) */
 .lc2-h b{font-size:16px!important;line-height:1.25!important;letter-spacing:-.01em}
 @media (min-width:900px){.lc2-h b{font-size:18px!important}}
+/* Photo heroes, all pages: tighter text rhythm (Triet 25 Dec). Eyebrow→title→desc→meta→price→buttons sit closer;
+   the freed height goes back to the photo above, so card heights stay matched to Location */
+.lx-hero .lx-hin{gap:8px!important}
+.lx-hero .lx-hmain{gap:4px!important}
+.lx-hero .lx-hside{margin-top:0!important}
+.lx-hero .lx-hact{margin-top:6px!important}
+@media (min-width:900px){.lx-hero .lx-hin{gap:10px!important}.lx-hero .lx-hmain{gap:6px!important}}
+@media (max-width:899px){.lx-hero .lx-glassbox{flex-wrap:nowrap!important;column-gap:10px!important}
+ .lx-hero .lx-glassbox s{font-size:13px;white-space:nowrap;margin-left:-4px}
+ .lx-hero .lx-glassbox .lx-over{white-space:nowrap;min-width:0;padding-left:10px!important;margin-left:0!important}}
