@@ -394,13 +394,13 @@ setInterval(() => { try { const h = iframe && idOf(iframe.contentWindow.location
 
 // ---------- controls ----------
 // readable URLs: #c02-onboarding (the id alone still works)
-const idOf = h => { const m = String(h || '').match(/^([cs]\d+[a-z]?)/i); return m ? m[1].toLowerCase() : ''; };
+const idOf = h => { const m = String(h || '').match(/(?:^|\/)([cs]\d+[a-z]?)(?=$|[-/])/i); return m ? m[1].toLowerCase() : ''; };
 const slug = t => String(t).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const nameOf = id => ((LISTS[st.app] || []).find(r => r[0] === id) || [])[2];
-// the link names the screen and the device: #c09-home/iphone-16-pro-max (Triet 25 Dec)
+// the link names the device, then the screen: #iphone-16-pro-max/c09-home (Triet 25 Dec)
 const DSLUG = { 'tablet-land': 'ipad-landscape', 'tablet-port': 'ipad-portrait', i16: 'iphone-16-pro-max', 'duo-closed': 'duo-folded', 'duo-open': 'duo-open' };
-const dkOf = h => { const m = String(h || '').match(/\/([a-z0-9-]+)\s*$/i); if (!m) return ''; const v = m[1].toLowerCase(); return Object.keys(DSLUG).find(k => DSLUG[k] === v) || ''; };
-const hashFor = id => { const n = nameOf(id); return '#' + id + (n ? '-' + slug(n) : '') + (DSLUG[st.dk] ? '/' + DSLUG[st.dk] : ''); };
+const dkOf = h => { const v = String(h || '').toLowerCase().split('/').find(x => Object.values(DSLUG).includes(x)); return v ? Object.keys(DSLUG).find(k => DSLUG[k] === v) : ''; };
+const hashFor = id => { const n = nameOf(id); return '#' + (DSLUG[st.dk] ? DSLUG[st.dk] + '/' : '') + id + (n ? '-' + slug(n) : ''); };
 // The status bar is transparent everywhere. Each side picks light or dark text from what is under it
 // (the staff rail is plum on the left while the page on the right is ivory).
 const DARK_UNDER = '.srail,.obx,.auth .pane,.auth-hero,.sph,.spl2,.spl3,.spl5,.spv,.ihero,.scrim';
