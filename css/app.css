@@ -6718,7 +6718,7 @@ html body .view .pf-help>.card>b,html body .view .pf-help>.card>b+span{white-spa
 .view:has(>.wrap>.vf)>.wrap,.dshell .view:has(>.wrap>.state-card)>.wrap{min-height:100%;display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-content:center;align-items:center;max-width:none!important}
 .vf{display:grid;gap:24px;width:100%;max-width:400px;margin:0 auto;padding:8px 0 24px}
 .vf-l{display:grid;justify-items:center;text-align:center;gap:6px}
-.vf-l .bea-medal.bea-medal{width:132px!important;height:132px!important;margin-bottom:12px}
+.vf-l .bea-medal.bea-medal{width:96px!important;height:96px!important;margin-bottom:8px}
 .vf .vf-l h1.vf-l h1,.vf .vf-l>h1{margin:0;font:700 24px/1.2 "Be Vietnam Pro",sans-serif!important;letter-spacing:-.02em;color:var(--ink)}
 .vf-l>p{margin:0;font-size:14.5px;line-height:1.5;color:var(--mut)}.vf-l>p b{display:block;font-weight:600;color:var(--ink)}
 .vf-r{display:grid;gap:14px;min-width:0}
@@ -6730,15 +6730,15 @@ html body .view .pf-help>.card>b,html body .view .pf-help>.card>b+span{white-spa
 .vf-n{display:flex;gap:8px;align-items:flex-start;margin:0;font-size:12.5px;line-height:1.45;color:var(--mut)}.vf-n svg{flex:none;margin-top:1px}
 .cmp:not(.duo) .view:has(>.wrap>.vf)>.wrap{align-content:start}
 .cmp:not(.duo) .vf{padding-top:20px}
-@media (min-width:900px){html body:not(.cmp):not(.duo) .vf{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px;gap:80px;align-items:center}html body:not(.cmp):not(.duo) .vf-l .bea-medal.bea-medal{width:180px!important;height:180px!important}}
+@media (min-width:900px){html body:not(.cmp):not(.duo) .vf{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px;gap:80px;align-items:center}html body:not(.cmp):not(.duo) .vf-l .bea-medal.bea-medal{width:112px!important;height:112px!important}}
 /* open Duo: one part on each side of the hinge */
 .dtwo .vf.vf{grid-template-columns:var(--duo-l) minmax(0,1fr)!important;column-gap:var(--duo-g);max-width:none;align-items:center;padding:0}
-.dtwo .vf-l .bea-medal.bea-medal{width:176px!important;height:176px!important}
+.dtwo .vf-l .bea-medal.bea-medal{width:104px!important;height:104px!important}
 /* C70 / C71 on Duo: the same open page, no frame */
 .dshell .main .card.state-card.state-card{background:none!important;border:0!important;box-shadow:none!important;outline:0!important}
 .dshell .main .card.state-card::before,.dshell .main .card.state-card::after{display:none!important}
 .dtwo .view>.wrap.dsolo>.card.state-card.state-card{min-height:0!important;padding:0!important}
-.dtwo .state-card.state-card .bea-medal.bea-medal{width:176px!important;height:176px!important}
+.dtwo .state-card.state-card .bea-medal.bea-medal{width:104px!important;height:104px!important}
 .dtwo .view>.wrap.dsolo>.state-card.state-card>:not(:first-child){margin-right:0!important}
 /* =====================================================================
    SECTION TITLES · one style everywhere, as on C61 Personal info:
@@ -6773,21 +6773,7 @@ body.duo .view .pih-id>h2{font-size:21.6px!important}
 body.duo .view .lx-card>h2.bk-t{font-size:20.5px!important}
 body.duo .view .pi-grp>h3{font-size:12.9px!important}
 
-/* ===== SECTION TITLE → CONTENT: 8px everywhere (like C61) ===== */
-html body .view .hm7-sec:not(#_t2s){row-gap:6px!important}
-html body:not(.dtwo) .view .hm7 .hm7-offers:not(#_t2s){margin-top:-8px!important}
-html body .view .sec>.sech:not(#_t2s){margin-bottom:0!important}
-html body .view .sec>.flabel:not(#_t2s){margin-bottom:-8px!important}
-html body:not(.cmp) .view .sec>.flabel:not(#_t2s){margin-bottom:-16px!important}
-html body:not(.cmp) .view .sec>.sech:not(#_t2s){margin-bottom:-4px!important}
-html body:not(.cmp) .view .between:has(>.eyebrow):not(#_t2s){margin-bottom:-4px}
-html body .view .lr-sec:not(#_t2s){row-gap:8px!important}
-html body .view .col>.flabel:first-child:not(#_t2s){margin-bottom:-4px}
-html body .view :is(.ap-sec,.pf3-grp,.gb-sec,.pi-grp,.nt-sec):not(#_t2s){row-gap:8px!important}
 html body .view .ap-h+.ap-mon:not(#_t2s){margin-top:0!important}
-html body .view .sec>.sech+:is(.lx-grid,.lxp-grid,.g2,.lx-g2):not(#_t2s),html body .view .lr-h+*:not(#_t2s),html body .view .between:has(>.eyebrow)+.lc2-list:not(#_t2s){margin-top:-1px}
-html body:not(.cmp) .view .sec>.sech+:is(.lx-grid,.lxp-grid,.g2,.lx-g2):not(#_t2s){margin-top:-2px}
-html body.duo .view .sec>.flabel:not(#_t2s){margin-bottom:-4px!important}
 
 /* ===== NUMBER BADGES: digits optically centred in their pill/circle ===== */
 html body :is(.bcnt,.nt-n):not(#_badge){line-height:1!important;display:grid;place-items:center;box-sizing:border-box;padding-top:.12em!important;padding-bottom:0!important}
@@ -6797,3 +6783,46 @@ html body.duo .nt-n:not(#_badge){padding-top:.24em!important}
 /* ===== Duo open: the price + Book card lives in the right column (shown once the hero's Book now scrolls away), sticks to the bottom while scrolling ===== */
 html body .dtwo .dcol>.lx-bar2.dside:not(#_dside){position:sticky!important;bottom:16px!important;left:auto!important;right:auto!important;width:auto!important;height:auto!important;margin:4px 0 0!important;transform:none!important;pointer-events:auto;z-index:5}
 html body .dtwo .dcol>.lx-bar2.dside .lx-b2in{border-radius:var(--r-card,22px);background:var(--surf);box-shadow:var(--lift,0 12px 28px -16px rgb(43 26 43/.3))}
+/* =====================================================================
+   SECTION TITLES · distance (Triet 25 Dec): the title sits right on the card it names, and clearly away from the block above.
+   --tt = title to its card, --ts = extra space above. Measured on every screen and device by tools/title-gap-audit.py
+   ===================================================================== */
+html body{--tt:6px;--ts:8px}
+html body .view :is(.col,.sec,.tsp-sec,.gb-sec,.pi-grp,.pf3-grp,.ap-sec,.ofl-sec,.nt-sec,.lr-sec,.hm7-sec,.od-month,.srn-sec):has(>:is(h2,h3,.flabel,.eyebrow,.sech,.hm7-sh,.lr-h,.ofl-lbl,.srn-lb,.od-mh,.between:has(>:is(h2,.eyebrow))):first-child):not(:is(.card,.lx-card) *){row-gap:var(--tt)!important}
+html body .view :is(.col,.sec,.tsp-sec,.gb-sec,.pi-grp,.pf3-grp,.ap-sec,.ofl-sec,.nt-sec,.lr-sec,.hm7-sec,.od-month,.srn-sec):has(>:is(h2,h3,.flabel,.eyebrow,.sech,.hm7-sh,.lr-h,.ofl-lbl,.srn-lb,.od-mh,.between:has(>:is(h2,.eyebrow))):first-child):not(:is(.card,.lx-card) *)>*+*+*{margin-top:6px}
+html body .view :is(.lx,.sec,.wrap,.dcol,.hm7,.ap,.gb-form,.nt-wrap,.pi-cols>*,.ofl,.split,.cf,.tsp)>:is(.col,.sec,.tsp-sec,.gb-sec,.pi-grp,.pf3-grp,.ap-sec,.ofl-sec,.nt-sec,.lr-sec,.hm7-sec,.od-month,.srn-sec):has(>:is(h2,h3,.flabel,.eyebrow,.sech,.hm7-sh,.lr-h,.ofl-lbl,.srn-lb,.od-mh,.between:has(>:is(h2,.eyebrow))):first-child):not(:is(.card,.lx-card) *):not(:first-child):not(.lr-sec,.tsp-sec){margin-top:var(--ts)!important}
+html body .dtwo .hm7 .hm7-sec.hm7-sec:not(:first-child){margin-top:0!important}
+html body .view :is(.sech,.hm7-sh,.lr-h,.od-mh){margin-top:0!important;margin-bottom:0!important}
+html body :is(#app,.scrim) :is(.field,.sh-f):has(>:is(label,.flabel):first-child){row-gap:var(--tt)!important;gap:var(--tt)!important}
+/* a label in the middle of a stack pulls its cards up */
+html body .view .sec>.flabel:not(:first-child):has(+*){margin-top:var(--ts)!important;margin-bottom:-10px!important}
+html body.duo .view .sec>.flabel:not(:first-child):has(+*){margin-bottom:-6px!important}
+html body:not(.cmp):not(.duo) .view .sec>.flabel:not(:first-child):has(+*){margin-bottom:-18px!important}
+html body .view .between:has(>h2):has(>.seg){align-items:flex-end;margin-bottom:-6px}html body .view .between:has(>h2)>.seg{margin-bottom:2px}
+.vf-h{margin-bottom:-6px}
+
+/* C59 Buy a gift card, open Duo = iPad landscape: the form on the left, the card and what you pay on the right */
+.gb{grid-template-rows:auto}
+@media (min-width:761px){html body:not(.duo) .gb{grid-template-rows:auto 1fr}}
+html body.duo .dtwo .gb.gb{grid-template-columns:var(--duo-l) minmax(0,1fr)!important;grid-template-areas:"form prev" "form sum"!important;grid-template-rows:auto 1fr;column-gap:var(--duo-g)!important;row-gap:16px!important;align-items:start}
+html body.duo .dtwo .gb-prev{max-width:none;position:static}
+html body.duo .view .hm7.hm7.hm7>.hm7-sec.hm7-sec:not(:first-child),html body.duo .dtwo .view .hm7.hm7.dcol>.hm7-sec.hm7-sec{margin-top:0!important}
+html body.dfold .view .hm7.hm7.hm7>.hm7-sec.hm7-sec:not(:first-child){margin-top:var(--ts)!important}
+html body .view .hm7-sec.hm7-sec.hm7-sec{row-gap:var(--tt)!important}
+html body .view .hm7-sec>.hm7-offers.hm7-offers{margin-top:0!important;padding-top:0!important}
+html body .view .sec.sec:has(>.lc2-list){row-gap:var(--tt)!important;gap:var(--tt)!important}
+html body #app .col:has(>:is(.flabel,.eyebrow):first-child):not(.view *){gap:var(--tt)!important}
+html body .view :is(.col,.sec,.pi-grp,.pf3-grp):has(>:is(.sech,h2,h3):first-child):not(:is(.card,.lx-card) *){align-content:start}
+html body .view .pi-grp>h3.h3,html body .view .pi-grp.pi-grp>h3{padding-inline:0!important;margin-inline:0!important}html body .view .pi-grp .pi-sub,html body .view .pi-grp>p{padding-inline:0!important;margin-inline:0!important}
+html body.duo .view :is(.lx-g2,.lx):not(:first-child):has(>.pf3-grp:first-child,>.lx:first-child>.pf3-grp:first-child),html body.cmp .view :is(.lx-g2,.lx):not(:first-child):has(>.pf3-grp:first-child,>.lx:first-child>.pf3-grp:first-child){margin-top:var(--ts)!important}
+html body .view :is(.pi3,.pi-cols,.pi-cols>*,.dcol)>.pi-grp:not(:first-child){margin-top:var(--ts)!important}
+html body.duo.cmp .view :is(.pi3,.pi-cols)>:not(:first-child):has(>.pi-grp:first-child){margin-top:var(--ts)!important}
+html body.dfold .gb-form{margin-top:var(--ts)}
+html body.duo .dtwo .gb.gb{margin-top:10px}
+.dtwo .hm7 .hm7-sec.hm7-sec{grid-template-rows:20px minmax(0,1fr)}
+/* pairs that stand side by side on the iPad and stack on phones and Duo: same extra space above the title */
+html body:is(.duo,.cmp) .view :is(.g2,.lx-g2,.lx-two,.lr,.lx-rwtop,.lx-rwtop>*,.lx,.sec,.dcol)>:is(.col,.sec,.pf3-grp,.lr-sec):not(:first-child):has(>:is(.sech,.pf3-h,.lr-h,.eyebrow,.between:has(>.eyebrow)):first-child):not(.card *){margin-top:var(--ts)!important}
+html body:is(.duo,.cmp) .view .sbox~.sec:has(>.between:first-child),html body:is(.duo,.cmp) .view #res .sec>.col:first-child{margin-top:var(--ts)!important}
+html body:is(.duo,.cmp) .view :not(:first-child):is(div,section):has(>:is(.pf3-grp,.sec:has(>.sech:first-child)):first-child):not(.lx-g2 .lx,.card *){margin-top:var(--ts)!important}
+html body:is(.duo,.cmp) .view .pf3-grp:not(:first-child),html body:is(.duo,.cmp) .view .sec:has(>.sech:first-child):not(:first-child){margin-top:var(--ts)!important}
+html body:is(.duo,.cmp) .view .split>aside.ab3>.pf3-grp:first-child,.dtwo .dcol>.pf3-grp:not(:first-child),html body.duo .view .lx-rwtop~*>.sec:first-child{margin-top:var(--ts)!important}

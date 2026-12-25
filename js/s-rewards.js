@@ -199,7 +199,7 @@ screen('c59', G5, 'Buy a gift card', {
       <div class="gbc-bot"><b id="g-amt">$${g.amt}</b><span id="g-to">For someone lovely</span></div></div>`;
     const sum = `<div class="gb-sum"><div class="gb-row"><span>Gift card</span><b id="g-sv">$${g.amt}.00</b></div><div class="gb-row"><span>Pay with</span><b>${ic('card', 16)}Visa ·· 4242</b></div>
       <p class="ferr" id="g-sum" hidden>${ic('info', 14)}Add a recipient name and email to continue.</p>${btn(`Pay $${g.amt} & send`, { full: true, act: 'giftBuy', id: 'cta', ic: 'gift' })}<p class="gb-fine">The recipient gets an email with the code. Valid for 12 months at every BeaHub salon.</p></div>`;
-    return `<div class="gb">
+    return `<div class="gb" data-duo-grid>
       <section class="gb-prev">${card(g.des)}
         <div class="gb-des" role="radiogroup" aria-label="Card design">${DES.map(([k, l]) => `<button class="gb-sw gbs-${k}${k === g.des ? ' on' : ''}" role="radio" aria-checked="${k === g.des}" data-act="gDes:${k}"><i></i><span>${l}</span></button>`).join('')}</div></section>
       <div class="gb-form">
