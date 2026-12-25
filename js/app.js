@@ -29,7 +29,7 @@ function patchNode(x, y) {
   const thSet = () => { const q = new URLSearchParams(location.search).get('brand'); let v = q !== '0'; try { if (q === null) v = localStorage.getItem('bh-theme') !== 'wine'; } catch (e) {} document.documentElement.classList.toggle('th-brand', v); };
   thSet(); addEventListener('storage', e => { if (e.key === 'bh-theme') thSet(); });
   function fitHeroes(root) {
-    if (innerWidth > 760) return;
+    if (innerWidth > 760 && !document.querySelector('.dtwo')) return;
     root.querySelectorAll('.lx-hero.tall:not(.bd-hero) .lx-hin').forEach(h => {
       const hero = h.closest('.lx-hero'), person = hero.classList.contains('lx-person');
       h.style.removeProperty('padding-top');
@@ -42,9 +42,9 @@ function patchNode(x, y) {
   const DUO = /[?&]duo=1/.test(location.search);
   { const m = location.search.match(/[?&]sat=(\d+)/); if (m) document.documentElement.style.setProperty('--sat', m[1] + 'px'); }
   if (DUO) document.body.classList.add('duo');
-  const setCmp = () => document.body.classList.toggle('cmp', DUO ? innerWidth < 700 : innerWidth <= 560); setCmp(); addEventListener('resize', setCmp); // narrow list rows
+  const setCmp = () => document.body.classList.toggle('cmp', DUO ? innerWidth < 700 || !!SC[current] && SC[current].layout === 'shell' : innerWidth <= 560); setCmp(); addEventListener('resize', setCmp); // narrow list rows
   // iPhone Duo: status bar, toolbar and tab bar sit in a vertical column on the trailing edge (Apple HIG, Designing for iPhone Duo)
-  // iPhone Duo inner display (open): one wide page across both halves; controls stay on the trailing edge
+  // iPhone Duo inner display (open): the folded page's own blocks in two columns, one each side of the hinge (js/duo.js); controls stay on the trailing edge
   const isDuoOpen = () => DUO && innerWidth >= 700;
   let lastOpen = isDuoOpen();
   addEventListener('resize', () => { const o = isDuoOpen(); if (DUO && o !== lastOpen) { lastOpen = o; render(current, false); } });
@@ -54,7 +54,7 @@ function patchNode(x, y) {
   function duoShell(def, body) {
     const bag = bagTotals().count, back = def.back !== false && (def.back || H.length > 1 || !TAB_ROOTS.includes(def.id));
     const open = isDuoOpen();
-    return `<div class="dshell${open ? ' dwide' : ''}"><div class="main">${def.quiet ? `<header class="top dtop tq"><div class="ttl"></div>${ibtn('x', { go: def.close || 'c09', aria: 'Close' })}</header>` : `<header class="top dtop">${back ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div class="ttl"><div><div class="crumb">${(typeof def.crumb === 'function' ? def.crumb() : def.crumb) || def.g}</div><span>${def.title || def.n}</span></div></div></header>`}<div class="view" id="view">${body}</div></div>
+    return `<div class="dshell${open ? ' dtwo' : ''}"><div class="main">${def.quiet ? `<header class="top dtop tq"><div class="ttl"></div>${ibtn('x', { go: def.close || 'c09', aria: 'Close' })}</header>` : `<header class="top dtop">${back ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div class="ttl"><div><div class="crumb">${(typeof def.crumb === 'function' ? def.crumb() : def.crumb) || def.g}</div><span>${def.title || def.n}</span></div></div></header>`}<div class="view" id="view">${body}</div></div>
       <nav class="drail" aria-label="Main"><div class="dstat"><b>9:41</b><span><svg viewBox="0 0 18 12" width="15" height="10"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 26 12" width="22" height="10"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/></svg></span></div>
       ${navPills(def)}</nav></div>`;
   }
@@ -92,11 +92,12 @@ function patchNode(x, y) {
     current = def.id;
     let body;
     try { body = def.render(); window.__lastBody = body; } catch (e) { console.error(e); body = '<p>Could not draw this screen.</p>'; }
+    const two = isDuoOpen() && def.layout === 'shell'; if (DUO) { setCmp(); Duo.fit(two); }
     const html = def.layout === 'shell' ? shell(def, `<div class="wrap">${body}</div>`) : body;
     // Same screen re-drawn after a tap (radio, chip, tab): patch the DOM in place so nothing jumps,
     // scroll, images and typed text stay put and entrance animations don't replay. Screens with a mount hook redraw fully.
-    if (!anim && !def.mount && app.firstElementChild && app.dataset.sc === def.id) { const t = document.createElement('div'); t.innerHTML = html; morph(app, t); }
-    else app.innerHTML = html;
+    if (!anim && !def.mount && app.firstElementChild && app.dataset.sc === def.id) { const t = document.createElement('div'); t.innerHTML = html; if (two) Duo.pair(t, def.id); morph(app, t); }
+    else { app.innerHTML = html; if (two) Duo.pair(app, def.id, true); }
     app.dataset.sc = def.id;
     const v = document.getElementById('view') || app.firstElementChild;
     if (anim && v) { v.classList.add('enter'); if (v.id === 'view') v.scrollTop = 0; }

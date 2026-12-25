@@ -88,7 +88,7 @@ function ctaDock() {
   // iPad portrait hides the tab bar during the booking steps: the bar is then the only button on the page
   const solo = !!document.querySelector('.shell .bk-steps') && innerWidth >= 700 && innerWidth <= 900;
   // folded Duo has its menu on the side, so the bar docks to the bottom of the page column instead of above a tab bar
-  const fold = document.querySelector('.dshell:not(.dwide)>.main'), host = fold || (tabs && (solo || getComputedStyle(tabs).display !== 'none') ? tabs.parentElement : null);
+  const fold = document.querySelector('.dshell:not(.dtwo)>.main'), host = fold || (tabs && (solo || getComputedStyle(tabs).display !== 'none') ? tabs.parentElement : null);
   if (!v || !host || !real || document.querySelector('.lx-bar2.dock:not(.cta-dock)')) { v && v.classList.remove('has-cta'); return; }
   const tot = real.closest('aside').querySelector('.bk-tot .tot'), [l, r] = tot ? tot.children : [];
   const label = (real.textContent || '').split(' · ')[0].trim();
