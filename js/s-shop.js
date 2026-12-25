@@ -262,7 +262,7 @@ ACT.ocDo = () => { D.orders[0].st = 'Cancelled'; S.tab.ord = 'Cancelled'; go('c4
 
 screen('c45', G4, 'Refunds', {
   nav: 'shop', title: 'Request a refund', crumb: 'Orders',
-  render: () => `<div class="split"><div class="lx"><div class="lx-card bk-mini">${lxTile('shampoo')}<div class="lx-rt" style="gap:4px"><span class="between" style="gap:8px"><span class="lx-ey">ORD-001 · 14 Feb</span>${tag('Eligible', 'ok')}</span><b style="font-family:var(--serif);font-size:22px;font-weight:500">2 × Silk Repair Shampoo</b></div></div><p class="lead">Tell us what went wrong. The salon reviews the request and processes the refund if approved.</p>
+  render: () => `<div class="rp-wrap"><div class="lx"><div class="lx-card bk-mini">${lxTile('shampoo')}<div class="lx-rt" style="gap:4px"><span class="between" style="gap:8px"><span class="lx-ey">ORD-001 · 14 Feb</span>${tag('Eligible', 'ok')}</span><b style="font-family:var(--serif);font-size:22px;font-weight:500">2 × Silk Repair Shampoo</b></div></div><p class="lead">Tell us what went wrong. The salon reviews the request and processes the refund if approved.</p>
     <div class="col"><span class="flabel">Reason</span><div class="g2">${['Product damaged', 'Not as described', 'Wrong item received', 'Other'].map(r => opt(curF('rf', 'Product damaged') === r, r, '', `filter:rf:${r}`)).join('')}</div></div>
     ${field('Tell us more', '', { id: 'rf-t', area: true, ph: 'A short note helps the salon resolve this faster.' })}${photos('Add photos (optional)')}</div>
     <aside class="side"><div class="lx-card">${note('The app creates the request; the salon executes the refund. The method follows the salon\'s policy.')}${btn('Submit request', { full: true, act: 'rfDo' })}</div></aside></div>`
@@ -272,8 +272,8 @@ ACT.rfDo = () => { go('c43'); toast('Refund requested', 'The salon will reply wi
 screen('c46', G4, 'Review product', {
   nav: 'shop', title: 'Review product', crumb: 'Orders',
   render: () => `<div class="split"><div class="lx"><div class="lx-card bk-mini">${lxTile('shampoo')}<div class="lx-rt" style="gap:4px"><span class="lx-ey">Delivered 14 Feb · ORD-001</span><b style="font-family:var(--serif);font-size:26px;font-weight:500">Silk Repair Shampoo</b></div></div>
-    <div class="card col" style="gap:24px">${rateBlock('prod')}<div class="field"><span class="flabel">What stood out?</span>${multi(['Great quality', 'As described', 'Fast delivery', 'Good value', 'Would buy again'], 'pr')}</div>${field('Tell us more (optional)', '', { id: 'pr-t', area: true, ph: 'How does it feel? Would you buy it again?' })}</div></div>
-    <aside class="side"><div class="lx-card">${btn('Post review', { full: true, act: 'postP', dis: !S.rating.prod })}</div></aside></div>`
+    <div class="card col" style="gap:24px">${rateBlock('prod')}<div class="field"><span class="flabel">What stood out?</span>${multi(['Great quality', 'As described', 'Fast delivery', 'Good value', 'Would buy again'], 'pr')}</div>${field('Tell us more (optional)', '', { id: 'pr-t', area: true, ph: 'How does it feel? Would you buy it again?' })}</div>
+    <div class="rp-post">${btn('Post review', { full: true, act: 'postP', dis: !S.rating.prod })}</div></div></div>`
 });
 ACT.postP = () => { go('c43'); toast('Review posted', 'Thank you for your feedback.', 'star'); };
 

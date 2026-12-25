@@ -5471,3 +5471,16 @@ html.th-brand .pf3-go{background:#F1F1F3}
 html.th-brand .shell .tabs .mid .tb-i,html.th-brand .shell .tabs .mid .tb-i *{color:#173208!important}
 html.th-brand .shell .tabs .mid .tb-i svg.i .t1,html.th-brand .shell .tabs .mid .tb-i .tab-ic .t1{fill:rgb(23 50 8/.18)!important}
 html.th-brand :is(.bk-ck,.vx-n){color:#173208!important}
+/* rating stars are always amber, whatever the theme (Triet: stars should be yellow) */
+:root{--star:#F2B33D}
+.rate button svg{fill:#ECE7E2!important}
+.rate button.on svg{fill:var(--star)!important;filter:drop-shadow(0 2px 4px rgb(242 179 61/.35))}
+.stars svg{fill:var(--star)!important}
+html.th-brand .rate button svg{fill:#E9E9EC!important}
+html.th-brand .rate button.on svg{fill:var(--star)!important}
+/* a card that only wraps buttons is just padding: the buttons sit on the page instead (Post review, Save, Cancel/Keep order) */
+.side>.lx-card:not(:has(>:not(.btn))){background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+/* Review product: one column; Post review sits right under the form (no lone card, no empty side column on tablet) */
+.rp-wrap{max-width:720px;margin-inline:auto;width:100%}
+.rp-post{display:grid}
+@media (min-width:761px){.rp-post{justify-items:end}.rp-post .btn{width:auto!important;min-width:240px}}
