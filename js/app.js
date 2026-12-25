@@ -82,7 +82,10 @@ function patchNode(x, y) {
   }
 
   const TAB_ROOTS = ['c09', 'c35', 'c36', 'c50', 'c60'];
+  // a sheet or dialog belongs to the screen that opened it: moving to another screen (or picking the same one again) always closes it
+  const closeOver = () => document.querySelectorAll('.scrim').forEach(x => x.remove());
   function render(id, anim = true) {
+    if (anim) closeOver();
     if (!['c31', 'c29', 'c30', 'c32', 'c33', 'c34'].includes(id)) S.apSel = null; // the appointment opened from C35 lasts only inside its detail flow
     const def = SC[id] || SC.c09;
     const keepScroll = !anim && document.getElementById('view')?.scrollTop;
@@ -174,7 +177,7 @@ function patchNode(x, y) {
   ACT.drawer = () => drawer.classList.toggle('open');
   document.getElementById('dev').addEventListener('click', () => drawer.classList.toggle('open'));
 
-  window.addEventListener('hashchange', () => { const id = idOf(location.hash.slice(1)); if (SC[id] && location.hash !== hashFor(id)) history.replaceState(null, '', hashFor(id)); if (id !== current && SC[id]) { H.push(id); render(id); } });
+  window.addEventListener('hashchange', () => { closeOver(); const id = idOf(location.hash.slice(1)); if (SC[id] && location.hash !== hashFor(id)) history.replaceState(null, '', hashFor(id)); if (id !== current && SC[id]) { H.push(id); render(id); } });
   const start = idOf(location.hash.slice(1));
   H.push(SC[start] ? start : 'c01');
   history.replaceState(null, '', hashFor(H[0]));

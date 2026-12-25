@@ -20,7 +20,10 @@
         ${btn('Walk-in', { k: 'ghost', sm: true, ic: 'user', act: 'walkin' })}${btn('New booking', { sm: true, ic: 'plus', act: 'newB' })}${ibtn('bell', { go: 's16', dot: true, aria: 'Activity' })}</header>
         <div class="sview" id="view">${body}</div></div></div>`;
   }
+  // a sheet or dialog belongs to the screen that opened it: moving to another screen (or picking the same one again) always closes it
+  const closeOver = () => document.querySelectorAll('.scrim').forEach(x => x.remove());
   function render(id, anim = true) {
+    if (anim) closeOver();
     const def = SC[id] || SC.s02; cur = def.id;
     const keep = !anim && document.getElementById('view')?.scrollTop;
     let body; try { body = def.render(); } catch (e) { console.error(e); body = '<p>Could not draw this screen.</p>'; }
@@ -85,7 +88,7 @@
   new ResizeObserver(fit).observe(wrap);
   fit();
 
-  window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (id !== cur && SC[id]) { H.push(id); render(id); } });
+  window.addEventListener('hashchange', () => { closeOver(); const id = location.hash.slice(1); if (id !== cur && SC[id]) { H.push(id); render(id); } });
   const start = location.hash.slice(1);
   H.push(SC[start] ? start : 's01'); render(H[0]);
 }
