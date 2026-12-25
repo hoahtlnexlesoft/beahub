@@ -252,14 +252,15 @@ function morphDuo(k) {
   $('dev').dataset.k = k;
 }
 const OPEN = DEV['duo-open'], OW = OPEN.w + OPEN.bz * 2, OH = OPEN.h + OPEN.bz * 2;
+let STAGE_MAX = 0;
+const stageH = () => (STAGE_MAX = Math.max(STAGE_MAX, $('stage').clientHeight)) - 24;
 function scaleFor(k) {
   const sw = $('stage').clientWidth - 40, sh = $('stage').clientHeight - 24, d = DEV[k];
   // every phone (iPhone 16 Pro Max, Duo folded, Duo open) is drawn at one points-to-pixels scale, so the same card measures the same on each
     if (isPhone(k)) {
-    // phones fill the height of the computer's screen (not the window): dragging the browser shorter never shrinks the phone, the stage scrolls instead
+    // phones fill the tallest the stage has been in this visit: making the window taller grows the phone to fit, making it shorter never shrinks it (the stage scrolls)
     const d2 = DEV[k], W2 = d2.w + d2.bz * 2, H2 = d2.h + d2.bz * 2;
-    const top = $('stage').getBoundingClientRect().top + (window.outerHeight - window.innerHeight);
-    const avail = (screen.availHeight || window.innerHeight) - top - 24;
+    STAGE_MAX = Math.max(STAGE_MAX, $('stage').clientHeight); const avail = STAGE_MAX - 24;
     return Math.min(avail / H2, sw / W2, 1);
   }
   const el = frameEl(); return Math.min(sw / el.offsetWidth, sh / el.offsetHeight, 1);
@@ -293,7 +294,7 @@ function fold(dir, k) {
   }
   if (dir === 'open' && !fold.snapReady) { // reshape to the inner display, let the app re-lay out, then take the still
     morphDuo(openKey); ifr.style.transition = 'none'; ifr.style.opacity = '1';
-    const so0 = Math.min(($('stage').clientWidth - 40) / OW, ((screen.availHeight || innerHeight) - $('stage').getBoundingClientRect().top - (outerHeight - innerHeight) - 24) / OH, 1), hw0 = $('dev').querySelector('.f-hw');
+    const so0 = Math.min(($('stage').clientWidth - 40) / OW, stageH() / OH, 1), hw0 = $('dev').querySelector('.f-hw');
     $('dev').style.transform = `scale(${so0})`; hw0.style.clipPath = `polygon(${OW / 2}px -140px, calc(100% + 140px) -140px, calc(100% + 140px) calc(100% + 140px), ${OW / 2}px calc(100% + 140px))`;
     $('dev').querySelector('.d3').style.transform = `translateX(${-(OW / 4)}px)`; ifr.style.opacity = '0';
     fold.snapReady = true; animating = false; requestAnimationFrame(() => requestAnimationFrame(() => { animating = false; fold(dir, k); })); return;
@@ -305,7 +306,7 @@ function fold(dir, k) {
   leaf.innerHTML = `<div class="lf"><div class="lfs"><b class="lshf"></b></div></div><div class="lb"><div class="lg"><b class="lsh"></b><i class="hole" style="top:15px;right:35px;left:auto;transform:none;width:13px;height:13px"></i></div></div>`;
   leaf.style.cssText = `width:${OW / 2}px;height:${OH}px`; wrap.appendChild(leaf);
   const snap = snapshot(ifr, OPEN.w, OPEN.h); leaf.querySelector('.lfs').prepend(snap.el);
-  const so = Math.min(($('stage').clientWidth - 40) / OW, ((screen.availHeight || innerHeight) - $('stage').getBoundingClientRect().top - (outerHeight - innerHeight) - 24) / OH, 1);
+  const so = Math.min(($('stage').clientWidth - 40) / OW, stageH() / OH, 1);
   $('dev').style.transform = `scale(${so})`; $('holder').style.width = OW * so + 'px'; $('holder').style.height = OH * so + 'px';
   // Smooth by construction: the whole swing runs as compositor-only keyframes (transform + opacity), so nothing is repainted per frame
   // and the live app / still loading in the background cannot make it stutter. The base is clipped once per half of the swing.
