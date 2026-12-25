@@ -189,3 +189,20 @@ function validate(rules, summaryId) {
   if (!ok) document.querySelector('.bad .inp, .bad input')?.focus();
   return ok;
 }
+
+// Floating scroll thumb: shows while a page, sheet or list scrolls, takes no space, no track
+(() => {
+  let bar, t;
+  document.addEventListener('scroll', e => {
+    const el = e.target === document ? document.scrollingElement : e.target;
+    if (!el || !el.clientHeight || el.scrollHeight - el.clientHeight < 8 || el.clientHeight < 120 || el.matches('.wh-c')) return;
+    if (el._sy === el.scrollTop) return; // sideways only
+    el._sy = el.scrollTop;
+    if (!bar || !bar.isConnected) { bar = document.createElement('i'); bar.className = 'fsb'; bar.setAttribute('aria-hidden', 'true'); document.body.append(bar); }
+    const r = el === document.scrollingElement ? { top: 0, right: innerWidth, height: innerHeight } : el.getBoundingClientRect();
+    const pad = el.closest('.scrim') ? 44 : 16, H = r.height - pad * 2, h = Math.max(36, H * el.clientHeight / el.scrollHeight);
+    const y = r.top + pad + (H - h) * Math.min(1, Math.max(0, el.scrollTop / (el.scrollHeight - el.clientHeight)));
+    bar.style.cssText = `top:${y}px;left:${r.right - 7}px;height:${h}px`;
+    bar.classList.add('on'); clearTimeout(t); t = setTimeout(() => bar.classList.remove('on'), 900);
+  }, { capture: true, passive: true });
+})();

@@ -104,6 +104,9 @@ aside .lbl{font-size:12px;color:var(--mut);padding:10px 8px 0}
 @media (max-width:1100px){.body{grid-template-columns:240px minmax(0,1fr) 230px}}
 @media (max-width:820px){.body{grid-template-columns:minmax(0,1fr)}aside{display:none}.panel{position:fixed;bottom:0;left:0;right:0;max-height:45vh;border-left:0;border-top:1px solid var(--line);z-index:4}}
 
+/* scrollbars: thin thumb, no background behind it */
+aside,.panel,#grid{scrollbar-width:thin;scrollbar-color:rgb(120 100 115/.35) transparent}
+@supports not (scrollbar-color:auto){aside::-webkit-scrollbar,.panel::-webkit-scrollbar,#grid::-webkit-scrollbar{width:7px;background:transparent}aside::-webkit-scrollbar-thumb,.panel::-webkit-scrollbar-thumb,#grid::-webkit-scrollbar-thumb{background:rgb(120 100 115/.35);border-radius:7px}}
 /* compact sizing */
 .body{grid-template-columns:212px minmax(0,1fr) 196px}
 aside{padding:10px 6px 20px}
