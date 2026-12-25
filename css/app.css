@@ -6600,3 +6600,14 @@ html body.duo .dtwo .hm7 .hm7-a-best .lxp-b>b{font-size:14px!important}
 body.dfold .dshell:not(.dtwo)>.main>.view.view.view{padding-top:84px!important}
 /* Home on phone: blocks 16px apart, the same as the side margin and every other page on phone */
 html body.cmp:not(.duo) .hm7{gap:16px!important}
+/* Duo menu, smaller (Triet 25 Dec): capsules 60pt wide, tab slots 52pt, 18pt icons, 9pt labels; "Appointment" reads "Bookings" in the rail */
+body.duo .drail>.dpill,body.duo .drail>.dstat{width:70px!important}
+body.dfold .dshell:not(.dwide):not(.dtwo){grid-template-columns:minmax(0,1fr) 98px!important}
+body.duo .drail .dtabs .dtab{height:60px!important;padding-top:9px!important;gap:3px!important}
+body.duo .drail .dtabs .dtab svg,body.duo .drail .dtabs .dtab .tab-ic{width:21px!important;height:21px!important}
+body.duo .drail .dtabs .dtab span{font-size:10.5px!important}
+body.duo .drail .dtabs .dtab::before{top:2px!important;width:60px!important;height:56px!important;border-radius:22px!important}
+body.duo .drail>.dpill:not(.dtabs) .dbtn{height:48px!important}
+body.duo .drail>.dpill:not(.dtabs) .dbtn svg{width:21px;height:21px}
+body.duo .drail>.dpill:not(.dtabs) .dbtn .dot{top:12px!important}
+body.duo .drail>.dpill:not(.dtabs) .dbtn .bcnt{top:7px!important}
