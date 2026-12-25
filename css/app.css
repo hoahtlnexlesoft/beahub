@@ -5446,3 +5446,15 @@ html.th-brand .pf3-ey svg.i{color:#F7C3DA}
 html.th-brand :is(.ico,.lx-ic,.pi-ic,.ps-ic,.pl-ic,.cf-ic){background:#F8E9EF}
 html.th-brand .hm4-ph::after{background:linear-gradient(90deg,rgb(66 12 42/.95) 0%,rgb(80 16 52/.9) 45%,rgb(98 22 63/.66) 75%,rgb(98 22 63/.42) 100%),linear-gradient(0deg,rgb(66 12 42/.6),transparent 50%)!important}
 html.th-brand .hm4-pt-go{background:#62163F}
+/* Logo colours: selected states in the exact logo green (#7BB441), with deep green text so it stays readable (white on this green is too faint) */
+html.th-brand{--sel:linear-gradient(180deg,#86BD4C,#7BB441);--sel-c:#7BB441}
+html.th-brand :is(.chip.on,.date.on,.mp-chip.on,.slot.on){color:#173208!important;box-shadow:0 8px 18px -10px rgb(123 180 65/.7)!important}
+html.th-brand :is(.chip.on,.date.on,.mp-chip.on,.slot.on) :is(*,svg.i){color:#173208!important}
+/* Logo colours: selected radios and option cards in logo green too */
+html.th-brand .opt.on{border-color:#7BB441;box-shadow:0 0 0 1px #7BB441}
+html.th-brand .opt.on .rd{border-color:#7BB441}
+html.th-brand .opt.on .rd::after{background:#7BB441}
+html.th-brand .lc-row.on .lc-radio{border-color:#7BB441}
+html.th-brand .lc-row.on .lc-radio::after{background:#7BB441!important}
+html.th-brand .sh-opt.on .sh-rd{border-color:#7BB441;background:#7BB441;color:#173208}
+html.th-brand .mp-row.on .mp-ic:not(.th){background:linear-gradient(160deg,#8CC456,#6FA63A)}
