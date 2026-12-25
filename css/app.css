@@ -5931,3 +5931,12 @@ html body .eyebrow.dz.dz{color:light-dark(#B3261E,#F2A49E)!important}
 .vc-art .vc-dot{fill:light-dark(#E7A3C2,#8A4A6E)}
 .vc-art .vc-spk{fill:#E9B65A}
 .vc-ic{margin-bottom:-4px}
+
+/* the other kind of tappable row (button.li): its first and last rows have no outer padding, so the tint is placed around the content, 8px on every side */
+button.li{isolation:isolate;--hx:8px}html body .view button.li{--hx:4px}
+html body button.li:is(:hover,:active):not(.sr-trend *){background:none!important}
+button.li:not(.sr-trend *)::before{content:"";position:absolute;z-index:-1;inset:8px var(--hx);border-radius:14px;background:light-dark(#F6F5F7,rgb(255 255 255/.06));opacity:0;transition:opacity .15s;pointer-events:none}
+:is(.card,[class*="lx-card"]) button.li:first-child::before{top:-8px}
+:is(.card,[class*="lx-card"]) button.li:last-child::before{bottom:-8px}
+@media (hover:hover){button.li:hover::before{opacity:1}}
+button.li:active::before{opacity:1}
