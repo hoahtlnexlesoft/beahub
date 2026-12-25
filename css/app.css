@@ -6221,3 +6221,10 @@ html body .view .lx-g2.lx-g2:has(>:nth-child(3)){gap:12px!important}}
 .dls-a .btn:disabled{background:#ECE8EA!important;color:#A39BA3!important;box-shadow:none!important;filter:none!important;background-image:none!important;opacity:1!important}
 .dls-a .btn:disabled svg{color:#A39BA3!important}.dls-a .btn:disabled::before,.dls-a .btn:disabled::after{display:none!important}
 .scrim.sheet .dls .es-art{width:112px}
+/* Delete sheet v3 — everything from the full page, scrolls inside the sheet */
+.scrim.sheet .dlg:has(.dls){max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain}
+.dls{gap:12px}.dls .dls-f{gap:10px;margin-top:6px}
+.dls .dls-blk{width:100%;text-align:left;margin-top:4px}
+.dls .dl2-why{width:100%}.dls .dl2-r{min-height:52px}
+.dls .dl2-hint{padding:0 2px}
+.dls .dl2-why-off{margin:0 0 2px}
