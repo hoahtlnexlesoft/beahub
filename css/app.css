@@ -6187,3 +6187,9 @@ html body .view .acts .btn.btn{width:100%!important;max-width:none!important;mar
 .cmp .ofl-ah{gap:12px}
 .cmp .ofl-ah>div:first-child{min-width:56px!important;padding:10px!important}
 .cmp .ofl-vl{width:56px;height:56px}
+/* C68 + dialogs: icons use the empty-state illustration style (line art, white fills, red badge, confetti dots) */
+.dl2-art{display:grid;place-items:center}
+.dl2-art .es-art{width:132px;overflow:visible;--es-line:#A497AA;--es-fill:#FFFFFF;--es-soft:#F5EEF3;--es-acc:#F7D7E5}
+.dl2-hero{padding-top:18px}
+.dlb-dlg .es-dlg{margin-top:-4px}
+.dlg h2{font-family:"Be Vietnam Pro",system-ui,sans-serif!important;font-weight:700!important;letter-spacing:-.02em!important;font-variation-settings:normal}

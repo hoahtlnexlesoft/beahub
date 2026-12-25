@@ -70,6 +70,8 @@ const ES_BADGE = {
   heart: '<path d="M88 29.5s-5-3-5-6.4a2.6 2.6 0 0 1 5-1 2.6 2.6 0 0 1 5 1c0 3.4-5 6.4-5 6.4z"/>'
 };
 const ES_ART = {
+  trash: ['bang', `<path d="M40 40h40l-3.6 34.5a4 4 0 0 1-4 3.5H47.6a4 4 0 0 1-4-3.5z" class="f"/><rect x="34" y="32" width="52" height="9" rx="3" class="s"/><path d="M51 32v-3a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M52 49v20M60 49v20M68 49v20" class="l"/>`],
+  signout: ['check', `<rect x="32" y="26" width="38" height="54" rx="6" class="f"/><rect x="38" y="32" width="26" height="42" rx="3" class="s"/><circle cx="59" cy="54" r="1.6"/><path d="M62 54h26M80 46l8 8-8 8" class="l"/>`],
   home: ['bang', `<path d="M30 52L58 30l28 22" /><path d="M36 48v28h44V48" class="f"/><rect x="51" y="58" width="14" height="18" rx="2" class="s"/><path d="M42 56h6M68 56h6" class="l"/>`],
   card: ['lock', `<rect x="24" y="34" width="66" height="42" rx="7" class="f"/><rect x="24.8" y="44" width="64.4" height="8" class="s" stroke="none"/><path d="M24 44h66M24 52h66"/><rect x="31" y="58" width="11" height="8" rx="2" class="l"/><path d="M50 66h14M70 66h10" class="l"/>`],
   booked: ['check', `<rect x="30" y="28" width="56" height="50" rx="7" class="f"/><path d="M30 43h56"/><rect x="30.8" y="28.8" width="54.4" height="14" rx="6.4" class="s" stroke="none"/><path d="M42 23v10M74 23v10"/>

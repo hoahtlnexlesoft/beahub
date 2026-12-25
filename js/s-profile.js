@@ -45,7 +45,7 @@ screen('c60', G6, 'Profile', {
     </div></div></div>`;
   }
 });
-ACT.signout = () => dialog(`<h2>Sign out?</h2><p class="mut">You can sign back in with your mobile number.</p><div class="row">${btn('Stay', { k: 'quiet' }).replace('<button', '<button data-close')}${btn('Sign out', { act: 'signoutDo' })}</div>`);
+ACT.signout = () => dialog(`<div class="es-dlg">${esArt('signout')}</div><h2>Sign out?</h2><p class="mut">You can sign back in with your mobile number.</p><div class="row">${btn('Stay', { k: 'quiet' }).replace('<button', '<button data-close')}${btn('Sign out', { act: 'signoutDo' })}</div>`);
 ACT.signoutDo = () => { document.querySelector('.scrim')?.remove(); go('c03'); toast('Signed out', 'See you soon', 'out'); };
 
 const pfHead = (ey, t) => `<div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">${ey}</span><h1 style="font-size:34px">${t}</h1></div>`;
@@ -193,7 +193,7 @@ screen('c68', G6, 'Delete account', { keepH1: true,
     const why = [['moon', "I don't use it anymore"], ['shield', 'Privacy concerns'], ['mail', 'Too many emails'], ['chat', 'Something else']];
     const cur = curF('del', why[0][1]);
     return `<div class="dl2">
-    <section class="dl2-hero"><span class="dl2-ic" aria-hidden="true">${ic('trash', 30)}</span>
+    <section class="dl2-hero"><span class="dl2-art">${esArt('trash', 'bad')}</span>
       <div class="dl2-ht"><h1>Delete your account?</h1><p>This can't be undone. Your profile and access to BeaHub are removed for good.</p></div></section>
     ${S.booked ? `<section class="dl2-block" role="alert"><span class="dl2-bi">${ic('lock', 20)}</span><div><b>Deletion is blocked</b><p>You have an active booking on Sat, 4 Apr. Cancel it or contact support first.</p></div>
       <div class="dl2-ba"><button class="dl2-chip" data-go="c31">${ic('cal', 16)}View booking</button><button class="dl2-chip" data-go="c66">${ic('chat', 16)}Contact support</button></div></section>` : ''}
@@ -205,7 +205,7 @@ screen('c68', G6, 'Delete account', { keepH1: true,
   }
 });
 
-ACT.delBlocked = () => { if (document.querySelector('.dlb-dlg')) return; dialog(`<div class="dlb-dlg"><span class="dlb-ic" aria-hidden="true">${ic('lock', 28)}</span>
+ACT.delBlocked = () => { if (document.querySelector('.dlb-dlg')) return; dialog(`<div class="dlb-dlg"><div class="es-dlg">${esArt('cal', 'bad', 'lock')}</div>
   <h2>You can't delete it yet</h2><p>You have an active booking. Cancel it or contact support first, then come back here.</p>
   <button class="dlb-bk" data-go="c31" data-close><span class="dlb-d"><small>SAT</small><b>4</b><small>APR</small></span><span class="dlb-bt"><b>Color Treatment</b><span>10:00 – 11:30 AM · Emily R. · Downtown</span></span>${ic('right', 18)}</button>
   <div class="dlb-a">${btn('View booking', { full: true, k: 'ink', go: 'c31', ic: 'cal' }).replace('<button', '<button data-close')}${btn('Contact support', { full: true, k: 'ghost', go: 'c66', ic: 'chat' }).replace('<button', '<button data-close')}</div>
