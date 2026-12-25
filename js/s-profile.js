@@ -179,7 +179,7 @@ screen('c67', G6, 'About & legal', {
 // Rate the app: a native-style prompt; nothing is thanked until a star is chosen and sent
 ACT.rateApp = () => {
   S.rateDraft = S.appRated || 0;
-  dialog(`<div class="rt-dlg">${ART.logo(30)}<h2>Enjoying BeaHub?</h2><p class="mut">Tap a star to rate your experience.</p>
+  dialog(`<div class="rt-dlg">${bea('rate', 'rt-bea')}<h2>Enjoying BeaHub?</h2><p class="mut">Tap a star to rate your experience.</p>
     <div class="rt-stars" role="radiogroup" aria-label="Rating">${[1, 2, 3, 4, 5].map(n => `<button class="rt-s" role="radio" aria-checked="false" aria-label="${n} star${n > 1 ? 's' : ''}" data-act="rateSet:${n}">${ic('starf', 34)}</button>`).join('')}</div>
     <p class="rt-lbl" id="rtLbl">&nbsp;</p>
     <label class="rt-note" id="rtNote" hidden><span>What could we do better?</span><textarea class="inp" rows="3" placeholder="Optional — our team reads every note"></textarea></label></div>
@@ -195,8 +195,13 @@ ACT.rateSet = v => {
 };
 ACT.rateSubmit = () => {
   const n = S.rateDraft; if (!n) return;
-  document.querySelector('.scrim')?.remove(); S.appRated = n; rerender();
-  n >= 4 ? toast('Thanks for the ' + n + ' stars', 'Opening the App Store so you can post it', 'starf') : toast('Thanks for your feedback', 'Our team will read it this week', 'chat');
+  S.appRated = n;
+  const d = document.querySelector('.rt-dlg'), dlg = d?.closest('.dlg'); if (!dlg) return;
+  const hi = n >= 4;
+  d.outerHTML = `<div class="rt-dlg rt-done">${bea('thanks', 'rt-bea')}<h2>Thank you!</h2><p class="mut">${hi ? `Your ${n} stars mean a lot to our team. Would you share them on the App Store?` : 'Our team reads every note and will follow up this week.'}</p></div>`;
+  dlg.querySelector('.row').outerHTML = `<div class="row${hi ? '' : ' rt-one'}">${hi ? btn('Maybe later', { k: 'quiet' }).replace('<button', '<button data-close') + btn('Share review', { act: 'rateStore' }) : btn('Done', {}).replace('<button', '<button data-close')}</div>`;
+};
+ACT.rateStore = () => { document.querySelector('.scrim')?.remove(); rerender(); toast('Opening the App Store', 'Thanks for helping other guests find us', 'starf');
 };
 
 // Delete account is one sheet over Security with two states: C68 can be deleted (reasons + password), C68b can't yet (dashed notice, no inputs)
