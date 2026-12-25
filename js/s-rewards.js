@@ -16,7 +16,7 @@ const rwCard = r => {
     <span class="lx-stop"><span class="lx-glass">${r.type}</span><span class="lx-glass">${r.unit === 'points' ? `${ic('crown', 12)}${r.cost} pts` : r.unit === 'visits' ? '5 visits' : 'Birthday only'}</span></span>
     <span class="lx-sb"><b>${r.title}</b><span class="lx-sdesc">${r.note}</span><span class="lx-smeta"><span>${can ? 'Ready to redeem' : r.unit === 'points' ? `${r.cost - D.user.points} pts to go` : 'Unlocks automatically'}</span><span class="lx-price">${ic('right', 16)}</span></span></span></article>`;
 };
-const lxVch = (v, go = 'c55', pick) => `<button class="lx-vch${pick === v.code ? ' on' : ''}" ${pick ? `data-act="pickV:${v.code}" aria-pressed="${pick === v.code}"` : `data-go="${go}" data-set="voucher=${v.code}"`}><span class="lx-vl"><b>${v.val.replace(' off', '')}</b><small>off</small></span><span class="lx-vr"><span class="lx-ey">${v.code}</span><b>${v.title}</b><span class="mut xs">${v.exp}</span></span><span class="lx-chev">${ic('right', 16)}</span></button>`;
+const lxVch = (v, go = 'c55') => `<button class="lx-vch" data-go="${go}" data-set="voucher=${v.code}"><span class="lx-vl"><b>${v.val.replace(' off', '')}</b><small>off</small></span><span class="lx-vr"><span class="lx-ey">${v.code}</span><b>${v.title}</b><span class="mut xs">${v.exp}</span></span><span class="lx-chev">${ic('right', 16)}</span></button>`;
 const satin = (o = {}) => `<section class="hm5-pts lx-satin"${o.go ? ` data-go="${o.go}" role="button" tabindex="0"` : ''}>
   <div class="hm5-top"><span class="hm5-ey">${ic('crown', 16)}BeaHub Rewards · ${salon().name}</span><span class="hm5-gift" aria-hidden="true">${ic('gift', 20)}</span></div>
   <div class="hm5-num"><b id="pts">${D.user.points.toLocaleString('en-US')}</b><span>Points</span></div>
@@ -91,23 +91,20 @@ screen('c53', G5, 'Redeem reward', {
 });
 ACT.redeem = (_, el) => { el.innerHTML = '<span class="spin"></span>Redeeming…'; el.disabled = true; later(() => { D.user.points -= rw().cost; S.cur.redeemed = true; go('c53', false); toast('Reward unlocked', 'A voucher is in your wallet.', 'gift'); }, 1000); };
 
-// C54: one list of vouchers. Open Duo = list on the left, the chosen voucher ready to use on the right (like C10); everywhere else tapping one opens C55
+// C54: one list of vouchers; tapping one opens C55 (on open Duo and wide iPad the list + detail frame in app.js shows C55 beside it)
 const USED_V = [{ code: 'REWARD10', title: '$10 off any service', val: '$10 off', exp: 'Used 28 Mar 2026' }];
-const duoOpen = () => document.body.classList.contains('duo') && innerWidth >= 700;
 screen('c54', G5, 'My vouchers', {
   nav: 'rewards', title: 'My vouchers',
   render: () => {
     const t = curT('vc', 'Available'), used = t === 'Used', list = used ? USED_V : t === 'Available' ? D.vouchers.filter(v => !v.offer) : [];
-    const sel = list.find(v => v.code === S.pickV) || list[0], pick = duoOpen() && sel ? sel.code : '';
     return `<div class="lx vw" data-duo-grid><div class="vw-l"><div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Wallet</span><h1 style="font-size:34px">My vouchers</h1></div>${seg(['Available', 'Used', 'Expired'], 'vc', 'Available')}</div>
     ${list.length > 1 ? `<label class="sbox" style="display:flex;width:100%">${ic('search', 18)}<input placeholder="Search vouchers" aria-label="Search vouchers" oninput="ACT.findV(this.value)"></label>` : ''}
-    ${list.length ? `<div class="lx-g2${used ? ' vw-used' : ''}">${list.map(v => lxVch(v, 'c55', pick)).join('')}</div>` : lxCard('', empty('ticket', 'No expired vouchers', 'We remind you 3 days before a voucher expires.'))}
+    ${list.length ? `<div class="lx-g2${used ? ' vw-used' : ''}">${list.map(v => lxVch(v)).join('')}</div>` : lxCard('', empty('ticket', 'No expired vouchers', 'We remind you 3 days before a voucher expires.'))}
     <p class="vw-none" hidden>No voucher matches. Try a code or a name.</p>
     ${note("One voucher per booking or order. Vouchers are validated before they're applied.")}</div>
-    <aside class="vw-r">${sel ? vxPass(sel, used) : ''}${sel && !used ? `${lxCard('How to use', `<ol class="vw-steps">${vxSteps(sel).map(([t], i) => `<li><span class="vx-n">${i + 1}</span>${t}</li>`).join('')}</ol><p class="vw-terms">Not valid for cash or with another voucher.</p>`)}<div class="vw-a">${sel.shopOnly ? btn('Shop now', { full: true, go: 'c36', ar: true }) : btn('Use in booking', { full: true, act: `useV:${sel.code}`, ar: true })}</div>` : ''}${sel && !used ? '' : lxCard('Get another voucher', `<p class="vx-terms">Turn your ${D.user.points.toLocaleString('en-US')} points into a voucher for your next visit.</p>${btn('Browse rewards', { go: 'c51', ar: true })}`)}</aside></div>`;
+    ${list.length ? '' : `<aside class="vw-r">${lxCard('Get another voucher', `<p class="vx-terms">Turn your ${D.user.points.toLocaleString('en-US')} points into a voucher for your next visit.</p>${btn('Browse rewards', { go: 'c51', ar: true })}`)}</aside>`}</div>`;
   }
 });
-ACT.pickV = c => { S.pickV = c; const q = document.querySelector('.vw .sbox input')?.value; rerender(); if (q) ACT.findV(q); };
 ACT.findV = q => { const t = q.trim().toLowerCase(); let n = 0; document.querySelectorAll('.vw .lx-vch').forEach(e => { e.hidden = !!t && !e.textContent.toLowerCase().includes(t); n += !e.hidden; }); document.querySelector('.vw-none').hidden = n > 0; };
 
 const vxBars = code => { let x = 0, r = ''; const seq = [2, 1, 1, 2, 3, 2]; [...('*' + code + '*')].forEach((ch, i) => { const n = ch.charCodeAt(0) * 7 + i * 13; for (let k = 0; k < 6; k++) { const w = 1 + ((n >> k) + seq[k]) % 3; if (k % 2 === 0) r += `<rect x="${x}" width="${w}" height="44"/>`; x += w; } x += 1; }); return `<svg class="vx-bars" viewBox="0 0 ${x} 44" preserveAspectRatio="none" aria-hidden="true">${r}</svg>`; };

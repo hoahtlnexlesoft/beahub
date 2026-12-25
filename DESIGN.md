@@ -203,4 +203,5 @@ and publish every file that differs (patch mode) — not just the ones you touch
 - Section titles sit on the card they name: 6 between title and card (`--tt`), and the gap above is the normal block gap plus 8 (`--ts`), on every page and device. Titles line up with the card's left edge. Check with `python3 tools/title-gap-audit.py`.
 - C59 on the open Duo is the iPad landscape layout: form left, card preview and payment right.
 - Bea is 96 on phone and Duo, 104 on iPad (`--bea`), tick badge 26. Above a page heading (C62, C70, C71): 28 between the medallion and the heading.
-- C54 My vouchers on the open Duo: list on the left, the chosen voucher in full on the right: pass, how to use, terms, Use in booking (same idea as C10). Folded, phone and iPad: the list only, tapping one opens C55.
+- Lists with a detail page (C54, C57, C13, C16…) show both on open Duo and wide iPad through `mdWrap` in js/app.js: the right side is the real detail page, so nothing is shortened or written twice.
+- Type: Be Vietnam Pro for headings, card titles and names on every device; serif only for the header title, prices and big figures. Check with `python3 tools/font-audit.py`.
