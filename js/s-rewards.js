@@ -128,7 +128,7 @@ screen('c55', G5, 'Voucher details', {
       ${lxCard('How to use', `<ol class="vx-steps">${step(1, v.shopOnly ? 'Add products to your bag' : 'Book a service', v.shopOnly ? 'Anything in the BeaHub shop qualifies.' : 'Pick any eligible service, stylist and time.')}${step(2, 'Applied at review', 'We add the voucher before you confirm — no code to type.')}${step(3, 'Or show it in salon', 'Reception scans the barcode at checkout.')}</ol>`)}
       ${lxCard('Terms', `<p class="vx-terms">One voucher per ${v.shopOnly ? 'order' : 'booking'}. ${v.title} cannot be exchanged for cash or combined with other vouchers. Valid at all BeaHub salons until ${until}.</p>`)}
     </div>
-    <aside class="side"><div class="lx-card vx-act">${v.shopOnly ? btn('Shop now', { full: true, go: 'c36', ar: true }) : btn('Use in booking', { full: true, act: `useV:${v.code}`, ar: true }) + btn('Shop now', { full: true, k: 'ghost', go: 'c36' })}</div></aside></div>`;
+    <aside class="side"><div class="lx-card vx-act acts">${v.shopOnly ? btn('Shop now', { full: true, go: 'c36', ar: true }) : btn('Use in booking', { full: true, act: `useV:${v.code}`, ar: true }) + btn('Shop now', { full: true, k: 'ghost', go: 'c36' })}</div></aside></div>`;
   }
 });
 ACT.copy = t => { try { navigator.clipboard.writeText(t).then(() => toast('Copied', t, 'copy'), () => toast('Copy this code', t, 'copy')); } catch (e) { toast('Copy this code', t, 'copy'); } };

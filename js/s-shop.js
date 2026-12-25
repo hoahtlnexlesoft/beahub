@@ -256,7 +256,7 @@ screen('c44', G4, 'Cancel order', { keepH1: true,
   render: () => `<div class="split"><div class="lx"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Orders</span><h1 style="font-size:34px">Cancel this order?</h1></div>${orderMini}
     <div class="col"><span class="flabel">Reason</span><div class="g2">${['Changed my mind', 'Ordered by mistake', 'Found better price', 'Other'].map(r => opt(curF('oc', 'Changed my mind') === r, r, '', `filter:oc:${r}`)).join('')}</div></div>
     ${field('Note (optional)', '', { id: 'oc-n', area: true, ph: 'Anything the salon should know?' })}${note("If you've already paid, the salon will process your refund after the order is cancelled.")}</div>
-    <aside class="side"><div class="lx-card">${btn('Cancel order', { full: true, k: 'danger', act: 'ocDo' })}${btn('Keep order', { full: true, k: 'quiet', act: 'back' })}</div></aside></div>`
+    <aside class="side"><div class="lx-card acts">${btn('Cancel order', { full: true, k: 'danger', act: 'ocDo' })}${btn('Keep order', { full: true, k: 'quiet', act: 'back' })}</div></aside></div>`
 });
 ACT.ocDo = () => { D.orders[0].st = 'Cancelled'; S.tab.ord = 'Cancelled'; go('c43'); toast('Order cancelled', 'ORD-003 · refund in 3–5 days', 'check'); };
 

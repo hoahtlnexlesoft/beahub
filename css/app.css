@@ -6084,3 +6084,22 @@ html.th-brand .ab3-ic,html.th-brand .ab3-nic{background:#FCE8F1;color:#D4246E}
 .dl2-dock .btn:disabled{background:#ECE8EA!important;color:#A39BA3!important;box-shadow:none!important;filter:none!important;opacity:1!important;background-image:none!important}
 .dl2-dock .btn:disabled svg{color:#A39BA3!important}
 .dl2-dock .btn:disabled::before,.dl2-dock .btn:disabled::after{display:none!important}
+
+/* Danger zone (C64): soft red card, so an action that can't be undone never looks like an ordinary setting */
+html body .view .lx-card.dzc{--dz:light-dark(#B3261E,#F2A49E);display:grid!important;gap:12px;background:light-dark(#FFF5F4,#2C1A1A)!important;border:1px solid light-dark(#F3CFCB,#5A2E2B)!important;box-shadow:none!important}
+.dzc-r{display:flex;align-items:center;gap:12px}
+.dzc-r>span:last-child{display:grid;gap:3px;min-width:0}
+.dzc-r b{font-size:15px;color:var(--ink)}
+.dzc-r small{font-size:13px;line-height:1.45;color:light-dark(#75524F,#D9B8B5)}
+.dzc-i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:light-dark(#FBDEDB,#4A2523);color:var(--dz);--t1:light-dark(#F0A9A3,#7A2E29);--t2:light-dark(#F9D2CE,#5A2422)}
+html body .view .dzc .btn.btn{margin-top:4px;height:48px;background:var(--surf)!important;color:var(--dz)!important;border:1px solid light-dark(#E9B1AC,#7A3F3B)!important;box-shadow:none!important;transition:background .15s,color .15s}
+@media (hover:hover){html body .view .dzc .btn.btn:hover{background:light-dark(#C5342C,#F2A49E)!important;border-color:transparent!important;color:light-dark(#fff,#2C1A1A)!important}}
+.dzc-r{gap:16px}
+html body .view .dzc .btn.btn{width:100%!important;max-width:none!important;justify-self:stretch}
+@media (min-width:700px) and (orientation:portrait){html body:not(.duo) .view .lx-card.dzc{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:24px}.dzc>.eyebrow{grid-column:1/-1}html body:not(.duo) .view .dzc .btn.btn{width:200px!important;margin:0}}
+.dev-all{--dvx:calc(var(--sp,16px) - 1px)}
+@media (min-width:761px){.dev-all{--dvx:24px}}
+/* Buttons at the end of a page stand on the page itself: a card is for information, not for wrapping buttons (C44, C55, C65, C66) */
+html body .view .lx-card.acts.acts.acts.acts{display:grid!important;gap:12px;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible}
+html body .view .acts .btn.btn{width:100%!important;max-width:none!important;margin:0}
+.acts>p{margin:4px 0 0}

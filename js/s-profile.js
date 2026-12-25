@@ -118,7 +118,7 @@ screen('c64', G6, 'Security', {
   render: () => `${pfHead('Preferences', 'Security')}${subNav('c64')}<div class="split"><div class="sec">
     <div class="lx-card"><div class="list">${li('lock', 'Change password', 'Last changed 3 months ago', ic('right', 18), { act: 'pw' })}${li('face', 'Biometric unlock', 'Use Face ID on this device', sw('bio', true, 'Biometric unlock'))}</div></div>
     <div class="lx-card"><h3 style="margin-bottom:8px">Active devices</h3><div class="list">${li('device', 'iPad Air · this device', 'Vancouver, BC · now', tag('Current', 'ok'))}${(S.devs ?? 1) ? li('laptop', 'MacBook Air', 'Vancouver, BC · 2 days ago', btn('Sign out', { k: 'ghost', sm: true, act: 'devOut' })) : ''}</div>${(S.devs ?? 1) ? `<div class="dev-all">${btn('Sign out all other devices', { full: true, k: 'quiet', act: 'devAll' })}</div>` : ''}</div>
-  </div><aside class="side"><div class="lx-card" style="border-color:var(--bsoft)"><span class="eyebrow dz">Danger zone</span><b>Delete account</b><p class="mut sm">Permanently remove your account and data.</p>${btn('Delete account', { k: 'ghost', full: true, go: 'c68' })}</div></aside></div>`
+  </div><aside class="side"><section class="lx-card dzc" aria-labelledby="dz-h"><span class="eyebrow dz">Danger zone</span><div class="dzc-r"><span class="dzc-i" aria-hidden="true">${ic('trash', 20)}</span><span><b id="dz-h">Delete account</b><small>Permanently removes your account and data. This can't be undone.</small></span></div>${btn('Delete account', { k: 'ghost', full: true, go: 'c68' })}</section></aside></div>`
 });
 ACT.devOut = () => { S.devs = 0; rerender(); toast('Signed out', 'MacBook Air', 'out'); };
 ACT.devAll = () => { S.devs = 0; rerender(); toast('Signed out', 'All other devices', 'out'); };
@@ -130,7 +130,7 @@ screen('c65', G6, 'Language & region', {
   render: () => `${pfHead('Preferences', 'Language & region')}${subNav('c65')}<div class="split"><div class="sec">
     <div class="lx-card"><span class="flabel">Language</span><div class="g3">${['English', 'Français', 'Tiếng Việt'].map(l => opt(curF('lang', 'English') === l, l, '', `filter:lang:${l}`)).join('')}</div><span class="hint">Your preference is saved. This version's screens stay in English.</span></div>
     <div class="lx-card"><div class="list">${li('wallet', 'Currency · CAD · Canadian dollars', 'Prices and charges. Downtown charges in Canadian dollars. Prices are never converted at checkout.', '')}${li('clock', 'Salon timezone · America/Vancouver', 'Appointment times are always shown in the salon\'s timezone, so a 10:00 AM slot means 10:00 AM at Downtown.', '')}${li('sun', 'Time format · 12-hour · 10:00 AM', 'Displayed format. Times use the salon\'s 12-hour format.', '')}</div></div>
-  </div><aside class="side"><div class="lx-card">${btn('Save', { full: true, act: 'toast:Saved|Language & region updated|globe' })}</div></aside></div>`
+  </div><aside class="side"><div class="lx-card acts">${btn('Save', { full: true, act: 'toast:Saved|Language & region updated|globe' })}</div></aside></div>`
 });
 
 screen('c66', G6, 'Help & support', {
@@ -138,7 +138,7 @@ screen('c66', G6, 'Help & support', {
   render: () => `${pfHead('Support', 'How can we help?')}${subNav('c66')}<label class="sbox" style="width:100%;display:flex;height:56px">${ic('search')}<input placeholder="Search help articles" aria-label="Search help articles"></label>
     <div class="g4 pf-help">${[['cal', 'Bookings'], ['card', 'Payments'], ['crown', 'Rewards'], ['user', 'Account']].map(([i, t]) => `<button class="card flat hov" style="display:grid;gap:12px;text-align:left" data-act="toast:${t} articles|Opening the help centre|${i}">${lxIc(i)}<b>${t}</b><span class="mut sm">Browse articles</span></button>`).join('')}</div>
     <div class="split"><div class="lx-card"><h3 style="margin-bottom:8px">Contact</h3><div class="list">${li('phone', 'Call Downtown', D.user.phone, '')}${li('mail', 'Email the salon', 'hello@beahub.ca', '')}${li('nav', 'Directions', '1188 Robson St', ic('right', 18), { go: 'c18' })}</div></div>
-    <div class="lx-card">${btn('Chat with support', { full: true, ic: 'chat', act: 'toast:Support chat|A team member will reply in a few minutes|chat' })}${btn('Report a problem', { full: true, k: 'ghost', ic: 'alert', go: 'c70' })}<p class="xs mut" style="text-align:center">BeaHub 1.0.0 · build 742</p></div></div>`
+    <div class="lx-card acts">${btn('Chat with support', { full: true, ic: 'chat', act: 'toast:Support chat|A team member will reply in a few minutes|chat' })}${btn('Report a problem', { full: true, k: 'ghost', ic: 'alert', go: 'c70' })}<p class="xs mut" style="text-align:center">BeaHub 1.0.0 · build 742</p></div></div>`
 });
 
 screen('c67', G6, 'About & legal', {
