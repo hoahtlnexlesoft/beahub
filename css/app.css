@@ -5921,3 +5921,13 @@ body{line-height:1.45}
 .dev-all{margin:4px calc(var(--dvx,16px)*-1) calc(var(--dvx,16px)*-1);padding:4px 8px;border-top:1px solid var(--line)}
 .dev-all .btn.btn{width:100%!important;max-width:none!important;height:48px!important;font-size:15px!important}
 html body .eyebrow.dz.dz{color:light-dark(#B3261E,#F2A49E)!important}
+/* Verify contact (c62) hero art: glossy pink shield with a white tick on soft blush halo rings (same family as the success mark) */
+.card .vc-ic>svg.vc-art{width:120px!important;height:120px!important;filter:none;overflow:visible}
+.cmp .card .vc-ic>svg.vc-art{width:104px!important;height:104px!important}
+.vc-art .vc-h2{fill:light-dark(#FBEAF1,#3A2433)}
+.vc-art .vc-h1{fill:light-dark(#F7D9E6,#4A2A3E)}
+.vc-art .vc-sh{fill:rgb(158 33 96/.22);filter:blur(3px)}
+.vc-art>path:first-of-type{filter:drop-shadow(0 6px 8px rgb(158 33 96/.3))}
+.vc-art .vc-dot{fill:light-dark(#E7A3C2,#8A4A6E)}
+.vc-art .vc-spk{fill:#E9B65A}
+.vc-ic{margin-bottom:-4px}
