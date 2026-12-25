@@ -1,0 +1,43 @@
+name: beahub
+description: BeaHub customer and staff apps (Flutter port of the web prototype).
+publish_to: 'none'
+version: 1.0.0+742
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_svg: ^2.0.10
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/img/
+  fonts:
+    - family: BeVietnamPro
+      fonts:
+        - asset: assets/fonts/BeVietnamPro-400.ttf
+          weight: 400
+        - asset: assets/fonts/BeVietnamPro-500.ttf
+          weight: 500
+        - asset: assets/fonts/BeVietnamPro-600.ttf
+          weight: 600
+        - asset: assets/fonts/BeVietnamPro-700.ttf
+          weight: 700
+        - asset: assets/fonts/BeVietnamPro-800.ttf
+          weight: 800
+    - family: NotoSerifDisplay
+      fonts:
+        - asset: assets/fonts/NotoSerifDisplay-400.ttf
+          weight: 400
+        - asset: assets/fonts/NotoSerifDisplay-500.ttf
+          weight: 500
+        - asset: assets/fonts/NotoSerifDisplay-600.ttf
+          weight: 600
