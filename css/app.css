@@ -5912,3 +5912,7 @@ body{line-height:1.45}
 .check>span{top:0!important;padding-top:2px}
 /* choices with their own frame in a sheet (Gender, Home salon, Language) need air between them; the Sort sheet keeps its tight, frameless rows */
 .scrim .sh-opts{gap:12px}
+/* Verify contact (c62): the shield stands on its own — no tile, larger, brand pink */
+.vc-ic{display:grid;place-items:center;width:auto;height:auto;padding:0;background:none!important;box-shadow:none!important;color:var(--rose);line-height:0}
+.card .vc-ic>svg.i{width:64px!important;height:64px!important;stroke-width:1.5;filter:drop-shadow(0 8px 14px rgb(190 45 105/.22))}
+.cmp .card .vc-ic>svg.i{width:56px!important;height:56px!important}
