@@ -176,7 +176,7 @@ screen('c13', G2, 'Services', {
     ${t === 'Services' ? `${searchSort('Search services', so[1], sort === 'Recommended', ' data-go-focus="c11"')}
       <div class="lx-scroll">${chips(['All', ...D.cats], 'svc', 'All')}</div>
       <span class="mut sm lx-count">${list.length} ${list.length===1?"service":"services"} · ${so[1]}</span>
-      ${first ? `<div class="lx-grid">${lxSvc(first, { wide: true })}${rest.map(s => lxSvc(s)).join('')}</div>` : empty('spark', 'Nothing here yet', 'Try another category.')}`
+      ${first ? `<div class="lx-grid">${lxSvc(first, { wide: true })}${rest.map((s, i) => lxSvc(s, { right: !i })).join('')}</div>` : empty('spark', 'Nothing here yet', 'Try another category.')}`
       : `<div class="lx-grid">${lxSvc(D.combo, { wide: true })}${lxCard('Why book a combo?', lxChecks(['One specialist for the whole appointment', 'You never move chairs', 'A combo price lower than booking each service']))}</div>`}
     ${note('All prices in CAD. Pay at the salon. Combos are listed separately.')}</div>
     ${S.sortOpen ? sortSheet(sort, list.length) : ''}`;

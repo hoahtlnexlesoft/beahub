@@ -46,7 +46,7 @@ const lxQuote = (q, who, r = '5.0') => `<figure class="lx-quote"><div class="lx-
 // Photo tile for a service (image-led, caption on a fade).
 function lxSvc(s, o = {}) {
   const go = s.id === 'combo' ? 'c15' : 'c14';
-  return `<article class="lx-svc${o.wide ? ' wide' : ''}" data-go="${go}" data-set="svc=${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}">
+  return `<article class="lx-svc${o.wide ? ' wide' : ''}"${o.right ? ' data-duo-right' : ''} data-go="${go}" data-set="svc=${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}">
     <span class="lx-sph" aria-hidden="true">${ART.service(s.cat)}</span>
     <span class="lx-stop"><span class="lx-glass">${s.cat}</span><span class="lx-glass">${ic('star', 12)}${s.rate}</span></span>
     <span class="lx-sb"><b>${s.name}</b><span class="lx-smeta"><span>${ic('clock', 14)}${s.min} min</span><span class="lx-price">${s.was ? `<s>${money(s.was)}</s>` : ''}${money(s.price)}</span></span>${o.wide && s.desc ? `<span class="lx-sdesc">${s.desc}</span>` : ''}</span></article>`;
