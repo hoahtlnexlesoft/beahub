@@ -70,6 +70,7 @@ const ES_BADGE = {
   heart: '<path d="M88 29.5s-5-3-5-6.4a2.6 2.6 0 0 1 5-1 2.6 2.6 0 0 1 5 1c0 3.4-5 6.4-5 6.4z"/>'
 };
 const ES_ART = {
+  home: ['bang', `<path d="M30 52L58 30l28 22" /><path d="M36 48v28h44V48" class="f"/><rect x="51" y="58" width="14" height="18" rx="2" class="s"/><path d="M42 56h6M68 56h6" class="l"/>`],
   card: ['lock', `<rect x="24" y="34" width="66" height="42" rx="7" class="f"/><rect x="24.8" y="44" width="64.4" height="8" class="s" stroke="none"/><path d="M24 44h66M24 52h66"/><rect x="31" y="58" width="11" height="8" rx="2" class="l"/><path d="M50 66h14M70 66h10" class="l"/>`],
   booked: ['check', `<rect x="30" y="28" width="56" height="50" rx="7" class="f"/><path d="M30 43h56"/><rect x="30.8" y="28.8" width="54.4" height="14" rx="6.4" class="s" stroke="none"/><path d="M42 23v10M74 23v10"/>
     ${[0, 1, 2, 3].map(c => [0, 1].map(r => `<rect x="${38 + c * 11}" y="${50 + r * 11}" width="7" height="7" rx="2" class="${c === 1 && r === 1 ? 'a' : 'g'}" stroke="none"/>`).join('')).join('')}<path d="M50 64.6l1.6 1.6 3-3.4" class="ck"/>`],

@@ -293,7 +293,9 @@ ACT.addrMap = i => { const [n, a, c] = S.addrs[i]; dialog(`<div class="ad3-sheet
   <span class="lx-ey">${n}</span><h2>${a}</h2><p class="mut" style="margin:0">${c}</p>
   <div class="row">${btn('Copy address', { k: 'ghost', ic: 'copy', act: `toast:Address copied|${a}|copy` })}${btn('Open in Maps', { ic: 'nav', act: 'toast:Opening Maps|' + a + '|nav' })}</div></div>`); };
 ACT.defAddr = i => { S.addrs.forEach((a, k) => a[3] = +(k == i)); rerender(); toast('Default address updated', S.addrs[i][0], 'pin'); };
-ACT.delAddr = i => { S.addrs.splice(i, 1); rerender(); toast('Address deleted', '', 'trash'); };
+// deleting asks first (it can't be undone); the dialog names the address so the right one goes
+ACT.delAddr = i => { const [n, a, c] = S.addrs[i]; dialog(`<div class="es-dlg">${esArt('home')}</div><h2>Delete this address?</h2><p class="mut"><b style="color:var(--ink)">${n}</b> · ${a}, ${c} will be removed from your saved addresses. This can't be undone.</p><div class="row">${btn('Keep it', { k: 'quiet' }).replace('<button', '<button data-close')}${btn('Delete', { k: 'danger', act: `delAddrDo:${i}` })}</div>`); };
+ACT.delAddrDo = i => { document.querySelector('.scrim')?.remove(); const n = S.addrs[i][0]; S.addrs.splice(i, 1); rerender(); toast('Address deleted', n, 'trash'); };
 ACT.addAddr = () => { const d = dialog(`<h2>Address</h2>${field('Label', 'Home', { id: 'ad-l' })}${field('Street', '', { id: 'ad-s', ac: 'street-address' })}<div class="g2">${field('City', 'Vancouver', { id: 'ad-c' })}${field('Postal code', '', { id: 'ad-p', ac: 'postal-code' })}</div><div class="row">${btn('Cancel', { k: 'quiet' }).replace('<button', '<button data-close')}${btn('Save address', { act: 'saveAddr' })}</div>`); };
 ACT.saveAddr = () => { const s = document.getElementById('ad-s').value.trim(); if (!s) { document.getElementById('ad-s').focus(); return; } S.addrs.push([document.getElementById('ad-l').value || 'Other', s, `${document.getElementById('ad-c').value}, BC ${document.getElementById('ad-p').value}`, 0]); document.querySelector('.scrim').remove(); rerender(); toast('Address saved', s, 'pin'); };
 
