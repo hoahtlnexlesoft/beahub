@@ -6557,24 +6557,6 @@ body.duo .drail .dtabs .dtab::before{top:3px!important;width:68px!important;heig
 body.duo .drail .dtabs .dtab{padding-top:13px!important}
 /* Duo folded: chip rows and carousels stop at the page's right margin, so they keep the same 24pt gap before the menu (Triet 25 Dec) */
 body.dfold .dshell:not(.dwide):not(.dtwo)>.main{clip-path:inset(-20px 11px -20px -20px)!important}
-/* Bea v3 — no ring, no disc: just the head and shoulders, fading softly into the page at the bottom */
-.bea-medal{background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
-.bea-medal::after{display:none!important}
-.bea-medal img.es-bea{-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 96%);mask-image:linear-gradient(180deg,#000 62%,transparent 96%);filter:drop-shadow(0 10px 14px rgb(120 60 40/.10))!important;padding-top:0!important}
-.ok-bea .ok-badge{right:4px;bottom:22px}
-/* Bea v4 — whole character, never cropped: standing on a soft ground shadow */
-.bea-medal{width:auto!important;height:auto!important;display:grid!important;justify-items:center;padding-bottom:6px!important}
-.bea-medal img.es-bea{position:relative!important;inset:auto!important;width:auto!important;height:150px!important;max-height:none!important;object-fit:contain!important;-webkit-mask-image:none!important;mask-image:none!important;filter:none!important;padding:0!important}
-.bea-medal::before{content:"";position:absolute;left:50%;bottom:2px;width:84px;height:12px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgb(120 60 70/.20),transparent);z-index:-1}
-.empty .bea-medal img.es-bea{height:136px!important}
-.es-dlg .bea-medal img.es-bea,.dl2-art .bea-medal img.es-bea{height:124px!important}
-.scrim.sheet .dls .bea-medal img.es-bea{height:104px!important}
-.ok-bea .bea-medal img.es-bea{height:160px!important}
-.ok-bea .ok-badge{right:-10px;bottom:auto;top:40px}
-.srn-hero .bea-medal img.es-bea{height:150px!important}
-.bea-medal img.es-bea{max-width:none!important}
-.state-card .bea-medal img.es-bea{height:144px!important}
-
 /* ===== Even card padding on Duo (tools/pad-audit.py checks it): 12 from every edge to the content.
    One-row cards use 12 on all four sides; in list cards the card gives the 12, so the first row has no top padding and the last no bottom padding ===== */
 html body.duo.cmp .view :is(.lx-ticket,.vcx,.ad3-add,.wl-add,.gfd-t,.pf3-st,.hm7-pts,.gfd-ch,.gfd-q){padding:12px!important}
