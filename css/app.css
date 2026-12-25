@@ -6389,20 +6389,20 @@ body.duo:not(.dfold):has(.dtwo)>.scrim>.dlg,body.duo:not(.dfold):has(.dtwo) #toa
 .dtwo .view>.wrap.dsolo:has(>.card)>.card.card{align-content:center!important;row-gap:12px!important}
 .dtwo .view>.wrap.dsolo>.card>:first-child:is(svg),.dtwo .view>.wrap.dsolo>.card>:first-child svg{width:220px!important;height:auto!important;max-height:240px}
 .lc2-meta>.row,.lc2-note .link{white-space:nowrap;flex:none}
-/* ===== C09 Home, iPhone Duo open: the folded order cut once at the points row. Three rows of 253 / 364 / 330 with 24 between, so both columns line up with plain stacked cards ===== */
+/* ===== C09 Home, iPhone Duo open: the folded order cut once at the team. Rows: visit 253 + points 62 | team 339; picked | bestsellers 290; offers | bestsellers 256; 24 between, so both columns line up with plain stacked cards ===== */
 .hm7-duo{display:none!important}
 .dtwo .hm7.dpair>.dcol.dcol{gap:24px!important}
-.dtwo .hm7 :is(.hm7-search,.hm7-a-team){display:none!important}
+html .dtwo .hm7.hm7 :is(.hm7-search,.hm7-a-team){display:none!important}
 .dtwo .hm7 .hm7-hero{height:253px;min-height:0}
 .dtwo .hm7 .hm7-pts{height:62px;border-radius:20px;box-shadow:0 0 0 1px rgb(20 15 22/.05)}
 .dtwo .hm7 .hm7-sec{display:grid!important;grid-template-rows:24px minmax(0,1fr);gap:10px}
 .dtwo .hm7 .hm7-row{display:grid!important;grid-auto-flow:row!important;grid-template-columns:1fr 1fr!important;gap:16px;margin:0!important;padding:0!important;overflow:visible}
-.dtwo .hm7 .hm7-a-pick{height:364px}.dtwo .hm7-a-pick .hm7-row>:nth-child(n+3){display:none}
+.dtwo .hm7 .hm7-a-pick{height:290px}.dtwo .hm7-a-pick .hm7-row>:nth-child(n+3){display:none}
 .dtwo .hm7-svc{grid-template-rows:minmax(0,1fr) auto;gap:10px}.dtwo .hm7-ph{position:relative;aspect-ratio:auto;height:auto;border-radius:20px}.dtwo .hm7-ph :is(img,svg){position:absolute;inset:0}
-.dtwo .hm7 .hm7-a-list{height:167px}
-.dtwo .hm7 .hm7-a-off{height:330px}.duo.cmp .dtwo .hm7 .hm7-offers.hm7-offers{display:grid!important;grid-auto-flow:row!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:minmax(0,1fr);gap:12px;margin:0!important;padding:0!important;overflow:visible}
+.dtwo .hm7 .hm7-a-list{height:339px}
+.dtwo .hm7 .hm7-a-off{height:256px}.duo.cmp .dtwo .hm7 .hm7-offers.hm7-offers{display:grid!important;grid-auto-flow:row!important;grid-template-columns:1fr 1fr!important;grid-auto-rows:minmax(0,1fr);gap:16px;margin:0!important;padding:0!important;overflow:visible}
 .dtwo .hm7 .hm7-offers>:nth-child(n+3){display:none}.dtwo .hm7 .hm7-offers>.ofx{min-height:0;border-radius:20px}.dtwo .hm7 .hm7-offers .ofx-b{padding:14px 16px;gap:6px;width:62%}.dtwo .hm7 .hm7-offers .ofx-b h3{font-size:22px}
-.dtwo .hm7 .hm7-a-best .hm7-row{gap:24px 16px;grid-auto-rows:330px}.duo.cmp .dtwo .hm7-a-best .lxp-ph{aspect-ratio:auto!important;height:auto}
+.dtwo .hm7 .hm7-a-best .hm7-row{gap:24px 16px;grid-auto-rows:256px}.duo.cmp .dtwo .hm7-a-best .lxp-ph{aspect-ratio:auto!important;height:auto}
 .dtwo .hm7-a-best .lxp{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto}.dtwo .hm7-p4{display:grid!important}
 .hm7-list{display:grid;grid-auto-rows:1fr;padding:4px 16px;border-radius:20px;background:var(--surf);border:1px solid var(--line)}
 .hm7-list button{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:14px;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
@@ -6421,3 +6421,6 @@ html body.duo .dtwo .dtop .dts.dts{display:flex!important;margin-left:auto;width
 /* C36 open Duo: Bestsellers and New arrivals are on screen together, so a product shows in only one of them */
 .dtwo .shp-best .lxp:nth-child(n+3){display:none}
 .dtwo .hm7-a-best .lxp-b>b{font-size:15px!important;letter-spacing:-.02em;white-space:nowrap}
+.ofx-cta{white-space:nowrap;flex:none}
+.dtwo .hm7 .hm7-a-list{padding-top:6px}
+.dtwo .hm7 .hm7-offers .ofx-b{width:72%}
