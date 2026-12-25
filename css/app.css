@@ -5694,3 +5694,6 @@ body.duo #toasts{bottom:24px}
 /* Home v7 fix — side padding on scroll rows (snap no longer pulls the first card to the screen edge) */
 .hm7-row,.hm7 .hm3-row{scroll-padding-inline:16px}
 @media (max-width:760px){.hm7 .hm7-offers>*{flex-basis:82%}}
+/* Home v7 — lighter section titles (800 read heavy and rough) */
+.hm7 .hm7-sh h2{font:600 20px/1.2 var(--hs)!important;letter-spacing:-.015em!important;color:var(--ink,#1E1A1D)}
+@media (min-width:761px){.hm7 .hm7-sh h2{font-size:22px!important}}
