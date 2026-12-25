@@ -5519,3 +5519,22 @@ html.th-brand :is(.chip.on,.date.on,.mp-chip.on,.slot.on){font-weight:700}
 html.th-brand .shell .tabs .mid .tb-i,html.th-brand .shell .tabs .mid .tb-i *,html.th-brand :is(.bk-ck,.vx-n){color:#fff!important}
 html.th-brand .shell .tabs .mid .tb-i svg.i .t1,html.th-brand .shell .tabs .mid .tb-i .tab-ic .t1{fill:rgb(255 255 255/.28)!important}
 html.th-brand .sh-opt.on .sh-rd{color:#fff}
+/* Addresses v3.1: bigger tappable map, divider + icon actions row, map sheet */
+.ad3{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}
+.ad3-top{display:flex;gap:14px;padding:14px 14px 12px}
+.ad3-map{width:92px;height:92px;border:0;padding:0;cursor:pointer;background:#EFEAE4;border-radius:16px}
+.ad3-map:hover .lx-map svg{transform:scale(1.06)}.ad3-map .lx-map svg{transition:transform .35s}
+.ad3-zoom{position:absolute;right:6px;bottom:6px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgb(255 255 255/.92);color:var(--ink);box-shadow:0 2px 6px rgb(0 0 0/.18);transform:rotate(-45deg)}
+.ad3-b{align-self:center}
+.ad3-b p{font-size:14.5px}
+.ad3-acts{margin:0;display:flex;align-items:center;gap:4px;padding:6px 8px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 55%,var(--surf))}
+.ad3-acts button{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:10px;color:var(--ink);font:600 13px/1 inherit}
+.ad3-acts button:hover{background:var(--surf)}
+.ad3-acts button+button{margin-left:0}.ad3-acts button+button::before{display:none}
+.ad3-acts .del{margin-left:auto!important;color:var(--mut);padding:0 10px}
+.ad3-sheet{display:grid;gap:6px}
+.ad3-big{position:relative;height:200px;border-radius:18px;overflow:hidden;margin:-4px 0 10px}
+.ad3-big .lx-map{position:absolute;inset:0;border-radius:0;margin:0}.ad3-big .lx-map>:not(svg){display:none!important}.ad3-big .lx-map svg{width:100%;height:100%}
+.ad3-pin.lg{width:44px;height:44px}
+.ad3-sheet h2{margin:0}
+.ad3-sheet .row{margin-top:12px}

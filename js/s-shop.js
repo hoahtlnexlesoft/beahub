@@ -281,14 +281,17 @@ screen('c47', G4, 'Addresses', {
   nav: 'profile', title: 'Addresses', crumb: 'Profile',
   render: () => `<div class="lx ad3-wrap">
     <div class="ad3-list">${S.addrs.map(([n, a, c, d], i) => `<article class="ad3${d ? ' def' : ''}">
-      <span class="ad3-map" aria-hidden="true">${lxMap(n)}<i class="ad3-pin">${ic(n === 'Home' ? 'home' : n === 'Work' ? 'store' : 'pin', 16)}</i></span>
-      <div class="ad3-b"><div class="ad3-t"><b>${n}</b>${d ? '<span class="ad3-def"><i></i>Default</span>' : ''}</div>
-        <p>${a}<br>${c}</p><small>Sarah Johnson · (604) 555-0101</small>
-        <div class="ad3-acts">${d ? '' : `<button data-act="defAddr:${i}">Set as default</button>`}<button data-act="addAddr">Edit</button><button class="del" data-act="${d ? 'toast:Choose another default first|Your default address cannot be deleted|alert' : `delAddr:${i}`}">Delete</button></div></div></article>`).join('')}
+      <div class="ad3-top"><button class="ad3-map" data-act="addrMap:${i}" aria-label="Open ${n} on the map">${lxMap(n)}<i class="ad3-pin">${ic(n === 'Home' ? 'home' : n === 'Work' ? 'store' : 'pin', 15)}</i><span class="ad3-zoom">${ic('arrow', 12)}</span></button>
+        <div class="ad3-b"><div class="ad3-t"><b>${n}</b>${d ? '<span class="ad3-def"><i></i>Default</span>' : ''}</div><p>${a}<br>${c}</p><small>Sarah Johnson · (604) 555-0101</small></div></div>
+      <div class="ad3-acts"><button data-act="addrMap:${i}">${ic('nav', 15)}Map</button><button data-act="addAddr">${ic('edit', 15)}Edit</button>${d ? '' : `<button data-act="defAddr:${i}">${ic('check', 15)}Set default</button>`}<button class="del" aria-label="Delete ${n}" data-act="${d ? 'toast:Choose another default first|Your default address cannot be deleted|alert' : `delAddr:${i}`}">${ic('trash', 15)}</button></div></article>`).join('')}
     <button class="addnew ad3-add" data-act="addAddr"><span class="addnew-i">${ic('plus', 18)}</span><span class="bk-in"><b>Add a new address</b><small>Home, work or a gift recipient</small></span>${ic('right', 16)}</button></div>
     <p class="ad3-note">${ic('info', 16)}At least one address is needed for delivery at checkout.</p></div>`
 });
 S.addrs = [['Home', '88 Pacific Blvd', 'Vancouver, BC V6B 5A3', 1], ['Work', '1055 West Georgia St', 'Vancouver, BC V6E 3P3', 0]];
+// tapping an address (or its map) opens it on a map sheet: big map, pin, address, then Open in Maps / Copy
+ACT.addrMap = i => { const [n, a, c] = S.addrs[i]; dialog(`<div class="ad3-sheet"><div class="ad3-big">${lxMap(n)}<i class="ad3-pin lg">${ic(n === 'Home' ? 'home' : n === 'Work' ? 'store' : 'pin', 20)}</i></div>
+  <span class="lx-ey">${n}</span><h2>${a}</h2><p class="mut" style="margin:0">${c}</p>
+  <div class="row">${btn('Copy address', { k: 'ghost', ic: 'copy', act: `toast:Address copied|${a}|copy` })}${btn('Open in Maps', { ic: 'nav', act: 'toast:Opening Maps|' + a + '|nav' })}</div></div>`); };
 ACT.defAddr = i => { S.addrs.forEach((a, k) => a[3] = +(k == i)); rerender(); toast('Default address updated', S.addrs[i][0], 'pin'); };
 ACT.delAddr = i => { S.addrs.splice(i, 1); rerender(); toast('Address deleted', '', 'trash'); };
 ACT.addAddr = () => { const d = dialog(`<h2>Address</h2>${field('Label', 'Home', { id: 'ad-l' })}${field('Street', '', { id: 'ad-s', ac: 'street-address' })}<div class="g2">${field('City', 'Vancouver', { id: 'ad-c' })}${field('Postal code', '', { id: 'ad-p', ac: 'postal-code' })}</div><div class="row">${btn('Cancel', { k: 'quiet' }).replace('<button', '<button data-close')}${btn('Save address', { act: 'saveAddr' })}</div>`); };
