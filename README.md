@@ -24,3 +24,9 @@ Clickable tablet (iPad landscape) prototype of the BeaHub customer app: 74 scree
 - Switch device: Website (1440 × 900 browser), Tablet (iPad Pro 11″, landscape or portrait), Mobile (iPhone 16 Pro Max 440 × 956, or iPhone Duo: Closed 466 × 678, Open 669 × 951, Half-folded 951 × 669).
 - Single view with ← / → to step through screens, or Grid view (key G) for the whole group.
 - Links can point straight at a screen, e.g. `/#c25` or `/#s06`.
+
+## Customer comments
+The viewer has a comment layer (`js/review/`, ported from Poscura): Browse / Comment, pins on any element in the device frame, replies, reactions, resolve, one thread list per screen.
+- Runs on the shared web links (GitHub Pages, Vercel, localhost). In the Claude artifact a "Comments ↗" button opens the same screen on the web link.
+- Data: Supabase project `poscura`, table `beahub_review_comments` (`js/review/supabase-setup.sql`). Anyone with the link can read, write and delete comments.
+- Viewer hooks: `bhScreen`, `bhName`, `bhDevice`, `bhGo`, `bhReady` at the end of `index.html`.
