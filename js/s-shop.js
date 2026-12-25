@@ -279,9 +279,14 @@ ACT.postP = () => { go('c43'); toast('Review posted', 'Thank you for your feedba
 
 screen('c47', G4, 'Addresses', {
   nav: 'profile', title: 'Addresses', crumb: 'Profile',
-  render: () => `<div class="lx"><div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Delivery</span><h1 style="font-size:34px">Addresses</h1></div>${btn('Add address', { ic: 'plus', act: 'addAddr' })}</div>
-    <p class="mut" style="margin:-8px 0 0">At least one address is required for delivery checkout.</p>
-    <div class="lx-g2">${S.addrs.map(([n, a, c, d], i) => `<article class="lx-card lx-addr"><div class="lx-addrmap">${lxMap(n)}</div><div class="between">${lxRow({ i: n === 'Home' ? 'home' : 'store', t: n, d: 'Sarah Johnson', r: '' })}${d ? lxPill('Default', 'ok').replace('lx-pill', 'lx-pill lt') : `<button class="link sm" data-act="defAddr:${i}">Make default</button>`}</div><p style="margin:0">${a}<br>${c}</p><div class="row">${btn('Edit', { k: 'ghost', sm: true, ic: 'edit', act: 'addAddr' })}${btn('Delete', { k: 'ghost', sm: true, ic: 'trash', act: d ? 'toast:Choose another default first|Your default address cannot be deleted|alert' : `delAddr:${i}` })}</div></article>`).join('')}</div></div>`
+  render: () => `<div class="lx ad3-wrap">
+    <div class="ad3-list">${S.addrs.map(([n, a, c, d], i) => `<article class="ad3${d ? ' def' : ''}">
+      <span class="ad3-map" aria-hidden="true">${lxMap(n)}<i class="ad3-pin">${ic(n === 'Home' ? 'home' : n === 'Work' ? 'store' : 'pin', 16)}</i></span>
+      <div class="ad3-b"><div class="ad3-t"><b>${n}</b>${d ? '<span class="ad3-def"><i></i>Default</span>' : ''}</div>
+        <p>${a}<br>${c}</p><small>Sarah Johnson · (604) 555-0101</small>
+        <div class="ad3-acts">${d ? '' : `<button data-act="defAddr:${i}">Set as default</button>`}<button data-act="addAddr">Edit</button><button class="del" data-act="${d ? 'toast:Choose another default first|Your default address cannot be deleted|alert' : `delAddr:${i}`}">Delete</button></div></div></article>`).join('')}
+    <button class="addnew ad3-add" data-act="addAddr"><span class="addnew-i">${ic('plus', 18)}</span><span class="bk-in"><b>Add a new address</b><small>Home, work or a gift recipient</small></span>${ic('right', 16)}</button></div>
+    <p class="ad3-note">${ic('info', 16)}At least one address is needed for delivery at checkout.</p></div>`
 });
 S.addrs = [['Home', '88 Pacific Blvd', 'Vancouver, BC V6B 5A3', 1], ['Work', '1055 West Georgia St', 'Vancouver, BC V6E 3P3', 0]];
 ACT.defAddr = i => { S.addrs.forEach((a, k) => a[3] = +(k == i)); rerender(); toast('Default address updated', S.addrs[i][0], 'pin'); };
