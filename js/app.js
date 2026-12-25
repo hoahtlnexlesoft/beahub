@@ -25,8 +25,8 @@ function patchNode(x, y) {
   let current = null;
   const NAV = [['home', 'Home', 'c09', 'home'], ['cal', 'Appointment', 'c35', 'bookings'], ['bag', 'Shop', 'c36', 'shop'], ['gift', 'Rewards', 'c50', 'rewards'], ['user', 'Profile', 'c60', 'profile']];
 
-  // colour option: wine buttons (default) or the logo's pink + green (?brand=1, or the viewer's "Button colour" switch, shared through localStorage)
-  const thSet = () => { let v = /[?&]brand=1/.test(location.search); try { v = v || localStorage.getItem('bh-theme') === 'brand'; } catch (e) {} document.documentElement.classList.toggle('th-brand', v); };
+  // theme: Default = the logo's pink + green, Plum red = wine buttons (?brand=0, or the viewer's Theme switch, shared through localStorage)
+  const thSet = () => { const q = new URLSearchParams(location.search).get('brand'); let v = q !== '0'; try { if (q === null) v = localStorage.getItem('bh-theme') !== 'wine'; } catch (e) {} document.documentElement.classList.toggle('th-brand', v); };
   thSet(); addEventListener('storage', e => { if (e.key === 'bh-theme') thSet(); });
   const DUO = /[?&]duo=1/.test(location.search);
   { const m = location.search.match(/[?&]sat=(\d+)/); if (m) document.documentElement.style.setProperty('--sat', m[1] + 'px'); }

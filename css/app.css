@@ -5414,8 +5414,8 @@ body:not(.cmp) .ci2-wrap .seg>*{padding-inline:6px!important;font-size:13px!impo
 @media (min-width:761px){.pf3-head{gap:12px}.pf3-code{margin-top:0}}
 .pf3-hero>.pf3-ph{position:absolute;inset:0 0 0 26%;width:74%;height:100%;object-fit:cover;z-index:-2}
 
-/* ===== Option "Logo colours" (html.th-brand), Triet 25 Dec: buttons in the logo pink, selected states and the Shop orb in the logo green.
-   Switch it in the screen viewer (right panel, "Button colour") or with ?brand=1. Wine stays the default until Triet picks. ===== */
+/* ===== Theme "Default" (html.th-brand), Triet 25 Dec: buttons in the logo pink, selected states and the Shop orb in the logo green.
+   Without the class = theme "Plum red". Switch it in the screen viewer (right panel, "Theme"); ?brand=0 forces Plum red. ===== */
 html.th-brand{
   --wb-bg:linear-gradient(180deg,rgb(255 255 255/.08),rgb(0 0 0/.06)),linear-gradient(95deg,#E65A95 0%,#DC3B7F 45%,#C22E6C 100%);
   --wb-sh:rgb(220 59 127/.45);

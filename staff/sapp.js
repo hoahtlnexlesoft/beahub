@@ -1,3 +1,5 @@
+// theme, same rule as the customer app (js/app.js)
+{ const thSet = () => { const q = new URLSearchParams(location.search).get('brand'); let v = q !== '0'; try { if (q === null) v = localStorage.getItem('bh-theme') !== 'wine'; } catch (e) {} document.documentElement.classList.toggle('th-brand', v); }; thSet(); addEventListener('storage', e => { if (e.key === 'bh-theme') thSet(); }); }
 // Staff app: shell, router, iPad frame
 {
   const app = document.getElementById('app'), screenEl = document.querySelector('.screen');
