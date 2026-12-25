@@ -79,7 +79,7 @@ screen('c10', G2, 'Choose salon', {
         <span class="lc2-b">
           <span class="lc2-h"><span class="lc2-ring" aria-hidden="true">${ic('check', 12)}</span><b>${x.name}</b>${S.salon === x.id ? '<span class="lc2-cur">Current</span>' : ''}</span>
           <span class="lc2-addr">${x.addr}</span>
-          <span class="lc2-meta"><span class="row" style="gap:4px">${ic('nav', 13)}${x.km}</span><span class="lc2-st ${x.open ? 'ok' : 'off'}"><i></i>${x.open ? 'Open now' : x.until}</span></span>
+          <span class="lc2-meta"><span class="row" style="gap:4px">${ic('nav', 13)}${x.km}</span><span class="lc2-st ${x.open ? 'ok' : 'off'}"><i></i>${x.open ? 'Open now' : x.until.replace(/^Closed · opens/, 'Opens')}</span></span>
         </span>
         <span class="lc2-ph" aria-hidden="true">${PH(x.img || 'photo-1695527081827-fdbc4e77be9b', 600, '&h=600')}</span></button>`).join('')}</div></section>
     <div class="lc2-note">${ic('pin', 16)}<span>Location is off — showing every BeaHub salon.</span><button class="link" data-go="c72">Turn on</button></div>
