@@ -5510,3 +5510,12 @@ html.th-brand .rate button.on svg{fill:var(--star)!important}
 .ad3-acts .del{color:var(--mut)}
 .ad3-add{margin:0}
 .ad3-note{display:flex;align-items:center;gap:8px;margin:0;font-size:12.5px;color:var(--mut)}
+/* Logo colours, Triet 25 Dec: white text and icons on logo green. The green starts at the logo #7BB441 and deepens a step toward the bottom,
+   with a soft text shadow, so white stays legible (~3:1, readable for these short bold labels). */
+html.th-brand{--sel:linear-gradient(180deg,#7BB441 0%,#66A035 100%);--sel-c:#66A035;
+  --orb:radial-gradient(120% 120% at 32% 12%,#8CC456 0%,#7BB441 38%,#62992F 72%,#4E8126 100%)}
+html.th-brand :is(.chip.on,.date.on,.mp-chip.on,.slot.on),html.th-brand :is(.chip.on,.date.on,.mp-chip.on,.slot.on) :is(*,svg.i){color:#fff!important;text-shadow:0 1px 1px rgb(40 80 15/.35)}
+html.th-brand :is(.chip.on,.date.on,.mp-chip.on,.slot.on){font-weight:700}
+html.th-brand .shell .tabs .mid .tb-i,html.th-brand .shell .tabs .mid .tb-i *,html.th-brand :is(.bk-ck,.vx-n){color:#fff!important}
+html.th-brand .shell .tabs .mid .tb-i svg.i .t1,html.th-brand .shell .tabs .mid .tb-i .tab-ic .t1{fill:rgb(255 255 255/.28)!important}
+html.th-brand .sh-opt.on .sh-rd{color:#fff}
