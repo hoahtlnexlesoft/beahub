@@ -5583,3 +5583,16 @@ html.th-brand .sh-opt.on .sh-rd{color:#fff}
 .dlg>.row>.btn.quiet,.dlg>.row>.btn.quiet:is(:has(~.danger),.danger~*){background:var(--surf)!important;border:1px solid var(--line)!important;color:var(--ink)!important;
   border-radius:14px!important;font-weight:600!important;box-shadow:0 1px 2px rgb(30 20 30/.06)!important}
 .dlg>.row>.btn.quiet:hover{background:var(--surf2)!important}
+
+/* ===== Dark cards & photo scrims: near-black instead of berry/magenta (Triet, 25 Dec) — photos keep their real colour ===== */
+html.th-brand,:root{--berry:linear-gradient(140deg,#2A2329 0%,#18141A 55%,#0E0B0F 100%);--ink-card:#141016}
+html.th-brand :is(.lx-hero,.hm4-next,.gc,.pf3-hero,.hiw,.hero,.card.dark,.hm2-promo.main,.hm2-date){background:var(--berry)!important}
+html.th-brand .lx-hph::after,.lx-hph::after{background:linear-gradient(0deg,rgb(10 8 11/.94) 0%,rgb(14 11 15/.78) 38%,rgb(14 11 15/.34) 68%,rgb(14 11 15/.12) 100%)!important}
+html.th-brand :is(.lx-hph,.bd-hero .lx-hph)::before,.lx-hph::before{background:linear-gradient(180deg,rgb(10 8 11/.55),rgb(10 8 11/.12) 34%,transparent 55%)!important}
+html.th-brand .pf3-hero::before{background:linear-gradient(90deg,#141016 22%,rgb(20 16 22/.82) 44%,rgb(20 16 22/.38) 72%,rgb(20 16 22/.12)),linear-gradient(0deg,rgb(10 8 11/.35),transparent 50%)!important}
+html.th-brand .hm4-ph::after{background:linear-gradient(90deg,rgb(14 11 15/.94) 0%,rgb(14 11 15/.84) 45%,rgb(14 11 15/.5) 75%,rgb(14 11 15/.28) 100%),linear-gradient(0deg,rgb(10 8 11/.5),transparent 60%)!important}
+html.th-brand .ci2.ci3{background:linear-gradient(160deg,#2A2329,#141016 60%,#0B090C)!important}
+html.th-brand .hm4-pt-go{background:#141016}
+html.th-brand .toast{background:#18141A}
+/* no diagonal stripe texture on dark heroes */
+.lx-hero::before{background:none!important;opacity:0!important}
