@@ -397,7 +397,10 @@ setInterval(() => { try { const h = iframe && idOf(iframe.contentWindow.location
 const idOf = h => { const m = String(h || '').match(/^([cs]\d+[a-z]?)/i); return m ? m[1].toLowerCase() : ''; };
 const slug = t => String(t).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const nameOf = id => ((LISTS[st.app] || []).find(r => r[0] === id) || [])[2];
-const hashFor = id => { const n = nameOf(id); return '#' + id + (n ? '-' + slug(n) : ''); };
+// the link names the screen and the device: #c09-home/iphone-16-pro-max (Triet 25 Dec)
+const DSLUG = { 'tablet-land': 'ipad-landscape', 'tablet-port': 'ipad-portrait', i16: 'iphone-16-pro-max', 'duo-closed': 'duo-folded', 'duo-open': 'duo-open' };
+const dkOf = h => { const m = String(h || '').match(/\/([a-z0-9-]+)\s*$/i); if (!m) return ''; const v = m[1].toLowerCase(); return Object.keys(DSLUG).find(k => DSLUG[k] === v) || ''; };
+const hashFor = id => { const n = nameOf(id); return '#' + id + (n ? '-' + slug(n) : '') + (DSLUG[st.dk] ? '/' + DSLUG[st.dk] : ''); };
 // The status bar is transparent everywhere. Each side picks light or dark text from what is under it
 // (the staff rail is plum on the left while the page on the right is ivory).
 const DARK_UNDER = '.srail,.obx,.auth .pane,.auth-hero,.sph,.spl2,.spl3,.spl5,.spv,.ihero,.scrim';
@@ -433,7 +436,7 @@ function ui() {
 document.querySelector('.panel').addEventListener('click', e => {
   const a = e.target.closest('[data-app]'), d = e.target.closest('[data-dk]');
   if (a && st.app !== a.dataset.app) { st.app = a.dataset.app; st.id = APPS[st.app].first; $('q').value = ''; if (st.app === 'staff' && isPhone(st.dk)) st.dk = 'tablet-land'; save(); history.replaceState(null, '', hashFor(st.id)); mount(true); list(); if (st.view === 'grid') grid(); }
-  if (d && !d.disabled) { st.dk = d.dataset.dk; save(); go(); }
+  if (d && !d.disabled) { st.dk = d.dataset.dk; save(); go(); history.replaceState(null, '', hashFor(st.id)); }
 });
 function list() {
   const L = LISTS[st.app] || [], q = $('q').value.trim().toLowerCase();
@@ -478,11 +481,14 @@ function grid() {
 
 // ---------- start ----------
 addEventListener('hashchange', () => { // URL edited by hand
-  const id = idOf(location.hash.slice(1)); if (!id || id === st.id) { ui(); return; }
+  const id = idOf(location.hash.slice(1)), hdk = dkOf(location.hash.slice(1));
+  if (hdk && hdk !== st.dk) { st.dk = hdk; if (id) st.id = id; save(); go(); list(); return; }
+  if (!id || id === st.id) { ui(); return; }
   const app = id[0] === 's' ? 'staff' : 'customer';
   if (app !== st.app) { st.app = app; if (app === 'staff' && isPhone(st.dk)) st.dk = 'tablet-land'; st.id = id; save(); mount(true); list(); } else pick(id);
 });
 const h = idOf(location.hash.slice(1));
+{ const hdk = dkOf(location.hash.slice(1)); if (hdk) st.dk = hdk; }
 if (/^s\d/.test(h)) st.app = 'staff'; else if (/^c\d/.test(h)) st.app = 'customer';
 st.id = /^[cs]\d/.test(h) ? h : (st.id && st.id[0] === (st.app === 'staff' ? 's' : 'c') ? st.id : APPS[st.app].first);
 if (st.app === 'staff' && isPhone(st.dk)) st.dk = 'tablet-land';
