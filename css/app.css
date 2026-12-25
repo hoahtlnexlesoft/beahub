@@ -6483,3 +6483,11 @@ body.dfold .dshell .main>.dtop.dtop.dtop.dtop{padding-top:28px!important;padding
 body.dfold .dshell .view{padding-left:28px!important;padding-bottom:28px!important}
 body.dfold .dshell .drail.drail{padding-right:28px!important;padding-bottom:28px!important}
 body.dfold .dshell .main>.cta-dock.cta-dock{left:28px!important;bottom:28px!important}
+/* Duo folded spacing rhythm (Triet 25 Dec): 24pt outer insets, the same 24pt between the page and the menu,
+   12pt between stacked cards. The menu pills are capsules like the iPhone 16 tab bar */
+body.dfold .dshell:not(.dwide) .main .view.view{padding-right:14px!important}
+body.dfold .dshell:not(.dwide){column-gap:14px!important}
+body.dfold :is(.lc2-list,.ad3-list,.lx-stack,.lx-g2,.g2){gap:14px!important}
+body.duo .drail .dpill{border-radius:999px!important}
+body.duo .drail .dtab,body.duo .drail .dbtn{border-radius:999px!important}
+body.duo .drail .dtabs{padding:6px!important}
