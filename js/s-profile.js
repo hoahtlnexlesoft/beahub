@@ -118,7 +118,7 @@ screen('c64', G6, 'Security', {
   render: () => `${pfHead('Preferences', 'Security')}${subNav('c64')}<div class="split"><div class="sec">
     <div class="lx-card"><div class="list">${li('lock', 'Change password', 'Last changed 3 months ago', ic('right', 18), { act: 'pw' })}${li('face', 'Biometric unlock', 'Use Face ID on this device', sw('bio', true, 'Biometric unlock'))}</div></div>
     <div class="lx-card"><h3 style="margin-bottom:8px">Active devices</h3><div class="list">${li('device', 'iPad Air · this device', 'Vancouver, BC · now', tag('Current', 'ok'))}${(S.devs ?? 1) ? li('laptop', 'MacBook Air', 'Vancouver, BC · 2 days ago', btn('Sign out', { k: 'ghost', sm: true, act: 'devOut' })) : ''}</div>${(S.devs ?? 1) ? `<div class="dev-all">${btn('Sign out all other devices', { full: true, k: 'quiet', act: 'devAll' })}</div>` : ''}</div>
-  </div><aside class="side"><section class="lx-card dzc" aria-labelledby="dz-h"><span class="eyebrow dz">Danger zone</span><div class="dzc-r"><span class="dzc-i" aria-hidden="true">${ic('trash', 20)}</span><span><b id="dz-h">Delete account</b><small>Permanently removes your account and data. This can't be undone.</small></span></div>${btn('Delete account', { k: 'ghost', full: true, go: 'c68' })}</section></aside></div>`
+  </div><aside class="side"><section class="lx-card dzc" aria-labelledby="dz-h"><span class="eyebrow dz">Danger zone</span><div class="dzc-r"><span class="dzc-i" aria-hidden="true">${ic('trash', 20)}</span><span><b id="dz-h">Delete account</b><small>Permanently removes your account and data. This can't be undone.</small></span></div>${btn('Delete account', { k: 'ghost', full: true, act: 'delSheet' })}</section></aside></div>`
 });
 ACT.devOut = () => { S.devs = 0; rerender(); toast('Signed out', 'MacBook Air', 'out'); };
 ACT.devAll = () => { S.devs = 0; rerender(); toast('Signed out', 'All other devices', 'out'); };
@@ -205,6 +205,20 @@ screen('c68', G6, 'Delete account', { keepH1: true,
   }
 });
 
+// Security → Delete account: the whole flow in one bottom sheet (we're already on a sub page)
+ACT.delSheet = () => {
+  const lose = [['cal', 'Bookings'], ['crown', `${D.user.points.toLocaleString('en-US')} points`], ['receipt', 'Order history'], ['gift', 'Gift cards']];
+  const why = ["Don't use it", 'Privacy', 'Too many emails', 'Other'];
+  const s = dialog(`<div class="sh-grab"></div><div class="dls"><div class="es-dlg">${esArt('trash', 'bad')}</div>
+  <h2>Delete your account?</h2><p>This can't be undone. Here's what goes with it:</p>
+  <div class="dls-l">${lose.map(([i, t]) => `<span>${ic(i, 18)}${t}</span>`).join('')}</div>
+  ${S.booked ? `<p class="dls-w">${ic('lock', 16)}<span>You have an active booking on Sat, 4 Apr. Cancel it or contact support first.</span></p>
+  <div class="dls-a">${btn('View booking', { full: true, k: 'ink', go: 'c31', ic: 'cal' }).replace('<button', '<button data-close')}${btn('Contact support', { full: true, k: 'ghost', go: 'c66', ic: 'chat' }).replace('<button', '<button data-close')}<button class="dlb-ok" data-close>Keep my account</button></div>`
+  : `<div class="dls-f"><span class="dls-lb">Why are you leaving? <small>Optional</small></span><div class="dls-why">${why.map((w, i) => `<button type="button" class="dls-c${i ? '' : ' on'}" onclick="this.parentElement.querySelectorAll('.dls-c').forEach(b=>b.classList.toggle('on',b===this))">${w}</button>`).join('')}</div></div>
+  <div class="dls-f"><span class="dls-lb">Confirm it's you</span><label class="dl2-pw">${ic('lock', 18)}<input id="dls-pw" type="password" autocomplete="current-password" placeholder="Re-enter your password" aria-label="Password" oninput="document.getElementById('dls-go').disabled=!this.value.trim()"></label></div>
+  <div class="dls-a">${btn('Delete permanently', { full: true, k: 'danger', dis: true, act: 'delDo', ic: 'trash' }).replace('<button', '<button id="dls-go"')}${btn('Keep my account', { full: true, k: 'quiet' }).replace('<button', '<button data-close')}</div>`}</div>`);
+  s.classList.add('sheet');
+};
 ACT.delBlocked = () => { if (document.querySelector('.dlb-dlg')) return; dialog(`<div class="dlb-dlg"><div class="es-dlg">${esArt('cal', 'bad', 'lock')}</div>
   <h2>You can't delete it yet</h2><p>You have an active booking. Cancel it or contact support first, then come back here.</p>
   <button class="dlb-bk" data-go="c31" data-close><span class="dlb-d"><small>SAT</small><b>4</b><small>APR</small></span><span class="dlb-bt"><b>Color Treatment</b><span>10:00 – 11:30 AM · Emily R. · Downtown</span></span>${ic('right', 18)}</button>

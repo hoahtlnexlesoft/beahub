@@ -6211,3 +6211,13 @@ html body .view .lx-g2.lx-g2:has(>:nth-child(3)){gap:12px!important}}
 .dls-w{display:flex;gap:8px;align-items:flex-start;width:100%;margin:4px 0 0;padding:10px 12px;border-radius:14px;background:#FFF6EC;font-size:13px;line-height:1.4;color:#7A3D0C;text-align:left}
 .dls-w svg{flex:none;margin-top:1px;color:#C2620F}
 .dls-a{display:grid;gap:6px;width:100%;margin-top:8px}.dls-a .btn{width:100%;max-width:none;margin:0!important}
+/* Delete sheet v2 — reason chips + password inside the sheet */
+.dls-f{display:grid;gap:8px;width:100%;text-align:left;margin-top:4px}
+.dls-lb{font-size:13px;font-weight:600;color:var(--ink)}.dls-lb small{font-weight:500;color:var(--mut,#6B646D);margin-left:4px}
+.dls-why{display:flex;flex-wrap:wrap;gap:8px}
+.dls-c{min-height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line,#E7DFDA);background:#fff;font:600 13px "Be Vietnam Pro",sans-serif;color:var(--ink);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.dls-c.on{background:#1E1A1D;border-color:#1E1A1D;color:#fff}
+.dls .dl2-pw{height:50px}
+.dls-a .btn:disabled{background:#ECE8EA!important;color:#A39BA3!important;box-shadow:none!important;filter:none!important;background-image:none!important;opacity:1!important}
+.dls-a .btn:disabled svg{color:#A39BA3!important}.dls-a .btn:disabled::before,.dls-a .btn:disabled::after{display:none!important}
+.scrim.sheet .dls .es-art{width:112px}
