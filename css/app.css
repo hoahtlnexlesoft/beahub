@@ -5764,3 +5764,11 @@ body.duo #toasts{bottom:24px}
 .cc2 .cc2-globe{position:absolute;z-index:-1;right:-14%;top:50%;width:62%;height:auto;aspect-ratio:1;transform:translateY(-50%);pointer-events:none;color:#fff;opacity:.26;
   -webkit-mask:radial-gradient(closest-side,#000 62%,transparent 100%);mask:radial-gradient(closest-side,#000 62%,transparent 100%)}
 .cc2-gold .cc2-globe{color:#FFF7E8;opacity:.42}
+/* Gift cards in the wallet-card look */
+.cc2.gcw{aspect-ratio:1.75;grid-template-rows:auto 1fr;padding:20px 22px}
+.gcw-b{align-self:end;display:grid;gap:8px}
+.gcw-amt{font:500 40px/1 var(--serif)!important;letter-spacing:-.01em;color:#fff}
+.cc2-gold .gcw-amt{text-shadow:0 1px 2px rgb(90 60 25/.35)}
+.cc2-pill.part i{background:#F5B04C;box-shadow:0 0 0 3px rgb(245 176 76/.2)}
+.lx-gbtn{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:20px}
+.gfd-a .gc-l{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:rgb(255 255 255/.75);margin-bottom:-2px}

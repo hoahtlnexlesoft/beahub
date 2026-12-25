@@ -146,7 +146,9 @@ const GIFTS = [
     tx: [['gift', 'Gift card purchased', '1 Feb 2026', '+$75.00', 1]] },
   { amt: '$25.00', code: 'GC-1120-4471', st: 'Partly used', exp: '1 Jan 2027', left: 'Left of $50.00', got: '1 Jan 2026', champ: 1, qr: 'fe4bf8825a08ba9ae8ba5ae8baa2e882f208feabf80078004ac5a0d4a2d8d667f88d6b90b38e8000a7d0fe19408231c8baaea8ba5818ba52a082a6a8fe6e38',
     tx: [['scissors', 'Haircut & Blowdry', '24 Jan 2026 · Downtown', '−$25.00', 0], ['gift', 'Gift card received', '1 Jan 2026 · from Mai', '+$50.00', 1]] }];
-const giftCard = g => { let v = giftVis(g.amt, g.code, g.st, 'Expires ' + g.exp); if (g.champ) v = v.replace('class="gc lx-gift"', 'class="gc lx-gift champ"').replace(ART.logo(22, '', '#fff'), ART.logo(22, '', '#2E2414')); return v; };
+// gift cards use the wallet-card look: plum or champagne silk, dot globe, logo, status pill, serif balance (Triet 25 Dec)
+const giftCard = g => { const th = g.champ ? 'gold' : 'plum', id = 'gc' + g.code.slice(-4);
+  return `<div class="cc2 gcw cc2-${th}">${ccArt(th, id)}${ART.globe({ cls: 'cc2-globe', r: 1.7, step: 6.5, tilt: -18 })}<div class="cc2-top">${ART.logo(22, '', '#fff')}${g.st ? `<span class="cc2-pill${g.st === 'Active' ? '' : ' part'}"><i></i>${g.st}</span>` : ''}</div><div class="gcw-b"><div class="serif gcw-amt">${g.amt}</div><div class="cc2-foot"><span>${g.code}</span><span>Expires ${g.exp}</span></div></div></div>`; };
 function qrSvg(hex, label) {
   const n = 21, on = (x, y) => (parseInt(hex.substr(y * 6, 6), 16) >> (23 - x)) & 1, eye = (x, y) => (x < 7 && y < 7) || (x > 13 && y < 7) || (x < 7 && y > 13);
   let d = '';
