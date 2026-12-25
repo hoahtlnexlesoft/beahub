@@ -6236,3 +6236,11 @@ html body .view .lx-g2.lx-g2:has(>:nth-child(3)){gap:12px!important}}
 @keyframes dlsNudge{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
 .dls-blk.nudge{animation:dlsNudge .45s ease;box-shadow:0 0 0 4px rgb(226 168 107/.25)!important}
 @media (prefers-reduced-motion:reduce){.dls-blk.nudge{animation:none}}
+/* Sheets and modals follow the device's own corner curve (Triet 25 Dec). The viewer passes the screen radius as
+   --screen-r (iPhone 16 Pro Max 56px, Duo 37px…); 44px when the app runs on its own */
+@media (max-width:899px){
+  .scrim.sheet .dlg,.sheet .dlg{border-radius:var(--screen-r,44px) var(--screen-r,44px) 0 0!important}
+  .auth>.form,.auth section.form,.auth .form{border-top-left-radius:var(--screen-r,44px)!important;border-top-right-radius:var(--screen-r,44px)!important}
+  .scrim:not(.sheet) .dlg{border-radius:max(26px,calc(var(--screen-r,44px) - 12px))!important}
+  .sheet .dlg>.sh-grab,.sheet .dlg::before{margin-top:2px}
+}

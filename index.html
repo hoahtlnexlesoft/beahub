@@ -351,6 +351,7 @@ function snapshot(src, w, h) {
 function onLoad() {
   try {
     const w = iframe.contentWindow;
+    try { const d = DEV[devKey()] || {}; w.document.documentElement.style.setProperty('--screen-r', (d.ir || 44) + 'px'); } catch (e) {} // sheets/modals share the screen's corner curve
     if (!LISTS[st.app]) { LISTS[st.app] = w.eval('ORDER.map(i=>[i,SC[i].g,SC[i].n])'); list(); ui(); if (st.view === 'grid') grid(); }
   } catch (e) {}
 }
