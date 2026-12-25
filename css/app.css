@@ -6962,3 +6962,8 @@ html body.duo .md2 .md2-l :is(.lx-grid,.lxp-grid,.tm-all,.svc-g):not(#_g)>*{grid
 html body.duo .md2 .md2-l :is(.lx-grid>.lx-svc,.tm-all>.tm-card):not(#_g){aspect-ratio:1/1.12!important}
 html body:not(.duo) .md2 .md2-l :is(.lx-grid>.lx-svc,.tm-all>.tm-card):not(#_g){aspect-ratio:auto!important;height:168px!important;min-height:0!important}
 html body:not(.duo) .md2 .md2-l .lxp-grid .lxp-ph:not(#_g){aspect-ratio:auto!important;height:150px!important}
+html body .md2 .md2-l .lx-sdesc:not(#_g){display:none!important}
+html body:not(.duo) .md2 .md2-l .lxp-grid:not(#_g){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+html body:not(.duo) .md2 .md2-l .lxp-grid .lxp-ph:not(#_g){height:128px!important}
+html body:not(.duo) .md2 .md2-r .lxp-info .row:has(>.qty){display:grid!important;grid-template-columns:auto 1fr;justify-items:start}
+html body:not(.duo) .md2 .md2-r .lxp-info .row:has(>.qty)>.btn.btn{grid-column:1/-1;grid-row:2;width:100%!important;max-width:none!important}
