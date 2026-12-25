@@ -95,7 +95,7 @@ screen('c36', G4, 'Shop', {
       side: `<div class="lxp-float">${['shampoo', 'oil', 'cream'].map((k, i) => `<span class="art float" style="animation-delay:${i * .6}s">${ART.product(k)}</span>`).join('')}</div>` })}
     <label class="sbox" style="display:flex;width:100%">${ic('search', 18)}<input placeholder="Search products" data-go-focus="c37" aria-label="Search products"></label>
     <div class="between sh-bar">${chips(['All', 'Hair', 'Skin', 'Body', 'Tools', 'Gifts'], 'shop', 'All')}<button class="see" data-go="c37">All products${ic('right', 16)}</button></div>
-    <section class="sec">${sech(cat === 'All' ? 'Bestsellers' : cat, 'c37')}<div class="lxp-grid">${list.slice(0, 4).map(p => lxProd(p)).join('') || '<p class="mut">Nothing in this category yet.</p>'}</div></section>
+    <section class="sec${cat === 'All' ? ' shp-best' : ''}">${sech(cat === 'All' ? 'Bestsellers' : cat, 'c37')}<div class="lxp-grid">${list.slice(0, 4).map(p => lxProd(p)).join('') || '<p class="mut">Nothing in this category yet.</p>'}</div></section>
     ${lxFacts([['truck', 'Delivery', '2–4 business days'], ['store', 'Pickup', 'Free at Downtown'], ['crown', 'Points', '1 per $10 spent'], ['refresh', 'Returns', 'Within 30 days']])}
     <section class="sec">${sech('New arrivals', 'c37')}<div class="lxp-grid">${D.products.slice(2, 6).map(p => lxProd(p)).join('')}</div></section>
     <section class="sec">${sech('Offers', 'c19')}<div class="g2">${D.offers.slice(0, 2).map(offerCard).join('')}</div></section>

@@ -21,7 +21,7 @@ screen('c09', G2, 'Home', {
   get title() { return `<span class="ht-a">Home</span><span class="ht-b">${hmGreeting()}, ${D.user.first}</span>`; },
   // the salon switcher lives in the header eyebrow, so it takes no row of its own
   crumb: () => `<button class="crumb-loc" data-go="c10" aria-label="Change salon, current ${salon().name}">${ic('pin', 13)}${salon().name}<span class="hm3-chev">${ic('right', 12)}</span></button>`,
-  // iPhone Duo open: rows line up across the hinge — four calm blocks on the first screen (next visit | offer, picked | team as a plain list), then two products | rewards and offers as the same kind of list, so every photo card is the same size. Search sits in the header. .hm7-duo blocks show only there
+  // iPhone Duo open: next visit | team list, picked | offers (two whole cards, same section as on the phone), bestsellers | rewards pass. Nothing appears twice. .hm7-duo blocks show only there
   // Home v7 — "Splash DNA": one dark, glowing focal block, then a calm light page with fewer, larger pieces
   render: () => {
     const st = stf('er'), off = D.offers[0];
@@ -45,8 +45,6 @@ screen('c09', G2, 'Home', {
       <div class="hm7-in">${hero}</div>
     </section>
 
-    <div class="hm7-feat hm7-duo">${offerCard(D.offers[0], 0)}</div>
-
     <label class="hm7-search">${ic('search', 20)}<input placeholder="Search services, specialists, products" data-go-focus="c11" aria-label="Search services, specialists, products"></label>
 
     <section class="hm7-sec hm7-a-pick"><div class="hm7-sh"><h2>Picked for you</h2><button class="see" data-go="c13">All services ${ic('right', 14)}</button></div>
@@ -58,9 +56,9 @@ screen('c09', G2, 'Home', {
     <button class="hm7-pts" data-go="c50"><span class="hm7-pi">${ic('crown', 20)}</span><span class="hm7-pt"><b>${D.user.points.toLocaleString('en-US')} points</b><span>Enough for a Free Glow Facial</span></span><span class="hm7-pgo">Redeem</span></button>
 
     <section class="hm7-sec hm7-duo hm7-a-list"><div class="hm7-sh"><h2>Our team</h2><button class="see" data-go="c16">See all ${ic('right', 14)}</button></div>
-      <div class="hm7-list">${D.staff.slice(0, 4).map(x => `<button data-go="c17" data-set="staff=${x.id}">${av(x, 48)}<span><b>${x.name}</b><small>${x.role}</small></span><em>${x.next}</em></button>`).join('')}</div></section>
-    <section class="hm7-sec hm7-duo hm7-a-list2"><div class="hm7-sh"><h2>Rewards and offers</h2><button class="see" data-go="c19">See all ${ic('right', 14)}</button></div>
-      <div class="hm7-list"><button data-go="c50"><span class="hm7-pi">${ic('crown', 20)}</span><span><b>${D.user.points.toLocaleString('en-US')} points</b><small>Enough for a Free Glow Facial</small></span><em class="go">Redeem</em></button>${D.offers.slice(0, 3).map((o, i) => `<button data-go="c20" data-set="offer=${o.id}"><img src="/assets/${OFX[i % 3].img}.jpg" alt=""><span><b>${o.title}</b><small>${o.badge}</small></span>${ic('right', 16)}</button>`).join('')}</div></section>
+      <div class="hm7-list">${D.staff.slice(0, 3).map(x => `<button data-go="c17" data-set="staff=${x.id}">${av(x, 48)}<span><b>${x.name}</b><small>${x.role}</small></span><em>${x.next}</em></button>`).join('')}</div></section>
+    <section class="hm7-sec hm7-duo hm7-a-rw"><div class="hm7-sh"><h2>Your rewards</h2><button class="see" data-go="c50">See all ${ic('right', 14)}</button></div>
+      ${satin({ msg: 'Enough for a <b>Free Glow Facial</b>.', cta: `<button class="hm5-go" data-go="c51">Redeem ${ic('arrow', 16)}</button>` })}</section>
 
     <section class="hm7-sec hm7-a-team"><div class="hm7-sh"><h2>Our team</h2><button class="see" data-go="c16">See all ${ic('right', 14)}</button></div>
       <div class="hm7-row hm7-team">${D.staff.slice(0, 4).map(x => staffCard(x)).join('')}</div></section>
