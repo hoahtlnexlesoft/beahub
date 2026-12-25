@@ -21,7 +21,7 @@ screen('c09', G2, 'Home', {
   get title() { return `<span class="ht-a">Home</span><span class="ht-b">${hmGreeting()}, ${D.user.first}</span>`; },
   // the salon switcher lives in the header eyebrow, so it takes no row of its own
   crumb: () => `<button class="crumb-loc" data-go="c10" aria-label="Change salon, current ${salon().name}">${ic('pin', 13)}${salon().name}<span class="hm3-chev">${ic('right', 12)}</span></button>`,
-  // iPhone Duo open: next visit | team list, picked | offers (two whole cards, same section as on the phone), bestsellers | rewards pass. Nothing appears twice. .hm7-duo blocks show only there
+  // iPhone Duo open: the same list in the same order, cut once at the points row (data-duo-right): visit, picked, offers | points, team, bestsellers. Search moves to the header; the team shows as a list (.hm7-duo)
   // Home v7 — "Splash DNA": one dark, glowing focal block, then a calm light page with fewer, larger pieces
   render: () => {
     const st = stf('er'), off = D.offers[0];
@@ -39,7 +39,7 @@ screen('c09', G2, 'Home', {
       <h1 class="hm7-h">Treat yourself <br>this week.</h1>
       <p class="hm7-sub">Your favourite specialists have times open from today.</p>
       <div class="hm7-acts">${btn('Book a visit', { go: 'c21', ar: true })}<button class="hm7-link" data-go="c13">Browse services</button></div>`;
-    return `<div class="hm7" data-duo-grid>
+    return `<div class="hm7">
     <section class="hm7-hero">
       <span class="hm7-glow" aria-hidden="true"></span><span class="hm7-mark" aria-hidden="true">${ART.mark(260, '#DC3B7F')}</span>
       <div class="hm7-in">${hero}</div>
@@ -53,18 +53,12 @@ screen('c09', G2, 'Home', {
     <section class="hm7-sec hm7-a-off"><div class="hm7-sh"><h2>Offers for you</h2><button class="see" data-go="c19">See all ${ic('right', 14)}</button></div>
       <div class="g3 hm3-row hm7-offers">${D.offers.slice(0, 3).map(offerCard).join('')}</div></section>
 
-    <button class="hm7-pts" data-go="c50"><span class="hm7-pi">${ic('crown', 20)}</span><span class="hm7-pt"><b>${D.user.points.toLocaleString('en-US')} points</b><span>Enough for a Free Glow Facial</span></span><span class="hm7-pgo">Redeem</span></button>
+    <button class="hm7-pts" data-go="c50" data-duo-right><span class="hm7-pi">${ic('crown', 20)}</span><span class="hm7-pt"><b>${D.user.points.toLocaleString('en-US')} points</b><span>Enough for a Free Glow Facial</span></span><span class="hm7-pgo">Redeem</span></button>
 
     <section class="hm7-sec hm7-duo hm7-a-list"><div class="hm7-sh"><h2>Our team</h2><button class="see" data-go="c16">See all ${ic('right', 14)}</button></div>
-      <div class="hm7-list">${D.staff.slice(0, 3).map(x => `<button data-go="c17" data-set="staff=${x.id}">${av(x, 48)}<span><b>${x.name}</b><small>${x.role}</small></span><em>${x.next}</em></button>`).join('')}</div></section>
-    <section class="hm7-sec hm7-duo hm7-a-rw"><div class="hm7-sh"><h2>Your rewards</h2><button class="see" data-go="c50">See all ${ic('right', 14)}</button></div>
-      ${satin({ msg: 'Enough for a <b>Free Glow Facial</b>.', cta: `<button class="hm5-go" data-go="c51">Redeem ${ic('arrow', 16)}</button>` })}</section>
-
-    <section class="hm7-sec hm7-a-team"><div class="hm7-sh"><h2>Our team</h2><button class="see" data-go="c16">See all ${ic('right', 14)}</button></div>
-      <div class="hm7-row hm7-team">${D.staff.slice(0, 4).map(x => staffCard(x)).join('')}</div></section>
-
-    <section class="hm7-sec hm7-a-best"><div class="hm7-sh"><h2>Bestsellers</h2><button class="see" data-go="c36">Shop ${ic('right', 14)}</button></div>
-      <div class="hm7-row hm7-shop">${sellers.map(p => lxProd(p)).join('')}</div></section>
+      <div class="hm7-list">${D.staff.slice(0, 2).map(x => `<button data-go="c17" data-set="staff=${x.id}">${av(x, 48)}<span><b>${x.name}</b><small>${x.role}</small></span><em>${x.next}</em></button>`).join('')}</div></section>
+<section class="hm7-sec hm7-a-best"><div class="hm7-sh"><h2>Bestsellers</h2><button class="see" data-go="c36">Shop ${ic('right', 14)}</button></div>
+      <div class="hm7-row hm7-shop">${sellers.map(p => lxProd(p)).join('')}${D.products.filter(p => !sellers.includes(p)).slice(0, 1).map(p => `<div class="hm7-duo hm7-p4">${lxProd(p)}</div>`).join('')}</div></section>
     </div>`;
   }
 });
