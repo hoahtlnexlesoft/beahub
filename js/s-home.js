@@ -140,7 +140,10 @@ screen('c12', G2, 'Notifications', {
       ${groups.length ? groups.map(([g, r]) => `<section class="nt-sec"><h2>${g}</h2><div class="nt-list">${r.map(row).join('')}</div></section>`).join('')
         : `<div class="lx-card">${empty('bell', "You're all caught up", 'New reminders, order updates and rewards will show here.')}</div>`}
       <button class="nt-foot" data-go="c63">${ic('sliders', 16)}Notification settings</button></div>`;
-  }
+  },
+  // opening a notification marks it read (the dot and tint go, the Unread count drops)
+  mount: app => app.querySelectorAll('.nt.un').forEach(el => el.addEventListener('click', () => { const n = D.notifs.find(x => x.t === el.querySelector('b').textContent); if (n) n.unread = false; }, true))
+
 });
 ACT.readall = () => { D.notifs.forEach(n => n.unread = false); rerender(); toast('All caught up', 'Notifications marked as read', 'check'); };
 

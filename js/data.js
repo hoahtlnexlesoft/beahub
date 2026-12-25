@@ -58,6 +58,7 @@ const D = {
   notifs: [
     { g: 'Today', ic: 'cal', t: 'Your visit is tomorrow', d: 'Color Treatment with Emily R. at 10:00 AM, Downtown.', at: '9:12 AM', unread: true, go: 'c31' },
     { g: 'Today', ic: 'spark', t: 'You earned 7 points', d: 'Thanks for visiting Downtown.', at: '8:40 AM', unread: true, go: 'c56' },
+    { g: 'Today', ic: 'gift', t: 'Your birthday gift is here', d: '15% off any facial until 30 Apr.', at: '7:05 AM', go: 'c54' },
     { g: 'Earlier', ic: 'receipt', t: 'Your receipt is ready', d: 'Color Treatment · 28 Mar · Downtown.', at: 'Yesterday', go: 'c33' },
     { g: 'Earlier', ic: 'truck', t: 'Your order is on the way', d: 'ORD-003 is out for delivery.', at: 'Tue', go: 'c42' },
     { g: 'Earlier', ic: 'ticket', t: 'Your voucher expires soon', d: 'WELCOME10 expires in 3 days.', at: 'Mon', go: 'c55' }
