@@ -6557,3 +6557,8 @@ body.duo .drail .dtabs .dtab::before{top:3px!important;width:68px!important;heig
 body.duo .drail .dtabs .dtab{padding-top:13px!important}
 /* Duo folded: chip rows and carousels stop at the page's right margin, so they keep the same 24pt gap before the menu (Triet 25 Dec) */
 body.dfold .dshell:not(.dwide):not(.dtwo)>.main{clip-path:inset(-20px 11px -20px -20px)!important}
+/* Bea v3 — no ring, no disc: just the head and shoulders, fading softly into the page at the bottom */
+.bea-medal{background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+.bea-medal::after{display:none!important}
+.bea-medal img.es-bea{-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 96%);mask-image:linear-gradient(180deg,#000 62%,transparent 96%);filter:drop-shadow(0 10px 14px rgb(120 60 40/.10))!important;padding-top:0!important}
+.ok-bea .ok-badge{right:4px;bottom:22px}
