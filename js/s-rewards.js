@@ -99,7 +99,7 @@ screen('c54', G5, 'My vouchers', {
     const t = curT('vc', 'Available'), used = t === 'Used', list = used ? USED_V : t === 'Available' ? D.vouchers.filter(v => !v.offer) : [];
     return `<div class="lx vw" data-duo-grid><div class="vw-l"><div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Wallet</span><h1 style="font-size:34px">My vouchers</h1></div>${seg(['Available', 'Used', 'Expired'], 'vc', 'Available')}</div>
     ${list.length > 1 ? `<label class="sbox" style="display:flex;width:100%">${ic('search', 18)}<input placeholder="Search vouchers" aria-label="Search vouchers" oninput="ACT.findV(this.value)"></label>` : ''}
-    ${list.length ? `<div class="lx-g2${used ? ' vw-used' : ''}">${list.map(v => lxVch(v)).join('')}</div>` : lxCard('', empty('ticket', 'No expired vouchers', 'We remind you 3 days before a voucher expires.'))}
+    ${list.length ? `<div class="lx-g2${used ? ' vw-used' : ''}">${list.map(v => lxVch(v)).join('')}</div>` : lxCard('', empty('hourglass', 'No expired vouchers', 'We remind you 3 days before a voucher expires.'))}
     <p class="vw-none" hidden>No voucher matches. Try a code or a name.</p>
     ${note("One voucher per booking or order. Vouchers are validated before they're applied.")}</div>
     ${list.length ? '' : `<aside class="vw-r">${lxCard('Get another voucher', `<p class="vx-terms">Turn your ${D.user.points.toLocaleString('en-US')} points into a voucher for your next visit.</p>${btn('Browse rewards', { go: 'c51', ar: true })}`)}</aside>`}</div>`;

@@ -97,7 +97,7 @@ const ES_ART = {
 };
 const ES_BACK = { card: 1, alert: 1, cal: 1, scissors: 1, search: 1, user: 1, sun: 1, ticket: 1 };
 // Bea the bee: the brand mascot stands in for the line illustrations wherever a pose fits the moment
-const BEA = { cal: 'sleepy', bag: 'sleepy', bell: 'sleepy', moon: 'sleepy', sun: 'sleepy', scissors: 'search', search: 'search', user: 'search', qr: 'search', spark: 'honey', ticket: 'voucher', gift: 'voucher', alert: 'confused', trash: 'confused', card: 'confused', offline: 'confused', home: 'wave', signout: 'wave', permission: 'wave', booked: 'celebrate', order: 'celebrate' };
+const BEA = { cal: 'sleepy', bag: 'sleepy', bell: 'sleepy', moon: 'sleepy', sun: 'sleepy', scissors: 'search', search: 'search', user: 'search', qr: 'search', spark: 'honey', ticket: 'voucher', hourglass: 'expired', gift: 'voucher', alert: 'confused', trash: 'confused', card: 'confused', offline: 'confused', home: 'wave', signout: 'wave', permission: 'wave', booked: 'celebrate', order: 'celebrate' };
 const BEA_ANIM = {}; // poses with a real animated loop (from Flow video, transparent WebP)
 const bea = (pose, cls = '') => `<span class="es-art bea-medal bea-${pose}${BEA_ANIM[pose] ? ' is-anim' : ''}${cls ? ' ' + cls : ''}" aria-hidden="true"><img class="es-bea" src="/assets/bea/${pose}${BEA_ANIM[pose] ? '-anim' : '-bust'}.webp?v=3" alt="" decoding="async"></span>`;
 const esArt = (icn, tone = '', badge) => {

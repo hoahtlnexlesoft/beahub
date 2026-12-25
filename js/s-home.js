@@ -355,7 +355,7 @@ screen('c19', G2, 'Offers', {
         <div class="ofx-b"><span class="ofx-tag">${bi ? ic(bi, 14) : '<i class="ofx-dot"></i>'}${bl}</span><span class="of3-big">${offerBig[i]}</span><h3>${o.title}</h3><p class="of3-d">${o.desc}</p></div><span class="of3-go" aria-hidden="true">${ic('arrow', 18)}</span></article>`; }).join('')}</div>`
       : t === 'Used' ? (() => { const used = [['$10', 'REWARD10', 'Colour reward', 'Color Treatment', '20 Mar', '$10.00'], ['15%', 'WELCOME15', 'Welcome offer', 'Glow Facial', '2 Feb', '$14.25']];
         return `<p class="ofu2-sum">You have saved <b>$24.25</b> with ${used.length} offers.</p><div class="ofw">${used.map(([v, code, title, what, d, saved]) => `<article class="lx-vch ofw-c" aria-label="${title}, redeemed ${d}"><span class="lx-vl"><b>${v}</b><small>off</small></span><span class="lx-vr"><span class="lx-ey">${code}</span><b>${title}</b><span class="ofw-m">${ic('check', 12)}Redeemed ${d}</span></span><span class="ofw-s"><small>Saved</small><b>${saved}</b></span></article>`).join('')}</div>`; })()
-        : lxCard('', empty('ticket', 'No expired offers', 'Offers you did not use in time will show here.'))}
+        : lxCard('', empty('hourglass', 'No expired offers', 'Offers you did not use in time will show here.'))}
     ${note('One voucher per booking or order.')}</div>${md ? `</div><div class="lx of-md-r" aria-live="polite">${offerDetail(cur, ci, true)}</div></div>` : ''}`;
   }
 });
