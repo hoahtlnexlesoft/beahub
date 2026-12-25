@@ -149,7 +149,7 @@ screen('c65', G6, 'Language & region', {
 screen('c66', G6, 'Help & support', {
   nav: 'profile', title: 'Help & support', crumb: 'Profile',
   render: () => `${pfHead('Support', 'How can we help?')}${subNav('c66')}<label class="sbox" style="width:100%;display:flex;height:56px">${ic('search')}<input placeholder="Search help articles" aria-label="Search help articles"></label>
-    <div class="g4 pf-help">${[['cal', 'Bookings'], ['card', 'Payments'], ['crown', 'Rewards'], ['user', 'Account']].map(([i, t]) => `<button class="card flat hov" style="display:grid;gap:12px;text-align:left" data-act="toast:${t} articles|Opening the help centre|${i}">${lxIc(i)}<b>${t}</b><span class="mut sm">Browse articles</span></button>`).join('')}</div>
+    <div class="g4 pf-help">${[['cal', 'Bookings', 12], ['card', 'Payments', 8], ['crown', 'Rewards', 6], ['user', 'Account', 9]].map(([i, t, n]) => `<button class="card flat hov" style="display:grid;gap:12px;text-align:left" data-act="toast:${t} articles|Opening the help centre|${i}">${lxIc(i)}<b>${t}</b><span class="mut sm">${n} articles</span></button>`).join('')}</div>
     <div class="split"><div class="lx-card"><h3 style="margin-bottom:8px">Contact</h3><div class="list">${li('phone', 'Call Downtown', D.user.phone, '')}${li('mail', 'Email the salon', 'hello@beahub.ca', '')}${li('nav', 'Directions', '1188 Robson St', ic('right', 18), { go: 'c18' })}</div></div>
     <div class="lx-card acts">${btn('Chat with support', { full: true, ic: 'chat', act: 'toast:Support chat|A team member will reply in a few minutes|chat' })}${btn('Report a problem', { full: true, k: 'ghost', ic: 'alert', go: 'c70' })}<p class="xs mut" style="text-align:center">BeaHub 1.0.0 · build 742</p></div></div>`
 });
