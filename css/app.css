@@ -6555,3 +6555,5 @@ html body .view .sbox input{height:100%!important;min-width:0;text-overflow:elli
 /* Duo menu: the active tint wraps icon and label together, like the iPhone 16 tab bar (Triet 25 Dec) */
 body.duo .drail .dtabs .dtab::before{top:3px!important;width:68px!important;height:62px!important;border-radius:26px!important}
 body.duo .drail .dtabs .dtab{padding-top:13px!important}
+/* Duo folded: chip rows and carousels stop at the page's right margin, so they keep the same 24pt gap before the menu (Triet 25 Dec) */
+body.dfold .dshell:not(.dwide):not(.dtwo)>.main{clip-path:inset(-20px 11px -20px -20px)!important}
