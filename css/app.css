@@ -6389,24 +6389,30 @@ body.duo:not(.dfold):has(.dtwo)>.scrim>.dlg,body.duo:not(.dfold):has(.dtwo) #toa
 .dtwo .view>.wrap.dsolo:has(>.card)>.card.card{align-content:center!important;row-gap:12px!important}
 .dtwo .view>.wrap.dsolo>.card>:first-child:is(svg),.dtwo .view>.wrap.dsolo>.card>:first-child svg{width:220px!important;height:auto!important;max-height:240px}
 .lc2-meta>.row,.lc2-note .link{white-space:nowrap;flex:none}
-/* ===== C09 Home, iPhone Duo open: aligned rows across the hinge, only whole cards (swipe for the rest) ===== */
-.hm7-feat{display:none}
-.duo.cmp .dtwo .hm7{display:grid;grid-template-columns:var(--duo-l) minmax(0,1fr);gap:16px;grid-template-areas:"hero feat" "search pts" "pick best" "team off";align-items:stretch}
+/* ===== C09 Home, iPhone Duo open: four calm blocks per screen, 24 between rows, both halves the same height ===== */
+.hm7-duo{display:none!important}
+.duo.cmp .dtwo .hm7{display:grid;grid-template-columns:var(--duo-l) minmax(0,1fr);gap:24px 16px!important;grid-template-areas:"hero feat" "pick list" "best best" "pts alloff"}
 .dtwo .hm7>*{min-width:0;margin:0!important}
-.dtwo .hm7-hero{grid-area:hero}.dtwo .hm7-feat{grid-area:feat;display:grid}.dtwo .hm7-search{grid-area:search}.dtwo .hm7-pts{grid-area:pts}
-.dtwo .hm7-a-pick{grid-area:pick}.dtwo .hm7-a-best{grid-area:best}.dtwo .hm7-a-team{grid-area:team}.dtwo .hm7-a-off{grid-area:off}
-.dtwo .hm7 .hm7-sec{display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px}
-.dtwo .hm7 :is(.hm7-row,.hm7-offers){display:grid!important;grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:calc((100% - 12px)/2)!important;gap:12px;margin:0!important;padding:0!important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0}
-.dtwo .hm7 .hm7-team{grid-auto-columns:calc((100% - 24px)/3)!important}
-.dtwo .hm7 .hm7-offers{grid-auto-columns:100%!important}
-.dtwo .hm7-svc{grid-template-rows:minmax(0,1fr) auto;gap:8px}.dtwo .hm7-ph{aspect-ratio:auto;height:100%;min-height:206px;border-radius:16px}
-.dtwo .hm7 .hm7-offers>:first-child{display:none}
-.dtwo .hm7-ph{position:relative;height:auto}.dtwo .hm7-ph :is(img,svg){position:absolute;inset:0}
-.dtwo .hm7-feat>.ofx{height:100%;border-radius:24px}
-.dtwo .hm7-search{height:auto!important;align-self:stretch}
-.dtwo .hm7 :is(.hm7-search,.hm7-pts){border-radius:20px;box-shadow:0 0 0 1px rgb(20 15 22/.05),0 8px 20px -18px rgb(20 15 22/.3)}
-.dtwo .hm7 .hm7-feat>.ofx{border-radius:28px}
-.dtwo .hm7-team .tm-nx{font-size:11px;letter-spacing:-.02em;padding:0 8px}.dtwo .hm7-team .tm-nx i{display:none}
+html .dtwo .hm7.hm7>:is(.hm7-search,.hm7-a-team,.hm7-a-off){display:none!important}
+.dtwo .hm7-hero{grid-area:hero}.dtwo .hm7-a-pick{grid-area:pick}.dtwo .hm7-a-best{grid-area:best}
+.dtwo .hm7-feat{display:grid!important;grid-area:feat}.dtwo .hm7 .hm7-feat>.ofx{height:100%;border-radius:28px;padding:0}
+.dtwo .hm7 .hm7-sec{display:grid!important;grid-template-rows:auto minmax(0,1fr);gap:12px}
+.dtwo .hm7 .hm7-row{display:grid!important;gap:16px;margin:0!important;padding:0!important;overflow:visible}
+.dtwo .hm7-a-pick .hm7-row{grid-auto-flow:row!important;grid-template-columns:1fr 1fr!important}.dtwo .hm7-a-pick .hm7-row>:nth-child(n+3){display:none}
+.dtwo .hm7-svc{grid-template-rows:auto auto;gap:10px;align-content:start}.dtwo .hm7-ph{position:relative;aspect-ratio:auto;height:276px;border-radius:20px}.dtwo .hm7-ph :is(img,svg){position:absolute;inset:0}
+.dtwo .hm7-a-list{grid-area:list}
+.hm7-list{display:grid;grid-auto-rows:1fr;padding:4px 16px;border-radius:20px;background:var(--surf);border:1px solid var(--line)}
+.hm7-list button{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:14px;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.hm7-list button+button{border-top:1px solid var(--line)}
+.hm7-list b{display:block;font-size:15.5px;font-weight:600}.hm7-list small{display:block;margin-top:2px;font-size:13px;color:var(--mut)}
+.hm7-list em{font-style:normal;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.dtwo .hm7-a-best .hm7-row{grid-auto-flow:row!important;grid-template-columns:repeat(2,calc((var(--duo-l) - 16px)/2)) repeat(2,minmax(0,1fr))!important}
+.dtwo .hm7-p4{display:grid!important}
+.dtwo .hm7-pts{grid-area:pts}.dtwo .hm7-alloff{display:flex!important;grid-area:alloff;align-items:center;gap:12px;padding:12px;border:0;background:var(--surf);font:inherit;color:inherit;text-align:left;cursor:pointer}
+.dtwo .hm7-alloff>svg:last-child{margin-left:auto}
+.dtwo .hm7 :is(.hm7-alloff,.hm7-pts){border-radius:20px;box-shadow:0 0 0 1px rgb(20 15 22/.05)}
 /* other rows on the open Duo: whole cards only, chips wrap instead of being cut */
 .dtwo .dpair .lx-strip{grid-auto-columns:calc((100% - 12px)/2);scroll-snap-type:x mandatory}.dtwo .dpair .lx-strip>*{scroll-snap-align:start}
 .dtwo .rv-post .chips,.dtwo .dcol .field .chips{flex-wrap:wrap;overflow:visible}
+.duo.cmp .dtwo .hm7-a-best .lxp-ph{aspect-ratio:auto!important;height:176px}.dtwo .hm7-p4>.lxp{height:100%}
+.duo.cmp .hm7 .hm7-search{height:42px;padding:0 16px;gap:10px;margin-top:0!important}
