@@ -5795,3 +5795,6 @@ html.th-brand .pf3-ey svg.i{color:#F7C3DA}
 /* names and titles that were serif <b>/<p> → sans 600, numbers and prices stay serif */
 .shell .main :is(.lx-rt>b,.lx-sb>b,.lxp-b>b,.tm-b>b,.lc2-h>b,.lx-dl>b,.cf-ht>.cf-n,.ap-nx-t>b,.cal-h>b,.lx-vr>b,.hm5-msg,.hm5-msg>b,.rc-ty){font-family:"Be Vietnam Pro",system-ui,sans-serif!important;font-weight:600!important;letter-spacing:-.012em!important;font-variation-settings:normal}
 .shell .main :is(.hm5-msg,p.hm5-msg){font-weight:500!important}.shell .main .hm5-msg>b{font-weight:700!important}
+/* C10 salon names: quieter size so the row reads name → address → status, not a shouted title (Triet 25 Dec) */
+.lc2-h b{font-size:16px!important;line-height:1.25!important;letter-spacing:-.01em}
+@media (min-width:900px){.lc2-h b{font-size:18px!important}}
