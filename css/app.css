@@ -5951,3 +5951,37 @@ button.li:active::before{opacity:1}
 .scrim.sheet .dlg.dlg-gtm{padding-bottom:8px!important}
 .ad3-sheet h3{margin:0;font-size:19px}.ad3-sheet .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ad3-sheet .row .btn{width:100%;padding:0 10px}
 .ad3-big .lx-map{height:100%!important}
+/* C67 About & legal v3 — brand card, tiles, what's new, legal, contact (Triet 25 Dec) */
+.ab3{display:grid;gap:20px;align-content:start}
+.ab3-hero{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;color:#fff;min-height:220px;display:grid;align-content:space-between;padding:20px;box-shadow:0 18px 40px -20px rgb(60 14 44/.55)}
+.ab3-hero>.cc-art{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.ab3-hero .ab3-globe{position:absolute;right:-48px;top:-30px;width:230px;height:230px;z-index:-1;opacity:.85}
+.ab3-top{display:flex;justify-content:space-between;align-items:center}
+.ab3-top .cc2-pill{position:static}
+.ab3-b{display:grid;gap:6px;margin-top:28px}
+.ab3-t{margin:0;font-size:28px;line-height:1.08;letter-spacing:-.01em;text-shadow:0 1px 12px rgb(0 0 0/.25)}
+.ab3-d{margin:0;font-size:14px;line-height:1.45;color:rgb(255 255 255/.82);max-width:30ch}
+.ab3-ver{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;font-weight:600;letter-spacing:.02em;color:rgb(255 255 255/.75)}
+.ab3-ver i{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.7}
+.ab3-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ab3-tile{display:grid;justify-items:start;gap:4px;padding:14px 12px;border:0;border-radius:18px;background:var(--surf,#fff);box-shadow:0 1px 2px rgb(30 18 30/.05),0 8px 20px -14px rgb(30 18 30/.2);font:inherit;text-align:left;color:var(--ink);cursor:pointer;transition:transform .15s}
+.ab3-tile:active{transform:scale(.97)}
+.ab3-tile b{font-size:15px;font-weight:700;margin-top:6px}
+.ab3-tile>span:last-child{font-size:12px;line-height:1.35;color:var(--mut)}
+.ab3-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:var(--rsoft);color:var(--rose)}
+.ab3-tile:nth-child(2) .ab3-ic{background:var(--gsoft,#EEF6E6);color:var(--green,#5E9A2E)}
+.ab3-tile:nth-child(3) .ab3-ic{background:#FFF4DE;color:#C98A12}
+.ab3-new{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.ab3-new li{display:flex;gap:12px;align-items:flex-start}
+.ab3-new li>span:last-child{display:grid;gap:2px}
+.ab3-new b{font-size:15px}
+.ab3-new li>span:last-child>span{font-size:13px;color:var(--mut)}
+.ab3-nic{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--rsoft);color:var(--rose)}
+.ab3-rate{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;width:100%;padding:16px;border:0;border-radius:20px;background:linear-gradient(135deg,#FFF7E8,#FDEFF4);font:inherit;text-align:left;color:var(--ink);cursor:pointer}
+.ab3-rate>span:nth-child(2){display:grid;gap:2px}.ab3-rate b{font-size:15px}.ab3-rate>span:nth-child(2)>span{font-size:13px;color:var(--mut)}
+.ab3-stars{display:flex;gap:1px;color:var(--star,#F2B33D)}
+.ab3-foot{margin:4px 0 8px;text-align:center;font-size:12px;line-height:1.7;color:var(--mut)}
+.ab3-foot svg{color:var(--rose);vertical-align:-2px;margin-right:4px}
+html.th-brand .ab3-ic,html.th-brand .ab3-nic{background:#FCE8F1;color:#D4246E}
+@media (max-width:380px){.ab3-tile{padding:12px 10px}.ab3-tile>span:last-child{font-size:11.5px}}
+@media (min-width:900px){.ab3-hero{min-height:260px;padding:28px}.ab3-t{font-size:36px}}

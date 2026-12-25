@@ -142,9 +142,25 @@ screen('c66', G6, 'Help & support', {
 });
 
 screen('c67', G6, 'About & legal', {
+  // Brand-first About page in the style of premium apps (Aesop, Airbnb, Revolut): a silk brand card with the
+  // logo, promise and version; what BeaHub does as three tiles; what's new; legal and contact as quiet lists
   nav: 'profile', title: 'About & legal', crumb: 'Profile',
-  render: () => `${pfHead('BeaHub', 'About & legal')}${subNav('c67')}<div class="split"><div class="lx-card" style="gap:16px">${ART.logo(44)}<p class="mut">Version 1.0.0 · build 742</p><p class="lead">BeaHub is a salon concierge for booking, shopping and rewards. This prototype uses sample data.</p><div class="list">${['Terms of service', 'Privacy policy', 'Licenses'].map(t => li('doc', t, '', ic('right', 18), { act: `toast:${t}|Opens in your browser|doc` })).join('')}</div></div>
-    <aside class="side"><div class="lx-card"><b>Contact</b><span class="mut">hello@beahub.ca</span><span class="xs mut">© 2026 BeaHub Salons</span></div></aside></div>`
+  render: () => {
+    const legal = [['doc', 'Terms of service', 'Updated 1 Dec 2026'], ['shield', 'Privacy policy', 'What we collect and why'], ['lock', 'Data & permissions', 'Location, photos, notifications'], ['info', 'Open-source licenses', 'Credits for the tools we use']];
+    const tiles = [['cal', 'Book', 'Any service, any specialist', 'c13'], ['bag', 'Shop', 'Salon-grade care at home', 'c36'], ['gift', 'Rewards', 'Points on every visit', 'c50']];
+    return `${pfHead('BeaHub', 'About & legal')}${subNav('c67')}<div class="split"><div class="sec ab3">
+      <div class="ab3-hero cc2-plum">${ccArt('plum', 'ab3')}${ART.globe({ cls: 'cc2-globe ab3-globe', r: 1.7, step: 6.5, tilt: -18 })}
+        <div class="ab3-top">${ART.logo(30, '', '#fff')}<span class="cc2-pill"><i></i>Up to date</span></div>
+        <div class="ab3-b"><p class="serif ab3-t">Beauty, booked<br> beautifully.</p><p class="ab3-d">Your salon concierge for booking, shopping and rewards.</p>
+          <div class="ab3-ver"><span>Version 1.0.0</span><i></i><span>Build 742</span><i></i><span>Dec 2026</span></div></div></div>
+      <div class="ab3-tiles">${tiles.map(([i, t, d, g]) => `<button class="ab3-tile" data-go="${g}"><span class="ab3-ic">${ic(i, 22)}</span><b>${t}</b><span>${d}</span></button>`).join('')}</div>
+      <section class="pf3-grp"><h2 class="pf3-h">What's new in 1.0</h2>${lxCard('', `<ul class="ab3-new">${[['spark', 'Book in three taps', 'Pick a service, a time, done.'], ['wallet', 'Wallet & gift cards', 'Pay faster and send a treat.'], ['crown', 'Gold member perks', 'Priority times and birthday gifts.']].map(([i, t, d]) => `<li><span class="ab3-nic">${ic(i, 18)}</span><span><b>${t}</b><span>${d}</span></span></li>`).join('')}</ul>`)}</section>
+      <section class="pf3-grp"><h2 class="pf3-h">Legal</h2>${lxCard('', `<div class="lx-list">${legal.map(([i, t, d]) => lxRow({ i, t, d, act: `toast:${t}|Opens in your browser|doc` })).join('')}</div>`)}</section>
+    </div>
+    <aside class="side ab3"><section class="pf3-grp"><h2 class="pf3-h">Get in touch</h2>${lxCard('', `<div class="lx-list">${lxRow({ i: 'mail', t: 'hello@beahub.ca', d: 'We reply within a day', act: 'toast:Email copied|hello@beahub.ca|mail' })}${lxRow({ i: 'globe', t: 'beahub.ca', d: 'Salons, gift cards and careers', act: 'toast:beahub.ca|Opens in your browser|globe' })}${lxRow({ i: 'camera', t: '@beahub.salons', d: 'New looks every week', act: 'toast:@beahub.salons|Opens Instagram|camera' })}</div>`)}</section>
+      <button class="ab3-rate" data-act="toast:Thank you|Your rating helps other guests find us|starf"><span class="ab3-stars">${ic('starf', 18).repeat(5)}</span><span><b>Enjoying BeaHub?</b><span>Rate us on the App Store</span></span>${ic('right', 16)}</button>
+      <p class="ab3-foot">${ic('heart', 14)}<span>Made with care in Vancouver</span><br><span>© 2026 BeaHub Salons Ltd. All rights reserved.</span></p></aside></div>`;
+  }
 });
 
 screen('c68', G6, 'Delete account', {
