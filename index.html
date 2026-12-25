@@ -78,6 +78,11 @@ main{position:relative;overflow:hidden;display:flex;flex-direction:column}
 .card:hover .th{transform:translateY(-3px);box-shadow:0 20px 40px -18px rgb(30 15 35/.5),0 0 0 2px var(--rose)}
 .card iframe{border:0;transform-origin:0 0;pointer-events:none;position:absolute;left:0;top:0;background:#F8F4F1}
 .card .lb{font-size:13px;font-weight:700;text-align:center}.card .lb small{display:block;font:500 11px "JetBrains Mono",monospace;color:var(--mut)}
+.g-all,.g-h{grid-column:1/-1;margin:0}
+.g-all{font:500 26px/1.2 "Noto Serif Display",serif}.g-all span{font:600 13px "Be Vietnam Pro",sans-serif;color:var(--mut);margin-left:6px}
+.g-h{display:flex;align-items:center;gap:8px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line);font:700 15px "Be Vietnam Pro",sans-serif}
+.g-h span{font-size:12px;font-weight:700;color:var(--mut);background:#F1EDF0;border-radius:99px;padding:2px 9px}
+.card.cur .th{outline:2px solid #CF1F69;outline-offset:2px}
 body.grid #stage{display:none}body.grid #grid{display:block}
 /* right control panel */
 .panel{background:var(--side);border-left:1px solid var(--line);overflow:auto;padding:22px 18px 30px;display:grid;align-content:start;gap:10px}
@@ -417,16 +422,23 @@ document.querySelectorAll('#viewSeg button').forEach(b => b.onclick = () => { st
 document.addEventListener('keydown', e => { if (e.target.matches('input')) return; if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); if (e.key.toLowerCase() === 'g') $('viewSeg').querySelector(`[data-view="${st.view === 'grid' ? 'single' : 'grid'}"]`).click(); });
 new ResizeObserver(fit).observe($('stage'));
 
-// ---------- grid of the current group ----------
+// ---------- grid: every screen of the app, group by group ----------
 let io;
 function grid() {
-  const L = LISTS[st.app] || [], cur = L.find(x => x[0] === st.id), g = cur ? cur[1] : (L[0] || [])[1];
+  const L = LISTS[st.app] || [], G = [...new Set(L.map(r => r[1]))];
   const d = DEV[devKey()], tw = d.w > d.h ? 340 : d.w > 600 ? 260 : 210, s = tw / d.w, th = Math.round(d.h * s);
   $('cards').style.gridTemplateColumns = `repeat(auto-fill,${tw}px)`;
-  $('cards').innerHTML = `<h3 style="grid-column:1/-1;margin:0;font:500 26px "Noto Serif Display",serif">${g} <span style="font:600 14px "Be Vietnam Pro";color:var(--mut)">· ${L.filter(r => r[1] === g).length} screens · ${d.label}</span></h3>` + L.filter(r => r[1] === g).map(r => `<div class="card" data-id="${r[0]}" role="button" tabindex="0" aria-label="${r[2]}"><div class="th" style="width:${tw}px;height:${th}px"><iframe data-src="${APPS[st.app].src(r[0], devKey())}" style="width:${d.w}px;height:${d.h}px;transform:scale(${s})" tabindex="-1" title="${r[2]}" loading="lazy"></iframe></div><div class="lb">${r[2]}<small>${r[0].toUpperCase()}</small></div></div>`).join('');
+  $('cards').innerHTML = `<h2 class="g-all">All screens <span>${L.length} screens · ${d.label}</span></h2>` + G.map(g => { const R = L.filter(r => r[1] === g);
+    return `<h3 class="g-h">${g} <span>${R.length}</span></h3>` + R.map(r => `<div class="card${r[0] === st.id ? ' cur' : ''}" data-id="${r[0]}" role="button" tabindex="0" aria-label="${r[2]}"><div class="th" style="width:${tw}px;height:${th}px"></div><div class="lb">${r[2]}<small>${r[0].toUpperCase()}</small></div></div>`).join(''); }).join('');
+  // a screen only runs while it is near the visible area, so 74 of them stay light
   io && io.disconnect();
-  io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const f = e.target.querySelector('iframe'); if (!f.src) f.src = f.dataset.src; io.unobserve(e.target); } }), { root: $('grid'), rootMargin: '200px' });
+  io = new IntersectionObserver(es => es.forEach(e => { const c = e.target, t = c.firstElementChild, id = c.dataset.id;
+    if (!e.isIntersecting) { t.textContent = ''; return; }
+    if (t.firstChild) return;
+    const f = document.createElement('iframe'); f.tabIndex = -1; f.title = c.getAttribute('aria-label'); f.style.cssText = `width:${d.w}px;height:${d.h}px;transform:scale(${s})`; f.src = APPS[st.app].src(id, devKey()); t.append(f);
+  }), { root: $('grid'), rootMargin: '700px 0px' });
   document.querySelectorAll('.card').forEach(c => { io.observe(c); c.onclick = () => pick(c.dataset.id); c.onkeydown = e => { if (e.key === 'Enter') pick(c.dataset.id); }; });
+  const cur = document.querySelector('.card.cur'), box = $('grid'); if (cur) box.scrollTop += cur.getBoundingClientRect().top - box.getBoundingClientRect().top - (box.clientHeight - cur.offsetHeight) / 2;
 }
 
 // ---------- start ----------
