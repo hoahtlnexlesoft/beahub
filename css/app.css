@@ -5888,10 +5888,11 @@ html body .view :is(button.pi-r,button.lx-row):hover{background:none!important}
 button.lx-row::after{inset:4px}
 @media (hover:hover){:is(.pi-r,button.lx-row):hover::after{opacity:1}}
 :is(.pi-r,button.lx-row):active::after{opacity:1}
-/* Sign-in flow (phone): the sheet floats 8px in from the screen edges with all corners rounded,
-   so its corners no longer meet the device bezel and look "cut" */
+/* Sign-in flow (phone): full-width sheet; the photo now runs 28px further down under the sheet,
+   so the rounded top corners always sit on the photo — no dark gap, nothing looks cut at the sides */
 @media (max-width:760px){
-  .auth>.form,.auth section.form{margin-left:8px!important;margin-right:8px!important;margin-bottom:0!important;border-radius:30px 30px 0 0!important;box-shadow:0 -10px 30px -12px rgb(0 0 0/.35)}
+  .auth .auth-hero{height:calc(218px + var(--sat,0px))!important}
+  .auth>.form,.auth section.form{margin-top:-60px!important;margin-left:0!important;margin-right:0!important;margin-bottom:0!important;border-radius:30px 30px 0 0!important;box-shadow:0 -10px 30px -14px rgb(0 0 0/.3)}
 }
 /* Home hero appointment tile: borderless frosted glass, same as the other secondaries on dark cards (Triet 25 Dec) */
 .hm7 .hm7-appt{border:0!important;outline:0;background:rgb(255 255 255/.08)!important;box-shadow:none!important}
