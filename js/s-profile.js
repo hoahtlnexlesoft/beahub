@@ -215,12 +215,21 @@ ACT.delAcc = () => { if (!validate([['del-pw', document.getElementById('del-pw')
 // ---------- states ----------
 screen('c69', G7, 'Offline', {
   nav: 'home', title: 'Home', crumb: 'Offline',
-  render: () => `<div class="banner" style="justify-content:space-between">${ic('wifioff')}<span style="flex:1"><b>You're offline.</b> Some features are unavailable.</span>${btn('Retry', { sm: true, k: 'ink', act: 'retry', ic: 'refresh' })}</div>
-    <p class="mut">Cached appointments, orders and vouchers stay readable. Booking, payment, reviews and redemption are paused.</p>
-    <div class="col" style="gap:8px"><h1>Good morning, Sarah</h1><p class="lead">Your saved visit is still here.</p></div>
-    <div class="g2"><div class="lx-card bk-mini"><span style="filter:grayscale(.6)">${dateBlock(4, 'APR', true)}</span><span style="display:grid;gap:2px"><span class="row" style="gap:8px"><span class="eyebrow">Next appointment</span>${tag('Confirmed', 'ok')}</span><b>Color Treatment · Emily R.</b><span class="mut sm">Sat, 4 Apr · 10:00–11:30 · Downtown</span><span class="row xs mut" style="gap:8px">${ic('doc', 14)}Details saved offline</span></span></div>
-    <div class="lx-card bk-mini">${lxIc('ticket')}<span style="display:grid"><b>WELCOME10</b><span class="mut sm">Voucher · available offline</span></span></div></div>
-    <div>${btn('Book now · offline', { dis: true, ic: 'wifioff' })}</div>${note("We won't retry payments automatically. Reconnect and try again.", 'card')}`
+  render: () => {
+    const paused = [['cal', 'New bookings'], ['bag', 'Shop & checkout'], ['crown', 'Redeem rewards'], ['star', 'Reviews']];
+    return `<div class="ofl">
+    <section class="ofl-bar" role="status"><span class="ofl-bi">${ic('wifioff', 20)}</span><span class="ofl-bt"><b>You're offline</b><span>Saved on this phone · 9:38 AM</span></span><button class="ofl-retry" data-act="retry" aria-label="Retry connection">${ic('refresh', 16)}<span>Retry</span></button></section>
+    <div class="ofl-hi"><p class="ofl-h" role="heading" aria-level="1">Good morning, Sarah</p><p>Everything you need for Saturday is saved on this phone.</p></div>
+    <div class="ofl-sec"><span class="ofl-lbl">${ic('check', 14)}Available offline</span>
+      <article class="lx-card ofl-appt"><div class="ofl-ah">${dateBlock(4, 'APR', true)}<div class="ofl-at"><span class="ofl-ey">Next appointment</span><b>Color Treatment</b><span>Emily R. · Sat 10:00–11:30</span><span>Downtown · 1188 Robson St</span></div></div>
+        <div class="ofl-acts"><button class="ofl-pass" data-go="c32">${ic('qr', 18)}<span><b>Check-in pass</b><small>Works without signal</small></span>${ic('right', 16)}</button></div></article>
+      <button class="lx-card ofl-vch" data-go="c55" data-set="voucher=WELCOME10"><span class="ofl-vl"><b>10%</b><small>off</small></span><span class="ofl-vt"><b>WELCOME10</b><span>Show it at reception</span></span>${ic('right', 16)}</button>
+    </div>
+    <div class="ofl-sec"><span class="ofl-lbl mut">${ic('wifioff', 14)}Back when you reconnect</span>
+      <section class="lx-card ofl-paused">${paused.map(([i, t]) => `<div class="ofl-p"><span class="ofl-pi">${ic(i, 18)}</span><b>${t}</b><span class="ofl-pt">Paused</span></div>`).join('')}</section>
+      <p class="ofl-note">${ic('shield', 14)}Payments are never retried on their own — nothing is charged until you're back online.</p>
+    </div></div>`;
+  }
 });
 ACT.retry = (_, el) => { el.innerHTML = '<span class="spin"></span>Checking…'; later(() => { go('c09'); toast('Back online', 'Everything is synced', 'wifi'); }, 1200); };
 

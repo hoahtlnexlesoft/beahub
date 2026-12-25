@@ -6124,3 +6124,66 @@ html body .view .acts .btn.btn{width:100%!important;max-width:none!important;mar
 .dlb-a{display:grid;gap:8px;width:100%;margin-top:6px}.dlb-a .btn{width:100%;max-width:none}
 .dlb-ok{min-height:44px;border:0;background:none;font:600 14px "Be Vietnam Pro",sans-serif;color:var(--mut,#6B646D);cursor:pointer}
 .dl2-r[data-act="delBlocked"] .dl2-rd{opacity:.55}
+
+/* ---------- Offline home (C69) — calm, not alarming: a quiet status bar, what still works up front, what waits listed softly ---------- */
+.ofl{display:grid;gap:24px}
+.ofl-bar{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 16px;border-radius:20px;background:light-dark(rgb(255 255 255/.78),rgb(40 32 42/.8));box-shadow:0 0 0 1px light-dark(rgb(43 26 43/.06),rgb(255 255 255/.06)),0 12px 26px -20px rgb(43 26 43/.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.ofl-bi{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:light-dark(#6B5D68,#CDBFC9);background:light-dark(#F1ECEF,#352B34);position:relative}
+.ofl-bi::after{content:"";position:absolute;right:1px;top:1px;width:9px;height:9px;border-radius:50%;background:#E0A13A;box-shadow:0 0 0 2px light-dark(#fff,#28202A);animation:oflPulse 2.4s ease-in-out infinite}
+@keyframes oflPulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.ofl-bi::after{animation:none}}
+.ofl-bt{flex:1;min-width:0;display:grid;gap:2px}
+.ofl-bt b{font-size:15px;font-weight:700;color:var(--ink)}
+.ofl-bt span{font-size:12.5px;line-height:1.4;color:var(--mut)}
+.ofl-retry{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--ink);background:var(--surf);box-shadow:0 0 0 1px var(--line),0 4px 10px -8px rgb(43 26 43/.5);cursor:pointer}
+.ofl-retry:active{transform:scale(.97)}
+.ofl-hi{display:grid;gap:4px}
+.ofl-hi h1{margin:0;font:400 32px/1.1 var(--serif);letter-spacing:-.01em}
+.ofl-hi p{margin:0;font-size:15px;color:var(--mut)}
+.ofl-sec{display:grid;gap:12px}
+.ofl-lbl{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:light-dark(#3F7A1F,#A6D47A)}
+.ofl-lbl.mut{color:var(--mut)}
+.ofl-appt{display:grid;gap:16px}
+.ofl-ah{display:flex;gap:16px;align-items:center}
+.ofl-at{display:grid;gap:2px;min-width:0}
+.ofl-ey{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.ofl-at b{font:500 20px/1.2 var(--serif);color:var(--ink);margin:2px 0}
+.ofl-at span:not(.ofl-ey){font-size:13.5px;color:var(--mut)}
+.ofl-pass{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:16px;text-align:left;color:var(--ink);background:light-dark(#F7F2EE,#2A232D);cursor:pointer}
+.ofl-pass>span{flex:1;display:grid;gap:1px}
+.ofl-pass b{font-size:14.5px;font-weight:600}
+.ofl-pass small{font-size:12.5px;color:var(--mut)}
+.ofl-pass>svg:first-child{color:var(--rose)}
+.ofl-pass>svg:last-child,.ofl-vch>svg:last-child{color:var(--mut)}
+.ofl-vch{display:flex;align-items:center;gap:16px;width:100%;text-align:left;cursor:pointer}
+.ofl-vl{flex:none;display:grid;place-items:center;align-content:center;width:64px;height:64px;border-radius:16px;color:#24160E;background:#EFE3D3 url(/assets/rewards-silk.jpg) center/cover;box-shadow:inset 0 0 0 1px rgb(255 255 255/.6)}
+.ofl-vl b{font:400 24px/1 var(--serif)}
+.ofl-vl small{font-size:9.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#5A4126}
+.ofl-vt{flex:1;display:grid;gap:2px;min-width:0}
+.ofl-vt b{font-size:15px;font-weight:700;letter-spacing:.08em}
+.ofl-vt span{font-size:13px;color:var(--mut)}
+.ofl-paused{display:grid;gap:0;padding-top:4px!important;padding-bottom:4px!important}
+.ofl-p{display:flex;align-items:center;gap:12px;padding:12px 0;position:relative}
+.ofl-p+.ofl-p::before{content:"";position:absolute;left:44px;right:0;top:0;height:1px;background:var(--line)}
+.ofl-pi{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;color:var(--mut);background:var(--surf2)}
+.ofl-p b{flex:1;font-size:14.5px;font-weight:600;color:color-mix(in srgb,var(--ink) 70%,transparent)}
+.ofl-pt{font-size:12px;font-weight:600;color:var(--mut);padding:4px 10px;border-radius:999px;background:var(--surf2)}
+.ofl-note{display:flex;gap:8px;align-items:flex-start;margin:4px 4px 0;font-size:12.5px;line-height:1.5;color:var(--mut)}
+.ofl-note svg{flex:none;margin-top:2px}
+@media (min-width:761px){
+  .ofl{grid-template-columns:1fr 1fr;column-gap:24px;align-items:start}
+  .ofl-bar,.ofl-hi{grid-column:1/-1}
+  .ofl-hi h1{font-size:40px}
+}
+.cmp .ofl{gap:20px}
+.cmp .ofl-hi h1{font-size:27px}
+.cmp .ofl-at b{font-size:18px}
+.ofl-hi .ofl-h{margin:0;font:400 32px/1.1 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+@media (min-width:761px){.ofl-hi .ofl-h{font-size:40px}}
+.cmp .ofl-hi .ofl-h{font-size:28px}
+.cmp .ofl-retry{width:36px;padding:0;justify-content:center}
+.cmp .ofl-retry span{display:none}
+.cmp .ofl-bar{padding:12px}
+.cmp .ofl-ah{gap:12px}
+.cmp .ofl-ah>div:first-child{min-width:56px!important;padding:10px!important}
+.cmp .ofl-vl{width:56px;height:56px}
