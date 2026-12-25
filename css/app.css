@@ -5752,3 +5752,11 @@ body.duo #toasts{bottom:24px}
   .hm7-row{padding:2px 16px!important;margin-block:-2px!important}
   .hm7-pts{padding:16px!important}
 }
+/* Search — Trending card: even 18px inset for title and rows, sans title like Home sections */
+.card.sr-trend{padding:18px 18px 8px!important;display:grid;gap:6px}
+.sr-trend h3{margin:0 0 4px!important;font:600 18px/1.25 "Be Vietnam Pro",system-ui,sans-serif!important;letter-spacing:-.01em;color:var(--ink)}
+.sr-trend .list{margin:0!important}
+.sr-trend .list>.li{margin:0!important;width:100%!important;max-width:100%;box-sizing:border-box;padding:12px 0!important;border-radius:0;background:none!important;gap:14px}
+.sr-trend .list>.li:first-child{padding-top:6px!important}
+.sr-trend .list>.li:hover b,.sr-trend .list>.li:focus-visible b{color:var(--rose,#BE2D69)}
+.sr-trend .list>.li::after{left:0!important;right:0!important}
