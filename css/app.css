@@ -6022,3 +6022,18 @@ html.th-brand .ab3-ic,html.th-brand .ab3-nic{background:#FCE8F1;color:#D4246E}
 .cmp .ph-add .ph-in{gap:6px!important}
 .cmp .ph-add .ph-in small{font-size:11.5px!important;white-space:nowrap}
 @media (max-width:359px){.ph-add .ph-ic{width:40px!important;height:40px!important}.ph-add .ph-in{gap:6px!important}.ph-add .ph-in small{font-size:11.5px!important}}
+/* C67 rate-the-app prompt (Triet 25 Dec) */
+.rt-dlg{display:grid;justify-items:center;text-align:center;gap:6px}
+.rt-dlg h2{margin:10px 0 0}
+.rt-dlg>p{margin:0}
+.rt-stars{display:flex;gap:6px;margin-top:12px}
+.rt-s{display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:14px;background:transparent;color:#E4DEE2;cursor:pointer;transition:transform .15s,color .15s}
+.rt-s:hover{transform:scale(1.08)}.rt-s.on{color:var(--star,#F2B33D)}
+.rt-lbl{margin:2px 0 0;min-height:20px;font-weight:700;font-size:14px;color:var(--ink)}
+.rt-note{display:grid;gap:6px;width:100%;text-align:left;font-size:13px;font-weight:600;margin-top:6px}
+.rt-note[hidden]{display:none}
+.rt-note textarea{resize:none;font:inherit;font-weight:400}
+.rt-dlg+.row{margin-top:18px}
+.ab3-rate.done{cursor:default}
+.ab3-rate.done .off{color:#E4DEE2}
+.ab3-stars>span{display:inline-flex}

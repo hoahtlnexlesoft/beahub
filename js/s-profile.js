@@ -158,10 +158,33 @@ screen('c67', G6, 'About & legal', {
       <section class="pf3-grp"><h2 class="pf3-h">Legal</h2>${lxCard('', `<div class="lx-list">${legal.map(([i, t, d]) => lxRow({ i, t, d, act: `toast:${t}|Opens in your browser|doc` })).join('')}</div>`)}</section>
     </div>
     <aside class="side ab3"><section class="pf3-grp"><h2 class="pf3-h">Get in touch</h2>${lxCard('', `<div class="lx-list">${lxRow({ i: 'mail', t: 'hello@beahub.ca', d: 'We reply within a day', act: 'toast:Email copied|hello@beahub.ca|mail' })}${lxRow({ i: 'globe', t: 'beahub.ca', d: 'Salons, gift cards and careers', act: 'toast:beahub.ca|Opens in your browser|globe' })}${lxRow({ i: 'camera', t: '@beahub.salons', d: 'New looks every week', act: 'toast:@beahub.salons|Opens Instagram|camera' })}</div>`)}</section>
-      <button class="ab3-rate" data-act="toast:Thank you|Your rating helps other guests find us|starf"><span class="ab3-stars">${ic('starf', 18).repeat(5)}</span><span><b>Enjoying BeaHub?</b><span>Rate us on the App Store</span></span>${ic('right', 16)}</button>
+      ${S.appRated ? `<div class="ab3-rate done"><span class="ab3-stars">${[1, 2, 3, 4, 5].map(n => `<span class="${n <= S.appRated ? '' : 'off'}">${ic('starf', 18)}</span>`).join('')}</span><span><b>Thanks for rating us</b><span>You gave BeaHub ${S.appRated} star${S.appRated > 1 ? 's' : ''}</span></span><button class="link" data-act="rateApp">Edit</button></div>` : `<button class="ab3-rate" data-act="rateApp"><span class="ab3-stars">${ic('starf', 18).repeat(5)}</span><span><b>Enjoying BeaHub?</b><span>Rate us on the App Store</span></span>${ic('right', 16)}</button>`}
       <p class="ab3-foot">${ic('heart', 14)}<span>Made with care in Vancouver</span><br><span>© 2026 BeaHub Salons Ltd. All rights reserved.</span></p></aside></div>`;
   }
 });
+
+// Rate the app: a native-style prompt; nothing is thanked until a star is chosen and sent
+ACT.rateApp = () => {
+  S.rateDraft = S.appRated || 0;
+  dialog(`<div class="rt-dlg">${ART.logo(30)}<h2>Enjoying BeaHub?</h2><p class="mut">Tap a star to rate your experience.</p>
+    <div class="rt-stars" role="radiogroup" aria-label="Rating">${[1, 2, 3, 4, 5].map(n => `<button class="rt-s" role="radio" aria-checked="false" aria-label="${n} star${n > 1 ? 's' : ''}" data-act="rateSet:${n}">${ic('starf', 34)}</button>`).join('')}</div>
+    <p class="rt-lbl" id="rtLbl">&nbsp;</p>
+    <label class="rt-note" id="rtNote" hidden><span>What could we do better?</span><textarea class="inp" rows="3" placeholder="Optional — our team reads every note"></textarea></label></div>
+    <div class="row">${btn('Not now', { k: 'quiet' }).replace('<button', '<button data-close')}${btn('Submit', { act: 'rateSubmit', dis: true })}</div>`);
+  if (S.rateDraft) ACT.rateSet(S.rateDraft);
+};
+ACT.rateSet = v => {
+  const n = +v; S.rateDraft = n; const d = document.querySelector('.rt-dlg'); if (!d) return;
+  d.querySelectorAll('.rt-s').forEach((b, k) => { b.classList.toggle('on', k < n); b.setAttribute('aria-checked', k + 1 === n); });
+  d.querySelector('#rtLbl').textContent = ['', 'Not great', 'Could be better', 'Okay', 'Really good', 'Love it!'][n];
+  d.querySelector('#rtNote').hidden = n > 3;
+  const sb = [...d.closest('.dlg').querySelectorAll('.row .btn')].pop(); sb.disabled = false; sb.removeAttribute('aria-disabled'); sb.classList.remove('dis');
+};
+ACT.rateSubmit = () => {
+  const n = S.rateDraft; if (!n) return;
+  document.querySelector('.scrim')?.remove(); S.appRated = n; rerender();
+  n >= 4 ? toast('Thanks for the ' + n + ' stars', 'Opening the App Store so you can post it', 'starf') : toast('Thanks for your feedback', 'Our team will read it this week', 'chat');
+};
 
 screen('c68', G6, 'Delete account', {
   nav: 'profile', title: 'Delete account', crumb: 'Profile · Security',
