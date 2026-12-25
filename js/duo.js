@@ -65,5 +65,18 @@ const Duo = (() => {
   }
   const sheets = (open = document.body.classList.contains('duo') && innerWidth >= 700) => document.querySelectorAll('.scrim.sheet>.dlg,.sh-sheet').forEach(b => {
     const at = [...b.querySelectorAll('.wh-c')].map(c => [c, c.scrollTop]); deal(b, open); at.forEach(([c, y]) => { c.scrollTop = y; }); }); // moving a wheel resets its scroll
-  return { sheets, fit, pair, known: id => !!recipe[id] };
+  // 4. while one side scrolls, the shorter side stays put (stuck under the header); a side taller than the screen scrolls until its end, then holds
+  let ro;
+  function stick() {
+    const v = document.getElementById('view'), cols = [...document.querySelectorAll('.dtwo .dpair>.dcol')];
+    if (!v || !cols.length) return;
+    const vr = v.getBoundingClientRect(), vh = v.clientHeight;
+    const z = vr.height / v.offsetHeight || 1, pt = parseFloat(getComputedStyle(v).paddingTop) || 0; // the Duo page is scaled; sticky offsets are unscaled and count from inside the view's padding
+    cols.forEach(c => { // stick where the column starts on an unscrolled page; a column taller than the screen holds once its end is in view
+      const start = Math.max(0, (c.parentElement.getBoundingClientRect().top - vr.top) / z + v.scrollTop - pt);
+      c.style.position = 'sticky'; c.style.alignSelf = 'start'; c.style.top = Math.round(Math.min(start, vh - pt - c.offsetHeight - 16)) + 'px'; });
+    if (!ro && 'ResizeObserver' in window) ro = new ResizeObserver(() => requestAnimationFrame(stick));
+    if (ro) { ro.disconnect(); cols.forEach(c => ro.observe(c)); ro.observe(v); }
+  }
+  return { sheets, fit, pair: (...a) => { pair(...a); requestAnimationFrame(stick); setTimeout(stick, 900); } /* again once the page's entrance motion has settled */, stick, known: id => !!recipe[id] };
 })();
