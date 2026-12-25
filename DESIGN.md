@@ -61,7 +61,8 @@ so buttons use the slightly deeper `#CE3A7A`.
 
 ### Type
 
-- Display: **Noto Serif Display** (high-contrast serif, lining figures). Page titles, prices, figures, point balances.
+- Display: **Noto Serif Display** (high-contrast serif, lining figures). Glass-header page names, prices, figures, point balances, the three offer cards only.
+- Titles (25 Dec, Splash DNA): **Be Vietnam Pro** — page and hero titles 700 with -.025em tracking (phone clamp 22–27px); section and card titles 600 (h2 19px, h3 17px); names on cards 600. Never 800 for section titles.
 - Body/UI: **Be Vietnam Pro**. Everything else. Names in cards are Be Vietnam Pro 800.
 - Both are self-hosted in `assets/fonts` (Latin, Latin-ext, Vietnamese) via `css/fonts.css`; no Google Fonts request.
 - Scale in use: 11 · 12 · 13 · 14 · 15 · 18 · 24 · 28 · 32 px. **Floor: 11 px.**
