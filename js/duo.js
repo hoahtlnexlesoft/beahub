@@ -64,7 +64,7 @@ const Duo = (() => {
     mk('ds2-l', E.slice(0, k)); mk('ds2-r', E.slice(k));
   }
   const sheets = (open = document.body.classList.contains('duo') && innerWidth >= 700) => document.querySelectorAll('.scrim.sheet>.dlg,.sh-sheet').forEach(b => {
-    const at = [...b.querySelectorAll('.wh-c')].map(c => [c, c.scrollTop]); deal(b, open); at.forEach(([c, y]) => { c.scrollTop = y; }); }); // moving a wheel resets its scroll
+    const at = [...b.querySelectorAll('.wh-c')].map(c => [c, c.scrollTop]); deal(b, false); /* sheets keep their phone layout everywhere; on open Duo they float on the right (CSS) */ at.forEach(([c, y]) => { c.scrollTop = y; }); }); // moving a wheel resets its scroll
   // 4. while one side scrolls, the shorter side stays put (stuck under the header); a side taller than the screen scrolls until its end, then holds
   let ro;
   function stick() {
