@@ -6037,3 +6037,39 @@ html.th-brand .ab3-ic,html.th-brand .ab3-nic{background:#FCE8F1;color:#D4246E}
 .ab3-rate.done{cursor:default}
 .ab3-rate.done .off{color:#E4DEE2}
 .ab3-stars>span{display:inline-flex}
+/* C68 Delete account v2 — calm, clear, one red action; 16px page rhythm, 12px inside groups */
+.dl2{display:grid;gap:20px}
+.dl2-hero{display:grid;justify-items:center;text-align:center;gap:14px;padding:26px 20px 22px;border-radius:28px;background:radial-gradient(120% 90% at 50% 0%,#FDECEC 0%,#FFF6F5 60%,#fff 100%);border:1px solid #F7DCDC}
+.dl2-ic{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;color:#C8343A;background:#fff;box-shadow:0 0 0 8px rgb(214 64 64/.08),0 0 0 16px rgb(214 64 64/.04),0 10px 24px -10px rgb(200 52 58/.5)}
+.dl2-ht{display:grid;gap:6px}.dl2-ht h1{margin:0;font-size:24px!important}.dl2-ht p{margin:0;font-size:14px;color:var(--mut,#6B646D);max-width:30ch;justify-self:center}
+.dl2-block{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:20px;background:#FFF3E8;border:1px solid #F6D9BC;color:#7A3D0C}
+.dl2-bi{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#fff;color:#C2620F}
+.dl2-block b{font-size:15px}.dl2-block p{margin:2px 0 0;font-size:13.5px;color:#8A5222}
+.dl2-ba{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.dl2-chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:99px;border:1px solid #EFCFAF;background:#fff;font:600 13px "Be Vietnam Pro",sans-serif;color:#7A3D0C;cursor:pointer}
+.dl2-sec{display:grid;gap:12px}.dl2-sec h2{margin:0;font-size:17px!important;display:flex;align-items:baseline;gap:8px}.dl2-sec h2 small{font:500 12px "Be Vietnam Pro",sans-serif;color:var(--mut,#6B646D)}
+.dl2-lose{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dl2-l{display:grid;gap:4px;align-content:start;padding:14px;border-radius:18px;background:var(--card,#fff);box-shadow:0 1px 0 rgb(30 20 28/.04),0 8px 22px -16px rgb(30 20 28/.3)}
+.dl2-li{display:grid;place-items:center;width:38px;height:38px;margin-bottom:6px;border-radius:12px;background:#F6EEF2;color:#8A2E5C}
+.dl2-l b{font-size:14.5px;font-weight:600}.dl2-l span:last-child{font-size:12.5px;line-height:1.38;color:var(--mut,#6B646D)}
+.dl2-why{display:grid;gap:8px}
+.dl2-r{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px 8px 10px;border-radius:16px;border:1.5px solid transparent;background:var(--card,#fff);box-shadow:0 1px 0 rgb(30 20 28/.04),0 6px 18px -14px rgb(30 20 28/.3);font:inherit;text-align:left;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.dl2-ri{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#F3F1F2;color:#5E5560;transition:.15s}
+.dl2-rt{flex:1;font-weight:600;font-size:14.5px}
+.dl2-rd{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid #CFC7CC;transition:.15s}
+.dl2-r.on{border-color:var(--ink,#1E1A1D)}.dl2-r.on .dl2-ri{background:#1E1A1D;color:#fff}.dl2-r.on .dl2-rd{border:7px solid #1E1A1D}
+.dl2-pw{display:flex;align-items:center;gap:10px;height:54px;padding:0 16px;border-radius:16px;background:var(--card,#fff);border:1px solid var(--line,#E7DFDA);color:#8C848E}
+.dl2-pw:focus-within{border-color:var(--ink,#1E1A1D);box-shadow:0 0 0 4px rgb(30 26 29/.08)}
+.dl2-pw input{flex:1;min-width:0;border:0;outline:0;background:none;font:500 15px "Be Vietnam Pro",sans-serif;color:var(--ink)}
+.dl2-hint{font-size:12.5px;color:var(--mut,#6B646D);padding:0 4px}
+.dl2-dock{display:grid;gap:4px;padding-top:4px}
+.dl2-dock .btn{width:100%;max-width:none}
+.dl2-keep{min-height:48px;border:0;background:none;font:600 15px "Be Vietnam Pro",sans-serif;color:var(--ink);cursor:pointer}
+@media (min-width:761px){.dl2{max-width:720px;margin:0 auto;width:100%}.dl2-lose{grid-template-columns:repeat(4,1fr)}.dl2-why{grid-template-columns:1fr 1fr}}
+.dl2-dock .btn:disabled{background:#F3E4E4!important;color:#B98A8C!important;box-shadow:none!important;filter:none!important;opacity:1!important;cursor:not-allowed}
+.dl2-block>div{flex:1;min-width:0}
+.dl2-ba{display:grid;grid-template-columns:1fr 1fr}.dl2-chip{justify-content:center;padding:0 10px}
+.dl2-block{display:grid;grid-template-columns:40px 1fr;column-gap:12px}
+.dl2-ba{grid-column:1/-1;margin-top:14px}.dl2-chip{white-space:nowrap;min-height:40px}
+.dl2-dock>*{width:100%!important;max-width:none!important}
+.dl2-keep{color:#1E1A1D!important}

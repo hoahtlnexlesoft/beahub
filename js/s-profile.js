@@ -186,15 +186,23 @@ ACT.rateSubmit = () => {
   n >= 4 ? toast('Thanks for the ' + n + ' stars', 'Opening the App Store so you can post it', 'starf') : toast('Thanks for your feedback', 'Our team will read it this week', 'chat');
 };
 
-screen('c68', G6, 'Delete account', {
+screen('c68', G6, 'Delete account', { keepH1: true,
   nav: 'profile', title: 'Delete account', crumb: 'Profile · Security',
-  render: () => `<div class="split"><div class="sec"><p class="lead" style="margin:0">This can't be undone. Deleting your account removes your profile and access to BeaHub.</p>
-    <div class="lx-card"><h3>What happens</h3><ul class="dl-list">${[['cal', 'Active bookings are cancelled.'], ['crown', 'Points and vouchers are lost.'], ['receipt', 'Order history becomes unavailable.'], ['gift', 'Gift cards may be forfeited.']].map(([i, t]) => `<li><span class="ico">${ic(i, 20)}</span><span>${t}</span></li>`).join('')}</ul><p class="dl-note">${ic('info', 16)}<span>Transaction records may be retained where the law requires it.</span></p></div>
-
-    <div class="col"><span class="flabel">Reason</span><div class="g2">${["I don't use it anymore", 'Privacy concerns', 'Too many emails', 'Other'].map(r => opt(curF('del', "I don't use it anymore") === r, r, '', `filter:del:${r}`)).join('')}</div></div>
-    <div class="field"><label for="del-pw">Password</label><input class="inp" id="del-pw" type="password" autocomplete="current-password" placeholder="Re-enter your password"><span class="hint">Enter your password to continue.</span></div>
-    ${note('If you have active bookings or orders, deletion is blocked. Contact support first.', 'lock')}
-  </div><aside class="side">${S.booked ? `<div class="banner bad dl-block"><span class="ico">${ic('lock', 20)}</span><span>You have an active booking. Deletion is blocked — cancel it or contact support first.</span></div>` : ''}<div class="lx-card">${btn('Delete my account', { full: true, k: 'danger', dis: S.booked, act: 'delAcc' })}${btn('Keep my account', { full: true, k: 'quiet', act: 'back' })}</div></aside></div>`
+  render: () => {
+    const lose = [['cal', 'Bookings', 'Upcoming visits are cancelled'], ['crown', 'Points', `${D.user.points.toLocaleString('en-US')} points and vouchers`], ['receipt', 'Order history', 'Receipts become unavailable'], ['gift', 'Gift cards', 'Remaining balance is forfeited']];
+    const why = [['moon', "I don't use it anymore"], ['shield', 'Privacy concerns'], ['mail', 'Too many emails'], ['chat', 'Something else']];
+    const cur = curF('del', why[0][1]);
+    return `<div class="dl2">
+    <section class="dl2-hero"><span class="dl2-ic" aria-hidden="true">${ic('trash', 30)}</span>
+      <div class="dl2-ht"><h1>Delete your account?</h1><p>This can't be undone. Your profile and access to BeaHub are removed for good.</p></div></section>
+    ${S.booked ? `<section class="dl2-block" role="alert"><span class="dl2-bi">${ic('lock', 20)}</span><div><b>Deletion is blocked</b><p>You have an active booking on Sat, 4 Apr. Cancel it or contact support first.</p></div>
+      <div class="dl2-ba"><button class="dl2-chip" data-go="c31">${ic('cal', 16)}View booking</button><button class="dl2-chip" data-go="c66">${ic('chat', 16)}Contact support</button></div></section>` : ''}
+    <section class="dl2-sec"><h2>What you'll lose</h2><div class="dl2-lose">${lose.map(([i, t, d]) => `<div class="dl2-l"><span class="dl2-li">${ic(i, 20)}</span><b>${t}</b><span>${d}</span></div>`).join('')}</div></section>
+    <section class="dl2-sec"><h2>Why are you leaving? <small>Optional</small></h2><div class="dl2-why" role="radiogroup">${why.map(([i, t]) => `<button class="dl2-r${cur === t ? ' on' : ''}" role="radio" aria-checked="${cur === t}" data-act="filter:del:${t}"><span class="dl2-ri">${ic(i, 18)}</span><span class="dl2-rt">${t}</span><span class="dl2-rd" aria-hidden="true"></span></button>`).join('')}</div></section>
+    <section class="dl2-sec"><h2>Confirm it's you</h2><label class="dl2-pw">${ic('lock', 18)}<input id="del-pw" type="password" autocomplete="current-password" placeholder="Re-enter your password" aria-label="Password"></label><span class="dl2-hint">We ask for your password so nobody else can delete your account.</span></section>
+    <div class="dl2-dock">${btn('Delete my account', { full: true, k: 'danger', dis: S.booked, act: 'delAcc', ic: 'trash' })}<button class="dl2-keep" data-act="back">Keep my account</button></div>
+    </div>`;
+  }
 });
 
 ACT.delAcc = () => { if (!validate([['del-pw', document.getElementById('del-pw').value, 'Enter your password to continue.']])) return; toast('Request received', 'We will email you to confirm', 'trash'); };
