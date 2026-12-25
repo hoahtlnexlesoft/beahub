@@ -191,3 +191,11 @@ and publish every file that differs (patch mode) — not just the ones you touch
 - Phone and Duo folded: anything you enter, choose or read (password, address, card, terms, pickers) opens as a sheet from the bottom, via `sheet(icon, title, body)`, closed with X. Only a plain yes/no question (Sign out? Delete? Cancel visit?) sits in the middle, via `dialog()`. On iPad both are centred. Every overlay covers the tab bar.
 
 - Behind a sheet or dialog the page is dimmed with `rgb(18 12 18 / .62)` and stays sharp. **No blur on full-page overlays.** Frosted glass is only for small bars and chips (header, tab bar, pills on photos).
+
+### iPhone Duo: folding (25 Dec, replaces any earlier note on folded size, zoom or margins)
+- One physical object: the folded body is exactly half of the open body and equally tall. In the viewer both take their scale from the open one.
+- Page zoom is .926 folded and .86 open, so type and cards have the same physical size in both.
+- Outer margin is 24 on every side, folded and open.
+- The swing (1 s) shows only finished stills of the app, never the live page. No dark screen, no loading state, first and last frame equal the resting device.
+- The splash is not redrawn on fold, so the logo animation plays once.- Search (C11, C11B): one ordered list — field, then the left part (recent, categories, help / first result group / no-result message), then the right part (trending or the other groups). Stacked on phones and folded Duo; side by side on the open Duo, with the right part starting level with the field. Empty result groups are not shown; one single group gets the trending list beside it.
+- Sheets on the open Duo are as wide as the screen and cut at the hinge (`Duo.sheets` in js/duo.js): left = what it is about, right = what to do and the button. Choices sit in two columns. The order of the content is the same as folded, so folding stacks it back. Yes/no questions stay small centred alerts.

@@ -6351,9 +6351,10 @@ html body .view .pf3-code{padding:12px 20px;gap:6px}
 @media (max-width:760px){html body .view .pf3-in.pf3-in{padding-bottom:24px}}
 
 /* Duo closed, every screen (shell pages, onboarding, sign-in, sheets, toasts): iPhone-sized buttons, type and cards.
-   The whole app is drawn at 0.86 on the 466pt outer display (Triet 25 Dec) */
-body.dfold #app{zoom:.86;height:100%}
-body.dfold>.scrim>.dlg,body.dfold #toasts{zoom:.86}
+   The folded body is drawn exactly as tall as the open one (scale 650/700 = .9286 in index.html), so .926 here equals the open page's .86:
+   type, buttons and cards measure the same folded and open (Triet 25 Dec) */
+body.dfold #app{zoom:.926;height:100%}
+body.dfold>.scrim>.dlg,body.dfold #toasts{zoom:.926}
 /* iPhone Duo (Triet 25 Dec): roomier side margins. Folded pages 24px / 20px beside the rail; the open two-column
    page keeps its hinge-aligned columns and gets 32px outer margins */
 body.dfold .dshell .dtop{padding-left:24px!important;padding-right:20px!important}
@@ -6642,3 +6643,67 @@ body.dfold .dl2-l>span:last-child{grid-column:2;grid-row:2;align-self:start;marg
 @keyframes rtPop{from{transform:scale(.8)}to{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.rt-dlg.rt-done,.rt-dlg.rt-done .bea-medal{animation:none}}
 @media (max-width:359px){.rt-dlg+.row .btn{padding-inline:10px!important;font-size:14px}}
+
+/* iPhone Duo: one outer margin (24) on all sides, folded and open, so nothing shifts when the phone folds */
+body.dfold .dshell .main>.dtop.dtop.dtop.dtop{padding-top:24px!important;padding-left:24px!important}
+body.dfold .dshell .view.view{padding-left:24px!important;padding-bottom:24px!important}
+body.dfold .dshell .drail.drail{padding-right:24px!important;padding-bottom:24px!important}
+body.dfold .dshell .main>.cta-dock.cta-dock{left:24px!important;bottom:24px!important}
+body.dfold .dshell:not(.dwide):not(.dtwo){grid-template-columns:minmax(0,1fr) 94px!important}
+body.duo:not(.dfold) .drail.drail{padding-right:24px!important}
+body.duo:not(.dfold) .dshell.dshell.dshell.dtwo{grid-template-columns:minmax(0,1fr) 93px!important}
+/* C09 points row on the folded Duo: the message stays on one line */
+body.dfold .hm7-pts{gap:12px!important}body.dfold .hm7-pts .hm7-pt span{white-space:nowrap;letter-spacing:-.01em}body.dfold .hm7-pts .hm7-pgo{padding-inline:14px}
+
+/* C11 / C11B Search: groups are dealt left/right; everywhere except the open Duo the two groups simply flow */
+.sr-res>.sr-l,.sr-res>.sr-r{display:contents}
+.srn-l,.srn-r{display:grid;gap:inherit;align-content:start;min-width:0}
+.srn-help{background:light-dark(#fff,rgb(255 255 255/.05));border:1px solid var(--line,#E7DFDA);border-radius:16px;padding:12px}
+@media (min-width:900px){html body:not(.cmp):not(.duo) #res>.split{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body:not(.cmp):not(.duo) .srn{max-width:none!important;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;align-items:start}}
+/* open Duo: field and left part on the left half, right part from the very top of the right half */
+.dtwo .view>.wrap:has(>.sr-pg),.dtwo .view .wrap :has(>.sr-pg){display:grid!important;grid-template-columns:var(--duo-l) minmax(0,1fr)!important;grid-template-rows:auto auto 1fr;gap:16px var(--duo-g)!important;align-items:start}
+.dtwo #res,.dtwo #res>:is(.split,.sr-res,.srn){display:contents!important}
+.dtwo .sr-pg,.dtwo #res>.split>.sec,.dtwo .sr-l,.dtwo .srn-l{grid-column:1!important;margin:0!important;width:100%!important;max-width:none!important}
+.dtwo #res>.split>.sr-trend,.dtwo .sr-res>.sr-r,.dtwo .srn-r{grid-column:2!important;grid-row:1/4!important;margin:0!important;width:100%}
+.dtwo .sr-res>:is(.sr-l,.sr-r),.dtwo .srn>div{display:grid!important;gap:12px!important;align-content:start;min-width:0}
+.dtwo .srn>div{gap:16px!important}.dtwo .srn>.srn-r{gap:12px!important}
+.card.sr-trend.sr-trend{gap:0}
+.dtwo .srn-chips{gap:7px}.dtwo .srn-chip{padding:0 11px 0 9px;gap:5px;font-size:13px}
+/* phones and Duo use overlay scrolling: no scroll bar is ever drawn */
+body:is(.duo,.cmp) .view{scrollbar-width:none!important}body:is(.duo,.cmp) .view::-webkit-scrollbar{display:none!important}
+.sr-trend h3 .sm{line-height:1;font-size:12px}
+@media (min-width:900px){html body:not(.cmp):not(.duo) .srn-chips{gap:7px}html body:not(.cmp):not(.duo) .srn-chip{padding:0 12px 0 10px;gap:5px;font-size:13px}}
+
+/* ===== Sheets on the open Duo (Triet 25 Dec): as wide as the screen, cut at the hinge. js/duo.js deals the content:
+   left = what it is about, right = what to do. Yes/no questions stay small alerts. ===== */
+html body.duo .scrim.sheet:has(>.ds2){padding:0!important;place-items:end stretch!important}
+html body.duo .scrim.sheet.sheet>.dlg.ds2.ds2,html body.duo .sh-sheet.ds2.ds2{width:100%!important;max-width:none!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;transform:none!important;margin:0!important;box-sizing:border-box;border-radius:calc(var(--screen-r,44px)/.86) calc(var(--screen-r,44px)/.86) 0 0!important;padding:10px 36px 32px!important;max-height:94vh;overflow-y:auto;scrollbar-width:none;animation:ds2up .42s cubic-bezier(.2,.8,.2,1) both!important}
+@keyframes ds2up{from{transform:translateY(48px);opacity:0}}
+@media (prefers-reduced-motion:reduce){html body.duo .ds2.ds2{animation:none!important}}
+.ds2-h.ds2-h{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:64px!important;row-gap:20px!important;align-items:start;width:100%!important;max-width:none!important;padding-inline:0;margin:0!important}
+.ds2.ds2-h{padding-inline:36px!important}
+.ds2-h>*{grid-column:1/-1}
+.ds2-h>.ds2-c{display:grid;gap:16px;align-content:start;min-width:0;grid-column:auto}
+.ds2-h>.ds2-r{position:relative;align-self:stretch}
+.ds2-h>.ds2-r::before{content:"";position:absolute;left:-32px;top:0;bottom:0;width:1px;background:var(--line,#ECE6E3)}
+.ds2-c>*{margin-block:0!important;max-width:none!important;width:100%;box-sizing:border-box}
+.ds2-c>.es-dlg,.ds2-c .es-art{justify-self:center}
+.ds2-h>.ds2-r:not(:has(>.vt-list,>ul,>.dls-lockable))>:last-child{align-self:end}
+/* choices: two columns, the confirm button on the right half */
+.ds2-h>.sh-opts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px 64px!important}
+.ds2-h>.sh-opts~.btn.full{grid-column:2!important;width:100%!important}
+/* delete account */
+.ds2 .dls .ds2-r{gap:14px}
+.ds2 .dls .dls-lockable{display:grid;gap:14px;margin:0}
+.ds2 .dls .dls-a{margin:0!important}
+.ds2 .dls .dls-a.dls-a{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.ds2 .dls .dls-a>[data-close]:not(:only-child){order:-1}.ds2 .dls .dls-a>:only-child{grid-column:1/-1}
+.ds2 .dls-a>[data-close],.ds2 .gtm [data-close]{border:1px solid var(--line,#E7DFDA)!important;border-radius:14px}
+body.duo .dshell:has(.sh-ov) .main{clip-path:none!important;z-index:90!important;overflow:visible!important}
+body.duo .dshell:has(.sh-ov) .view{overflow:visible!important;clip-path:none!important;-webkit-mask:none!important;mask:none!important}
+.ds2 .gtm.gtm{padding:18px 0 0!important}.ds2.dlg-gtm.dlg-gtm{padding-bottom:28px!important}
+.ds2 .gtm-art{height:200px!important;border-radius:20px}.ds2 .gtm-cd{width:190px!important}
+.ds2 .gtm .ds2-c>*{margin-inline:0!important;padding-inline:0!important}.ds2 .gtm .ds2-l{gap:8px;text-align:center}.ds2 .gtm .ds2-l h2{margin-top:10px!important}.ds2 .gtm .btn.btn{width:100%!important}
+.ds2-h.ds2-h{justify-items:stretch!important}.ds2 .vt-note{text-align:left!important}
+body.dfold .sh-sheet{width:100%!important;max-width:none!important;border-radius:var(--screen-r,44px) var(--screen-r,44px) 0 0!important;padding:10px 24px 28px!important;box-sizing:border-box}
+html body.dfold .dshell.dshell:not(.dwide):not(.dtwo):has(.sh-ov)>.main{clip-path:none!important}

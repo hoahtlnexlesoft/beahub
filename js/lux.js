@@ -137,8 +137,8 @@ function vcSheet(ctx) {
     <span class="sh-grab" aria-hidden="true"></span>
     <div class="between"><h2 id="vc-t" class="sh-t">Your vouchers</h2><button class="sh-x" data-act="vcClose" aria-label="Close">${ic('x', 18)}</button></div>
     <label class="vc-in">${ic('tag', 18)}<input id="vc-code" placeholder="Have a code? Enter it here" aria-label="Voucher code" autocapitalize="characters" autocomplete="off"><button type="button" data-act="vcApply:${ctx}">Apply</button></label>
-    <div class="vt-list">${c.list().map((v, i) => vcTicket(v, i, v.code === code, ctx)).join('')}</div>
     <p class="vt-note">One voucher per ${ctx === 'shop' ? 'order' : 'booking'}.${ctx === 'book' ? ' Points can be combined with a voucher.' : ''}</p>
+    <div class="vt-list">${c.list().map((v, i) => vcTicket(v, i, v.code === code, ctx)).join('')}</div>
     ${code ? `<button class="btn full" data-act="vcClose">Use ${code}</button>` : `<button class="btn quiet full" data-act="vcClose">Close</button>`}
   </div>`;
 }
@@ -150,7 +150,7 @@ ACT.vcPick = a => {
   const cur = c.get(), sh = document.querySelector('.vc-sheet');
   if (!sh) return rerender();
   sh.querySelectorAll('.vt').forEach(b => { const on = !!cur && b.dataset.act === `vcPick:${ctx}:${cur}`; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-  const btn = sh.querySelector(':scope>.btn');
+  const btn = sh.querySelector('.btn.full');
   if (btn) { btn.className = cur ? 'btn full' : 'btn ghost full'; btn.textContent = cur ? `Use ${cur}` : 'Close'; }
 };
 ACT.vcApply = ctx => { const i = document.getElementById('vc-code'), code = (i.value || '').trim().toUpperCase(), c = VC_CTX[ctx];

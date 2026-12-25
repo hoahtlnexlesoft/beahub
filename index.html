@@ -152,14 +152,15 @@ aside .lbl{font-size:11px;padding:8px 6px 0}
 .d3{position:relative}
 .leaf{position:absolute;right:50%;top:0;transform-origin:100% 50%;transform-style:preserve-3d;pointer-events:none;z-index:6;will-change:transform}
 .d3{will-change:transform}
+.gsh{position:absolute;right:0;top:0;transform-origin:100% 50%;border-radius:44px;box-shadow:var(--sh);pointer-events:none}
+.duo-hw.flat{box-shadow:0 0 0 2.5px #d8d1c4,0 0 0 3.5px #a9a194,inset 0 0 0 1.5px #2a292d}
 .leaf .lf{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#0c0c0e;border-radius:40px 0 0 40px;box-shadow:-2.5px 0 0 0 #d8d1c4,0 -2.5px 0 0 #d8d1c4,0 2.5px 0 0 #d8d1c4,-3.5px 0 0 0 #a9a194;padding:12px 0 12px 12px} /* inner half while it swings: rim on the outer edges only */
 .leaf .lfs{position:relative;width:100%;height:100%;overflow:hidden;border-radius:30px 0 0 30px;background:#F8F4F1}
 .leaf .lfs iframe{position:absolute;left:0;top:0;border:0;pointer-events:none}
 .leaf .lshf{position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgb(0 0 0/0),rgb(0 0 0/.55));opacity:0;pointer-events:none;will-change:opacity}
-.leaf .lb{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#0c0c0e;border-radius:14px 46px 46px 14px;box-shadow:2.5px 0 0 0 #d8d1c4,0 -2.5px 0 0 #d8d1c4,0 2.5px 0 0 #d8d1c4,3.5px 0 0 0 #a9a194;padding:11px}
-.leaf .lg{position:relative;width:100%;height:100%;border-radius:5px 36px 36px 5px;background:linear-gradient(135deg,#1b1a20 0%,#0a0a0c 45%,#15141a 60%,#050506 100%);overflow:hidden}
-.leaf .lsh{position:absolute;inset:0;background:#000;opacity:0;z-index:1;will-change:opacity}
-.leaf .lg::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgb(255 255 255/.07) 50%,transparent 60%)}
+.leaf .lb{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.leaf .lbk{position:absolute;left:0;top:0;transform-origin:0 0}.leaf .lbk iframe{pointer-events:none}
+.leaf .lsh{position:absolute;inset:0;border-radius:11px 43px 43px 11px;background:#000;opacity:0;z-index:1;will-change:opacity}
 
 /* screen ID sits on the same line as the name, vertically centred */
 .it{align-items:center}.it small{padding-top:0;line-height:1}
@@ -197,7 +198,7 @@ const DEV = {
   'tablet-port': { label: 'iPad Pro 11″ · 834 × 1194', w: 834, h: 1194, bz: 18, r: 46, ir: 28, sb: 30, cam: 'top' },
   i16: { label: 'iPhone 16 Pro Max · 440 × 956', w: 440, h: 956, bz: 12, r: 68, ir: 56, sb: 58, island: 1 },
   // iPhone Duo (apple.com specs): outer 5.4" 1398×2034 px @3x = 466 × 678 pt; inner 7.6" 1878×2670 px = 890 × 626 pt, wider than tall when open
-  'duo-closed': { label: 'iPhone Duo · Outer display · 466 × 678 pt', w: 466, h: 678, bz: 11, r: 46, ir: 37, duo: 'closed' },
+  'duo-closed': { label: 'iPhone Duo · Outer display · 466 × 678 pt', w: 466, h: 678, bz: 11, bx: 13, r: 46, ir: 37, duo: 'closed' },
   'duo-open': { label: 'iPhone Duo · Inner display · 890 × 626 pt', w: 890, h: 626, bz: 12, r: 40, ir: 30, duo: 'open' },
   'duo-half': { label: 'iPhone Duo · Book pose · 890 × 626 pt', w: 890, h: 626, bz: 12, r: 40, ir: 30, duo: 'half' }
 };
@@ -232,41 +233,45 @@ function frameHTML(k, src) {
 }
 const frameEl = () => $('dev').querySelector('.f-hw,.f-browser');
 // Reshape the Duo frame in place (folded <-> open). The iframe is never rebuilt or moved, so the app keeps running: no reload, no black flash.
-function morphDuo(k) {
-  const d = DEV[k], hw = $('dev').querySelector('.duo-hw'), scr = hw.querySelector('.scr'), closed = d.duo === 'closed';
+function morphDuo(k) { shapeDuo($('dev'), k); $('dev').dataset.k = k; }
+function shapeDuo(root, k) {
+  const d = DEV[k], hw = root.querySelector('.duo-hw'), scr = hw.querySelector('.scr'), closed = d.duo === 'closed';
   // Folded: the hinge is the left edge, so the body and glass are squared off there and fully rounded on the right (like the real iPhone Duo).
-  hw.style.width = d.w + d.bz * 2 + 'px'; hw.style.height = d.h + d.bz * 2 + 'px';
+  const bx = d.bx || d.bz;
+  hw.style.width = d.w + bx * 2 + 'px'; hw.style.height = d.h + d.bz * 2 + 'px';
   hw.style.borderRadius = closed ? `12px ${d.r}px ${d.r}px 12px` : d.r + 'px';
   hw.classList.toggle('closed', closed); hw.classList.toggle('half', d.duo === 'half');
   const ir = closed ? `7px ${d.ir}px ${d.ir}px 7px` : d.ir + 'px';
   // clip-path as well as border-radius: Safari/Chrome on Mac don't always clip a composited iframe to border-radius alone after a 3D transform
-  Object.assign(scr.style, { left: d.bz + 'px', top: d.bz + 'px', width: d.w + 'px', height: d.h + 'px', borderRadius: ir, clipPath: `inset(0 round ${ir})` });
+  Object.assign(scr.style, { left: bx + 'px', top: d.bz + 'px', width: d.w + 'px', height: d.h + 'px', borderRadius: ir, clipPath: `inset(0 round ${ir})` });
   hw.querySelectorAll(':scope>i,.crease,.scr>.hole').forEach(e => e.remove());
   // titanium hardware: two volume buttons on the top edge, Touch ID side button on the right
   let hwi = `<i class="tbtn" style="right:132px;width:58px"></i><i class="tbtn" style="right:200px;width:58px"></i><i class="sbtn" style="top:${closed ? 206 : 180}px"></i>`;
   hwi += closed ? '<i class="spine"></i>' : '<i class="hingeb"></i>';
   hw.insertAdjacentHTML('afterbegin', hwi);
-  if (d.duo !== 'half') hw.insertAdjacentHTML('beforeend', `<i class="lip" style="left:${d.bz - 3}px;top:${d.bz - 3}px;width:${d.w + 6}px;height:${d.h + 6}px;border-radius:${closed ? `10px ${d.ir + 3}px ${d.ir + 3}px 10px` : d.ir + 3 + 'px'}"></i>`);
+  if (d.duo !== 'half') hw.insertAdjacentHTML('beforeend', `<i class="lip" style="left:${bx - 3}px;top:${d.bz - 3}px;width:${d.w + 6}px;height:${d.h + 6}px;border-radius:${closed ? `10px ${d.ir + 3}px ${d.ir + 3}px 10px` : d.ir + 3 + 'px'}"></i>`);
   if (closed) scr.insertAdjacentHTML('beforeend', `<i class="hole" style="top:15px;right:35px;left:auto;transform:none;width:13px;height:13px;z-index:5"></i>`);
   else scr.insertAdjacentHTML('beforeend', `<i class="crease fold-line"></i><i class="crease fold-l"></i><i class="crease fold-r"></i>`);
-  $('dev').dataset.k = k;
+  return hw;
 }
 const OPEN = DEV['duo-open'], OW = OPEN.w + OPEN.bz * 2, OH = OPEN.h + OPEN.bz * 2;
 function scaleFor(k) {
   const sw = $('stage').clientWidth - 40, sh = $('stage').clientHeight - 24, d = DEV[k];
-  // every phone (iPhone 16 Pro Max, Duo folded, Duo open) is drawn at one points-to-pixels scale, so the same card measures the same on each
-    // each phone fills the window height exactly (whole phone visible, no scrolling) and is sized only by its own width,
+  // The Duo is one physical object: folded it is exactly half of the open body, so its scale always comes from the open one (Triet 25 Dec)
+  if (d.duo) { const so = Math.min(sw / OW, sh / OH, 1); return d.duo === 'closed' ? so * OH / (d.h + d.bz * 2) : so; }
+  // each phone fills the window height exactly (whole phone visible, no scrolling) and is sized only by its own width,
   // so making the browser narrower never shrinks an iPhone just because the wide open Duo would not fit
   if (isPhone(k)) { const d2 = DEV[k], W2 = d2.w + d2.bz * 2, H2 = d2.h + d2.bz * 2; return Math.min(sh / H2, sw / W2, 1); }
   const el = frameEl(); return Math.min(sw / el.offsetWidth, sh / el.offsetHeight, 1);
 }
 function fit() {
-  const el = frameEl(); if (!el) return;
+  const el = frameEl(); if (!el || animating) return;
   const s = scaleFor(devKey());
   $('dev').style.transform = `scale(${s})`; $('holder').style.width = el.offsetWidth * s + 'px'; $('holder').style.height = el.offsetHeight * s + 'px';
 }
-let animating = false;
+let animating = false, later = 0;
 function mount(force) {
+  if (animating) { later = force ? 2 : later || 1; ui(); return; } // clicks during a swing are carried out when it ends
   const k = devKey(), a = APPS[st.app], prev = $('dev').dataset.k;
   const same = !force && iframe && loadedApp === st.app && prev === k;
   const pd = DEV[prev] || {}, nd = DEV[k];
@@ -278,82 +283,96 @@ function mount(force) {
   else { $('dev').innerHTML = frameHTML(k, a.src(st.id, k)); $('dev').dataset.k = k; if (DEV[k].duo) morphDuo(k); iframe = $('dev').querySelector('iframe'); loadedApp = st.app; iframe.addEventListener('load', onLoad); }
   fit(); ui();
 }
-// ---------- horizontal fold animation (book-style, around the vertical centre hinge) ----------
-function fold(dir, k) {
-  if (animating) return; animating = true;
-  const openKey = dir === 'open' ? k : $('dev').dataset.k;
-  const ifr = $('dev').querySelector('iframe');
-  if (dir === 'open' && !fold.snapReady && ifr.style.opacity !== '0') { // outer screen switches off first, then the phone unfolds
-    ifr.style.transition = 'opacity .2s ease-in'; ifr.style.opacity = '0'; animating = false;
-    setTimeout(() => { if (!animating) fold(dir, k); }, 210); return;
-  }
-  if (dir === 'open' && !fold.snapReady) { // reshape to the inner display, let the app re-lay out, then take the still
-    morphDuo(openKey); ifr.style.transition = 'none'; ifr.style.opacity = '1';
-    const so0 = Math.min(($('stage').clientWidth - 40) / OW, ($('stage').clientHeight - 24) / OH, 1), hw0 = $('dev').querySelector('.f-hw');
-    $('dev').style.transform = `scale(${so0})`; hw0.style.clipPath = `polygon(${OW / 2}px -140px, calc(100% + 140px) -140px, calc(100% + 140px) calc(100% + 140px), ${OW / 2}px calc(100% + 140px))`;
-    $('dev').querySelector('.d3').style.transform = `translateX(${-(OW / 4)}px)`; ifr.style.opacity = '0';
-    fold.snapReady = true; animating = false; requestAnimationFrame(() => requestAnimationFrame(() => { animating = false; fold(dir, k); })); return;
-  }
-  if (dir === 'open') ifr.style.opacity = '1';
-  fold.snapReady = false;
-  const hw = $('dev').querySelector('.f-hw'), wrap = $('dev').querySelector('.d3');
+// ---------- fold animation (book-style, around the vertical centre hinge) ----------
+// The swing shows only finished stills of the app, never the live page: the live page changes layout hidden behind them.
+// So nothing goes black, nothing re-lays out in view, and the first and last frames are pixel-for-pixel the resting device.
+const frames = n => new Promise(res => { const f = () => n-- > 0 ? requestAnimationFrame(f) : res(); f(); });
+async function fold(dir, k) {
+  if (animating) return; animating = true; ui();
+  const hw = $('dev').querySelector('.f-hw'), wrap = $('dev').querySelector('.d3'), scr = hw.querySelector('.scr'), ifr = scr.querySelector('iframe');
+  const CL = DEV['duo-closed'], so = scaleFor('duo-open'), H = OW / 2, T = 1000, N = 60;
   const leaf = document.createElement('div'); leaf.className = 'leaf';
-  leaf.innerHTML = `<div class="lf"><div class="lfs"><b class="lshf"></b></div></div><div class="lb"><div class="lg"><b class="lsh"></b><i class="hole" style="top:15px;right:35px;left:auto;transform:none;width:13px;height:13px"></i></div></div>`;
-  leaf.style.cssText = `width:${OW / 2}px;height:${OH}px`; wrap.appendChild(leaf);
-  const snap = snapshot(ifr, OPEN.w, OPEN.h); leaf.querySelector('.lfs').prepend(snap.el);
-  const so = Math.min(($('stage').clientWidth - 40) / OW, ($('stage').clientHeight - 24) / OH, 1);
-  $('dev').style.transform = `scale(${so})`; $('holder').style.width = OW * so + 'px'; $('holder').style.height = OH * so + 'px';
-  // Smooth by construction: the whole swing runs as compositor-only keyframes (transform + opacity), so nothing is repainted per frame
-  // and the live app / still loading in the background cannot make it stutter. The base is clipped once per half of the swing.
-  const T = 1150, H = OW / 2, N = 60;
-  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  const angle = p => { const e = ease(p); return dir === 'open' ? 180 * (1 - e) : 180 * e; };
-  const kLeaf = [], kWrap = [], kSh = [], kShf = [];
-  for (let i = 0; i <= N; i++) {
-    const p = i / N, a = angle(p), c = Math.cos(a * Math.PI / 180);
-    kLeaf.push({ offset: p, transform: `perspective(2600px) rotateY(${a.toFixed(3)}deg)` });
-    kWrap.push({ offset: p, transform: `translateX(${(-(OW / 4) * (1 - c) / 2).toFixed(2)}px)` });
-    kSh.push({ offset: p, opacity: +(0.35 * (1 - Math.abs(c))).toFixed(3) });
-    kShf.push({ offset: p, opacity: +(Math.min(1, a / 90) * .6).toFixed(3) });
-  }
-  const clipNear = `polygon(${H}px -140px, calc(100% + 140px) -140px, calc(100% + 140px) calc(100% + 140px), ${H}px calc(100% + 140px))`;
-  const clipFar = `polygon(${H + 18}px 0, ${H + 70}px -140px, calc(100% + 140px) -140px, calc(100% + 140px) calc(100% + 140px), ${H + 70}px calc(100% + 140px), ${H + 18}px 100%, ${H}px 100%, ${H}px 0)`;
-  const setPose = a => { // static pose before the swing starts
-    const c = Math.cos(a * Math.PI / 180);
-    leaf.style.transform = `perspective(2600px) rotateY(${a}deg)`; wrap.style.transform = `translateX(${-(OW / 4) * (1 - c) / 2}px)`;
-    leaf.querySelector('.lsh').style.opacity = 0.35 * (1 - Math.abs(c)); leaf.querySelector('.lshf').style.opacity = Math.min(1, a / 90) * .6;
-    hw.style.clipPath = c > 0 ? clipNear : clipFar;
+  leaf.innerHTML = `<div class="lf"><div class="lfs"><b class="lshf"></b></div></div><div class="lb"><div class="lbk"></div><b class="lsh"></b></div>`;
+  leaf.style.cssText = `width:${H}px;height:${OH}px;visibility:hidden`;
+  const near = `polygon(${H}px -140px, calc(100% + 140px) -140px, calc(100% + 140px) calc(100% + 140px), ${H}px calc(100% + 140px))`;
+  const pose = a => { const c = Math.cos(a * Math.PI / 180); return { leaf: `perspective(2600px) rotateY(${a.toFixed(3)}deg)`, wrap: `translateX(${(-(OW / 4) * (1 - c) / 2).toFixed(2)}px)`, sh: +(.3 * (1 - Math.abs(c))).toFixed(3), shf: +(Math.min(1, a / 90) * .5).toFixed(3) }; };
+  // outer half of the leaf: a copy of the folded body itself, so it cannot differ from the resting device
+  const back = async () => {
+    const st = await still(ifr, CL.w, CL.h); if (!st) return false;
+    const probe = document.createElement('div'); probe.innerHTML = frameHTML('duo-closed', 'about:blank'); const sh = shapeDuo(probe, 'duo-closed');
+    sh.querySelector('.scr iframe').replaceWith(st); st.style.cssText = `position:absolute;left:-1px;top:0;width:${CL.w + 2}px;height:${CL.h + 1}px;border:0;margin:0`;
+    sh.style.boxShadow = '0 0 0 2.5px #d8d1c4,0 0 0 3.5px #a9a194'; const b = leaf.querySelector('.lbk'); b.style.transform = `scale(${OH / (CL.h + CL.bz * 2)})`; b.appendChild(sh); await st.again(); return true;
   };
-  if (dir === 'close') { leaf.style.visibility = 'hidden'; hw.style.clipPath = ''; } // until the still is painted, the real screen stays in view
-  else setPose(180);
-  const go = () => {
-    setPose(dir === 'open' ? 180 : 0); leaf.style.visibility = '';
-    const o = { duration: T, easing: 'linear', fill: 'forwards' };
-    const anims = [leaf.animate(kLeaf, o), wrap.animate(kWrap, o), leaf.querySelector('.lsh').animate(kSh, o), leaf.querySelector('.lshf').animate(kShf, o)];
-    setTimeout(() => { hw.style.clipPath = dir === 'open' ? clipNear : clipFar; }, T / 2); // the leaf is edge-on at the midpoint, so the swap is invisible
-    anims[0].finished.then(() => {
-      animating = false;
-      hw.style.clipPath = ''; morphDuo(k); fit(); wrap.style.transform = ''; leaf.remove(); anims.forEach(x => x.cancel());
-      if (dir === 'close') { ifr.style.transition = 'none'; ifr.style.opacity = '0'; ifr.offsetWidth; ifr.style.transition = 'opacity .35s ease-out'; ifr.style.opacity = '1'; } // outer screen lights up
-      ui();
-    });
-  };
-  snap.ready.then(() => requestAnimationFrame(go)); ui();
-}
-// A still copy of the app screen (no scripts) for the swinging half, so it shows real content instead of a black slab
-function snapshot(src, w, h) {
-  const el = document.createElement('iframe'); el.setAttribute('sandbox', 'allow-same-origin'); el.setAttribute('aria-hidden', 'true'); el.tabIndex = -1;
-  el.style.cssText = `width:${w}px;height:${h}px`;
-  let ready = Promise.resolve();
+  const front = async () => { const st = await still(ifr, OPEN.w, OPEN.h); if (!st) return false; st.style.cssText = `position:absolute;left:-1px;top:0;width:${OPEN.w + 2}px;height:${OPEN.h + 1}px;border:0`; leaf.querySelector('.lfs').prepend(st); return await st.again() !== false; };
+  const openBox = () => { $('dev').style.transform = `scale(${so})`; $('holder').style.width = OW * so + 'px'; $('holder').style.height = OH * so + 'px'; };
+  // one ground shadow that grows with the body, so it is never cut at the hinge
+  const gs = document.createElement('i'); gs.className = 'gsh'; gs.style.cssText = `width:${OW}px;height:${OH}px;transform:scaleX(${dir === 'open' ? .5 : 1})`;
+  const coverCss = `position:absolute;left:-1px;top:0;width:${OPEN.w + 2}px;height:${OPEN.h + 1}px;border:0;margin:0;z-index:2`;
+  let cover = null, ok = true;
   try {
-    const d = src.contentDocument, v = d.querySelector('.view'), top = v ? v.scrollTop : 0;
-    const html = d.documentElement.cloneNode(true); html.querySelectorAll('script').forEach(x => x.remove());
-    const kill = d.createElement('style'); kill.textContent = '*,*::before,*::after{animation:none!important;transition:none!important}'; html.querySelector('head').appendChild(kill);
-    el.srcdoc = '<!DOCTYPE html>' + html.outerHTML;
-    ready = new Promise(res => { el.onload = () => { try { const nv = el.contentDocument.querySelector('.view'); if (nv) nv.scrollTop = top; } catch (e) {} res(); }; setTimeout(res, 160); });
-  } catch (e) {}
-  return { el, ready };
+    if (dir === 'open') {
+      wrap.appendChild(leaf); ok = await back(); // built while the phone still shows the live page
+      if (ok) {
+        const p = pose(180); leaf.style.transform = p.leaf; wrap.style.transform = p.wrap;
+        openBox(); morphDuo('duo-open'); hw.style.clipPath = near; leaf.style.visibility = ''; // the leaf now covers the page while it opens to its inner layout
+        await frames(3); ok = await front();
+        if (ok) { cover = await still(ifr, OPEN.w, OPEN.h); if (cover) { cover.style.cssText = coverCss; scr.appendChild(cover); await cover.again(); } } // both halves show the same picture while they swing
+        await frames(1);
+      }
+    } else {
+      wrap.appendChild(leaf); ok = await front();
+      if (ok) { // cover the live page with the same picture, then let it fold underneath
+        cover = await still(ifr, OPEN.w, OPEN.h); ok = !!cover;
+        if (ok) { cover.style.cssText = coverCss; scr.appendChild(cover); await cover.again(); await frames(2);
+          Object.assign(ifr.style, { width: CL.w + 2 + 'px', height: CL.h + 1 + 'px' }); await frames(3); ok = await back(); }
+      }
+      if (ok) { leaf.style.transform = pose(0).leaf; leaf.style.visibility = ''; await frames(2); hw.style.clipPath = near; }
+    }
+    if (ok) {
+      wrap.prepend(gs); hw.classList.add('flat');
+      const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, K = { leaf: [], wrap: [], sh: [], shf: [], gs: [] };
+      for (let i = 0; i <= N; i++) { const p = i / N, q = pose(dir === 'open' ? 180 * (1 - ease(p)) : 180 * ease(p)); K.leaf.push({ offset: p, transform: q.leaf }); K.wrap.push({ offset: p, transform: q.wrap }); K.sh.push({ offset: p, opacity: q.sh }); K.gs.push({ offset: p, transform: `scaleX(${(.5 + .5 * Math.max(0, Math.cos((dir === 'open' ? 180 * (1 - ease(p)) : 180 * ease(p)) * Math.PI / 180))).toFixed(4)})` }); K.shf.push({ offset: p, opacity: q.shf }); }
+      const o = { duration: T, easing: 'linear', fill: 'forwards' };
+      const an = [leaf.animate(K.leaf, o), wrap.animate(K.wrap, o), leaf.querySelector('.lsh').animate(K.sh, o), leaf.querySelector('.lshf').animate(K.shf, o), gs.animate(K.gs, o)];
+      await an[0].finished;
+      if (dir === 'close') { morphDuo(k); ifr.style.width = ifr.style.height = ''; cover.remove(); hw.style.clipPath = 'none'; wrap.style.transform = 'none'; an[1].cancel(); leaf.remove(); }
+      else { hw.style.clipPath = 'none'; await frames(2); leaf.remove(); if (cover) cover.remove(); an[1].cancel(); wrap.style.transform = ''; }
+    }
+  } catch (e) { ok = false; }
+  if (!ok) { if (cover) cover.remove(); ifr.style.width = ifr.style.height = ''; leaf.remove(); wrap.style.transform = ''; morphDuo(k); }
+  gs.remove(); hw.classList.remove('flat'); hw.style.clipPath = ''; animating = false; fit(); corner(); ui();
+  if (later) { const f = later === 2; later = 0; mount(f); }
 }
+// A still copy of the app screen (no scripts). Resolves only when its styles and pictures are in; resolves to null if the styles cannot load, and the fold is then skipped.
+function still(src, w, h) {
+  const d = src.contentDocument, abs = u => { try { return new URL(u, d.baseURI).href; } catch (e) { return u; } };
+  const html = d.documentElement.cloneNode(true), css = t => t.replace(/url\((['"]?)(?!data:|#|blob:|https?:)([^'")]+)\1\)/g, (m, q, u) => `url("${abs(u)}")`);
+  html.querySelectorAll('script,video').forEach(x => x.remove()); html.querySelectorAll('.enter').forEach(x => x.classList.remove('enter'));
+  html.querySelectorAll('[onerror],[onload]').forEach(x => { x.removeAttribute('onerror'); x.removeAttribute('onload'); });
+  html.querySelectorAll('[src]').forEach(x => { x.setAttribute('src', abs(x.getAttribute('src'))); x.removeAttribute('loading'); x.setAttribute('decoding', 'sync'); });
+  html.querySelectorAll('link[href]').forEach(x => x.setAttribute('href', abs(x.getAttribute('href'))));
+  html.querySelectorAll('[style*="url("]').forEach(x => x.setAttribute('style', css(x.getAttribute('style')))); html.querySelectorAll('style').forEach(x => { x.textContent = css(x.textContent); });
+  const from = [...d.querySelectorAll('input,textarea')], to = [...html.querySelectorAll('input,textarea')];
+  from.forEach((e, i) => { const t = to[i]; if (!t) return; if (t.tagName === 'TEXTAREA') t.textContent = e.value; else if (/checkbox|radio/.test(e.type)) t.toggleAttribute('checked', e.checked); else if (e.type !== 'file') t.setAttribute('value', e.value); });
+  // a copy has no focus, so the look of the focused field (ring, white fill) is written into it
+  if (d.activeElement && d.activeElement !== d.body) { const A = [...d.documentElement.querySelectorAll('*')], B = [...html.querySelectorAll('*')], skip = A.filter(e => e.matches('script,video')); const live = A.filter(e => !skip.includes(e) && !skip.some(v => v.contains(e)));
+    let e = d.activeElement; for (let i = 0; e && i < 3; i++, e = e.parentElement) { const t = B[live.indexOf(e)], c = d.defaultView.getComputedStyle(e); if (t) ['border-color', 'box-shadow', 'background-color', 'outline'].forEach(p => t.style.setProperty(p, c.getPropertyValue(p), 'important')); } }
+  const kill = d.createElement('style'); kill.textContent = '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}'; html.querySelector('head').appendChild(kill);
+  const scrolls = [...d.body.querySelectorAll('*')].map((e, i) => e.scrollTop || e.scrollLeft ? [i, e.scrollTop, e.scrollLeft] : 0).filter(Boolean);
+  const media = sheets(d).map(r => r.media.mediaText); // js/duo.js answers width rules itself, so its answers are copied too
+  const el = document.createElement('iframe'); el.setAttribute('sandbox', 'allow-same-origin'); el.setAttribute('aria-hidden', 'true'); el.tabIndex = -1;
+  el.style.cssText = `width:${w}px;height:${h}px;border:0;position:absolute;left:0;top:0`;
+  const dress = () => { const n = el.contentDocument, m = sheets(n); if (m.length < media.length) return false; m.forEach((r, i) => { if (media[i] !== undefined && r.media.mediaText !== media[i]) r.media.mediaText = media[i]; });
+    const all = n.body.querySelectorAll('*'); scrolls.forEach(([i, t, l]) => { if (all[i]) { all[i].scrollTop = t; all[i].scrollLeft = l; } }); return true; };
+  // an iframe reloads whenever it is moved in the page, so each move is followed by again()
+  let done; const wait = () => new Promise(res => { done = res; setTimeout(() => res(false), 2500); });
+  el.onload = async () => { let good = false; try { good = dress(); await Promise.all([...el.contentDocument.images].map(i => i.decode().catch(() => 0))); if (good) await el.contentDocument.fonts.ready; } catch (e) {} done && done(good); };
+  el.srcdoc = '<!DOCTYPE html>' + html.outerHTML;
+  el.again = () => wait();
+  return el;
+}
+const sheets = d => { const out = [], walk = rs => { for (const r of rs) if (r.type === 4) { out.push(r); walk(r.cssRules); } }; for (const s of d.styleSheets) { try { walk(s.cssRules); } catch (e) {} } return out; };
+const corner = () => { try { iframe.contentWindow.document.documentElement.style.setProperty('--screen-r', ((DEV[devKey()] || {}).ir || 44) + 'px'); } catch (e) {} };
 function onLoad() {
   try {
     const w = iframe.contentWindow;

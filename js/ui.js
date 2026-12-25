@@ -125,7 +125,7 @@ function dialog(html) {
   const s = document.createElement('div');
   s.className = 'scrim'; s.innerHTML = `<div class="dlg" role="dialog" aria-modal="true">${html}</div>`;
   s.addEventListener('click', e => { if (e.target === s || e.target.closest('[data-close]')) s.remove(); });
-  document.body.appendChild(s);
+  document.body.appendChild(s); queueMicrotask(() => Duo.sheets()); // after the caller has marked it as a sheet
   const d = s.firstElementChild; d.tabIndex = -1; d.focus({ preventScroll: true }); // focus the dialog itself, so no button opens with a ring
   return s;
 }

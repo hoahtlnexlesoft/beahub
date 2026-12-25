@@ -96,30 +96,36 @@ ACT.setSalon = () => { const id = S.pickSalon || S.salon; S.salon = id; S.pickSa
 
 
 // Search · no results: Bea with the magnifier, what to try instead, popular picks, and a human way out
-const srNone = v => `<section class="srn" aria-live="polite">
+const srHelp = (t, d) => `<div class="srn-help"><span class="srn-hi">${ic('chat', 20)}</span><span class="srn-ht"><b>${t}</b><small>${d}</small></span><button class="srn-hb" data-go="c66">Ask</button></div>`;
+const srNone = v => `<section class="srn" aria-live="polite"><div class="srn-l">
   <div class="srn-hero">${bea('search')}<h2>No results for “${esc(v.trim())}”</h2><p>We couldn’t find a service, specialist or product with that name. Check the spelling, or try one of these.</p></div>
-  <div class="srn-sec"><span class="srn-lb">Try instead</span><div class="srn-chips">${[['spark', 'Colour'], ['drop', 'Facial'], ['hand', 'Nails'], ['leaf', 'Massage'], ['user', 'Emily']].map(([i, t]) => `<button class="srn-chip" data-act="q:${t}">${ic(i, 16)}${t}</button>`).join('')}</div></div>
-  <div class="srn-sec"><span class="srn-lb">Popular at ${salon().name}</span><div class="card sr-trend srn-pop"><div class="list">${['col', 'fac', 'cut'].map(svc).filter(Boolean).map(svcRow).join('')}</div></div></div>
-  <div class="srn-help"><span class="srn-hi">${ic('chat', 20)}</span><span class="srn-ht"><b>Still can’t find it?</b><small>Ask the salon — they’ll help you book.</small></span><button class="srn-hb" data-go="c66">Ask</button></div>
+  <div class="srn-sec"><span class="srn-lb">Try instead</span><div class="srn-chips">${[['spark', 'Colour'], ['drop', 'Facial'], ['hand', 'Nails'], ['leaf', 'Massage'], ['user', 'Emily']].map(([i, t]) => `<button class="srn-chip" data-act="q:${t}">${ic(i, 16)}${t}</button>`).join('')}</div></div></div>
+  <div class="srn-r"><div class="card sr-trend srn-pop"><h3>Popular at ${salon().name}</h3><div class="list">${['col', 'fac', 'cut'].map(svc).filter(Boolean).map(svcRow).join('')}</div></div>
+  ${srHelp('Still can’t find it?', 'The salon will help you book.')}</div>
 </section>`;
 screen('c11', G2, 'Search', {
   nav: 'home', title: 'Search',
-  render: () => `<label class="sbox" style="width:100%;display:flex;border-color:var(--rose);box-shadow:0 0 0 4px var(--rsoft)">${ic('search')}<input id="q" placeholder="Services, specialists, products" aria-label="Search" style="font-size:16px"></label>
+  render: () => `<label class="sbox sr-pg" style="width:100%;display:flex;border-color:var(--rose);box-shadow:0 0 0 4px var(--rsoft)">${ic('search')}<input id="q" placeholder="Services, specialists, products" aria-label="Search" style="font-size:16px"></label>
     <div id="res"></div>`,
   mount: () => {
     const q = document.getElementById('q'), res = document.getElementById('res');
+    // Search is one ordered list: field, then left part, then right part. Folded and on phones they stack; open Duo puts the right part beside them (css: .sr-pg)
+    const prow = p => `<button class="li" data-go="c38" data-set="prod=${p.id}"><span class="art" style="width:52px;height:52px;flex:none">${ART.product(p.kind)}</span><span class="t"><b>${p.name}</b><span>${money(p.price)}</span></span>${ic('right', 18)}</button>`;
+    const trend = (seen = []) => `<div class="card sr-trend"><h3>Trending at ${salon().name}</h3><div class="list">${['col', 'fac', 'cut', 'mas'].map(svc).filter(x => x && !seen.includes(x)).slice(0, 3).map(svcRow).join('')}<button class="li" data-go="c17" data-set="staff=er">${av(stf('er'), 52)}<span class="t"><b>Emily R.</b><span><i class="mo">Senior Stylist · </i><i class="mx">4.9 ★ · Next </i>Today, 2:30 PM</span></span>${ic('right', 18)}</button></div></div>`;
     const idle = () => `<div class="split"><div class="sec">
       <div class="col"><span class="flabel">Recent searches</span><div class="chips">${['Balayage', 'Gel nails', 'Emily', 'Facial'].map(x => `<button class="chip" data-act="q:${x}">${ic('history', 16)}${x}</button>`).join('')}</div></div>
-      <div class="col"><span class="flabel">Popular categories</span><div class="cats">${D.cats.map(c => `<button class="cat" data-act="q:${c}">${catIc(c)}<b>${c}</b><span>From ${money(Math.min(...D.services.filter(s => s.cat === c).map(s => s.price))).replace('.00', '')}</span></button>`).join('')}</div></div></div>
-      <div class="card sr-trend"><h3>Trending at Downtown</h3><div class="list">${[svc('col'), svc('fac')].map(svcRow).join('')}<button class="li" data-go="c17" data-set="staff=er">${av(stf('er'), 52)}<span class="t"><b>Emily R.</b><span><i class="mo">Senior Stylist · </i><i class="mx">4.9 ★ · Next </i>Today, 2:30 PM</span></span>${ic('right', 18)}</button></div></div></div>`;
+      <div class="col"><span class="flabel">Popular categories</span><div class="cats">${D.cats.map(c => `<button class="cat" data-act="q:${c}">${catIc(c)}<b>${c}</b><span>From ${money(Math.min(...D.services.filter(s => s.cat === c).map(s => s.price))).replace('.00', '')}</span></button>`).join('')}</div></div>
+      ${srHelp('Not sure what to book?', 'The salon will suggest a service.')}</div>
+      ${trend()}</div>`;
     const run = () => {
       const t = q.value.trim().toLowerCase();
       if (!t) { res.innerHTML = idle(); return; }
       const sv = D.services.filter(s => (s.name + s.cat).toLowerCase().includes(t)), st = D.staff.filter(s => (s.name + s.role + s.skills).toLowerCase().includes(t)), pd = D.products.filter(p => (p.name + p.cat).toLowerCase().includes(t));
-      res.innerHTML = sv.length + st.length + pd.length ? `<div class="g3" style="align-items:start">
-        <div class="card"><h3>Services <span class="mut sm">${sv.length}</span></h3><div class="list">${sv.map(svcRow).join('') || '<p class="mut sm" style="padding:12px 0">No services</p>'}</div></div>
-        <div class="card"><h3>Team <span class="mut sm">${st.length}</span></h3><div class="list">${st.map(s => `<button class="li" data-go="c17" data-set="staff=${s.id}">${av(s, 44)}<span class="t"><b>${s.name}</b><span>${s.role}</span></span></button>`).join('') || '<p class="mut sm" style="padding:12px 0">No one matches</p>'}</div></div>
-        <div class="card"><h3>Products <span class="mut sm">${pd.length}</span></h3><div class="list">${pd.map(p => `<button class="li" data-go="c38" data-set="prod=${p.id}"><span class="art" style="width:52px;height:52px;flex:none">${ART.product(p.kind)}</span><span class="t"><b>${p.name}</b><span>${money(p.price)}</span></span></button>`).join('') || '<p class="mut sm" style="padding:12px 0">No products</p>'}</div></div></div>`
+      // only groups that found something; a single group gets the trending list beside it
+      const G = [['Services', sv.map(svcRow)], ['Team', st.map(s => `<button class="li" data-go="c17" data-set="staff=${s.id}">${av(s, 52)}<span class="t"><b>${s.name}</b><span>${s.role}</span></span>${ic('right', 18)}</button>`)], ['Products', pd.map(prow)]].filter(g => g[1].length)
+        .map(([n, r]) => `<div class="card sr-trend"><h3>${n} <span class="mut sm">${r.length}</span></h3><div class="list">${r.join('')}</div></div>`);
+      if (G.length === 1) G.push(trend(sv));
+      res.innerHTML = G.length ? `<div class="${G.length === 3 ? 'g3' : 'g2'} sr-res" style="align-items:start"><div class="sr-l">${G[0]}</div><div class="sr-r">${G.slice(1).join('')}</div></div>`
         : srNone(q.value);
     };
     q.addEventListener('input', run); ACT.q = v => { q.value = v; run(); q.focus(); };

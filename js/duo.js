@@ -50,5 +50,20 @@ const Duo = (() => {
     if (measure && both && id !== 'c50') recipe[id].eq = true;
     if (recipe[id] && recipe[id].eq) f.classList.add('deq'); f.append(left, right); bar.forEach(b => f.append(b));
   }
-  return { fit, pair, known: id => !!recipe[id] };
+  // 3. sheets on the open screen are as wide as the screen and cut at the hinge: what it is about on the left, what to do on the right.
+  //    The cut is one point in the sheet's own order, so folding simply puts the same children back in one column.
+  const RIGHT = '.dls-lockable,.dls-blk~.dls-f,.gtm>ul,.vt-list,.ad3-big+h3,.es-dlg+p,.wh+*,.sh-f~.sh-f,.sh-note';
+  function deal(box, open) {
+    const host = box.querySelector('.dls,.gtm,.ad3-sheet') || box, done = host.querySelector(':scope>.ds2-c');
+    if (open === !!done) return;
+    if (!open) { host.querySelectorAll(':scope>.ds2-c').forEach(c => c.replaceWith(...c.childNodes)); box.classList.remove('ds2'); host.classList.remove('ds2-h'); return; }
+    const E = [...host.children].filter(e => !e.matches('.sh-grab,.sh-h,.between,style,script')); if (E.length < 2 && !host.querySelector('.sh-opts')) return;
+    box.classList.add('ds2'); host.classList.add('ds2-h');
+    if (host.querySelector(':scope>.sh-opts')) return; // choices sit in two columns by CSS
+    const pair2 = E.findIndex(e => e.matches('.sh-2')), k = pair2 > 0 ? pair2 : Math.max(1, E.findIndex(e => e.matches(RIGHT))), mk = (c, list) => { const d = document.createElement('div'); d.className = 'ds2-c ' + c; list[0].before(d); d.append(...list); };
+    mk('ds2-l', E.slice(0, k)); mk('ds2-r', E.slice(k));
+  }
+  const sheets = (open = document.body.classList.contains('duo') && innerWidth >= 700) => document.querySelectorAll('.scrim.sheet>.dlg,.sh-sheet').forEach(b => {
+    const at = [...b.querySelectorAll('.wh-c')].map(c => [c, c.scrollTop]); deal(b, open); at.forEach(([c, y]) => { c.scrollTop = y; }); }); // moving a wheel resets its scroll
+  return { sheets, fit, pair, known: id => !!recipe[id] };
 })();

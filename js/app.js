@@ -51,6 +51,7 @@ function patchNode(x, y) {
   // folding or unfolding redraws the page from scratch (the columns must be measured at the new size) and keeps what was typed or ticked
   const FIELDS = '#app :is(input,textarea,select)';
   function refold() {
+    if (document.querySelector('#app .spv')) return; // the splash is centred by CSS alone: redrawing it would play the logo animation again
     const v = [...document.querySelectorAll(FIELDS)].map(e => [e.value, e.checked]);
     app.dataset.sc = ''; render(current, false);
     const n = [...document.querySelectorAll(FIELDS)]; if (n.length === v.length) n.forEach((e, i) => { if (e.type === 'checkbox' || e.type === 'radio') e.checked = v[i][1]; else if (e.type !== 'file' && e.value !== v[i][0]) { e.value = v[i][0]; e.dispatchEvent(new Event('input', { bubbles: true })); } });
@@ -103,8 +104,8 @@ function patchNode(x, y) {
     const html = def.layout === 'shell' ? shell(def, `<div class="wrap">${body}</div>`) : body;
     // Same screen re-drawn after a tap (radio, chip, tab): patch the DOM in place so nothing jumps,
     // scroll, images and typed text stay put and entrance animations don't replay. Screens with a mount hook redraw fully.
-    if (!anim && !def.mount && app.firstElementChild && app.dataset.sc === def.id && (!two || Duo.known(def.id))) { const t = document.createElement('div'); t.innerHTML = html; if (two) Duo.pair(t, def.id); morph(app, t); }
-    else { app.innerHTML = html; if (two) Duo.pair(app, def.id, true); }
+    if (!anim && !def.mount && app.firstElementChild && app.dataset.sc === def.id && (!two || Duo.known(def.id))) { const t = document.createElement('div'); t.innerHTML = html; if (two) Duo.pair(t, def.id); if (DUO) Duo.sheets(false); morph(app, t); if (DUO) Duo.sheets(two); }
+    else { app.innerHTML = html; if (two) Duo.pair(app, def.id, true); if (DUO) Duo.sheets(); }
     app.dataset.sc = def.id;
     const v = document.getElementById('view') || app.firstElementChild;
     if (anim && v) { v.classList.add('enter'); if (v.id === 'view') v.scrollTop = 0; }
