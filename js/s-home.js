@@ -349,7 +349,7 @@ screen('c19', G2, 'Offers', {
     return `<div class="lx">
     <div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Members · Downtown</span><h1 style="font-size:34px">Little luxuries, on us.</h1></div>${seg(['Available', 'Used', 'Expired'], 'offers', 'Available')}</div>
     ${t === 'Available' ? `<div class="of3">${D.offers.map((o, i) => { const bi = ['', 'gift', 'lock'][i], bl = ['Exclusive', o.badge, o.badge][i];
-      return `<article class="ofx of3-c ofx-${['ok', 'gold', 'n'][i]}" data-go="c20" data-set="offer=${o.id}" tabindex="0" role="button" aria-label="${esc(o.title)}">
+      return `<article class="ofx of3-c ofx-${['ok', 'gold', 'n'][i]}"${i === 1 ? ' data-duo-right' : ''} data-go="c20" data-set="offer=${o.id}" tabindex="0" role="button" aria-label="${esc(o.title)}">
         <span class="ofx-ph" aria-hidden="true">${offerImg(i)}</span>
         <div class="ofx-b"><span class="ofx-tag">${bi ? ic(bi, 14) : '<i class="ofx-dot"></i>'}${bl}</span><span class="of3-big">${offerBig[i]}</span><h3>${o.title}</h3><p class="of3-d">${o.desc}</p></div><span class="of3-go" aria-hidden="true">${ic('arrow', 18)}</span></article>`; }).join('')}</div>`
       : t === 'Used' ? (() => { const used = [['$10', 'REWARD10', 'Colour reward', 'Color Treatment', '20 Mar', '$10.00'], ['15%', 'WELCOME15', 'Welcome offer', 'Glow Facial', '2 Feb', '$14.25']];
@@ -368,7 +368,7 @@ screen('c20', G2, 'Offer details', {
       side: `<div class="lx-glassbox"><span class="lx-over">You save<br><span style="text-transform:none;letter-spacing:0;font-weight:500;font-size:12px">${i === 0 ? 'off the full service' : i === 1 ? 'blowdry in your birthday month' : 'off your next service'}</span></span><span class="lx-big">${offerBig[i]}</span></div>` })}
     ${lxFacts([['cal', 'Valid until', '30 Apr 2026'], ['spark', 'Applies to', 'Colour services'], ['pin', 'Where', 'All salons']])}
     <div class="lx-split"><div class="lx">
-      ${lxCard('How to use', lxSteps([['Book a service', 'Choose an eligible colour service.'], ['Apply the offer', 'Use it at review or show the code at the salon.'], ['Enjoy your visit', 'The discount appears on your receipt.']]))}
+      ${lxCard('How to use', lxSteps([['Book a service', 'Choose an eligible colour service.'], ['Apply the offer', 'Use it at review or show the code at the salon.'], ['Enjoy your visit', 'The discount appears on your receipt.']])).replace('<section', '<section data-duo-right')}
       ${lxCard('Terms', '<p class="mut" style="margin:0">One voucher per booking. Cannot be combined with another voucher. Valid for colour services over $60. Not exchangeable for cash.</p>')}
     </div><aside><div class="lx-ticket">${lxIc('ticket', { tone: 'dark' })}<span style="flex:1;display:grid"><span class="lx-ey">Offer code</span><span class="lx-code">COLOR20</span></span>${btn('Copy', { k: 'ghost', sm: true, ic: 'copy', act: 'copy:COLOR20' })}</div>${btn('Use in booking', { full: true, act: 'useOffer', ar: true })}</aside></div></div>`;
   }
