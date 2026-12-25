@@ -6856,7 +6856,19 @@ html body .view .card.ok-card:not(#_ok){display:grid;justify-items:center;text-a
 html body .ok-bea .bea-medal.bea-celebrate.bea-celebrate{animation:none!important}
 @media (prefers-reduced-motion:no-preference){html body .ok-bea{animation:beaMedal 4s ease-in-out infinite}}
 .dtwo .view .cf-hero{padding-top:14px}
-/* Offers on Duo open: tabs + first offer left, the other two right; every offer card the same size (no oversized feature) */
+/* ===== Offers on open Duo: master–detail. Left: tabs, the three offers (chosen one ringed), note — stays put. Right: the chosen offer's details ===== */
+html body .dtwo .view>.wrap>.of-md:not(#_ofmd){display:grid!important;grid-template-columns:var(--duo-l) minmax(0,1fr)!important;column-gap:var(--duo-g,24px)!important;align-items:start;gap:0}
+html body .dtwo .of-md>.of-md-l:not(#_ofmd){position:sticky;top:0;align-self:start;display:grid;gap:12px;min-width:0}
+html body .dtwo .of-md>.of-md-l>.lx:not(#_ofmd){display:grid;gap:12px}
+html body .dtwo .of-md>.of-md-r:not(#_ofmd){display:grid;gap:12px;min-width:0}
+html body .dtwo .of-md .of3:not(#_ofmd){display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+html body .dtwo .of-md .of3>.of3-d:not(#_ofmd),html body .dtwo .of-md .of3 .of3-d:not(#_ofmd){display:none!important}
+html body .dtwo .of-md .of3>.ofx:not(#_ofmd){min-height:0!important;transition:box-shadow .2s ease,transform .2s ease}
+html body .dtwo .of-md .of3>.ofx.on:not(#_ofmd){box-shadow:0 0 0 2px var(--rose),0 14px 30px -18px rgb(206 58 122/.55)!important}
+html body .dtwo .of-md .of3>.ofx.on .of3-go:not(#_ofmd){background:var(--rose);color:#fff}
+html body .dtwo .of-md-r .lx-split:not(#_ofmd){display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+html body .dtwo .of-md-r .lx-split>aside:not(#_ofmd){order:-1}
+html body .dtwo .of-md-r .lx-split>.lx:not(#_ofmd){display:grid;gap:12px}
 
 /* ===== Offer details on Duo open: hero + facts left; code first, then How to use and Terms on the right; one Use in booking (the hero's) ===== */
 html body [data-sc="c20"] .dtwo .dcol>.lx-split:not(#_c20){display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}

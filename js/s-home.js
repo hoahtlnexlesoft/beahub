@@ -345,32 +345,36 @@ const offerBig = ['20%', 'Free', '$15'];
 screen('c19', G2, 'Offers', {
   nav: 'home', title: 'Offers', crumb: salonCrumb(),
   render: () => {
-    const t = curT('offers', 'Available');
-    return `<div class="lx">
+    const t = curT('offers', 'Available'), md = t === 'Available' && /[?&]duo=1/.test(location.search) && innerWidth >= 700; // open Duo: the list on the left, the chosen offer on the right
+    const cur = D.offers.find(x => x.id === S.cur.offer) || D.offers[0], ci = Math.max(0, D.offers.indexOf(cur));
+    return `${md ? `<div class="lx of-md" data-duo-grid><div class="lx of-md-l">` : ''}<div class="lx">
     <div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Members · Downtown</span><h1 style="font-size:34px">Little luxuries, on us.</h1></div>${seg(['Available', 'Used', 'Expired'], 'offers', 'Available')}</div>
     ${t === 'Available' ? `<div class="of3">${D.offers.map((o, i) => { const bi = ['', 'gift', 'lock'][i], bl = ['Exclusive', o.badge, o.badge][i];
-      return `<article class="ofx of3-c ofx-${['ok', 'gold', 'n'][i]}"${i === 1 ? ' data-duo-right' : ''} data-go="c20" data-set="offer=${o.id}" tabindex="0" role="button" aria-label="${esc(o.title)}">
+      return `<article class="ofx of3-c ofx-${['ok', 'gold', 'n'][i]}${md && o.id === cur.id ? ' on' : ''}" ${md ? ` data-act="pickOffer:${o.id}" aria-pressed="${o.id === cur.id}"` : ` data-go="c20" data-set="offer=${o.id}"`} tabindex="0" role="button" aria-label="${esc(o.title)}">
         <span class="ofx-ph" aria-hidden="true">${offerImg(i)}</span>
         <div class="ofx-b"><span class="ofx-tag">${bi ? ic(bi, 14) : '<i class="ofx-dot"></i>'}${bl}</span><span class="of3-big">${offerBig[i]}</span><h3>${o.title}</h3><p class="of3-d">${o.desc}</p></div><span class="of3-go" aria-hidden="true">${ic('arrow', 18)}</span></article>`; }).join('')}</div>`
       : t === 'Used' ? (() => { const used = [['$10', 'REWARD10', 'Colour reward', 'Color Treatment', '20 Mar', '$10.00'], ['15%', 'WELCOME15', 'Welcome offer', 'Glow Facial', '2 Feb', '$14.25']];
         return `<p class="ofu2-sum">You have saved <b>$24.25</b> with ${used.length} offers.</p><div class="ofw">${used.map(([v, code, title, what, d, saved]) => `<article class="lx-vch ofw-c" aria-label="${title}, redeemed ${d}"><span class="lx-vl"><b>${v}</b><small>off</small></span><span class="lx-vr"><span class="lx-ey">${code}</span><b>${title}</b><span class="ofw-m">${ic('check', 12)}Redeemed ${d}</span></span><span class="ofw-s"><small>Saved</small><b>${saved}</b></span></article>`).join('')}</div>`; })()
         : lxCard('', empty('ticket', 'No expired offers', 'Offers you did not use in time will show here.'))}
-    ${note('One voucher per booking or order.')}</div>`;
+    ${note('One voucher per booking or order.')}</div>${md ? `</div><div class="lx of-md-r" aria-live="polite">${offerDetail(cur, ci, true)}</div></div>` : ''}`;
   }
 });
+ACT.pickOffer = id => { S.cur.offer = id; rerender(); };
+// Offer detail body: the C20 page, and the right pane of Offers on open Duo (pane: a shorter hero, no second button)
+const offerDetail = (o, i, pane) => `${lxHero({ img: offerImg(i), tall: !pane, eyebrow: 'Member offer', pill: lxPill(o.state, o.tone === 'ok' ? 'ok' : 'gold'), title: o.title, sub: o.desc,
+      meta: `${lxM('cal', 'Valid until 30 Apr')}${lxM('pin', 'All BeaHub salons')}`, actions: btn('Use in booking', { act: 'useOffer', ar: true }),
+      side: `<div class="lx-glassbox"><span class="lx-over">You save<br><span style="text-transform:none;letter-spacing:0;font-weight:500;font-size:12px">${i === 0 ? 'off the full service' : i === 1 ? 'blowdry in your birthday month' : 'off your next service'}</span></span><span class="lx-big">${offerBig[i]}</span></div>` })}
+    ${pane ? '' : lxFacts([['cal', 'Valid until', '30 Apr 2026'], ['spark', 'Applies to', 'Colour services'], ['pin', 'Where', 'All salons']])}
+    <div class="lx-split"><div class="lx">
+      ${lxCard('How to use', lxSteps([['Book a service', 'Choose an eligible colour service.'], ['Apply the offer', 'Use it at review or show the code at the salon.'], ['Enjoy your visit', 'The discount appears on your receipt.']])).replace('<section', pane ? '<section' : '<section data-duo-right')}
+      ${lxCard('Terms', '<p class="mut" style="margin:0">One voucher per booking. Cannot be combined with another voucher. Valid for colour services over $60. Not exchangeable for cash.</p>')}
+    </div><aside><div class="lx-ticket">${lxIc('ticket', { tone: 'dark' })}<span style="flex:1;display:grid"><span class="lx-ey">Offer code</span><span class="lx-code">COLOR20</span></span>${btn('Copy', { k: 'ghost', sm: true, ic: 'copy', act: 'copy:COLOR20' })}</div>${pane ? '' : btn('Use in booking', { full: true, act: 'useOffer', ar: true })}</aside></div>`;
 screen('c20', G2, 'Offer details', {
   nav: 'home', title: 'Offer',
   render: () => {
     const o = D.offers.find(x => x.id === S.cur.offer) || D.offers[0], i = Math.max(0, D.offers.indexOf(o));
     return `<div class="lx">
-    ${lxHero({ img: offerImg(i), tall: true, eyebrow: 'Member offer', pill: lxPill(o.state, o.tone === 'ok' ? 'ok' : 'gold'), title: o.title, sub: o.desc,
-      meta: `${lxM('cal', 'Valid until 30 Apr')}${lxM('pin', 'All BeaHub salons')}`, actions: btn('Use in booking', { act: 'useOffer', ar: true }),
-      side: `<div class="lx-glassbox"><span class="lx-over">You save<br><span style="text-transform:none;letter-spacing:0;font-weight:500;font-size:12px">${i === 0 ? 'off the full service' : i === 1 ? 'blowdry in your birthday month' : 'off your next service'}</span></span><span class="lx-big">${offerBig[i]}</span></div>` })}
-    ${lxFacts([['cal', 'Valid until', '30 Apr 2026'], ['spark', 'Applies to', 'Colour services'], ['pin', 'Where', 'All salons']])}
-    <div class="lx-split"><div class="lx">
-      ${lxCard('How to use', lxSteps([['Book a service', 'Choose an eligible colour service.'], ['Apply the offer', 'Use it at review or show the code at the salon.'], ['Enjoy your visit', 'The discount appears on your receipt.']])).replace('<section', '<section data-duo-right')}
-      ${lxCard('Terms', '<p class="mut" style="margin:0">One voucher per booking. Cannot be combined with another voucher. Valid for colour services over $60. Not exchangeable for cash.</p>')}
-    </div><aside><div class="lx-ticket">${lxIc('ticket', { tone: 'dark' })}<span style="flex:1;display:grid"><span class="lx-ey">Offer code</span><span class="lx-code">COLOR20</span></span>${btn('Copy', { k: 'ghost', sm: true, ic: 'copy', act: 'copy:COLOR20' })}</div>${btn('Use in booking', { full: true, act: 'useOffer', ar: true })}</aside></div></div>`;
+    ${offerDetail(o, i)}</div>`;
   }
 });
 ACT.useOffer = () => { S.book.items = ['col']; S.book.voucher = 'COLOR20'; toast('Offer added', '20% off any colour will apply at review', 'tag'); go('c21'); };
