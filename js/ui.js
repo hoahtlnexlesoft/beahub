@@ -99,7 +99,7 @@ const ES_BACK = { card: 1, alert: 1, cal: 1, scissors: 1, search: 1, user: 1, su
 // Bea the bee: the brand mascot stands in for the line illustrations wherever a pose fits the moment
 const BEA = { cal: 'sleepy', bag: 'sleepy', bell: 'sleepy', moon: 'sleepy', sun: 'sleepy', scissors: 'search', search: 'search', user: 'search', qr: 'search', spark: 'honey', ticket: 'honey', gift: 'honey', alert: 'confused', trash: 'confused', card: 'confused', offline: 'confused', home: 'wave', signout: 'wave', permission: 'wave', booked: 'celebrate', order: 'celebrate' };
 const BEA_ANIM = { celebrate: 1, confused: 1 }; // poses with a real animated loop (from Flow video, transparent WebP)
-const bea = (pose, cls = '') => `<img class="es-art es-bea bea-${pose}${BEA_ANIM[pose] ? ' is-anim' : ''}${cls ? ' ' + cls : ''}" src="/assets/bea/${pose}${BEA_ANIM[pose] ? '-anim' : ''}.webp" alt="" aria-hidden="true" decoding="async">`;
+const bea = (pose, cls = '') => `<span class="es-art bea-medal bea-${pose}${BEA_ANIM[pose] ? ' is-anim' : ''}${cls ? ' ' + cls : ''}" aria-hidden="true"><img class="es-bea" src="/assets/bea/${pose}${BEA_ANIM[pose] ? '-anim' : '-bust'}.webp" alt="" decoding="async"></span>`;
 const esArt = (icn, tone = '', badge) => {
   if (BEA[icn]) return bea(badge === 'lock' ? 'confused' : BEA[icn]);
   let [b, body] = ES_ART[icn] || ES_ART.search; if (badge) b = badge;

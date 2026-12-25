@@ -6518,3 +6518,34 @@ body.duo:not(.dfold) .drail.drail{padding-right:19px!important}
 body.duo .drail>.dpill:not(.dtabs) .dbtn{position:relative}
 body.duo .drail>.dpill:not(.dtabs) .dbtn .dot{left:calc(50% + 5px)!important;right:auto!important;top:15px!important}
 body.duo .drail>.dpill:not(.dtabs) .dbtn .bcnt{left:calc(50% + 3px)!important;right:auto!important;top:9px!important}
+body.dfold .dshell:not(.dwide):not(.dtwo){grid-template-columns:minmax(0,1fr) 98px!important}
+/* Bea v2 — head-and-shoulders in a round medallion (reads as a brand avatar, not a sticker) */
+.bea-medal{position:relative;display:block;width:132px;height:132px;margin:0 auto;border-radius:50%;overflow:hidden;isolation:isolate;
+  background:radial-gradient(circle at 50% 30%,#FFFFFF 0%,#FCEFF4 55%,#F6DCE7 100%);
+  box-shadow:0 0 0 6px #fff,0 0 0 7px rgb(190 45 105/.10),0 18px 36px -18px rgb(150 40 90/.45)}
+.bea-medal img.es-bea{position:absolute;left:50%;top:4%;width:122%!important;max-height:none!important;height:auto;transform:translateX(-50%);filter:none;animation:none!important;margin:0}
+.bea-medal.bea-confused.is-anim img.es-bea{top:6%;width:112%!important}
+.bea-medal.bea-celebrate img.es-bea{top:8%;width:118%!important}
+.bea-medal.bea-celebrate.is-anim img.es-bea{top:2%;width:112%!important}
+.bea-medal.bea-sleepy img.es-bea,.bea-medal.bea-honey img.es-bea{top:5%}
+.bea-medal::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 -14px 22px -14px rgb(150 40 90/.18);pointer-events:none}
+.empty .bea-medal{width:120px;height:120px}
+.es-dlg .bea-medal,.dl2-art .bea-medal{width:112px;height:112px}
+.scrim.sheet .dls .bea-medal{width:96px;height:96px}
+.ok-bea .bea-medal{width:140px;height:140px}
+.ok-bea .ok-badge{right:-2px;top:auto;bottom:4px}
+.srn-hero .bea-medal{width:128px;height:128px;margin-bottom:10px}
+.hpw-art.hpw-bea .bea-medal{width:100%;height:auto;aspect-ratio:1;box-shadow:0 0 0 4px #fff,0 12px 24px -14px rgb(150 40 90/.4)}
+@media (prefers-reduced-motion:no-preference){.bea-medal:not(.is-anim){animation:beaMedal 4s ease-in-out infinite}}
+@keyframes beaMedal{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+/* Bea medallion v2: images are pre-cropped head-and-shoulders squares */
+.bea-medal{width:132px!important;height:132px!important;max-width:none!important;max-height:none!important;overflow:hidden!important;padding:0!important}
+.bea-medal img.es-bea,.bea-medal.bea-celebrate img.es-bea,.bea-medal.bea-celebrate.is-anim img.es-bea,.bea-medal.bea-confused.is-anim img.es-bea,.bea-medal.bea-sleepy img.es-bea,.bea-medal.bea-honey img.es-bea{position:absolute;left:0;top:auto;bottom:-2%;width:100%!important;height:100%!important;transform:none;object-fit:contain;object-position:50% 100%}
+.bea-medal.bea-confused.is-anim img.es-bea{bottom:-6%;width:104%!important;height:104%!important;left:-2%}
+.empty .bea-medal{width:120px!important;height:120px!important}
+.es-dlg .bea-medal,.dl2-art .bea-medal{width:112px!important;height:112px!important}
+.scrim.sheet .dls .bea-medal{width:96px!important;height:96px!important}
+.ok-bea .bea-medal{width:140px!important;height:140px!important}
+.srn-hero .bea-medal{width:128px!important;height:128px!important}
+.hpw-art.hpw-bea .bea-medal{width:100%!important;height:auto!important;aspect-ratio:1}
+.bea-medal img.es-bea,.bea-medal.bea-celebrate img.es-bea,.bea-medal.bea-sleepy img.es-bea,.bea-medal.bea-honey img.es-bea{left:0!important;bottom:0!important;top:auto!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 0!important;padding-top:8%;box-sizing:border-box}
