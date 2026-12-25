@@ -6793,3 +6793,7 @@ html body.duo .view .sec>.flabel:not(#_t2s){margin-bottom:-4px!important}
 html body :is(.bcnt,.nt-n):not(#_badge){line-height:1!important;display:grid;place-items:center;box-sizing:border-box;padding-top:.12em!important;padding-bottom:0!important}
 html body .nt-n:not(#_badge){padding-top:.08em!important}
 html body.duo .nt-n:not(#_badge){padding-top:.24em!important}
+
+/* ===== Duo open: the price + Book card lives in the right column (shown once the hero's Book now scrolls away), sticks to the bottom while scrolling ===== */
+html body .dtwo .dcol>.lx-bar2.dside:not(#_dside){position:sticky!important;bottom:16px!important;left:auto!important;right:auto!important;width:auto!important;height:auto!important;margin:4px 0 0!important;transform:none!important;pointer-events:auto;z-index:5}
+html body .dtwo .dcol>.lx-bar2.dside .lx-b2in{border-radius:var(--r-card,22px);background:var(--surf);box-shadow:var(--lift,0 12px 28px -16px rgb(43 26 43/.3))}

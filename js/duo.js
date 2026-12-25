@@ -48,7 +48,7 @@ const Duo = (() => {
     // the same photo cards on both sides: equal halves, so every card is one size (kept while filters change)
     const both = ['.lx-svc', '.lxp', '.tm-card', '.ofx', '.lx-gbtn'].some(t => left.querySelector(t) && right.querySelector(t));
     if (measure && both && id !== 'c50') recipe[id].eq = true;
-    if (recipe[id] && recipe[id].eq) f.classList.add('deq'); f.append(left, right); bar.forEach(b => f.append(b));
+    if (recipe[id] && recipe[id].eq) f.classList.add('deq'); f.append(left, right); bar.forEach(b => { b.classList.add('dside'); right.append(b); }); // the price + Book now card sits in the right column, under what it is about (never across the hinge)
   }
   // 3. sheets on the open screen are as wide as the screen and cut at the hinge: what it is about on the left, what to do on the right.
   //    The cut is one point in the sheet's own order, so folding simply puts the same children back in one column.
