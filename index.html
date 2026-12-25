@@ -169,6 +169,7 @@ aside .lbl{font-size:11px;padding:8px 6px 0}
     <h3>App</h3><div id="apps" class="col"></div>
     <h3>Device</h3><div id="devs"></div>
     <h3>View</h3><div class="seg" id="viewSeg"><button data-view="single" class="on">Single</button><button data-view="grid">Grid</button></div>
+    <h3>Button colour</h3><div class="seg" id="thSeg"><button data-th="wine">Wine</button><button data-th="brand">Logo pink + green</button></div>
     <button class="pbtn" id="reload" style="margin-top:8px">Reload screen</button>
     <a class="pbtn pri" id="open" href="/app" target="_blank" rel="noopener">Open live ↗</a>
     <p class="dim" style="margin-top:10px;white-space:normal;line-height:1.6">← → next screen · G grid</p>
@@ -403,6 +404,11 @@ function pick(id) { st.id = id; save(); history.replaceState(null, '', hashFor(i
 function go() { if (st.app === 'staff' && isPhone(st.dk)) st.dk = 'tablet-land'; mount(); if (st.view === 'grid') grid(); }
 function step(d) { const L = LISTS[st.app] || []; const i = L.findIndex(x => x[0] === st.id); if (L.length) pick(L[(i + d + L.length) % L.length][0]); }
 
+const thGet = () => { try { return localStorage.getItem('bh-theme') || 'wine'; } catch (e) { return 'wine'; } };
+const thUi = () => document.querySelectorAll('#thSeg button').forEach(b => b.classList.toggle('on', b.dataset.th === thGet()));
+document.querySelectorAll('#thSeg button').forEach(b => b.onclick = () => { try { localStorage.setItem('bh-theme', b.dataset.th); } catch (e) {}
+  document.querySelectorAll('iframe').forEach(f => { try { f.contentDocument.documentElement.classList.toggle('th-brand', b.dataset.th === 'brand'); } catch (e) {} }); thUi(); });
+thUi();
 document.querySelectorAll('#viewSeg button').forEach(b => b.onclick = () => { st.view = b.dataset.view; save(); ui(); if (st.view === 'grid') grid(); else fit(); });
 document.addEventListener('keydown', e => { if (e.target.matches('input')) return; if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); if (e.key.toLowerCase() === 'g') $('viewSeg').querySelector(`[data-view="${st.view === 'grid' ? 'single' : 'grid'}"]`).click(); });
 new ResizeObserver(fit).observe($('stage'));
