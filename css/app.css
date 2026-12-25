@@ -5760,3 +5760,7 @@ body.duo #toasts{bottom:24px}
 .sr-trend .list>.li:first-child{padding-top:6px!important}
 .sr-trend .list>.li:hover b,.sr-trend .list>.li:focus-visible b{color:var(--rose,#BE2D69)}
 .sr-trend .list>.li::after{left:0!important;right:0!important}
+/* wallet cards: halftone dot globe on the right, like the premium pass art */
+.cc2 .cc2-globe{position:absolute;z-index:-1;right:-14%;top:50%;width:62%;height:auto;aspect-ratio:1;transform:translateY(-50%);pointer-events:none;color:#fff;opacity:.26;
+  -webkit-mask:radial-gradient(closest-side,#000 62%,transparent 100%);mask:radial-gradient(closest-side,#000 62%,transparent 100%)}
+.cc2-gold .cc2-globe{color:#FFF7E8;opacity:.42}
