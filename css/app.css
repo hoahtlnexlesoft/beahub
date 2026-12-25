@@ -6080,3 +6080,7 @@ html.th-brand .ab3-ic,html.th-brand .ab3-nic{background:#FCE8F1;color:#D4246E}
 .dl2-why-off{display:flex;gap:8px;align-items:flex-start;justify-content:center;margin:0 0 6px;font-size:13px;line-height:1.4;color:#8A5222;text-align:left}
 .dl2-why-off svg{flex:none;margin-top:2px;color:#C2620F}
 .dl2-why-off button{border:0;background:none;padding:0;font:600 13px "Be Vietnam Pro",sans-serif;color:#C8343A;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+/* C68: disabled Delete is plain grey (same as every other disabled primary), not faded red */
+.dl2-dock .btn:disabled{background:#ECE8EA!important;color:#A39BA3!important;box-shadow:none!important;filter:none!important;opacity:1!important;background-image:none!important}
+.dl2-dock .btn:disabled svg{color:#A39BA3!important}
+.dl2-dock .btn:disabled::before,.dl2-dock .btn:disabled::after{display:none!important}
