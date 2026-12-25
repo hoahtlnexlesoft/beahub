@@ -5896,3 +5896,7 @@ button.lx-row::after{inset:4px}
 /* Home hero appointment tile: borderless frosted glass, same as the other secondaries on dark cards (Triet 25 Dec) */
 .hm7 .hm7-appt{border:0!important;outline:0;background:rgb(255 255 255/.08)!important;box-shadow:none!important}
 .hm7 .hm7-appt:hover{background:rgb(255 255 255/.14)!important}
+/* Review quotes: readable sans body text instead of the display serif (Triet 25 Dec) */
+.lx-quote blockquote{font-family:var(--sans,inherit)!important;font-size:15px!important;line-height:1.55!important;font-weight:500;letter-spacing:0!important;color:var(--ink)}
+@media (min-width:900px){.lx-quote blockquote{font-size:16px!important}}
+.lx-quote{gap:8px!important;padding:16px 18px!important}
