@@ -6389,20 +6389,20 @@ html body .dtwo .dpair.dpair.dpair{column-gap:var(--duo-g)!important}html body .
 .dtwo .view>.wrap.dsolo:has(>.card)>.card.card{align-content:center!important;row-gap:12px!important}
 .dtwo .view>.wrap.dsolo>.card>:first-child:is(svg),.dtwo .view>.wrap.dsolo>.card>:first-child svg{width:220px!important;height:auto!important;max-height:240px}
 .lc2-meta>.row,.lc2-note .link{white-space:nowrap;flex:none}
-/* ===== C09 Home, iPhone Duo open: the folded order cut once at the team. Rows: visit 253, search 42, points 62 (12 apart) | team 381; picked | bestsellers 242; offers | bestsellers 208; 24 between, so both columns line up with plain stacked cards ===== */
+/* ===== C09 Home, iPhone Duo open: the folded order cut once at the team. Rows: visit 253, search 42, points 72 (12 apart) | team 391; picked | bestsellers 236; offers | bestsellers 202; 24 between, so both columns line up with plain stacked cards ===== */
 .hm7-duo{display:none!important}
 .dtwo .hm7.dpair>.dcol.dcol{gap:24px!important}
 html .dtwo .hm7.hm7 .hm7-a-team{display:none!important}
 .dtwo .hm7 .hm7-hero{height:253px;min-height:0}
-.dtwo .hm7 .hm7-pts{height:62px;border-radius:20px;box-shadow:0 0 0 1px rgb(20 15 22/.05)}
+.dtwo .hm7 .hm7-pts{height:72px;border-radius:20px;box-shadow:0 0 0 1px rgb(20 15 22/.05)}
 .dtwo .hm7 .hm7-sec{display:grid!important;grid-template-rows:24px minmax(0,1fr);gap:10px}
 .dtwo .hm7 .hm7-row{display:grid!important;grid-auto-flow:row!important;grid-template-columns:1fr 1fr!important;gap:16px;margin:0!important;padding:0!important;overflow:visible}
-.dtwo .hm7 .hm7-a-pick{height:242px}.dtwo .hm7-a-pick .hm7-row>:nth-child(n+3){display:none}
+.dtwo .hm7 .hm7-a-pick{height:236px}.dtwo .hm7-a-pick .hm7-row>:nth-child(n+3){display:none}
 .dtwo .hm7-svc{grid-template-rows:minmax(0,1fr) auto;gap:10px}.dtwo .hm7-ph{position:relative;aspect-ratio:auto;height:auto;border-radius:20px}.dtwo .hm7-ph :is(img,svg){position:absolute;inset:0}
-.dtwo .hm7 .hm7-a-list{height:381px}
-.dtwo .hm7 .hm7-a-off{height:208px}.duo.cmp .dtwo .hm7 .hm7-offers.hm7-offers{display:grid!important;grid-auto-flow:row!important;grid-template-columns:1fr 1fr!important;grid-auto-rows:minmax(0,1fr);gap:16px;margin:0!important;padding:0!important;overflow:visible}
+.dtwo .hm7 .hm7-a-list{height:391px}
+.dtwo .hm7 .hm7-a-off{height:202px}.duo.cmp .dtwo .hm7 .hm7-offers.hm7-offers{display:grid!important;grid-auto-flow:row!important;grid-template-columns:1fr 1fr!important;grid-auto-rows:minmax(0,1fr);gap:16px;margin:0!important;padding:0!important;overflow:visible}
 .dtwo .hm7 .hm7-offers>:nth-child(n+3){display:none}.dtwo .hm7 .hm7-offers>.ofx{min-height:0;border-radius:20px}.dtwo .hm7 .hm7-offers .ofx-b{padding:14px 16px;gap:6px;width:62%}.dtwo .hm7 .hm7-offers .ofx-b h3{font-size:22px}
-.dtwo .hm7 .hm7-a-best .hm7-row{gap:24px 16px;grid-auto-rows:208px}.duo.cmp .dtwo .hm7-a-best .lxp-ph{aspect-ratio:auto!important;height:auto}
+.dtwo .hm7 .hm7-a-best .hm7-row{gap:24px 16px;grid-auto-rows:202px}.duo.cmp .dtwo .hm7-a-best .lxp-ph{aspect-ratio:auto!important;height:auto}
 .dtwo .hm7-a-best .lxp{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto}.dtwo .hm7-p4{display:grid!important}
 .hm7-list{display:grid;grid-auto-rows:1fr;padding:4px 16px;border-radius:20px;background:var(--surf);border:1px solid var(--line)}
 .hm7-list button{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:14px;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
@@ -6574,3 +6574,31 @@ body.dfold .dshell:not(.dwide):not(.dtwo)>.main{clip-path:inset(-20px 11px -20px
 .srn-hero .bea-medal img.es-bea{height:150px!important}
 .bea-medal img.es-bea{max-width:none!important}
 .state-card .bea-medal img.es-bea{height:144px!important}
+
+/* ===== Even card padding on Duo (tools/pad-audit.py checks it): 12 from every edge to the content.
+   One-row cards use 12 on all four sides; in list cards the card gives the 12, so the first row has no top padding and the last no bottom padding ===== */
+html body.duo.cmp .view :is(.lx-ticket,.vcx,.ad3-add,.wl-add,.gfd-t,.pf3-st,.hm7-pts,.gfd-ch,.gfd-q){padding:12px!important}
+html body.duo.cmp .view .bk-hold.bk-hold .hold-ring{margin:0}
+html body.duo.cmp .view :is(.ci2-info,.ofl-paused,.tsp-rules,.lr-card){padding:12px!important;gap:0!important}
+html body.duo.cmp .view :is(.ci2-info,.ofl-paused,.tsp-rules,.lr-card)>:first-child{padding-top:0!important}
+html body.duo.cmp .view :is(.ci2-info,.ofl-paused,.tsp-rules,.lr-card)>:last-child{padding-bottom:0!important}
+.duo.cmp .tsp-rules>.lx-row{padding-inline:0!important}
+html body.duo.cmp .hm7-list{padding:0 20px}.duo.cmp .cf-rows,.duo.cmp .cf-foot{padding-inline:12px!important}
+html body.duo.cmp .view .bk-sum .bk-sb{padding:12px!important}
+/* a borderless text button carries its own air, so it must not add a second bottom padding */
+html body.duo.cmp .view .lx-card>.btn.quiet:last-child{margin-bottom:-10px}
+.duo.cmp .view .dev-all{padding:4px 0 0!important;margin-bottom:-8px}
+.duo.cmp .ab3-tile{padding:12px!important}
+.duo.cmp .cf-foot{padding-block:12px 8px!important}
+/* same rule on iPhone and iPad: one-row cards have one inset on all four sides, list cards count the inset once */
+html body:not(.duo) .view :is(.vcx,.gfd-t,.pf3-st,.vx-code,.ofl-bar,.ad3-add,.wl-add){padding:12px!important}
+html body:not(.duo) .view :is(.lx-ticket){padding:16px!important}
+html body:not(.duo) .view .tsp-rules{gap:0!important}
+html body:not(.duo) .view .tsp-rules>:first-child{padding-top:0!important}html body:not(.duo) .view .tsp-rules>:last-child{padding-bottom:0!important}html body:not(.duo) .view .tsp-rules>.lx-row{padding-inline:0!important}
+@media (min-width:761px){html body:not(.duo) .view :is(.card.ci2-info,.ofl-paused){padding:24px!important}
+html body:not(.duo) .view :is(.card.ci2-info,.ofl-paused)>:first-child{padding-top:0!important}html body:not(.duo) .view :is(.card.ci2-info,.ofl-paused)>:last-child{padding-bottom:0!important}}
+html body:not(.duo) .view .lx-card>.btn.quiet:last-child{margin-bottom:-12px}
+html body:not(.duo) .view .gfd-c .gfd-q{padding-top:20px}
+html body .view .tsp-rules>.lx-row{margin-inline:0!important}
+html body .view .pf3-st .pf3-go{right:12px}
+html body .view .tsp-rules>.lx-row{width:auto!important}
