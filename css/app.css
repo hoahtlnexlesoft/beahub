@@ -6788,3 +6788,8 @@ html body .view .ap-h+.ap-mon:not(#_t2s){margin-top:0!important}
 html body .view .sec>.sech+:is(.lx-grid,.lxp-grid,.g2,.lx-g2):not(#_t2s),html body .view .lr-h+*:not(#_t2s),html body .view .between:has(>.eyebrow)+.lc2-list:not(#_t2s){margin-top:-1px}
 html body:not(.cmp) .view .sec>.sech+:is(.lx-grid,.lxp-grid,.g2,.lx-g2):not(#_t2s){margin-top:-2px}
 html body.duo .view .sec>.flabel:not(#_t2s){margin-bottom:-4px!important}
+
+/* ===== NUMBER BADGES: digits optically centred in their pill/circle ===== */
+html body :is(.bcnt,.nt-n):not(#_badge){line-height:1!important;display:grid;place-items:center;box-sizing:border-box;padding-top:.12em!important;padding-bottom:0!important}
+html body .nt-n:not(#_badge){padding-top:.08em!important}
+html body.duo .nt-n:not(#_badge){padding-top:.24em!important}
