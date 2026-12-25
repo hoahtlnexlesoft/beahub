@@ -6287,3 +6287,10 @@ body:not(.cmp) .scrim.sheet.sheet>.dlg.dlg{border-radius:28px!important}
 .dls .dls-blk{margin-top:6px}
 .dls .dls-blk b{font-size:15.5px}
 .dls .dls-a .btn.quiet{color:var(--ink)!important}
+/* iPhone Duo outer display (closed): finer scale and a clear gutter before the trailing rail (Triet 25 Dec).
+   The page lays out ~12% wider and is drawn at 0.88, like the denser type of apps built for this display;
+   carousels stop at the gutter instead of running under the menu */
+body.duo .dshell:not(.dwide){column-gap:14px}
+body.duo .dshell:not(.dwide)>.main{zoom:.88;overflow-x:clip;clip-path:inset(0 0 0 0)}
+body.duo .dshell:not(.dwide) .view{padding-right:16px!important}
+body.duo .dshell:not(.dwide) .drail{padding-right:6px}
