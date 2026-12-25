@@ -6291,7 +6291,7 @@ body:not(.cmp) .scrim.sheet.sheet>.dlg.dlg{border-radius:28px!important}
    The page lays out ~12% wider and is drawn at 0.88, like the denser type of apps built for this display;
    carousels stop at the gutter instead of running under the menu */
 body.duo .dshell:not(.dwide){column-gap:14px}
-body.duo .dshell:not(.dwide)>.main{zoom:.88;overflow-x:clip;clip-path:inset(0 0 0 0)}
+body.duo .dshell:not(.dwide)>.main{overflow-x:clip;clip-path:inset(0 0 0 0)}
 body.duo .dshell:not(.dwide) .view{padding-right:16px!important}
 body.duo .dshell:not(.dwide) .drail{padding-right:6px}
 /* ===== iPhone Duo spacing, tighter than the phone (Triet, 25 Dec): 12 page edge, 12 between blocks, 12 inside cards, 8 between tiles and list items; 16 only on photo heroes and pass cards ===== */
@@ -6353,3 +6353,8 @@ html body .view .pf3-code{padding:12px 20px;gap:6px}
 .pf3-code b{font-size:21px}
 @media (min-width:761px){html body .view .pf3-in{padding:18px 24px;gap:12px}}
 @media (max-width:760px){html body .view .pf3-in.pf3-in{padding-bottom:24px}}
+
+/* Duo closed, every screen (shell pages, onboarding, sign-in, sheets, toasts): iPhone-sized buttons, type and cards.
+   The whole app is drawn at 0.86 on the 466pt outer display (Triet 25 Dec) */
+body.duo.cmp #app{zoom:.86;height:100%}
+body.duo.cmp>.scrim>.dlg,body.duo.cmp #toasts{zoom:.86}
