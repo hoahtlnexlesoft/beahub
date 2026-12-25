@@ -5464,3 +5464,10 @@ html.th-brand body,html.th-brand .main,html.th-brand .shell{background-color:#F6
 html.th-brand .main:has(.pf3-head){background:linear-gradient(180deg,#F3F3F5,#F6F6F7 420px)!important}
 html.th-brand :is(.ico,.lx-ic,.pi-ic,.ps-ic,.pl-ic,.cf-ic){background:#F2F1F3}
 html.th-brand .pf3-go{background:#F1F1F3}
+/* phone tab bar: "Appointment" is the longest label — give its tab more room so the label sits inside the active pill */
+.shell .tabs>button{flex:1 1 0;min-width:0;white-space:nowrap}
+.shell .tabs>button:nth-child(2){flex-grow:1.4}
+/* Logo colours: on logo-green surfaces text and icons are both deep green (white is too faint on this green) */
+html.th-brand .shell .tabs .mid .tb-i,html.th-brand .shell .tabs .mid .tb-i *{color:#173208!important}
+html.th-brand .shell .tabs .mid .tb-i svg.i .t1,html.th-brand .shell .tabs .mid .tb-i .tab-ic .t1{fill:rgb(23 50 8/.18)!important}
+html.th-brand :is(.bk-ck,.vx-n){color:#173208!important}
