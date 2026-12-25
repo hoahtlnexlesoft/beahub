@@ -122,7 +122,7 @@ screen('c64', G6, 'Security', {
 });
 ACT.devOut = () => { S.devs = 0; rerender(); toast('Signed out', 'MacBook Air', 'out'); };
 ACT.devAll = () => { S.devs = 0; rerender(); toast('Signed out', 'All other devices', 'out'); };
-ACT.pw = () => dialog(`<h2>Change password</h2><div class="field"><label for="pw-o">Current password</label><input class="inp" id="pw-o" type="password" autocomplete="current-password"></div><div class="field"><label for="pw-n">New password</label><input class="inp" id="pw-n" type="password" autocomplete="new-password"><span class="hint">At least 8 characters with one letter and one number.</span></div><div class="row">${btn('Cancel', { k: 'quiet' }).replace('<button', '<button data-close')}${btn('Update', { act: 'pwDo' })}</div>`);
+ACT.pw = () => sheet('lock', 'Change password', `${sheetField('Current password', 'pw-o', '', 'type="password" autocomplete="current-password"')}${sheetField('New password', 'pw-n', '', 'type="password" autocomplete="new-password"')}<p class="sh-note">At least 8 characters with one letter and one number.</p>${btn('Update password', { full: true, act: 'pwDo' })}`);
 ACT.pwDo = () => { document.querySelector('.scrim')?.remove(); toast('Password updated', 'Other devices stay signed in', 'lock'); };
 
 screen('c65', G6, 'Language & region', {

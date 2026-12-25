@@ -122,6 +122,13 @@ function dialog(html) {
   const d = s.firstElementChild; d.tabIndex = -1; d.focus({ preventScroll: true }); // focus the dialog itself, so no button opens with a ring
   return s;
 }
+// Enter, choose or look at something = sheet from the bottom (centred on iPad). A plain yes/no question = dialog() in the middle.
+function sheet(icon, title, body) {
+  const s = dialog(`<div class="sh-grab"></div><header class="sh-h"><span class="pi-ic">${ic(icon, 18)}</span><h2>${title}</h2><button class="sh-x" data-close aria-label="Close">${ic('x', 18)}</button></header>${body}`);
+  s.classList.add('sheet'); setTimeout(() => s.querySelector('input')?.focus({ preventScroll: true }), 300);
+  return s;
+}
+const sheetField = (label, id, value = '', attrs = '') => `<div class="sh-f"><label for="${id}">${label}</label><input class="inp" id="${id}" value="${value}" ${attrs}></div>`;
 function confetti(host) { return; // retired: Triet rejects confetti/sparkles over content
 
   const c = document.createElement('div'); c.className = 'conf';

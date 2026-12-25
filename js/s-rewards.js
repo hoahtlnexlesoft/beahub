@@ -182,10 +182,11 @@ screen('c58', G5, 'Gift card details', {
 });
 ACT.giftTerms = () => {
   const g = GIFTS[S.cur.gift || 0], row = (i, t, d) => `<li>${lxIc(i)}<span><b>${t}</b><small>${d}</small></span></li>`;
-  dialog(`<div class="gtm"><div class="gtm-art${g.champ ? ' champ' : ''}" aria-hidden="true"><div class="gtm-cd">${ART.logo(13, '', g.champ ? '#2E2414' : '#fff')}<b>${g.amt}</b></div></div>
+  const sc = dialog(`<div class="gtm"><i class="sh-grab gtm-gb"></i><div class="gtm-art${g.champ ? ' champ' : ''}" aria-hidden="true"><div class="gtm-cd">${ART.logo(13, '', g.champ ? '#2E2414' : '#fff')}<b>${g.amt}</b></div></div>
     <h2>Gift card terms</h2><p class="gtm-v">Version 1.0 · Accepted ${g.got}</p>
     <ul>${row('pin', 'Use it anywhere', 'At every BeaHub salon, or online at checkout.')}${row('wallet', 'Spend it your way', 'Over several visits, until the balance is used.')}${row('cal', `Valid until ${g.exp}`, 'Enjoy the full balance by this day.')}${row('shield', 'Not exchangeable for cash', 'Keep the code safe, just like cash.')}</ul>
-    <p class="gtm-n">These terms stay with your card, even when newer ones come out.</p>${btn('Close', { full: true, k: 'quiet' }).replace('<button', '<button data-close')}</div>`).querySelector('.dlg').classList.add('dlg-gtm');
+    <p class="gtm-n">These terms stay with your card, even when newer ones come out.</p>${btn('Close', { full: true, k: 'quiet' }).replace('<button', '<button data-close')}</div>`);
+  sc.classList.add('sheet'); sc.firstElementChild.classList.add('dlg-gtm');
 };
 
 screen('c59', G5, 'Buy a gift card', {

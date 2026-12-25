@@ -289,14 +289,14 @@ screen('c47', G4, 'Addresses', {
 });
 S.addrs = [['Home', '88 Pacific Blvd', 'Vancouver, BC V6B 5A3', 1], ['Work', '1055 West Georgia St', 'Vancouver, BC V6E 3P3', 0]];
 // tapping an address (or its map) opens it on a map sheet: big map, pin, address, then Open in Maps / Copy
-ACT.addrMap = i => { const [n, a, c] = S.addrs[i]; dialog(`<div class="ad3-sheet"><div class="ad3-big">${lxMap(n)}<i class="ad3-pin lg">${ic(n === 'Home' ? 'home' : n === 'Work' ? 'store' : 'pin', 20)}</i></div>
-  <span class="lx-ey">${n}</span><h2>${a}</h2><p class="mut" style="margin:0">${c}</p>
+ACT.addrMap = i => { const [n, a, c] = S.addrs[i], im = n === 'Home' ? 'home' : n === 'Work' ? 'store' : 'pin'; sheet(im, n, `<div class="ad3-sheet"><div class="ad3-big">${lxMap(n)}<i class="ad3-pin lg">${ic(im, 20)}</i></div>
+  <h3>${a}</h3><p class="mut" style="margin:0">${c}</p>
   <div class="row">${btn('Copy address', { k: 'ghost', ic: 'copy', act: `toast:Address copied|${a}|copy` })}${btn('Open in Maps', { ic: 'nav', act: 'toast:Opening Maps|' + a + '|nav' })}</div></div>`); };
 ACT.defAddr = i => { S.addrs.forEach((a, k) => a[3] = +(k == i)); rerender(); toast('Default address updated', S.addrs[i][0], 'pin'); };
 // deleting asks first (it can't be undone); the dialog names the address so the right one goes
 ACT.delAddr = i => { const [n, a, c] = S.addrs[i]; dialog(`<div class="es-dlg">${esArt('home', 'bad')}</div><h2>Delete this address?</h2><p class="mut"><b style="color:var(--ink)">${n}</b> · ${a}, ${c} will be removed from your saved addresses. This can't be undone.</p><div class="row">${btn('Keep it', { k: 'quiet' }).replace('<button', '<button data-close')}${btn('Delete', { k: 'danger', act: `delAddrDo:${i}` })}</div>`); };
 ACT.delAddrDo = i => { document.querySelector('.scrim')?.remove(); const n = S.addrs[i][0]; S.addrs.splice(i, 1); rerender(); toast('Address deleted', n, 'trash'); };
-ACT.addAddr = () => { const d = dialog(`<h2>Address</h2>${field('Label', 'Home', { id: 'ad-l' })}${field('Street', '', { id: 'ad-s', ac: 'street-address' })}<div class="g2">${field('City', 'Vancouver', { id: 'ad-c' })}${field('Postal code', '', { id: 'ad-p', ac: 'postal-code' })}</div><div class="row">${btn('Cancel', { k: 'quiet' }).replace('<button', '<button data-close')}${btn('Save address', { act: 'saveAddr' })}</div>`); };
+ACT.addAddr = () => sheet('pin', 'Address', `${sheetField('Label', 'ad-l', 'Home')}${sheetField('Street', 'ad-s', '', 'autocomplete="street-address"')}<div class="sh-2">${sheetField('City', 'ad-c', 'Vancouver')}${sheetField('Postal code', 'ad-p', '', 'autocomplete="postal-code"')}</div>${btn('Save address', { full: true, act: 'saveAddr' })}`);
 ACT.saveAddr = () => { const s = document.getElementById('ad-s').value.trim(); if (!s) { document.getElementById('ad-s').focus(); return; } S.addrs.push([document.getElementById('ad-l').value || 'Other', s, `${document.getElementById('ad-c').value}, BC ${document.getElementById('ad-p').value}`, 0]); document.querySelector('.scrim').remove(); rerender(); toast('Address saved', s, 'pin'); };
 
 const cardVisOld = (brand, last, exp, bg, def) => `<div class="gc" style="background:${bg}"><div class="between"><b>${brand}</b>${def ? '<span class="tag" style="background:rgb(255 255 255/.2);color:#fff">Default</span>' : ''}</div><div><div class="serif" style="font-size:24px;letter-spacing:.12em">•••• ${last}</div><div class="between" style="opacity:.85;font-size:13px"><span>Sarah Johnson</span><span>${exp}</span></div></div></div>`;
@@ -309,7 +309,7 @@ screen('c48', G4, 'Payment methods', {
       <button class="addnew wl-add" data-act="addCard"><span class="addnew-i">${ic('plus', 18)}</span><span class="bk-in"><b>Add a new card</b><small>Visa, Mastercard, Amex or Apple Pay</small></span>${ic('right', 16)}</button>
       <button class="wl-gift" data-go="c57"><span class="wl-gc" aria-hidden="true"><i></i>${ic('gift', 16)}</span><span class="bk-in"><b>Gift cards</b><small>Use at checkout · $25.00</small></span><span class="wl-n">2 active</span>${ic('right', 16)}</button></div></div>`
 });
-ACT.addCard = () => dialog(`<div class="es-dlg">${esArt('card')}</div><h2>Add a card</h2><p class="mut">Cards are entered in our payment partner's secure form, so BeaHub never sees your full number. This prototype does not open that form.</p><div class="row">${btn('Close', { k: 'quiet' }).replace('<button', '<button data-close')}</div>`);
+ACT.addCard = () => sheet('card', 'Add a card', `<div class="es-dlg">${esArt('card')}</div><p class="mut">Cards are entered in our payment partner's secure form, so BeaHub never sees your full number. This prototype does not open that form.</p>${btn('Got it', { full: true }).replace('<button', '<button data-close')}`);
 
 screen('c49', G4, 'Payments & receipts', {
   nav: 'profile', title: 'Payments & receipts', crumb: 'Profile',

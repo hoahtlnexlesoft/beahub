@@ -5941,3 +5941,13 @@ button.li:not(.sr-trend *)::before{content:"";position:absolute;z-index:-1;inset
 :is(.card,[class*="lx-card"]) button.li:last-child::before{bottom:-8px}
 @media (hover:hover){button.li:hover::before{opacity:1}}
 button.li:active::before{opacity:1}
+
+/* Sheets and dialogs: every overlay sits above the tab bar; entering, choosing and reading open from the bottom, yes/no questions stay in the middle */
+.scrim{z-index:70}
+.sh-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sh-2 .inp{width:100%;min-width:0}
+.scrim.sheet .btn.full{width:100%!important;max-width:none!important}
+.scrim.sheet .es-dlg+p{margin:0;text-align:center}
+.gtm{position:relative}.gtm-gb{position:absolute;z-index:1;top:10px;background:rgb(43 26 43/.18)}
+.scrim.sheet .dlg.dlg-gtm{padding-bottom:8px!important}
+.ad3-sheet h3{margin:0;font-size:19px}.ad3-sheet .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ad3-sheet .row .btn{width:100%;padding:0 10px}
+.ad3-big .lx-map{height:100%!important}

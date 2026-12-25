@@ -183,4 +183,6 @@ and publish every file that differs (patch mode) — not just the ones you touch
 
 ### Overlays
 
+- Phone and Duo folded: anything you enter, choose or read (password, address, card, terms, pickers) opens as a sheet from the bottom, via `sheet(icon, title, body)`, closed with X. Only a plain yes/no question (Sign out? Delete? Cancel visit?) sits in the middle, via `dialog()`. On iPad both are centred. Every overlay covers the tab bar.
+
 - Behind a sheet or dialog the page is dimmed with `rgb(18 12 18 / .62)` and stays sharp. **No blur on full-page overlays.** Frosted glass is only for small bars and chips (header, tab bar, pills on photos).
