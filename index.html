@@ -254,7 +254,8 @@ function morphDuo(k) {
 const OPEN = DEV['duo-open'], OW = OPEN.w + OPEN.bz * 2, OH = OPEN.h + OPEN.bz * 2;
 function scaleFor(k) {
   const sw = $('stage').clientWidth - 40, sh = $('stage').clientHeight - 24, d = DEV[k];
-  if (d.duo) { const so = Math.min(sw / OW, sh / OH, 1); return d.duo === 'closed' ? so * (OW / 2) / (d.w + d.bz * 2) : so; } // one scale for every Duo pose, so folding is continuous
+  // every phone (iPhone 16 Pro Max, Duo folded, Duo open) is drawn at one points-to-pixels scale, so the same card measures the same on each
+  if (isPhone(k)) { const P = DEV.i16, PW = P.w + P.bz * 2, PH = P.h + P.bz * 2; return Math.min(sw / OW, sh / OH, sw / PW, sh / PH, 1); }
   const el = frameEl(); return Math.min(sw / el.offsetWidth, sh / el.offsetHeight, 1);
 }
 function fit() {
