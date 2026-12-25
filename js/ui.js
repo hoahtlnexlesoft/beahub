@@ -110,7 +110,8 @@ function toast(t, d = '', icn = 'check') {
   // tone from the icon: green for done/saved, amber for warnings, red for deletions, brand pink for everything else
   const tone = ['alert', 'lock', 'wifioff'].includes(icn) ? 'warn' : icn === 'trash' ? 'bad' : ['check', 'star', 'heart', 'gift', 'cal', 'crown', 'out'].includes(icn) ? 'ok' : 'rose';
   el.innerHTML = `<span class="tst-ic ${tone}">${ic(icn, 18)}</span><span class="tst-t"><b>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ''}</span>`;
-  document.getElementById('toasts').appendChild(el);
+  const box = document.getElementById('toasts'); box.querySelectorAll('.toast').forEach(x => x.remove()); // one at a time: a new toast replaces the old
+  box.appendChild(el);
   setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 320); }, 2600);
 }
 function dialog(html) {

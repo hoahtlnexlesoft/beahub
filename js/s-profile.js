@@ -229,6 +229,34 @@ screen('c74', G7, 'Success & toast', {
 });
 ACT.replay = () => { rerender(); confetti(document.querySelectorAll('.view .card')[4]); };
 
+// C75 — every toast state on one page: the four tones, the variants, and the rules (Triet 25 Dec)
+const TST = [
+  ['rose', 'Info', 'store', 'Salon changed', 'Downtown is now your salon.', 'Something changed that the customer asked for: salon, language, default address.'],
+  ['ok', 'Success', 'check', 'Booking confirmed', 'Sat, 4 Apr · 10:00 AM', 'An action finished: saved, posted, booked, added, copied.'],
+  ['warn', 'Warning', 'alert', 'Choose another default first', 'Your default address cannot be deleted', 'The action was blocked and nothing changed; say why in one line.'],
+  ['bad', 'Deleted', 'trash', 'Address deleted', 'Work', 'Something was removed after the customer confirmed it.']];
+const tstSpec = (tone, icn, t, d, act) => `<div class="toast tst-spec" aria-hidden="true"><span class="tst-ic ${tone}">${ic(icn, 18)}</span><span class="tst-t"><b>${t}</b>${d ? `<small>${d}</small>` : ''}</span>${act ? `<span class="tst-act">${act}</span>` : ''}</div>`;
+screen('c75', G7, 'Toasts', {
+  nav: 'home', title: 'Toasts', crumb: 'States & system',
+  render: () => `<div class="lx tsp">
+    <section class="tsp-sec"><h2 class="tsp-h">Four tones</h2><p class="tsp-p">The capsule is always the same neutral dark; only the small icon carries the status colour.</p>
+      <div class="tsp-grid">${TST.map(([tone, name, icn, t, d, use]) => `<article class="tsp-card"><div class="tsp-top"><span class="tsp-tag ${tone}"><i></i>${name}</span><button class="tsp-try" data-act="toast:${t}|${d}|${icn}">${ic('eye', 14)}Preview</button></div>
+        <div class="tsp-stage">${tstSpec(tone, icn, t, d)}</div><p class="tsp-use">${use}</p></article>`).join('')}</div></section>
+    <section class="tsp-sec"><h2 class="tsp-h">Variants</h2>
+      <div class="tsp-grid">
+        <article class="tsp-card"><div class="tsp-top"><span class="tsp-tag n">Title only</span></div><div class="tsp-stage">${tstSpec('ok', 'copy', 'Address copied')}</div><p class="tsp-use">When the title already says everything.</p></article>
+        <article class="tsp-card"><div class="tsp-top"><span class="tsp-tag n">Title + detail</span></div><div class="tsp-stage">${tstSpec('rose', 'tag', 'Voucher applied', 'WELCOME10 · 10% off')}</div><p class="tsp-use">The detail names what changed. One line, cut with an ellipsis if longer.</p></article>
+        <article class="tsp-card"><div class="tsp-top"><span class="tsp-tag n">With action</span></div><div class="tsp-stage">${tstSpec('bad', 'trash', 'Address deleted', 'Work', 'Undo')}</div><p class="tsp-use">Only for a quick reversible step. The action is one short word.</p></article>
+        <article class="tsp-card"><div class="tsp-top"><span class="tsp-tag n">Long text</span></div><div class="tsp-stage">${tstSpec('warn', 'alert', 'Choose another default first', 'Set Work as default, then delete Home from your saved addresses')}</div><p class="tsp-use">Title wraps at most to two lines; the detail stays on one line.</p></article>
+      </div></section>
+    <section class="tsp-sec"><h2 class="tsp-h">Rules</h2><div class="lx-card tsp-rules">${[
+      ['pin', 'Where', 'Phone: centred just above the tab bar. iPad and Duo: bottom centre, 28 px from the edge.'],
+      ['clock', 'How long', 'About 2.6 seconds, then it slides away. A toast with an action stays 5 seconds.'],
+      ['grid', 'How many', 'One at a time; a new one replaces the old.'],
+      ['alert', 'Not for errors', 'If the customer has to fix something (a field, a card), show it inline or in a dialog, never only in a toast.'],
+      ['trash', 'Deleting', 'Always ask first in a confirm dialog; the toast only reports what was deleted.']].map(([i, t, d]) => lxRow({ i, t, d })).join('')}</div></section></div>`
+});
+
 // Picking a file on the avatar (Personal info) shows it as the profile photo; without a photo the initials stay
 document.addEventListener('change', e => {
   const inp = e.target.closest && e.target.closest('.pi-ph input[type=file]');

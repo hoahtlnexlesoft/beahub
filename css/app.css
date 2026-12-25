@@ -5673,3 +5673,21 @@ body.duo #toasts{bottom:24px}
 .tst-ic svg.i .t1{fill:currentColor!important;opacity:.22}
 .tst-t b{color:#fff}
 .tst-t small{color:rgb(255 255 255/.68)!important}
+/* C75 Toasts page */
+.tsp{gap:24px}
+.tsp-sec{display:grid;gap:10px}
+.tsp-h{margin:0;font:500 24px/1.15 var(--serif);color:var(--ink)}
+.tsp-p{margin:-4px 0 4px;color:var(--mut);font-size:13.5px}
+.tsp-grid{display:grid;gap:10px}
+@media (min-width:761px){.tsp-grid{grid-template-columns:1fr 1fr;gap:12px}}
+.tsp-card{display:grid;gap:12px;padding:14px;border-radius:18px;background:var(--surf);border:1px solid var(--line)}
+.tsp-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tsp-tag{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--surf2);color:var(--ink)}
+.tsp-tag i{width:7px;height:7px;border-radius:50%}
+.tsp-tag.rose i{background:#E2508C}.tsp-tag.ok i{background:#7BB441}.tsp-tag.warn i{background:#F0A23A}.tsp-tag.bad i{background:#E5484D}
+.tsp-try{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surf);font:600 12.5px/1 inherit;color:var(--ink);cursor:pointer}
+.tsp-stage{display:grid;place-items:center;padding:18px 12px;border-radius:14px;background:linear-gradient(180deg,#F1F1F3,#E9E9EC)}
+.toast.tst-spec{animation:none!important;width:100%;max-width:360px}
+.tst-act{margin-left:auto;flex:none;font-size:13px;font-weight:700;color:#F48BB5;padding-left:8px}
+.tst-spec .tst-t b{white-space:normal}
+.tsp-use{margin:0;font-size:13px;color:var(--mut);line-height:1.45}
