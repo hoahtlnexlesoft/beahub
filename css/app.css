@@ -5910,3 +5910,5 @@ body{line-height:1.45}
 /* checkbox labels: two-line text sits at 1.42 and the first line stays centred on the 24px box */
 .check{line-height:1.42!important}
 .check>span{top:0!important;padding-top:2px}
+/* choices with their own frame in a sheet (Gender, Home salon, Language) need air between them; the Sort sheet keeps its tight, frameless rows */
+.scrim .sh-opts{gap:12px}
