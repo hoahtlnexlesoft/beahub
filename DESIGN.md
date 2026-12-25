@@ -202,3 +202,4 @@ and publish every file that differs (patch mode) — not just the ones you touch
 - One-task pages (C62 verify, C70, C71): no card frame. Bea and the heading, then the task; stacked when folded, one part on each side of the hinge when open, centred in the page height. Two actions share the width equally.
 - Section titles sit on the card they name: 6 between title and card (`--tt`), and the gap above is the normal block gap plus 8 (`--ts`), on every page and device. Titles line up with the card's left edge. Check with `python3 tools/title-gap-audit.py`.
 - C59 on the open Duo is the iPad landscape layout: form left, card preview and payment right. Bea on one-task pages: 96 folded and phone, 104 open Duo, 112 iPad.
+- Bea above a page heading (C62, C70, C71): 28 between the medallion and the heading.

@@ -6826,3 +6826,7 @@ html body:is(.duo,.cmp) .view .sbox~.sec:has(>.between:first-child),html body:is
 html body:is(.duo,.cmp) .view :not(:first-child):is(div,section):has(>:is(.pf3-grp,.sec:has(>.sech:first-child)):first-child):not(.lx-g2 .lx,.card *){margin-top:var(--ts)!important}
 html body:is(.duo,.cmp) .view .pf3-grp:not(:first-child),html body:is(.duo,.cmp) .view .sec:has(>.sech:first-child):not(:first-child){margin-top:var(--ts)!important}
 html body:is(.duo,.cmp) .view .split>aside.ab3>.pf3-grp:first-child,.dtwo .dcol>.pf3-grp:not(:first-child),html body.duo .view .lx-rwtop~*>.sec:first-child{margin-top:var(--ts)!important}
+
+/* Bea above a page heading (C62, C70, C71): 28 between the medallion and the heading (Triet 25 Dec) */
+html body .view .vf-l .bea-medal.bea-medal{margin-bottom:22px}
+html body .view .state-card>.empty:first-child{margin-bottom:14px!important}html body .dtwo .view .state-card>.empty:first-child{margin-bottom:0!important}
