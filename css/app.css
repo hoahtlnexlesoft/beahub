@@ -6611,3 +6611,10 @@ body.duo .drail>.dpill:not(.dtabs) .dbtn{height:48px!important}
 body.duo .drail>.dpill:not(.dtabs) .dbtn svg{width:21px;height:21px}
 body.duo .drail>.dpill:not(.dtabs) .dbtn .dot{top:12px!important}
 body.duo .drail>.dpill:not(.dtabs) .dbtn .bcnt{top:7px!important}
+/* Duo menu: "Appointment" kept, cut with an ellipsis to the capsule; icon+label centred in each slot so the space above the
+   first tab and below the last is the same, and the active tint sits evenly inside the capsule (Triet 25 Dec) */
+body.duo .drail>.dpill.dtabs{padding:5px!important}
+body.duo .drail .dtabs .dtab{height:60px!important;padding:0 4px!important;justify-content:center!important}
+body.duo .drail .dtabs .dtab::before{top:2px!important;width:100%!important;height:56px!important;left:0!important;transform:scale(.6)!important;border-radius:20px!important}
+body.duo .drail .dtabs .dtab.on::before{transform:none!important}
+body.duo .drail .dtabs .dtab span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
