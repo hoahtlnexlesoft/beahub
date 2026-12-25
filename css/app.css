@@ -5425,3 +5425,24 @@ html.th-brand{
 html.th-brand :is(.chip.on,.date.on,.mp-chip.on,.slot.on){background:var(--sel)!important;border-color:var(--sel-c)!important;color:#fff!important;box-shadow:0 10px 20px -12px rgb(70 122 34/.65)!important}
 html.th-brand :is(.check input,input[type=checkbox],input[type=radio]){accent-color:var(--sel-c)}
 html.th-brand .obx-cta{box-shadow:0 12px 26px -12px rgb(194 46 108/.6),inset 0 0 0 1px rgb(255 255 255/.25)!important}
+/* "Logo colours" option, part 2 (Triet 25 Dec): the rest of the palette follows the logo.
+   Page and tiles turn a soft blush, gold labels turn logo green, plum dark cards turn deep berry (from the logo pink). */
+html.th-brand{--bg:#FBF6F8!important;--surf2:#F7EDF2!important;--line:#F0E2E8!important;--gold:#4C8528!important;--gsoft:#EEF5E6!important;
+  --plum:#4A1233;--plum2:#6B1B49;--berry:linear-gradient(135deg,#8C2259 0%,#62163F 55%,#420C2A 100%)}
+html.th-brand body,html.th-brand .main,html.th-brand .shell{background-color:#FBF6F8}
+/* dark cards: deep berry instead of plum (solid ones get the berry gradient, photo ones get berry scrims) */
+html.th-brand :is(.lx-hero,.hm4-next,.gc,.pf3-hero,.hiw,.hero,.card.dark,.hm2-promo.main,.hm2-date){background:var(--berry)!important}
+html.th-brand .pf3-hero::before{background:linear-gradient(90deg,#5A1438 24%,rgb(98 22 63/.86) 42%,rgb(140 34 89/.42) 70%,rgb(160 50 105/.22)),linear-gradient(0deg,rgb(66 12 42/.35),transparent 50%)!important}
+html.th-brand .lx-hph::after{background:linear-gradient(0deg,rgb(66 12 42/.97) 0%,rgb(86 18 56/.86) 45%,rgb(98 22 63/.48) 75%,rgb(66 12 42/.55) 100%)!important}
+html.th-brand :is(.lx-hph,.bd-hero .lx-hph)::before{background:linear-gradient(180deg,rgb(66 12 42/.7),rgb(66 12 42/.28) 45%,transparent 70%)!important}
+html.th-brand .ci2.ci3{background:linear-gradient(160deg,#8C2259,#5A1438 60%,#3E0B26)!important}
+html.th-brand .cc2-plum .cc-art{filter:hue-rotate(22deg) saturate(1.25)}
+html.th-brand .rail{background:linear-gradient(180deg,#6B1B49,#4A1233 50%,#360A23)!important}
+html.th-brand .toast{background:#4A1233}
+/* labels on dark cards: soft logo-pink instead of gold */
+html.th-brand :is(.lx-hero,.hm4-next,.pf3-hero,.gc,.ci2) :is(.lx-over,.lx-ey,.pf3-ey,.eyebrow){color:#F7C3DA!important}
+html.th-brand .pf3-ey svg.i{color:#F7C3DA}
+/* icon tiles and soft chips pick up the blush */
+html.th-brand :is(.ico,.lx-ic,.pi-ic,.ps-ic,.pl-ic,.cf-ic){background:#F8E9EF}
+html.th-brand .hm4-ph::after{background:linear-gradient(90deg,rgb(66 12 42/.95) 0%,rgb(80 16 52/.9) 45%,rgb(98 22 63/.66) 75%,rgb(98 22 63/.42) 100%),linear-gradient(0deg,rgb(66 12 42/.6),transparent 50%)!important}
+html.th-brand .hm4-pt-go{background:#62163F}
