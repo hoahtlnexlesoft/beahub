@@ -5900,3 +5900,13 @@ button.lx-row::after{inset:4px}
 .lx-quote blockquote{font-family:var(--sans,inherit)!important;font-size:15px!important;line-height:1.55!important;font-weight:500;letter-spacing:0!important;color:var(--ink)}
 @media (min-width:900px){.lx-quote blockquote{font-size:16px!important}}
 .lx-quote{gap:8px!important;padding:16px 18px!important}
+/* ==== Tighter line-height (25 Dec): body 1.45, small print 1.4, titles 1.15–1.25 ==== */
+body{line-height:1.45}
+.lead,p.lead{line-height:1.45!important}
+:is(p,span,li,small,dd,dt,label,.hint,.mut,.sm,.xs){line-height:inherit}
+.shell .main :is(p,li,.hint,.mut,.sm,.xs,.lx-sdesc,.of3-d,.tsp-use){line-height:1.42}
+.shell .main :is(.xs,.hint,small,.sm){line-height:1.38}
+.auth :is(p,.hint,.lead){line-height:1.42!important}
+/* checkbox labels: two-line text sits at 1.42 and the first line stays centred on the 24px box */
+.check{line-height:1.42!important}
+.check>span{top:0!important;padding-top:2px}

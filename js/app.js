@@ -88,7 +88,7 @@ function patchNode(x, y) {
     const keepScroll = !anim && document.getElementById('view')?.scrollTop;
     current = def.id;
     let body;
-    try { body = def.render(); } catch (e) { console.error(e); body = '<p>Could not draw this screen.</p>'; }
+    try { body = def.render(); window.__lastBody = body; } catch (e) { console.error(e); body = '<p>Could not draw this screen.</p>'; }
     const html = def.layout === 'shell' ? shell(def, `<div class="wrap">${body}</div>`) : body;
     // Same screen re-drawn after a tap (radio, chip, tab): patch the DOM in place so nothing jumps,
     // scroll, images and typed text stay put and entrance animations don't replay. Screens with a mount hook redraw fully.
@@ -132,8 +132,21 @@ function patchNode(x, y) {
 
   // After a reload the history is empty: go up to the screen's tab root instead of leaving the user without a way back
   ACT.back = () => { H.pop(); const p = H[H.length - 1] || ({ c14: 'c13', c15: 'c13', c17: 'c16', c20: 'c19', c38: 'c37', c42: 'c43', c44: 'c42', c45: 'c42', c46: 'c43', c52: 'c51', c53: 'c52', c55: 'c54', c58: 'c57', c31: 'c35', c32: 'c31', c33: 'c31', c34: 'c31', c29: 'c31', c30: 'c31' }[current]) || ({ home: 'c09', bookings: 'c35', shop: 'c36', rewards: 'c50', profile: 'c60' }[(SC[current] || {}).nav] || 'c09'); go(p === current ? 'c09' : p, false); };
-  ACT.filter = (a) => { const [k, ...v] = a.split(':'); S.filter[k] = v.join(':'); rerender(); };
-  ACT.tab = (a) => { const [k, ...v] = a.split(':'); S.tab[k] = v.join(':'); rerender(); };
+  // Chip / segment taps: when only the selected state changes (nothing else on the screen depends on it),
+  // flip the classes in place — no redraw, so forms keep typed text, scroll and nothing jumps.
+  const selOnly = (store, k, val, el, sel) => {
+    try {
+      const strip = h => String(h).replace(/ class="(chip)?( on)?"/g, '').replace(/ aria-(selected|current)="[^"]*"/g, '');
+      const nb = SC[current].render();
+      if (el && strip(nb) === strip(window.__lastBody)) {
+        const g = el.closest(sel); g && g.querySelectorAll('button').forEach(b => { const on = b === el; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+        window.__lastBody = nb; return true;
+      }
+    } catch (e) {}
+    return false;
+  };
+  ACT.filter = (a, el) => { const [k, ...v] = a.split(':'); S.filter[k] = v.join(':'); if (!selOnly(S.filter, k, v, el, '.chips')) rerender(); };
+  ACT.tab = (a, el) => { const [k, ...v] = a.split(':'); S.tab[k] = v.join(':'); if (!selOnly(S.tab, k, v, el, '.seg')) rerender(); };
   ACT.add = (id) => { S.bag[id] = (S.bag[id] || 0) + 1; toast('Added to your bag', prd(id).name, 'bag'); S.bagBump = true; rerender(); S.bagBump = false; };
   ACT.toast = (a) => { const [t, d, i] = a.split('|'); toast(t, d, i || 'check'); };
 
