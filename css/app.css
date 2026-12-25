@@ -6966,7 +6966,6 @@ html body:not(.duo) .md2 .md2-l .lxp-grid:not(#_g){grid-template-columns:repeat(
 html body:not(.duo) .md2 .md2-l .lxp-grid .lxp-ph:not(#_g){height:128px!important}
 html body:not(.duo) .md2 .md2-r .lxp-info .row:has(>.qty){display:grid!important;grid-template-columns:auto 1fr;justify-items:start}
 html body:not(.duo) .md2 .md2-r .lxp-info .row:has(>.qty)>.btn.btn{grid-column:1/-1;grid-row:2;width:100%!important;max-width:none!important}
-=======
 /* ===== Sheets on iPad landscape and open Duo: the phone sheet, floating on the right (Triet 25 Dec) =====
    Same width, layout and type as on iPhone; a rounded card anchored bottom-right; the page stays visible on the left. */
 @media (min-width:1000px){html body:not(.duo) .scrim.sheet:not(#_shr){display:block!important;padding:0!important}
