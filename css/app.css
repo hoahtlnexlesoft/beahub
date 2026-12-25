@@ -5703,3 +5703,18 @@ body.duo #toasts{bottom:24px}
 .hm7 .hm7-at{gap:2px;line-height:1.3}
 .hm7 .hm7-at>b{line-height:1.15;margin:1px 0}
 .hm7 .hm7-ok,.hm7 .hm7-meta{line-height:1.3}
+/* Photo heroes a step lower everywhere (Triet 25 Dec): less empty photo above the title, no forced minimum height */
+.lx-hero.tall{min-height:0!important}
+@media (max-width:760px){
+  .lx-hero.tall:not(.bd-hero) .lx-hin{padding-top:64px!important}
+  .lx-hero.lx-person .lx-hin{padding-top:112px!important}
+  .lx-hero:not(.tall):not(.bk-combo):not(.sh-promo):not(.bd-hero) .lx-hin{padding-top:84px!important}
+
+}
+@media (min-width:761px){.lx-hero.tall{min-height:240px!important}.lx-hero .lx-hin{padding-top:min(var(--hin-pt,72px),72px)}}
+@media (max-width:760px){
+  .lx-hero.tall.lx-person .lx-hin{padding-top:104px!important}
+  .lx-hero .lx-hact{display:flex!important;flex-wrap:wrap;gap:8px}
+  .lx-hero .lx-hact>.btn{width:auto!important;flex:0 1 auto;height:44px;padding-inline:16px}
+}
+@media (max-width:760px){.lx-hero .lx-hact>.btn{padding-inline:14px;font-size:14px;gap:8px}.lx-hero .lx-hact>.btn svg.i{width:16px!important;height:16px!important}}
