@@ -6944,7 +6944,8 @@ html body .view :not(.state-card)>.empty>.bea-medal:not(#_bea2){margin-bottom:21
 /* Gift cards list (C57): shorter cards — a wallet strip, not a full card face (Triet 25 Dec) */
 html body .view .gfl .lx-gbtn>.cc2.gcw:not(#_gfl){aspect-ratio:2.6/1!important;height:auto!important;min-height:0!important}
 
-/* ==============================================================   TYPE · one voice on every device (Triet 25 Dec). The rules above now cover iPhone, iPad and Duo alike:
+/* =====================================================================
+   TYPE · one voice on every device (Triet 25 Dec). The rules above now cover iPhone, iPad and Duo alike:
    headings, card titles and names = Be Vietnam Pro; serif only for the header title, prices and big figures.
    What is left here are the small differences. Checked on every screen by tools/font-audit.py
    ===================================================================== */
