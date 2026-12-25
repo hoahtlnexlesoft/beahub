@@ -106,7 +106,9 @@ const note = (t, icn = 'info') => `<p class="row sm mut" style="align-items:flex
 function toast(t, d = '', icn = 'check') {
   const el = document.createElement('div');
   el.className = 'toast'; el.setAttribute('role', 'status');
-  el.innerHTML = `<span class="ico">${ic(icn, 18)}</span><span><b>${esc(t)}</b>${d ? `<br><span style="opacity:.75">${esc(d)}</span>` : ''}</span>`;
+  // tone from the icon: green for done/saved, amber for warnings, red for deletions, brand pink for everything else
+  const tone = ['alert', 'lock', 'wifioff'].includes(icn) ? 'warn' : icn === 'trash' ? 'bad' : ['check', 'star', 'heart', 'gift', 'cal', 'crown', 'out'].includes(icn) ? 'ok' : 'rose';
+  el.innerHTML = `<span class="tst-ic ${tone}">${ic(icn, 18)}</span><span class="tst-t"><b>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ''}</span>`;
   document.getElementById('toasts').appendChild(el);
   setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 320); }, 2600);
 }
