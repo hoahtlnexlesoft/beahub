@@ -6493,9 +6493,28 @@ body.duo .drail .dtab,body.duo .drail .dbtn{border-radius:999px!important}
 body.duo .drail .dtabs{padding:6px!important}
 /* Duo rail: both menu capsules share one width and one centre line, the clock sits on the same line (Triet 25 Dec) */
 body.duo .drail{align-items:flex-end!important}
-body.duo .drail>.dpill,body.duo .drail>.dstat{width:70px!important;box-sizing:border-box;margin-inline:0!important}
+body.duo .drail>.dpill,body.duo .drail>.dstat{width:84px!important;box-sizing:border-box;margin-inline:0!important}
 body.duo .drail>.dpill{padding:6px!important;align-items:center}
 body.duo .drail>.dpill:not(.dtabs){display:flex;flex-direction:column;gap:2px}
 body.duo .drail>.dpill .dbtn{width:58px;height:44px;margin:0}
 body.duo .drail>.dstat{display:flex;flex-direction:column;align-items:center}
-body.dfold .dshell:not(.dwide):not(.dtwo){grid-template-columns:minmax(0,1fr) 98px!important}
+body.dfold .dshell:not(.dwide):not(.dtwo){grid-template-columns:minmax(0,1fr) 112px!important}
+
+/* Duo menu measured against Poscura (Duo open reference, Triet 25 Dec), in on-screen points:
+   capsule 72 wide, tab slot 64 tall, 20pt icon, 10pt label under it, active = a 52x30 tinted capsule behind the icon only;
+   tool buttons 48 tall; cards 18pt corners */
+body.duo .drail>.dpill.dtabs{padding:6px 0!important;gap:0!important}
+body.duo .drail .dtabs .dtab{position:relative;display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start!important;gap:5px;width:100%!important;height:74px!important;padding:8px 0 0!important;background:none!important;box-shadow:none!important;border-radius:0!important;letter-spacing:0!important}
+body.duo .drail .dtabs .dtab svg,body.duo .drail .dtabs .dtab .tab-ic{position:relative;z-index:1;width:23px!important;height:23px!important}
+body.duo .drail .dtabs .dtab::before{content:"";position:absolute;top:2px;left:50%;width:60px;height:35px;border-radius:999px;transform:translateX(-50%) scale(.6);opacity:0;background:var(--rsoft);transition:transform .25s cubic-bezier(.2,.9,.3,1.2),opacity .2s}
+body.duo .drail .dtabs .dtab.on::before{opacity:1;transform:translateX(-50%) scale(1)}
+body.duo .drail .dtabs .dtab span{position:relative;font-size:11.5px!important;line-height:1.2;font-weight:600;color:var(--mut);white-space:nowrap}
+body.duo .drail .dtabs .dtab.on span{color:var(--rink);font-weight:700}
+body.duo .drail>.dpill:not(.dtabs){padding:6px 0!important;gap:0!important}
+body.duo .drail>.dpill:not(.dtabs) .dbtn{width:100%!important;height:56px!important;border-radius:0!important;background:none!important}
+body.duo .drail>.dpill:not(.dtabs) .dbtn svg{width:23px;height:23px}
+body.duo .view :is(.card,.lx-card,.hm7-pts){border-radius:21px}
+body.duo:not(.dfold) .drail.drail{padding-right:19px!important}
+body.duo .drail>.dpill:not(.dtabs) .dbtn{position:relative}
+body.duo .drail>.dpill:not(.dtabs) .dbtn .dot{left:calc(50% + 5px)!important;right:auto!important;top:15px!important}
+body.duo .drail>.dpill:not(.dtabs) .dbtn .bcnt{left:calc(50% + 3px)!important;right:auto!important;top:9px!important}
