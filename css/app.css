@@ -5744,3 +5744,11 @@ body.duo #toasts{bottom:24px}
 }
 /* Home hero headline on one line on phone (the line break was only meant for the big tablet headline) */
 @media (max-width:760px){.hm7 .hm7-in .hm7-h br{display:none}.hm7 .hm7-in .hm7-h{font-size:clamp(18px,5.1vw,21px)!important;letter-spacing:-.025em!important;white-space:nowrap}}
+/* Home rhythm (Triet 25 Dec): sections 28 apart, section title → content 14, hero → search 16, cards padded 16–20 on the 4-pt grid.
+   Scroll rows keep 2px for shadows but cancel it with margin, so what you see matches the numbers. */
+@media (max-width:760px){
+  .hm7-hero{padding:20px!important}
+  .hm7-search{margin-top:-12px!important}
+  .hm7-row{padding:2px 16px!important;margin-block:-2px!important}
+  .hm7-pts{padding:16px!important}
+}
