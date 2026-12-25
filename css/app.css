@@ -6842,3 +6842,17 @@ html body.duo .dtwo .view>.wrap.dsolo>.card.state-card.state-card.state-card>*{g
 html body.duo .dtwo .view>.wrap.dsolo>.card.state-card.state-card>.empty:first-child{margin-bottom:14px!important}
 html body.duo .dtwo .state-card.state-card>:is(.row,.lx-card){width:100%!important}
 html body .dtwo .dcol>.lx-bar2.dside:not(.on):not(#_dside){display:none!important}
+
+/* Bea, one modest size everywhere (Triet 25 Dec, "to quá, nhìn thô"): 96 on phone and Duo, 104 on iPad; the tick badge follows */
+html body{--bea:96px}html body:not(.cmp):not(.duo){--bea:104px}
+html body :is(.ok-bea,.empty,.srn-hero,.es-dlg,.dl2-art,.vf-l,.state-card .empty) .bea-medal.bea-medal.bea-medal,html body .vf-l .bea-medal.bea-medal.bea-medal,html body.duo .dtwo .state-card.state-card .bea-medal.bea-medal.bea-medal,html body .rt-dlg .bea-medal.rt-bea.rt-bea{width:var(--bea)!important;height:var(--bea)!important}
+html body .ok-bea{margin-bottom:10px}
+html body .ok-bea .ok-badge{width:26px;height:26px;right:-1px;bottom:2px;box-shadow:0 0 0 3px #fff,0 6px 12px -6px rgb(60 120 30/.5)}
+html body .ok-bea .ok-badge svg{width:15px;height:15px}
+/* C74 success card */
+html body .view .card.ok-card:not(#_ok){display:grid;justify-items:center;text-align:center;gap:8px;padding:28px 20px!important}
+.ok-card .btn{margin-top:8px}
+/* the success Bea floats 3px together with its tick; the endless hop bumped the card's top edge */
+html body .ok-bea .bea-medal.bea-celebrate.bea-celebrate{animation:none!important}
+@media (prefers-reduced-motion:no-preference){html body .ok-bea{animation:beaMedal 4s ease-in-out infinite}}
+.dtwo .view .cf-hero{padding-top:14px}

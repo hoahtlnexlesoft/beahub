@@ -201,5 +201,5 @@ and publish every file that differs (patch mode) — not just the ones you touch
 - Sheets on the open Duo are as wide as the screen and cut at the hinge (`Duo.sheets` in js/duo.js): left = what it is about, right = what to do and the button. Choices sit in two columns. The order of the content is the same as folded, so folding stacks it back. Yes/no questions stay small centred alerts.
 - One-task pages: no card frame. C62 (has a form): stacked when folded, one part on each side of the hinge when open. C70 and C71 (message only): one stack, Bea above the text, in the middle of the screen on every device; on the open Duo the gap between the two buttons falls on the hinge.
 - Section titles sit on the card they name: 6 between title and card (`--tt`), and the gap above is the normal block gap plus 8 (`--ts`), on every page and device. Titles line up with the card's left edge. Check with `python3 tools/title-gap-audit.py`.
-- C59 on the open Duo is the iPad landscape layout: form left, card preview and payment right. Bea on one-task pages: 96 folded and phone, 104 open Duo, 112 iPad.
-- Bea above a page heading (C62, C70, C71): 28 between the medallion and the heading.
+- C59 on the open Duo is the iPad landscape layout: form left, card preview and payment right.
+- Bea is 96 on phone and Duo, 104 on iPad (`--bea`), tick badge 26. Above a page heading (C62, C70, C71): 28 between the medallion and the heading.
