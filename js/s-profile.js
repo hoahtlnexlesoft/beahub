@@ -118,7 +118,7 @@ screen('c64', G6, 'Security', {
   render: () => `${pfHead('Preferences', 'Security')}${subNav('c64')}<div class="split"><div class="sec">
     <div class="lx-card"><div class="list">${li('lock', 'Change password', 'Last changed 3 months ago', ic('right', 18), { act: 'pw' })}${li('face', 'Biometric unlock', 'Use Face ID on this device', sw('bio', true, 'Biometric unlock'))}</div></div>
     <div class="lx-card"><h3 style="margin-bottom:8px">Active devices</h3><div class="list">${li('device', 'iPad Air · this device', 'Vancouver, BC · now', tag('Current', 'ok'))}${(S.devs ?? 1) ? li('laptop', 'MacBook Air', 'Vancouver, BC · 2 days ago', btn('Sign out', { k: 'ghost', sm: true, act: 'devOut' })) : ''}</div>${(S.devs ?? 1) ? `<div class="dev-all">${btn('Sign out all other devices', { full: true, k: 'quiet', act: 'devAll' })}</div>` : ''}</div>
-  </div><aside class="side"><section class="lx-card dzc" aria-labelledby="dz-h"><span class="eyebrow dz">Danger zone</span><div class="dzc-r"><span class="dzc-i" aria-hidden="true">${ic('trash', 20)}</span><span><b id="dz-h">Delete account</b><small>Permanently removes your account and data. This can't be undone.</small></span></div>${btn('Delete account', { k: 'ghost', full: true, act: 'delSheet' })}</section></aside></div>`
+  </div><aside class="side"><section class="lx-card dzc" aria-labelledby="dz-h"><span class="eyebrow dz">Danger zone</span><div class="dzc-r"><span class="dzc-i" aria-hidden="true">${ic('trash', 20)}</span><span><b id="dz-h">Delete account</b><small>Permanently removes your account and data. This can't be undone.</small></span></div>${btn('Delete account', { k: 'ghost', full: true, go: 'c68' })}</section></aside></div>`
 });
 ACT.devOut = () => { S.devs = 0; rerender(); toast('Signed out', 'MacBook Air', 'out'); };
 ACT.devAll = () => { S.devs = 0; rerender(); toast('Signed out', 'All other devices', 'out'); };
@@ -205,17 +205,17 @@ screen('c68', G6, 'Delete account', { keepH1: true,
   }
 });
 
-ACT.delSheet = () => { const s = dialog(`<div class="sh-grab"></div><div class="dls"><div class="es-dlg">${esArt('trash', 'bad')}</div>
-  <h2>Delete your account?</h2><p>This can't be undone. Here's what goes with it:</p>
-  <div class="dls-l">${[['cal', 'Bookings'], ['crown', `${D.user.points.toLocaleString('en-US')} points`], ['receipt', 'Order history'], ['gift', 'Gift cards']].map(([i, t]) => `<span>${ic(i, 18)}${t}</span>`).join('')}</div>
-  ${S.booked ? `<p class="dls-w">${ic('lock', 16)}<span>You have an active booking on Sat, 4 Apr — you'll need to cancel it first.</span></p>` : ''}
-  <div class="dls-a">${btn('Continue to delete', { full: true, k: 'danger', go: 'c68' }).replace('<button', '<button data-close')}${btn('Keep my account', { full: true, k: 'quiet' }).replace('<button', '<button data-close')}</div></div>`); s.classList.add('sheet'); };
 ACT.delBlocked = () => { if (document.querySelector('.dlb-dlg')) return; dialog(`<div class="dlb-dlg"><div class="es-dlg">${esArt('cal', 'bad', 'lock')}</div>
   <h2>You can't delete it yet</h2><p>You have an active booking. Cancel it or contact support first, then come back here.</p>
   <button class="dlb-bk" data-go="c31" data-close><span class="dlb-d"><small>SAT</small><b>4</b><small>APR</small></span><span class="dlb-bt"><b>Color Treatment</b><span>10:00 – 11:30 AM · Emily R. · Downtown</span></span>${ic('right', 18)}</button>
   <div class="dlb-a">${btn('View booking', { full: true, k: 'ink', go: 'c31', ic: 'cal' }).replace('<button', '<button data-close')}${btn('Contact support', { full: true, k: 'ghost', go: 'c66', ic: 'chat' }).replace('<button', '<button data-close')}</div>
   <button class="dlb-ok" data-close>Got it</button></div>`); };
-ACT.delAcc = () => { if (!validate([['del-pw', document.getElementById('del-pw').value, 'Enter your password to continue.']])) return; toast('Request received', 'We will email you to confirm', 'trash'); };
+// Last step only: the final "are you sure" sits right before the irreversible action
+ACT.delAcc = () => { if (!validate([['del-pw', document.getElementById('del-pw').value, 'Enter your password to continue.']])) return;
+  const s = dialog(`<div class="sh-grab"></div><div class="dls"><div class="es-dlg">${esArt('trash', 'bad')}</div>
+  <h2>Delete permanently?</h2><p>Your profile, ${D.user.points.toLocaleString('en-US')} points, vouchers and history are removed for good. This can't be undone.</p>
+  <div class="dls-a">${btn('Delete permanently', { full: true, k: 'danger', act: 'delDo', ic: 'trash' })}${btn('Cancel', { full: true, k: 'quiet' }).replace('<button', '<button data-close')}</div></div>`); s.classList.add('sheet'); };
+ACT.delDo = (_, el) => { el.innerHTML = '<span class="spin"></span>Deleting…'; el.disabled = true; later(() => { document.querySelectorAll('.scrim').forEach(x => x.remove()); toast('Request received', 'We will email you to confirm', 'trash'); go('c03'); }, 900); };
 
 // ---------- states ----------
 screen('c69', G7, 'Offline', {
