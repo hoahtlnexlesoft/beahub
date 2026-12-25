@@ -79,6 +79,7 @@ so buttons use the slightly deeper `#CE3A7A`.
   not its 8px tile gap). Rows of one list or option group: 8 on phone, 12 on tablet. Stacked buttons: 12.
   Inside a card the last row adds no padding of its own, so the bottom inset equals the top (16).
   Check with `python3 tools/spacing-audit.py 375` and `tools/card-inset-audit.py 375` (also 1180 and 466 ?duo=1).
+- List rows inside cards (`.list>.li`, `.lx-list>.lx-row`): every row has 12 above and 12 below its content, first and last too; the list pulls out by 12 top and bottom, so the card inset stays 16 (24 tablet). Dividers are inset to the content (12 in from the row edge). Rows are transparent at rest; only hover/press tints them, so the tint sits evenly around the row. Tile cards in a grid (e.g. Help categories) use the normal 16 (20 tablet) inset, never 8. Check with `tools/inset-audit.py` (card top vs bottom inset, row padding above vs below) on phone, tablet and Duo.
 - Radius: tag 6 · control 12 · card 14 · panel 22 · pill 999 · round 50%.
 - Elevation: `--lift` (cards) → `--sh` (raised) → `--sh2` (sheets, dock). Static data cards prefer
   hairline + value step over shadow.

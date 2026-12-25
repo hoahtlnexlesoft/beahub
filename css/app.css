@@ -5985,3 +5985,40 @@ button.li:active::before{opacity:1}
 html.th-brand .ab3-ic,html.th-brand .ab3-nic{background:#FCE8F1;color:#D4246E}
 @media (max-width:380px){.ab3-tile{padding:12px 10px}.ab3-tile>span:last-child{font-size:11.5px}}
 @media (min-width:900px){.ab3-hero{min-height:260px;padding:28px}.ab3-t{font-size:36px}}
+/* ---------- List rows in cards — one rhythm (Triet, 25 Dec) ----------
+   Every row has the same 12px above and below its content, the first and last too, so the hover/press
+   background sits evenly around the row. The list pulls itself out by 12px top and bottom, so the card's own
+   inset (16 phone / 24 tablet) stays exactly as it is. Dividers line up with the row content. */
+:is(.card,[class*="lx-card"]) .list{margin-top:-12px!important;margin-bottom:-12px!important}
+:is(.card,[class*="lx-card"]) .list>.li,
+:is(.card,[class*="lx-card"]) .list>.li:first-child,
+:is(.card,[class*="lx-card"]) .list>.li:last-child{padding-top:12px!important;padding-bottom:12px!important;border-radius:12px!important}
+:is(.card,[class*="lx-card"]) .list>button.li:not(:last-child)::after,:is(.card,[class*="lx-card"]) .list>div.li:not(:last-child)::after{left:12px!important;right:12px!important}
+/* a heading or text right above a list keeps a clean 12px to the first row's content */
+:is(.card,[class*="lx-card"])>:is(h3,h4,b,.flabel,p,.lx-ch)+.list{margin-top:0!important}
+/* Help categories (C66): tiles get the normal card inset, not 8px */
+.pf-help>.card{padding:16px!important;gap:12px!important}
+@media (min-width:761px){.pf-help>.card{padding:20px!important}}
+/* rows of .lx-list (Profile menus, cart, salon lists): first and last rows pull out by the same 12px as their padding,
+   so a card reads 16 above the first row and 16 below the last (24/24 on tablet), and 12/12 around a header divider */
+:is(.card,[class*="lx-card"]) .lx-list>.lx-row:first-child{margin-top:-12px!important}
+:is(.card,[class*="lx-card"]) .lx-list>.lx-row:last-child{margin-bottom:-12px!important}
+/* list rows sit on the card itself at rest — no pale panel behind each row; hover/press still tint them */
+:is(.card,[class*="lx-card"]) .list>.li:not(:hover):not(:active){background:transparent!important}
+/* Trending (C11): normal card inset */
+.card.sr-trend{padding:var(--sp,16px)!important}
+/* Opening hours (C71): equal inset above the first and below the last row */
+.lx-card>.pr:first-child{padding-top:0!important}
+/* Loading skeleton cards (C73): normal card inset */
+.card.flat.col:has(>.sk){padding:16px!important}
+/* Payment total (C40a): the big serif total no longer pushes the row down */
+.pmx-sum .ps-tot,.pmx-sum .ps-tot *{line-height:1.1}
+/* plain (non-tappable) rows in card lists use the same inset divider as tappable rows, aligned with the content */
+:is(.card,[class*="lx-card"]) .list>div.li{position:relative;border-bottom:0!important}
+:is(.card,[class*="lx-card"]) .list>div.li:not(:last-child)::after{content:"";position:absolute;bottom:0;height:1px;background:var(--line)}
+/* Add-photo tiles on narrow screens (Duo, small phones): smaller camera icon and tighter gap so "Add photo" fits inside the frame */
+.cmp .ph-add .ph-ic{width:40px!important;height:40px!important}
+.cmp .ph-add .ph-ic svg{width:20px!important;height:20px!important}
+.cmp .ph-add .ph-in{gap:6px!important}
+.cmp .ph-add .ph-in small{font-size:11.5px!important;white-space:nowrap}
+@media (max-width:359px){.ph-add .ph-ic{width:40px!important;height:40px!important}.ph-add .ph-in{gap:6px!important}.ph-add .ph-in small{font-size:11.5px!important}}
