@@ -28,14 +28,14 @@ screen('c09', G2, 'Home', {
     const sellers = best.length === 3 ? best : D.products.slice(0, 3);
     const hero = S.booked ? `
       <p class="hm7-hi">${hmGreeting()}, ${D.user.first}</p>
-      <h1 class="hm7-h">Your next glow<br>is on Saturday.</h1>
+      <h1 class="hm7-h">Your next glow <br>is on Saturday.</h1>
       <button class="hm7-appt" data-go="c31" aria-label="Next appointment: Color Treatment with ${st.name}, Saturday 4 April, 10:00 to 11:30 AM">
         <span class="hm7-date"><small>Sat</small><b>4</b><small>Apr</small></span>
         <span class="hm7-at"><em class="hm7-ok">Confirmed · in 4 days</em><b>10:00 – 11:30 AM</b><span>Color Treatment</span><span class="hm7-meta">${st.name}<i></i>${ic('pin', 13)}${salon().name}</span></span>
         ${ic('right', 18)}</button>
       <div class="hm7-acts">${btn('View booking', { go: 'c31', ar: true })}<button class="hm7-link" data-go="c18">${ic('nav', 16)}Directions</button></div>`
       : `<p class="hm7-hi">${hmGreeting()}, ${D.user.first}</p>
-      <h1 class="hm7-h">Treat yourself<br>this week.</h1>
+      <h1 class="hm7-h">Treat yourself <br>this week.</h1>
       <p class="hm7-sub">Your favourite specialists have times open from today.</p>
       <div class="hm7-acts">${btn('Book a visit', { go: 'c21', ar: true })}<button class="hm7-link" data-go="c13">Browse services</button></div>`;
     return `<div class="hm7">
