@@ -180,3 +180,7 @@ One family only: Phosphor duotone (MIT), 1.5px line drawn as fill on a 256 grid,
 Vercel deploys from GitHub; the artifact does not. After pushing, run `python3 tools/build_art.py . /tmp/artbuild`
 (makes paths relative, drops favicon links, keeps the claude:search meta), compare sha256 with `list_files`,
 and publish every file that differs (patch mode) — not just the ones you touched.
+
+### Overlays
+
+- Behind a sheet or dialog the page is dimmed with `rgb(18 12 18 / .5)` and stays sharp. **No blur on full-page overlays.** Frosted glass is only for small bars and chips (header, tab bar, pills on photos).
