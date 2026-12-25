@@ -5846,3 +5846,36 @@ button.pih-go{cursor:pointer}
   .pih .pih-go{padding:0 0 8px}
 }
 @media (min-width:761px) and (max-width:920px){button.pih-go b{display:none}button.pih-go small{width:148px;font-size:14px;color:var(--ink)}.pih .pih-go{gap:12px}}
+/* C53 Redeem reward — Splash DNA: one dark hero, points maths as a bar, primary action docked in thumb reach */
+.rd2{display:grid;gap:16px}
+.rd2-hero{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;min-height:300px;display:flex;align-items:flex-end;color:#fff;background:#0E0B0F;box-shadow:0 18px 40px -18px rgb(20 10 18/.55)}
+.rd2-ph{position:absolute;inset:0;z-index:-2}.rd2-ph img,.rd2-ph svg{width:100%;height:100%;object-fit:cover}
+.rd2-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(14 11 15/.05) 0%,rgb(14 11 15/.55) 45%,rgb(14 11 15/.94) 100%)}
+.rd2-in{display:grid;gap:6px;padding:22px}
+.rd2-ey{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#D6B08A}
+.rd2-in h1{margin:0;color:#fff!important}
+.rd2-in p{margin:0;font-size:14px;color:rgb(255 255 255/.75)}
+.rd2-cost{justify-self:start;margin-top:8px;padding:7px 14px;border-radius:99px;background:rgb(255 255 255/.12);border:1px solid rgb(255 255 255/.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:13px;color:rgb(255 255 255/.85)}
+.rd2-cost b{font:600 15px "Be Vietnam Pro",sans-serif;color:#fff;margin-right:2px}
+.rd2-math{display:grid;gap:12px;padding:20px;border-radius:24px;background:var(--card,#fff);box-shadow:0 1px 0 rgb(30 20 28/.04),0 10px 30px -18px rgb(30 20 28/.25)}
+.rd2-row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--mut,#6B646D)}
+.rd2-row b{font:600 16px "Be Vietnam Pro",sans-serif;color:var(--ink)}
+.rd2-mut span:first-child{display:inline-flex;align-items:center;gap:6px}
+.rd2-tot{padding-top:12px;border-top:1px solid var(--line,#EEE6E1)}
+.rd2-tot span{color:var(--ink);font-weight:600}.rd2-tot b{font-size:20px}
+.rd2-bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--line,#EEE6E1)}
+.rd2-bar i{background:linear-gradient(90deg,#CE3A7A,#BE2D69)}.rd2-bar em{background:repeating-linear-gradient(135deg,#E9C9D7 0 4px,#F5E3EA 4px 8px)}
+.rd2-n{display:flex;gap:8px;align-items:flex-start;margin:0;padding:0 4px;font-size:12.5px;line-height:1.45;color:var(--mut,#6B646D)}.rd2-n svg{flex:none;margin-top:1px}
+.rd2-dock{display:grid;gap:2px}
+.rd2-no{min-height:44px;border:0;background:none;font:600 14px "Be Vietnam Pro",sans-serif;color:var(--mut,#6B646D);cursor:pointer}
+@media (min-width:761px){.rd2{grid-template-columns:1.15fr 1fr;align-items:start;padding-bottom:24px}.rd2-hero{grid-row:span 3;min-height:440px}.rd2-dock{position:static;box-shadow:none;background:none;padding:0}}
+@media (min-width:761px){.rd2{grid-auto-rows:min-content;align-content:start}.rd2>:not(.rd2-hero){grid-column:2}.rd2-hero{grid-column:1;grid-row:1/5}.rd2-dock .btn{width:100%}}
+.rd2-dock .btn{width:100%}
+/* Splash DNA for full-screen flows (onboarding, welcome, sign-in, permissions): sans 700 titles,
+   an italic serif accent stays on <em> for the editorial touch */
+:is(.auth,.obx-body,.pq-card) h1{font-family:"Be Vietnam Pro",system-ui,sans-serif!important;font-weight:700!important;letter-spacing:-.025em!important;line-height:1.12!important;font-variation-settings:normal}
+:is(.auth,.obx-body,.pq-card) h1 em{font-family:"Noto Serif Display",Georgia,serif!important;font-style:italic;font-weight:400!important;letter-spacing:-.01em}
+.auth h1{font-size:28px!important}
+.obx-body .obx-h{font-size:clamp(32px,9vw,40px)!important}
+.pq-card .pq-t{font-size:26px!important}
+.rd2-dock .btn{max-width:none!important}

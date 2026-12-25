@@ -72,13 +72,20 @@ screen('c53', G5, 'Redeem reward', {
       <div class="bk-dl">${succ()}<span class="lx-ey">Reward unlocked</span><h1 class="bk-t">It's in your wallet.</h1><p class="lead" style="margin:0">A voucher for ${r.title.toLowerCase()} is ready to use.</p><div class="row" style="gap:12px;flex-wrap:wrap;justify-content:center">${btn('View my vouchers', { go: 'c54', ar: true })}${btn('Use in booking', { k: 'ghost', go: 'c21' })}</div></div>
       <div>${lxVch({ code: 'REWARD10', title: r.title, val: val ? val + ' off' : 'Free', exp: 'Expires in 90 days' })}</div></section></div>`;
     const pts = n => `${n.toLocaleString('en-US')} points`;
-    return `<div class="rdm"><section class="rdm-c">
-        <div class="rdm-h"><span class="rdm-ph">${ART.service(rwArt[r.id] || 'Hair')}</span><div><h2>${r.title}</h2><p>${val ? val + '.00' : 'Free'} · ${pts(r.cost)}</p></div></div>
-        <dl class="ptm"><div><dt>Current balance</dt><dd>${pts(D.user.points)}</dd></div>
-        <div><dt>Points cost</dt><dd>−${pts(r.cost)}</dd></div>
-        <div class="tot"><dt>Balance after</dt><dd>${pts(after)}</dd></div></dl></section>
-      <p class="rdm-n">${ic('info', 18)}<span>Points are taken only once. If anything goes wrong, your balance stays the same.</span></p>
-      <div class="rdm-a">${btn(`Redeem for ${pts(r.cost)}`, { full: true, act: 'redeem' })}${btn('Not now', { full: true, k: 'quiet', act: 'back' })}</div></div>`;
+    const pct = Math.round(after / D.user.points * 100);
+    return `<div class="rd2">
+      <section class="rd2-hero"><span class="rd2-ph">${ART.service(rwArt[r.id] || 'Hair')}</span>
+        <div class="rd2-in"><span class="rd2-ey">${ic('crown', 14)} BeaHub Rewards</span><h1>${r.title}</h1>
+          <p>${val ? 'Worth ' + val + '.00 · ' : ''}One voucher, ready in your wallet</p>
+          <span class="rd2-cost"><b>${r.cost.toLocaleString('en-US')}</b> points</span></div></section>
+      <section class="rd2-math" aria-label="Points after redeeming">
+        <div class="rd2-row"><span>Your balance</span><b>${pts(D.user.points)}</b></div>
+        <div class="rd2-bar" aria-hidden="true"><i style="width:${pct}%"></i><em style="width:${100 - pct}%"></em></div>
+        <div class="rd2-row rd2-mut"><span>${ic('minus', 14)} This reward</span><span>−${pts(r.cost)}</span></div>
+        <div class="rd2-row rd2-tot"><span>Balance after</span><b>${pts(after)}</b></div>
+      </section>
+      <p class="rd2-n">${ic('info', 16)}<span>Points are taken only once. If anything goes wrong, your balance stays the same.</span></p>
+      <div class="rd2-dock">${btn(`Redeem for ${pts(r.cost)}`, { full: true, act: 'redeem' })}<button class="rd2-no" data-act="back">Not now</button></div></div>`;
   },
   mount: () => { if (S.cur.redeemed) { confetti(document.querySelector('.view .bk-done')); S.cur.redeemed = false; } }
 });
