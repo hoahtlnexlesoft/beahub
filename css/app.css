@@ -5772,3 +5772,13 @@ body.duo #toasts{bottom:24px}
 .cc2-pill.part i{background:#F5B04C;box-shadow:0 0 0 3px rgb(245 176 76/.2)}
 .lx-gbtn{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:20px}
 .gfd-a .gc-l{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:rgb(255 255 255/.75);margin-bottom:-2px}
+/* Secondary buttons on dark cards, one style everywhere (Triet 25 Dec): borderless frosted glass, white text.
+   Profile hero pills and settings, photo-hero secondaries (Call the salon, Add to a booking…), wallet-card edit */
+.pf3-pill,.pf3-glass,.cc2-edit,.lx-hero .btn.lite,.lx-hero .btn.ghost,.lx-hero .btn.lite:hover,.lx-hero .btn.ghost:hover{
+  border:0!important;background:rgb(255 255 255/.16)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgb(255 255 255/.14)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}
+.pf3-pill:hover,.pf3-glass:hover,.cc2-edit:hover,.lx-hero .btn.lite:hover,.lx-hero .btn.ghost:hover{background:rgb(255 255 255/.24)!important}
+.pf3-pill{height:40px;padding:0 16px;font-weight:600}
+/* logo colours: the Profile hero's fine swoops follow the pink labels instead of gold */
+html.th-brand #pfg stop{stop-color:#F7C3DA}
+html.th-brand .pf3-ey svg.i{color:#F7C3DA}
