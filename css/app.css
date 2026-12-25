@@ -6076,3 +6076,7 @@ html.th-brand .ab3-ic,html.th-brand .ab3-nic{background:#FCE8F1;color:#D4246E}
 :is(.card,[class*="lx-card"]) .list>button.li:not(.sr-trend *)::before{top:4px!important;bottom:4px!important}
 /* a tappable row placed straight in a card, outside a .list, still loses its last bottom padding */
 :is(.card,[class*="lx-card"])>button.li:last-child::before{bottom:-8px}
+/* C68: say why Delete is off, right where the button is */
+.dl2-why-off{display:flex;gap:8px;align-items:flex-start;justify-content:center;margin:0 0 6px;font-size:13px;line-height:1.4;color:#8A5222;text-align:left}
+.dl2-why-off svg{flex:none;margin-top:2px;color:#C2620F}
+.dl2-why-off button{border:0;background:none;padding:0;font:600 13px "Be Vietnam Pro",sans-serif;color:#C8343A;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
