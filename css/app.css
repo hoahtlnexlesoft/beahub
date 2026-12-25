@@ -6598,3 +6598,5 @@ html body.duo .dtwo .hm7 .hm7-a-best .lxp-b>b{font-size:14px!important}
 .state-card>.row>.btn{width:100%!important;max-width:none!important;min-width:0;margin:0!important}
 /* Duo folded: 16pt between the page title and the first block (search field, tabs, first card) (Triet 25 Dec) */
 body.dfold .dshell:not(.dtwo)>.main>.view.view.view{padding-top:84px!important}
+/* Home on phone: blocks 16px apart, the same as the side margin and every other page on phone */
+html body.cmp:not(.duo) .hm7{gap:16px!important}
