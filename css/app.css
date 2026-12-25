@@ -5458,3 +5458,9 @@ html.th-brand .lc-row.on .lc-radio{border-color:#7BB441}
 html.th-brand .lc-row.on .lc-radio::after{background:#7BB441!important}
 html.th-brand .sh-opt.on .sh-rd{border-color:#7BB441;background:#7BB441;color:#173208}
 html.th-brand .mp-row.on .mp-ic:not(.th){background:linear-gradient(160deg,#8CC456,#6FA63A)}
+/* Logo colours: page background neutral grey-white instead of blush (Triet) — the pink stays for actions only */
+html.th-brand{--bg:#F6F6F7!important;--surf2:#F1F1F3!important;--line:#E8E8EB!important}
+html.th-brand body,html.th-brand .main,html.th-brand .shell{background-color:#F6F6F7}
+html.th-brand .main:has(.pf3-head){background:linear-gradient(180deg,#F3F3F5,#F6F6F7 420px)!important}
+html.th-brand :is(.ico,.lx-ic,.pi-ic,.ps-ic,.pl-ic,.cf-ic){background:#F2F1F3}
+html.th-brand .pf3-go{background:#F1F1F3}
