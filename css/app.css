@@ -6908,3 +6908,14 @@ html body .dtwo .of-md .of3>.ofx .of3-go svg:not(#_ofmd2){width:14px;height:14px
 html body .dtwo .of-md-r .lx-hero .lx-hin:not(#_ofmd2){padding-top:28px!important;padding-bottom:14px!important;min-height:0!important}
 html body .dtwo .of-md-r .lx-hero:not(#_ofmd2){min-height:0!important;height:auto!important}
 html body .view .lx-ticket .lx-code:not(#_code2){font-size:18px!important;letter-spacing:.05em}
+
+/* C54 open Duo: the whole voucher on the right, nothing behind a Details button; the pass is a little tighter so it all fits one screen */
+.vw-a.vw-a{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}.vw-a .btn.btn.btn{width:220px!important}
+.dtwo .vw-r .vx-top{padding:14px 16px 16px}.dtwo .vw-r .vx-hd{margin-bottom:6px}.dtwo .vw-r .vx-val b{font-size:50px}.dtwo .vw-r .vx-t.vx-t{margin-top:6px}
+.dtwo .vw-r .vx-stub{gap:10px;padding:0 16px 14px}.dtwo .vw-r .vx-code.vx-code{padding:8px 8px 8px 12px!important}
+.dtwo .vw-r .vx-bc{gap:4px;padding-top:2px}.dtwo .vw-r .vx-bars{height:38px}
+.vw-steps{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:14px;font-weight:500;color:var(--ink)}
+.vw-steps li{display:flex;align-items:center;gap:10px}.vw-steps .vx-n{width:22px;height:22px;font-size:11.5px}
+.vw-terms{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.45;color:var(--mut)}
+.dtwo .vw-r .vx-bc small{display:none}.vw-steps{gap:6px}.vw-terms{margin-top:8px;padding-top:8px}
+.dtwo .vw-r .lx-card:has(.vw-steps)>.lx-ch{border:0!important;padding-bottom:0!important;margin-bottom:-2px!important}.dtwo .vw-r .lx-card:has(.vw-steps)>.lx-ch::after{display:none!important}

@@ -104,15 +104,15 @@ screen('c54', G5, 'My vouchers', {
     ${list.length ? `<div class="lx-g2${used ? ' vw-used' : ''}">${list.map(v => lxVch(v, 'c55', pick)).join('')}</div>` : lxCard('', empty('ticket', 'No expired vouchers', 'We remind you 3 days before a voucher expires.'))}
     <p class="vw-none" hidden>No voucher matches. Try a code or a name.</p>
     ${note("One voucher per booking or order. Vouchers are validated before they're applied.")}</div>
-    <aside class="vw-r">${sel ? vxPass(sel, used) : ''}${sel && !used ? `<div class="vw-a">${btn('Details', { k: 'ghost', act: 'openV:' + sel.code })}${sel.shopOnly ? btn('Shop now', { go: 'c36', ar: true }) : btn('Use in booking', { act: `useV:${sel.code}`, ar: true })}</div>` : ''}${sel && !used ? '' : lxCard('Get another voucher', `<p class="vx-terms">Turn your ${D.user.points.toLocaleString('en-US')} points into a voucher for your next visit.</p>${btn('Browse rewards', { go: 'c51', ar: true })}`)}</aside></div>`;
+    <aside class="vw-r">${sel ? vxPass(sel, used) : ''}${sel && !used ? `${lxCard('How to use', `<ol class="vw-steps">${vxSteps(sel).map(([t], i) => `<li><span class="vx-n">${i + 1}</span>${t}</li>`).join('')}</ol><p class="vw-terms">Not valid for cash or with another voucher.</p>`)}<div class="vw-a">${sel.shopOnly ? btn('Shop now', { full: true, go: 'c36', ar: true }) : btn('Use in booking', { full: true, act: `useV:${sel.code}`, ar: true })}</div>` : ''}${sel && !used ? '' : lxCard('Get another voucher', `<p class="vx-terms">Turn your ${D.user.points.toLocaleString('en-US')} points into a voucher for your next visit.</p>${btn('Browse rewards', { go: 'c51', ar: true })}`)}</aside></div>`;
   }
 });
 ACT.pickV = c => { S.pickV = c; const q = document.querySelector('.vw .sbox input')?.value; rerender(); if (q) ACT.findV(q); };
-ACT.openV = c => { S.cur.voucher = c; go('c55'); };
 ACT.findV = q => { const t = q.trim().toLowerCase(); let n = 0; document.querySelectorAll('.vw .lx-vch').forEach(e => { e.hidden = !!t && !e.textContent.toLowerCase().includes(t); n += !e.hidden; }); document.querySelector('.vw-none').hidden = n > 0; };
 
 const vxBars = code => { let x = 0, r = ''; const seq = [2, 1, 1, 2, 3, 2]; [...('*' + code + '*')].forEach((ch, i) => { const n = ch.charCodeAt(0) * 7 + i * 13; for (let k = 0; k < 6; k++) { const w = 1 + ((n >> k) + seq[k]) % 3; if (k % 2 === 0) r += `<rect x="${x}" width="${w}" height="44"/>`; x += w; } x += 1; }); return `<svg class="vx-bars" viewBox="0 0 ${x} 44" preserveAspectRatio="none" aria-hidden="true">${r}</svg>`; };
 const vxInfo = v => ({ val: v.val.replace(' off', ''), until: v.exp.replace(/^(Expires|Valid until|Used)\s*/, ''), scope: v.shopOnly ? 'Shop products' : /colour/i.test(v.title) ? 'Colour services' : 'All services', sub: v.shopOnly ? 'On your next order in the BeaHub shop' : 'On any eligible service · one per booking' });
+const vxSteps = v => [v.shopOnly ? ['Add products to your bag', 'Anything in the BeaHub shop qualifies.'] : ['Book a service', 'Pick any eligible service, stylist and time.'], [v.shopOnly ? 'Applied at checkout' : 'Applied at review', 'We add the voucher before you confirm — no code to type.'], ['Or show it in salon', 'Reception scans the barcode at checkout.']];
 // the voucher as a pass: the whole of C55, and the right half of C54 on the open Duo
 const vxPass = (v, used) => { const { val, until, scope, sub } = vxInfo(v); return `<section class="vx-pass${used ? ' used' : ''}" aria-label="${v.title} voucher">
         <div class="vx-top">
@@ -135,7 +135,7 @@ screen('c55', G5, 'Voucher details', {
     const step = (n, t, d) => `<li><span class="vx-n">${n}</span><div><b>${t}</b><span>${d}</span></div></li>`;
     return `<div class="split"><div class="lx vx">
       ${vxPass(v, used)}
-      ${used ? '' : lxCard('How to use', `<ol class="vx-steps">${step(1, v.shopOnly ? 'Add products to your bag' : 'Book a service', v.shopOnly ? 'Anything in the BeaHub shop qualifies.' : 'Pick any eligible service, stylist and time.')}${step(2, 'Applied at review', 'We add the voucher before you confirm — no code to type.')}${step(3, 'Or show it in salon', 'Reception scans the barcode at checkout.')}</ol>`)}
+      ${used ? '' : lxCard('How to use', `<ol class="vx-steps">${vxSteps(v).map(([t, d], i) => step(i + 1, t, d)).join('')}</ol>`)}
       ${lxCard('Terms', `<p class="vx-terms">One voucher per ${v.shopOnly ? 'order' : 'booking'}. ${v.title} cannot be exchanged for cash or combined with other vouchers. ${used ? `Used on ${until}.` : `Valid at all BeaHub salons until ${until}.`}</p>`)}
     </div>
     <aside class="side"><div class="lx-card vx-act acts">${used ? btn('Browse rewards', { full: true, go: 'c51', ar: true }) : v.shopOnly ? btn('Shop now', { full: true, go: 'c36', ar: true }) : btn('Use in booking', { full: true, act: `useV:${v.code}`, ar: true }) + btn('Shop now', { full: true, k: 'ghost', go: 'c36' })}</div></aside></div>`;
