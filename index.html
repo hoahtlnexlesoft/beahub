@@ -388,7 +388,7 @@ setInterval(sbarTone, 150);
 function ui() {
   sbarTone();
   { const want = hashFor(st.id); if (location.hash !== want) history.replaceState(null, '', want); const n = nameOf(st.id); document.title = (n ? n + ' · ' : '') + 'BeaHub · Screens'; }
-  $('apps').innerHTML = [['customer', 'Customer app', '74'], ['staff', 'Staff app', '18']].map(([k, l, n]) => `<button class="opt${st.app === k ? ' on' : ''}" data-app="${k}" style="margin-bottom:8px">${l}<small>${(LISTS[k] || []).length || n} screens</small></button>`).join('');
+  $('apps').innerHTML = [['customer', 'Customer app', '75'], ['staff', 'Staff app', '18']].map(([k, l, n]) => `<button class="opt${st.app === k ? ' on' : ''}" data-app="${k}" style="margin-bottom:8px">${l}<small>${(LISTS[k] || []).length || n} screens</small></button>`).join('');
   $('devs').innerHTML = DLIST.map(([k, l]) => { const off = st.app === 'staff' && isPhone(k); return `<button class="opt${st.dk === k ? ' on' : ''}" data-dk="${k}" style="margin-bottom:8px"${off ? ' disabled title="The staff app is built for the front-desk tablet"' : ''}>${l}</button>`; }).join('');
   document.querySelectorAll('#viewSeg button').forEach(b => b.classList.toggle('on', b.dataset.view === st.view));
   document.body.classList.toggle('grid', st.view === 'grid');

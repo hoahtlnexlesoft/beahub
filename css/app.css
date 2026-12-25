@@ -6282,3 +6282,8 @@ body:not(.cmp) .dl2{padding-bottom:64px}
 .dls .dl2-r{box-shadow:none}
 body:not(.cmp) .scrim.sheet.sheet>.dlg.dlg{border-radius:28px!important}
 .scrim .dlb-a.dlb-a .btn.btn{width:100%!important;max-width:none!important}
+
+/* Delete account sheet, can't-delete state (C68b): the dashed notice sits right under the title */
+.dls .dls-blk{margin-top:6px}
+.dls .dls-blk b{font-size:15.5px}
+.dls .dls-a .btn.quiet{color:var(--ink)!important}

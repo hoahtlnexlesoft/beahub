@@ -177,7 +177,7 @@ function patchNode(x, y) {
   ACT.drawer = () => drawer.classList.toggle('open');
   document.getElementById('dev').addEventListener('click', () => drawer.classList.toggle('open'));
 
-  window.addEventListener('hashchange', () => { closeOver(); const id = idOf(location.hash.slice(1)); if (SC[id] && location.hash !== hashFor(id)) history.replaceState(null, '', hashFor(id)); if (id !== current && SC[id]) { H.push(id); render(id); } });
+  window.addEventListener('hashchange', () => { const id = idOf(location.hash.slice(1)); if (!(id === current && SC[id]?.sheet)) closeOver(); if (SC[id] && location.hash !== hashFor(id)) history.replaceState(null, '', hashFor(id)); if (id !== current && SC[id]) { H.push(id); render(id); } });
   const start = idOf(location.hash.slice(1));
   H.push(SC[start] ? start : 'c01');
   history.replaceState(null, '', hashFor(H[0]));

@@ -199,50 +199,28 @@ ACT.rateSubmit = () => {
   n >= 4 ? toast('Thanks for the ' + n + ' stars', 'Opening the App Store so you can post it', 'starf') : toast('Thanks for your feedback', 'Our team will read it this week', 'chat');
 };
 
-// The deletable state: the blocked one (active booking) is ACT.delBlocked, opened from the sheet on Security
-screen('c68', G6, 'Delete account', { keepH1: true,
-  nav: 'profile', title: 'Delete account', crumb: 'Profile · Security',
-  render: () => {
-    const lose = [['cal', 'Bookings', 'Your visit history is removed'], ['crown', 'Points', `${D.user.points.toLocaleString('en-US')} points and vouchers`], ['receipt', 'Order history', 'Receipts become unavailable'], ['gift', 'Gift cards', 'Remaining balance is forfeited']];
-    const why = [['moon', "I don't use it anymore"], ['shield', 'Privacy concerns'], ['mail', 'Too many emails'], ['chat', 'Something else']];
-    const cur = curF('del', why[0][1]);
-    return `<div class="dl2">
-    <section class="dl2-hero"><span class="dl2-art">${esArt('trash', 'bad')}</span>
-      <div class="dl2-ht"><h1>Delete your account?</h1><p>This can't be undone. Your profile and access to BeaHub are removed for good.</p></div></section>
-    <section class="dl2-sec"><h2>What you'll lose</h2><div class="dl2-lose">${lose.map(([i, t, d]) => `<div class="dl2-l"><span class="dl2-li">${ic(i, 20)}</span><b>${t}</b><span>${d}</span></div>`).join('')}</div></section>
-    <section class="dl2-sec"><h2>Why are you leaving? <small>Optional</small></h2><div class="dl2-why" role="radiogroup">${why.map(([i, t]) => `<button class="dl2-r${cur === t ? ' on' : ''}" role="radio" aria-checked="${cur === t}" data-act="delWhy:${t}"><span class="dl2-ri">${ic(i, 18)}</span><span class="dl2-rt">${t}</span><span class="dl2-rd" aria-hidden="true"></span></button>`).join('')}</div></section>
-    <section class="dl2-sec"><h2>Confirm it's you</h2><label class="dl2-pw">${ic('lock', 18)}<input id="del-pw" type="password" autocomplete="current-password" placeholder="Re-enter your password" aria-label="Password" oninput="document.getElementById('del-go').disabled=!this.value.trim()"></label><span class="dl2-hint">We ask for your password so nobody else can delete your account.</span></section>
-    <div class="dl2-dock">${btn('Delete my account', { full: true, k: 'danger', dis: true, act: 'delAcc', ic: 'trash' }).replace('<button', '<button id="del-go"')}<button class="dl2-keep" data-act="back">Keep my account</button></div>
-    </div>`;
-  }
-});
-
-// Security → Delete account: the whole flow in one bottom sheet (we're already on a sub page)
-ACT.delSheet = () => {
+// Delete account is one sheet over Security with two states: C68 can be deleted (reasons + password), C68b can't yet (dashed notice, no inputs)
+const delSheet = blocked => {
+  if (document.querySelector('.dls')) return;
   const lose = [['cal', 'Bookings', 'Your visit history'], ['crown', 'Points', `${D.user.points.toLocaleString('en-US')} points and vouchers`], ['receipt', 'Order history', 'Receipts and refunds'], ['gift', 'Gift cards', 'Remaining balance']];
   const why = [['moon', "I don't use it anymore"], ['shield', 'Privacy concerns'], ['mail', 'Too many emails'], ['chat', 'Something else']];
   const pick = "this.parentElement.querySelectorAll('.dl2-r').forEach(b=>{const on=b===this;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)})";
   const s = dialog(`<div class="sh-grab"></div><div class="dls"><div class="es-dlg">${esArt('trash', 'bad')}</div>
   <h2>Delete your account?</h2><p>This can't be undone. Your profile and access to BeaHub are removed for good.</p>
+  ${blocked ? `<section class="dl2-block dls-blk" role="alert"><span class="dl2-bi">${ic('lock', 20)}</span><div><b>You can't delete it yet</b><p>You have an active booking on Sat, 4 Apr. Cancel it or contact support first.</p></div>
+    <div class="dl2-ba"><button class="dl2-chip" data-go="c31">${ic('cal', 16)}View booking</button><button class="dl2-chip" data-go="c66">${ic('chat', 16)}Contact support</button></div></section>` : ''}
   <div class="dls-f"><span class="dls-lb">What you'll lose</span><div class="dl2-lose">${lose.map(([i, t, d]) => `<div class="dl2-l"><span class="dl2-li">${ic(i, 20)}</span><b>${t}</b><span>${d}</span></div>`).join('')}</div></div>
-  <div class="dls-lockable"><div class="dls-f"><span class="dls-lb">Why are you leaving? <small>Optional</small></span><div class="dl2-why" role="radiogroup">${why.map(([i, t], k) => `<button type="button" class="dl2-r${k ? '' : ' on'}" role="radio" aria-checked="${!k}" onclick="${pick}"><span class="dl2-ri">${ic(i, 18)}</span><span class="dl2-rt">${t}</span><span class="dl2-rd" aria-hidden="true"></span></button>`).join('')}</div></div>
+  ${blocked ? `<div class="dls-a">${btn('Close', { full: true, k: 'quiet' }).replace('<button', '<button data-close')}</div>` : `<div class="dls-lockable"><div class="dls-f"><span class="dls-lb">Why are you leaving? <small>Optional</small></span><div class="dl2-why" role="radiogroup">${why.map(([i, t], k) => `<button type="button" class="dl2-r${k ? '' : ' on'}" role="radio" aria-checked="${!k}" onclick="${pick}"><span class="dl2-ri">${ic(i, 18)}</span><span class="dl2-rt">${t}</span><span class="dl2-rd" aria-hidden="true"></span></button>`).join('')}</div></div>
   <div class="dls-f"><span class="dls-lb">Confirm it's you</span><label class="dl2-pw">${ic('lock', 18)}<input id="dls-pw" type="password" autocomplete="current-password" placeholder="Re-enter your password" aria-label="Password" oninput="document.getElementById('dls-go').disabled=!this.value.trim()"></label><span class="dl2-hint">We ask for your password so nobody else can delete your account.</span></div></div>
-  <div class="dls-a">${btn('Delete permanently', { full: true, k: 'danger', dis: true, act: S.booked ? 'delBlocked' : 'delDo', ic: 'trash' }).replace('<button', '<button id="dls-go"')}${btn('Keep my account', { full: true, k: 'quiet' }).replace('<button', '<button data-close')}</div></div>`);
+  <div class="dls-a">${btn('Delete permanently', { full: true, k: 'danger', dis: true, act: 'delDo', ic: 'trash' }).replace('<button', '<button id="dls-go"')}${btn('Keep my account', { full: true, k: 'quiet' }).replace('<button', '<button data-close')}</div>`}</div>`);
   s.classList.add('sheet');
+  // C68 / C68b are this sheet over Security: closing it leaves the customer on Security
+  new MutationObserver((_, o) => { if (s.isConnected) return; o.disconnect(); if (!document.querySelector('.dls') && /^#c68/.test(location.hash)) go('c64'); }).observe(document.body, { childList: true });
 };
-// an active booking still stops the deletion: the sheet closes and this dialog says why
-ACT.delBlocked = () => { document.querySelectorAll('.scrim').forEach(x => x.remove()); dialog(`<div class="dlb-dlg"><div class="es-dlg">${esArt('cal', 'bad', 'lock')}</div>
-  <h2>You can't delete it yet</h2><p>You have an active booking. Cancel it or contact support first, then come back here.</p>
-  <button class="dlb-bk" data-go="c31" data-close><span class="dlb-d"><small>SAT</small><b>4</b><small>APR</small></span><span class="dlb-bt"><b>Color Treatment</b><span>10:00 – 11:30 AM · Emily R. · Downtown</span></span>${ic('right', 18)}</button>
-  <div class="dlb-a">${btn('View booking', { full: true, k: 'ink', go: 'c31', ic: 'cal' }).replace('<button', '<button data-close')}${btn('Contact support', { full: true, k: 'ghost', go: 'c66', ic: 'chat' }).replace('<button', '<button data-close')}</div>
-  <button class="dlb-ok" data-close>Got it</button></div>`); };
-// picking a reason must not redraw the page, or the typed password would be lost
-ACT.delWhy = (t, el) => { S.filter.del = t; el.parentElement.querySelectorAll('.dl2-r').forEach(b => { const on = b === el; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); };
-// Last step only: the final "are you sure" sits right before the irreversible action
-ACT.delAcc = () => { if (!validate([['del-pw', document.getElementById('del-pw').value, 'Enter your password to continue.']])) return;
-  const s = dialog(`<div class="sh-grab"></div><div class="dls"><div class="es-dlg">${esArt('trash', 'bad')}</div>
-  <h2>Delete permanently?</h2><p>Your profile, ${D.user.points.toLocaleString('en-US')} points, vouchers and history are removed for good. This can't be undone.</p>
-  <div class="dls-a">${btn('Delete permanently', { full: true, k: 'danger', act: 'delDo', ic: 'trash' })}${btn('Cancel', { full: true, k: 'quiet' }).replace('<button', '<button data-close')}</div></div>`); s.classList.add('sheet'); };
+ACT.delSheet = () => delSheet(false);
+[['c68', 'Delete account', false], ['c68b', "Delete account · can't delete", true]].forEach(([id, n, blocked]) => screen(id, G6, n, {
+  nav: 'profile', title: 'Security', crumb: 'Profile', sheet: true, render: () => SC.c64.render(), mount: () => delSheet(blocked)
+}));
 ACT.delDo = (_, el) => { el.innerHTML = '<span class="spin"></span>Deleting…'; el.disabled = true; later(() => { document.querySelectorAll('.scrim').forEach(x => x.remove()); toast('Account deleted', "You've been signed out", 'check'); go('c03'); }, 900); };
 
 // ---------- states ----------
