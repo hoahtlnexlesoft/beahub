@@ -6740,3 +6740,15 @@ html body .view .pf-help>.card>b,html body .view .pf-help>.card>b+span{white-spa
 .dtwo .view>.wrap.dsolo>.card.state-card.state-card{min-height:0!important;padding:0!important}
 .dtwo .state-card.state-card .bea-medal.bea-medal{width:176px!important;height:176px!important}
 .dtwo .view>.wrap.dsolo>.state-card.state-card>:not(:first-child){margin-right:0!important}
+/* =====================================================================
+   SECTION TITLES · one style everywhere, as on C61 Personal info:
+   small uppercase label, 12px / 700, tracked .12em, muted ink.
+   Applies to every heading that names a group of content outside a card
+   (Home, Profile, Services, Shop, Rewards, Notifications, Bookings, forms…).
+   Card titles, offer titles and state titles keep their own styles.
+   ===================================================================== */
+html body .view :is(.hm7-sh>h2,.col>h2,.nt-sec>h2,.ap-h,.lr-h>h2,.between>h2,.gb-sec>h3,.pf3-h,.pi-grp>h3,.col>.flabel,.sec>.flabel,.between>.eyebrow):not(:is(.card,.lx-card,.ofx,.cf-card,.ci2) *):not(#_sec-title){
+  font-family:"Be Vietnam Pro",system-ui,sans-serif!important;font-size:12px!important;font-weight:700!important;line-height:1.3!important;
+  letter-spacing:.12em!important;text-transform:uppercase!important;color:var(--mut)!important;margin:0}
+html body .view :is(.hm7-sh,.lr-h,.between):has(>:is(h2,.eyebrow)){align-items:center}
+html body .view .ap-h *:not(svg):not(path){font-size:inherit}
