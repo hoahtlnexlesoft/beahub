@@ -5718,3 +5718,10 @@ body.duo #toasts{bottom:24px}
   .lx-hero .lx-hact>.btn{width:auto!important;flex:0 1 auto;height:44px;padding-inline:16px}
 }
 @media (max-width:760px){.lx-hero .lx-hact>.btn{padding-inline:14px;font-size:14px;gap:8px}.lx-hero .lx-hact>.btn svg.i{width:16px!important;height:16px!important}}
+/* phone photo heroes, sized like the Location hero: one-line subtitle, one row of facts (the rest are in the fact strip right below) */
+@media (max-width:760px){
+  .lx-hero.tall:not(.bd-hero) .lx-hs{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  .lx-hero.tall:not(.bd-hero) .lx-hmeta{flex-wrap:nowrap!important;overflow:hidden}
+  .lx-hero.tall:not(.bd-hero) .lx-hmeta>.lx-m:nth-child(n+3){display:none}
+  .lx-hero.tall:not(.bd-hero) .lx-hmeta>.lx-m{white-space:nowrap}
+}

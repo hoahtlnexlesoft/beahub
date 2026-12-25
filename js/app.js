@@ -28,6 +28,17 @@ function patchNode(x, y) {
   // theme: Default = the logo's pink + green, Plum red = wine buttons (?brand=0, or the viewer's Theme switch, shared through localStorage)
   const thSet = () => { const q = new URLSearchParams(location.search).get('brand'); let v = q !== '0'; try { if (q === null) v = localStorage.getItem('bh-theme') !== 'wine'; } catch (e) {} document.documentElement.classList.toggle('th-brand', v); };
   thSet(); addEventListener('storage', e => { if (e.key === 'bh-theme') thSet(); });
+  function fitHeroes(root) {
+    if (innerWidth > 760) return;
+    root.querySelectorAll('.lx-hero.tall:not(.bd-hero) .lx-hin').forEach(h => {
+      const hero = h.closest('.lx-hero'), person = hero.classList.contains('lx-person');
+      h.style.removeProperty('padding-top');
+      const pt = parseFloat(getComputedStyle(h).paddingTop) || 0, content = hero.getBoundingClientRect().height - pt;
+      const target = person ? 300 : 272, pad = Math.max(person ? 88 : 20, Math.round(target - content));
+      h.style.setProperty('padding-top', pad + 'px', 'important');
+    });
+  }
+  addEventListener('resize', () => { const v = document.getElementById('app'); v && fitHeroes(v); });
   const DUO = /[?&]duo=1/.test(location.search);
   { const m = location.search.match(/[?&]sat=(\d+)/); if (m) document.documentElement.style.setProperty('--sat', m[1] + 'px'); }
   if (DUO) document.body.classList.add('duo');
@@ -93,6 +104,8 @@ function patchNode(x, y) {
     try { def.mount && def.mount(app); } catch (e) { console.error(e); }
     try { typeof ctaDock === 'function' && ctaDock(); } catch (e) { console.error(e); }
     try { typeof glassHeader === 'function' && glassHeader(); } catch (e) { console.error(e); }
+    // photo heroes share one height on phone (the Location page's, ~272px): the empty photo band above the text shrinks or grows to fit
+    try { fitHeroes(app); } catch (e) {}
     // One title per screen (iOS/HIG): when the page's own h1 only repeats the header title, it is kept for screen readers but not shown
     try { const t = app.querySelector('.top .ttl span'), h = app.querySelector('#view h1, .view h1');
       if (t && h && !def.keepH1) { const w = x => x.toLowerCase().replace(/[^a-z& ]/g, ' ').split(/\s+/).filter(z => z && !['the', 'a', 'your', 'my', 'this', 'choose'].includes(z));
