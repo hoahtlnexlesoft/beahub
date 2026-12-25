@@ -21,58 +21,45 @@ screen('c09', G2, 'Home', {
   get title() { return `<span class="ht-a">Home</span><span class="ht-b">${hmGreeting()}, ${D.user.first}</span>`; },
   // the salon switcher lives in the header eyebrow, so it takes no row of its own
   crumb: () => `<button class="crumb-loc" data-go="c10" aria-label="Change salon, current ${salon().name}">${ic('pin', 13)}${salon().name}<span class="hm3-chev">${ic('right', 12)}</span></button>`,
+  // Home v7 — "Splash DNA": one dark, glowing focal block, then a calm light page with fewer, larger pieces
   render: () => {
-    const st = stf('er');
-    const cat = curF('hmcat', 'All');
-    const picked = cat === 'All' ? ['col', 'fac'].map(svc) : D.services.filter(x => x.cat === cat).slice(0, 4);
+    const st = stf('er'), off = D.offers[0];
     const best = ['shampoo', 'oil', 'mask'].map(k => D.products.find(p => p.id === k || p.kind === k)).filter(Boolean);
     const sellers = best.length === 3 ? best : D.products.slice(0, 3);
-    return `
-    <header class="hm2-head">
-      <div class="col" style="gap:8px">
-        
-        <h1 class="hm2-hi">${hmGreeting()}, ${D.user.first}</h1>
-        <p class="lead" style="margin:0">Ready for your next glow?</p></div>
-      <label class="hm2-search">${ic('search', 20)}<input placeholder="Search services, staff, or products" data-go-focus="c11" aria-label="Search services, staff, or products"><button class="hm3-flt" data-go="c11" aria-label="Filters">${ic('sliders', 18)}</button></label>
-    </header>
-
-    ${S.booked ? `<section class="hm4-next" data-go="c31" role="button" tabindex="0" aria-label="Next appointment: Color Treatment with ${st.name}, Saturday 4 April, 10:00 to 11:30 AM">
-      <div class="hm4-ph" aria-hidden="true">${ART.service('Color')}</div>
-      <div class="hm4-in">
-        <div class="hm4-top"><span class="hm4-over">Next appointment</span><span class="hm4-pill ok"><i></i>Confirmed</span></div>
-        <div class="hm4-main">
-          <div class="hm4-date"><span>SAT</span><b>4</b><span>APR</span></div>
-          <div class="hm4-when"><span class="hm4-cd">In 4 days</span><b>10:00 – 11:30 AM</b><span class="hm4-svc">Color Treatment</span></div>
-        </div>
-        <div class="hm4-who"><span class="row" style="gap:8px">${av(st, 28)}<span>${st.name} · ${st.role}</span></span><span class="row" style="gap:8px">${ic('pin', 15)}${salon().name}</span></div>
-        <div class="hm4-act">${btn('View booking', { k: 'hm4-pri', go: 'c31', ar: true })}${btn('Directions', { k: 'lite', ic: 'nav', go: 'c18' })}</div>
-      </div>
-    </section>` : `<section class="hm2-next empty"><div class="hm2-nb"><span class="hm2-over">No upcoming visits</span><h2>Treat yourself this week</h2><p class="mut">Book a service and your next appointment will show here.</p><div>${btn('Book a visit', { go: 'c21', ar: true })}</div></div></section>`}
-
-    <nav class="hm3-qa" aria-label="Quick actions">${[['refresh', 'Book again', 'c21'], ['grid', 'Services', 'c13'], ['tag', 'Offers', 'c19'], ['user', 'Our team', 'c16']].map(([i, l, g]) =>
-      `<button data-go="${g}"><span class="hm3-qi">${ic(i, 22)}</span><span>${l}</span></button>`).join('')}</nav>
-
-    <div class="hm3-cats">${chips(['All', 'Hair', 'Color', 'Skin', 'Nails', 'Grooming', 'Massage'], 'hmcat', 'All')}</div>
-
-    <section class="sec">${sech('Picked from your visits', 'c13')}
-      <p class="mut sm" style="margin:-8px 0 2px">${cat === 'All' ? `Across your last two visits at ${salon().name} — not a paid placement.` : `${cat} services at ${salon().name}.`}</p>
-      ${picked.length ? `<div class="${picked.length > 2 ? 'g4' : 'g2'} hm3-picked">${picked.map(x => svcCard(x, { h: 150 })).join('')}</div>` : empty('spark', `No ${cat.toLowerCase()} services here yet`, 'Try another category.')}</section>
-
-    <section class="sec">${sech('Offers for you', 'c19')}<div class="g3 hm3-row">${D.offers.slice(0, 3).map(offerCard).join('')}</div></section>
-
-    <section class="sec">${sech('Our team', 'c16')}
-      <p class="mut sm" style="margin:-8px 0 2px">Everyone at ${salon().name}. “Your team” is the specialists you've visited.</p>
-      <div class="g4 hm3-row">${D.staff.slice(0, 4).map(x => staffCard(x)).join('')}</div></section>
-
-    <section class="hm5-pts" data-go="c50" role="button" tabindex="0" aria-label="${D.user.points.toLocaleString('en-US')} points. Open rewards">
-      
-      <div class="hm5-top"><span class="hm5-ey">${ic('crown', 16)}BeaHub Rewards</span><span class="hm5-gift" aria-hidden="true">${ic('gift', 20)}</span></div>
-      <div class="hm5-num"><b>${D.user.points.toLocaleString('en-US')}</b><span>Points</span></div>
-      <p class="hm5-msg">Enough for a <b>Free Glow Facial</b> – 2 rewards ready to redeem.</p>
-      <div class="hm5-foot"><span class="hm5-id">${D.user.first} ${D.user.last[0]}. · ${D.user.code}</span><span class="hm5-go">Redeem ${ic('arrow', 16)}</span></div>
+    const hero = S.booked ? `
+      <p class="hm7-hi">${hmGreeting()}, ${D.user.first}</p>
+      <h1 class="hm7-h">Your next glow<br>is on Saturday.</h1>
+      <button class="hm7-appt" data-go="c31" aria-label="Next appointment: Color Treatment with ${st.name}, Saturday 4 April, 10:00 to 11:30 AM">
+        <span class="hm7-date"><small>Sat</small><b>4</b><small>Apr</small></span>
+        <span class="hm7-at"><em class="hm7-ok">Confirmed · in 4 days</em><b>10:00 – 11:30 AM</b><span>Color Treatment</span><span class="hm7-meta">${st.name}<i></i>${ic('pin', 13)}${salon().name}</span></span>
+        ${ic('right', 18)}</button>
+      <div class="hm7-acts">${btn('View booking', { go: 'c31', ar: true })}<button class="hm7-link" data-go="c18">${ic('nav', 16)}Directions</button></div>`
+      : `<p class="hm7-hi">${hmGreeting()}, ${D.user.first}</p>
+      <h1 class="hm7-h">Treat yourself<br>this week.</h1>
+      <p class="hm7-sub">Your favourite specialists have times open from today.</p>
+      <div class="hm7-acts">${btn('Book a visit', { go: 'c21', ar: true })}<button class="hm7-link" data-go="c13">Browse services</button></div>`;
+    return `<div class="hm7">
+    <section class="hm7-hero">
+      <span class="hm7-glow" aria-hidden="true"></span><span class="hm7-mark" aria-hidden="true">${ART.mark(260, '#DC3B7F')}</span>
+      <div class="hm7-in">${hero}</div>
     </section>
 
-    <section class="sec">${sech('Shop bestsellers', 'c36')}<div class="g3 hm3-row hm3-shop">${sellers.map(p => lxProd(p)).join('')}</div></section>`;
+    <label class="hm7-search">${ic('search', 20)}<input placeholder="Search services, specialists, products" data-go-focus="c11" aria-label="Search services, specialists, products"></label>
+
+    <section class="hm7-sec"><div class="hm7-sh"><h2>Picked for you</h2><button class="see" data-go="c13">All services ${ic('right', 14)}</button></div>
+      <div class="hm7-row">${['col', 'fac', 'cut'].map(svc).filter(Boolean).map(x => `<button class="hm7-svc" data-go="c14" data-set="svc=${x.id}"><span class="hm7-ph">${ART.service(x.cat)}</span><span class="hm7-st"><b>${x.name}</b><span>${x.min} min · from $${x.price}</span></span></button>`).join('')}</div></section>
+
+    ${off ? `<button class="hm7-offer" data-go="c20" data-set="offer=${off.id}"><span class="hm7-oph">${ART.service('Color')}</span>
+      <span class="hm7-oin"><small>${esc(off.badge || 'Limited time')}</small><b>${esc(off.title)}</b><span class="hm7-ogo">Book with this offer ${ic('arrow', 16)}</span></span></button>` : ''}
+
+    <button class="hm7-pts" data-go="c50"><span class="hm7-pi">${ic('crown', 20)}</span><span class="hm7-pt"><b>${D.user.points.toLocaleString('en-US')} points</b><span>Enough for a Free Glow Facial</span></span><span class="hm7-pgo">Redeem</span></button>
+
+    <section class="hm7-sec"><div class="hm7-sh"><h2>Our team</h2><button class="see" data-go="c16">See all ${ic('right', 14)}</button></div>
+      <div class="hm7-row hm7-team">${D.staff.slice(0, 4).map(x => staffCard(x)).join('')}</div></section>
+
+    <section class="hm7-sec"><div class="hm7-sh"><h2>Bestsellers</h2><button class="see" data-go="c36">Shop ${ic('right', 14)}</button></div>
+      <div class="hm7-row hm7-shop">${sellers.map(p => lxProd(p)).join('')}</div></section>
+    </div>`;
   }
 });
 
