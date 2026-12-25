@@ -6491,3 +6491,11 @@ body.dfold :is(.lc2-list,.ad3-list,.lx-stack,.lx-g2,.g2){gap:14px!important}
 body.duo .drail .dpill{border-radius:999px!important}
 body.duo .drail .dtab,body.duo .drail .dbtn{border-radius:999px!important}
 body.duo .drail .dtabs{padding:6px!important}
+/* Duo rail: both menu capsules share one width and one centre line, the clock sits on the same line (Triet 25 Dec) */
+body.duo .drail{align-items:flex-end!important}
+body.duo .drail>.dpill,body.duo .drail>.dstat{width:70px!important;box-sizing:border-box;margin-inline:0!important}
+body.duo .drail>.dpill{padding:6px!important;align-items:center}
+body.duo .drail>.dpill:not(.dtabs){display:flex;flex-direction:column;gap:2px}
+body.duo .drail>.dpill .dbtn{width:58px;height:44px;margin:0}
+body.duo .drail>.dstat{display:flex;flex-direction:column;align-items:center}
+body.dfold .dshell:not(.dwide):not(.dtwo){grid-template-columns:minmax(0,1fr) 98px!important}
