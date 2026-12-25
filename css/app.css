@@ -6201,3 +6201,13 @@ html body .view .pf-help>.card{align-content:start;row-gap:12px!important}
 @media (min-width:761px){html body .view .g4.pf-help.pf-help{gap:24px!important}html body .view .pf-help>.card.card{padding:24px!important}
 html body .view .lx-g2.lx-g2:has(>:nth-child(3)){gap:12px!important}}
 .duo .view .g3:has(>.opt){gap:12px!important}
+/* Security → Delete account: bottom sheet first (what you lose + warning), then the full C68 flow */
+.dls{display:grid;justify-items:center;text-align:center;gap:10px}
+.dls h2{margin:2px 0 0;font:700 21px/1.2 "Be Vietnam Pro",sans-serif!important;letter-spacing:-.02em}
+.dls>p{margin:0;font-size:14px;line-height:1.42;color:var(--mut,#6B646D)}
+.dls-l{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:6px}
+.dls-l span{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border-radius:14px;background:#F7F2F4;font-size:13.5px;font-weight:600;color:var(--ink);text-align:left}
+.dls-l svg{flex:none;color:#8A2E5C}
+.dls-w{display:flex;gap:8px;align-items:flex-start;width:100%;margin:4px 0 0;padding:10px 12px;border-radius:14px;background:#FFF6EC;font-size:13px;line-height:1.4;color:#7A3D0C;text-align:left}
+.dls-w svg{flex:none;margin-top:1px;color:#C2620F}
+.dls-a{display:grid;gap:6px;width:100%;margin-top:8px}.dls-a .btn{width:100%;max-width:none;margin:0!important}
