@@ -6856,10 +6856,7 @@ html body .view .card.ok-card:not(#_ok){display:grid;justify-items:center;text-a
 html body .ok-bea .bea-medal.bea-celebrate.bea-celebrate{animation:none!important}
 @media (prefers-reduced-motion:no-preference){html body .ok-bea{animation:beaMedal 4s ease-in-out infinite}}
 .dtwo .view .cf-hero{padding-top:14px}
-/* ===== Offers on Duo open: tabs + the first offer as a tall feature on the left, the other offers on the right; bottoms line up ===== */
-html body [data-sc="c19"] .dtwo .dcol .of3>.ofx:not(#_c19){height:188px!important;min-height:0!important}
-html body [data-sc="c19"] .dtwo .dcol:first-child .of3>.ofx:not(#_c19){height:calc(388px - var(--c19-tabs,46px) - 12px)!important}
-html body [data-sc="c19"] .dtwo .dcol:first-child .of3>.ofx .ofx-b:not(#_c19){align-content:end}
+/* Offers on Duo open: tabs + first offer left, the other two right; every offer card the same size (no oversized feature) */
 
 /* ===== Offer details on Duo open: hero + facts left; code first, then How to use and Terms on the right; one Use in booking (the hero's) ===== */
 html body [data-sc="c20"] .dtwo .dcol>.lx-split:not(#_c20){display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
