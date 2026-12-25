@@ -6271,3 +6271,14 @@ html body .view .lx-g2.lx-g2:has(>:nth-child(3)){gap:12px!important}}
 
 /* Delete account (C68): the last link clears the soft fade at the bottom of the screen on tablet and Duo */
 body:not(.cmp) .dl2{padding-bottom:64px}
+
+/* Delete account sheet (Security): same tiles, options and headings as the C68 page; an active booking is told by its own dialog */
+.dls .dls-lb{font-size:16px;font-weight:700}.dls .dls-lb small{font-size:12px}
+.dls .dls-f{margin-top:10px}.dls-lockable{gap:12px}
+.dls .dl2-lose{grid-template-columns:1fr 1fr;gap:8px}
+.dls .dl2-l{padding:12px;border:1px solid var(--line);border-radius:16px;box-shadow:none}
+.dls .dl2-why{grid-template-columns:1fr;gap:8px}
+.dls .dl2-r:not(.on){border-color:var(--line)}
+.dls .dl2-r{box-shadow:none}
+body:not(.cmp) .scrim.sheet.sheet>.dlg.dlg{border-radius:28px!important}
+.scrim .dlb-a.dlb-a .btn.btn{width:100%!important;max-width:none!important}

@@ -199,7 +199,7 @@ ACT.rateSubmit = () => {
   n >= 4 ? toast('Thanks for the ' + n + ' stars', 'Opening the App Store so you can post it', 'starf') : toast('Thanks for your feedback', 'Our team will read it this week', 'chat');
 };
 
-// The deletable state: the blocked one (active booking) is shown by the sheet that opens from Security (ACT.delSheet)
+// The deletable state: the blocked one (active booking) is ACT.delBlocked, opened from the sheet on Security
 screen('c68', G6, 'Delete account', { keepH1: true,
   nav: 'profile', title: 'Delete account', crumb: 'Profile · Security',
   render: () => {
@@ -219,22 +219,19 @@ screen('c68', G6, 'Delete account', { keepH1: true,
 
 // Security → Delete account: the whole flow in one bottom sheet (we're already on a sub page)
 ACT.delSheet = () => {
-  const lose = [['cal', 'Bookings'], ['crown', `${D.user.points.toLocaleString('en-US')} points`], ['receipt', 'Order history'], ['gift', 'Gift cards']];
+  const lose = [['cal', 'Bookings', 'Your visit history'], ['crown', 'Points', `${D.user.points.toLocaleString('en-US')} points and vouchers`], ['receipt', 'Order history', 'Receipts and refunds'], ['gift', 'Gift cards', 'Remaining balance']];
   const why = [['moon', "I don't use it anymore"], ['shield', 'Privacy concerns'], ['mail', 'Too many emails'], ['chat', 'Something else']];
   const pick = "this.parentElement.querySelectorAll('.dl2-r').forEach(b=>{const on=b===this;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)})";
   const s = dialog(`<div class="sh-grab"></div><div class="dls"><div class="es-dlg">${esArt('trash', 'bad')}</div>
   <h2>Delete your account?</h2><p>This can't be undone. Your profile and access to BeaHub are removed for good.</p>
-  ${S.booked ? `<section class="dl2-block dls-blk" role="alert"><span class="dl2-bi">${ic('lock', 20)}</span><div><b>Deletion is blocked</b><p>You have an active booking on Sat, 4 Apr. Cancel it or contact support first.</p></div>
-    <div class="dl2-ba"><button class="dl2-chip" data-go="c31" data-close>${ic('cal', 16)}View booking</button><button class="dl2-chip" data-go="c66" data-close>${ic('chat', 16)}Contact support</button></div></section>` : ''}
-  <div class="dls-f"><span class="dls-lb">What you'll lose</span><div class="dls-l">${lose.map(([i, t]) => `<span>${ic(i, 18)}${t}</span>`).join('')}</div></div>
-  <div class="dls-lockable"${S.booked ? ' inert aria-disabled="true"' : ''}><div class="dls-f"><span class="dls-lb">Why are you leaving? <small>Optional</small></span><div class="dl2-why" role="radiogroup">${why.map(([i, t], k) => `<button type="button" class="dl2-r${k ? '' : ' on'}" role="radio" aria-checked="${!k}" onclick="${pick}"><span class="dl2-ri">${ic(i, 18)}</span><span class="dl2-rt">${t}</span><span class="dl2-rd" aria-hidden="true"></span></button>`).join('')}</div></div>
-  <div class="dls-f"><span class="dls-lb">Confirm it's you</span><label class="dl2-pw">${ic('lock', 18)}<input id="dls-pw" type="password" autocomplete="current-password" placeholder="Re-enter your password" aria-label="Password"${S.booked ? '' : ` oninput="document.getElementById('dls-go').disabled=!this.value.trim()"`}></label><span class="dl2-hint">We ask for your password so nobody else can delete your account.</span></div></div>
-  <div class="dls-a">${S.booked ? `<p class="dl2-why-off">${ic('lock', 15)}<span>Not available while you have an active booking.</span></p>` : ''}${(S.booked ? btn('Delete permanently', { full: true, k: 'danger', act: 'delNudge', ic: 'trash' }).replace('<button', '<button id="dls-go" aria-disabled="true"') : btn('Delete permanently', { full: true, k: 'danger', dis: true, act: 'delDo', ic: 'trash' }).replace('<button', '<button id="dls-go"'))}${btn('Keep my account', { full: true, k: 'quiet' }).replace('<button', '<button data-close')}</div></div>`);
+  <div class="dls-f"><span class="dls-lb">What you'll lose</span><div class="dl2-lose">${lose.map(([i, t, d]) => `<div class="dl2-l"><span class="dl2-li">${ic(i, 20)}</span><b>${t}</b><span>${d}</span></div>`).join('')}</div></div>
+  <div class="dls-lockable"><div class="dls-f"><span class="dls-lb">Why are you leaving? <small>Optional</small></span><div class="dl2-why" role="radiogroup">${why.map(([i, t], k) => `<button type="button" class="dl2-r${k ? '' : ' on'}" role="radio" aria-checked="${!k}" onclick="${pick}"><span class="dl2-ri">${ic(i, 18)}</span><span class="dl2-rt">${t}</span><span class="dl2-rd" aria-hidden="true"></span></button>`).join('')}</div></div>
+  <div class="dls-f"><span class="dls-lb">Confirm it's you</span><label class="dl2-pw">${ic('lock', 18)}<input id="dls-pw" type="password" autocomplete="current-password" placeholder="Re-enter your password" aria-label="Password" oninput="document.getElementById('dls-go').disabled=!this.value.trim()"></label><span class="dl2-hint">We ask for your password so nobody else can delete your account.</span></div></div>
+  <div class="dls-a">${btn('Delete permanently', { full: true, k: 'danger', dis: true, act: S.booked ? 'delBlocked' : 'delDo', ic: 'trash' }).replace('<button', '<button id="dls-go"')}${btn('Keep my account', { full: true, k: 'quiet' }).replace('<button', '<button data-close')}</div></div>`);
   s.classList.add('sheet');
 };
-// blocked: point at the reason instead of opening another dialog
-ACT.delNudge = () => { const c = document.querySelector('.dls-blk'); if (!c) return; c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.classList.remove('nudge'); void c.offsetWidth; setTimeout(() => c.classList.add('nudge'), 250); };
-ACT.delBlocked = () => { if (document.querySelector('.dlb-dlg')) return; dialog(`<div class="dlb-dlg"><div class="es-dlg">${esArt('cal', 'bad', 'lock')}</div>
+// an active booking still stops the deletion: the sheet closes and this dialog says why
+ACT.delBlocked = () => { document.querySelectorAll('.scrim').forEach(x => x.remove()); dialog(`<div class="dlb-dlg"><div class="es-dlg">${esArt('cal', 'bad', 'lock')}</div>
   <h2>You can't delete it yet</h2><p>You have an active booking. Cancel it or contact support first, then come back here.</p>
   <button class="dlb-bk" data-go="c31" data-close><span class="dlb-d"><small>SAT</small><b>4</b><small>APR</small></span><span class="dlb-bt"><b>Color Treatment</b><span>10:00 – 11:30 AM · Emily R. · Downtown</span></span>${ic('right', 18)}</button>
   <div class="dlb-a">${btn('View booking', { full: true, k: 'ink', go: 'c31', ic: 'cal' }).replace('<button', '<button data-close')}${btn('Contact support', { full: true, k: 'ghost', go: 'c66', ic: 'chat' }).replace('<button', '<button data-close')}</div>
