@@ -49,8 +49,8 @@ screen('c09', G2, 'Home', {
     <section class="hm7-sec"><div class="hm7-sh"><h2>Picked for you</h2><button class="see" data-go="c13">All services ${ic('right', 14)}</button></div>
       <div class="hm7-row">${['col', 'fac', 'cut'].map(svc).filter(Boolean).map(x => `<button class="hm7-svc" data-go="c14" data-set="svc=${x.id}"><span class="hm7-ph">${ART.service(x.cat)}</span><span class="hm7-st"><b>${x.name}</b><span>${x.min} min · from $${x.price}</span></span></button>`).join('')}</div></section>
 
-    ${off ? `<button class="hm7-offer" data-go="c20" data-set="offer=${off.id}"><span class="hm7-oph">${ART.service('Color')}</span>
-      <span class="hm7-oin"><small>${esc(off.badge || 'Limited time')}</small><b>${esc(off.title)}</b><span class="hm7-ogo">Book with this offer ${ic('arrow', 16)}</span></span></button>` : ''}
+    <section class="hm7-sec"><div class="hm7-sh"><h2>Offers for you</h2><button class="see" data-go="c19">See all ${ic('right', 14)}</button></div>
+      <div class="g3 hm3-row hm7-offers">${D.offers.slice(0, 3).map(offerCard).join('')}</div></section>
 
     <button class="hm7-pts" data-go="c50"><span class="hm7-pi">${ic('crown', 20)}</span><span class="hm7-pt"><b>${D.user.points.toLocaleString('en-US')} points</b><span>Enough for a Free Glow Facial</span></span><span class="hm7-pgo">Redeem</span></button>
 

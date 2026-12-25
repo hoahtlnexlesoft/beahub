@@ -5691,3 +5691,6 @@ body.duo #toasts{bottom:24px}
 .tst-act{margin-left:auto;flex:none;font-size:13px;font-weight:700;color:#F48BB5;padding-left:8px}
 .tst-spec .tst-t b{white-space:normal}
 .tsp-use{margin:0;font-size:13px;color:var(--mut);line-height:1.45}
+/* Home v7 fix — side padding on scroll rows (snap no longer pulls the first card to the screen edge) */
+.hm7-row,.hm7 .hm3-row{scroll-padding-inline:16px}
+@media (max-width:760px){.hm7 .hm7-offers>*{flex-basis:82%}}
