@@ -6919,3 +6919,18 @@ html body .view .lx-ticket .lx-code:not(#_code2){font-size:18px!important;letter
 .vw-terms{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.45;color:var(--mut)}
 .dtwo .vw-r .vx-bc small{display:none}.vw-steps{gap:6px}.vw-terms{margin-top:8px;padding-top:8px}
 .dtwo .vw-r .lx-card:has(.vw-steps)>.lx-ch{border:0!important;padding-bottom:0!important;margin-bottom:-2px!important}.dtwo .vw-r .lx-card:has(.vw-steps)>.lx-ch::after{display:none!important}
+/* List + detail (Duo open, iPad landscape): list on the left, the chosen item's detail on the right (Triet 25 Dec) */
+body:not(.duo) .shell .view>.wrap>.of-md{display:grid!important;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:24px;align-items:start}
+body:not(.duo) .shell .of-md>.of-md-l{position:sticky;top:0;align-self:start;display:grid;gap:12px;min-width:0;max-height:calc(100vh - 140px);overflow:auto;scrollbar-width:none;padding:2px 2px 24px}
+.of-md>.of-md-r{display:grid;gap:16px;min-width:0}
+.md2 .md2-l :is(.g2,.g3,.lx-g2,.lxp-grid,.lx-grid,.tm-all,.gfl-g,.svc-g,.of3){grid-template-columns:minmax(0,1fr)!important}
+.md2 .md2-l .split{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+.md2 .md2-l .split>aside{display:none}
+.md2 [data-md]{cursor:pointer;transition:box-shadow .2s ease,transform .2s ease}
+.md2 [data-md].md-on{box-shadow:0 0 0 2px var(--rose),0 14px 30px -18px rgb(206 58 122/.5)!important;border-radius:var(--md-r,20px)}
+.md2 .md2-r>.lx>.lx-pagehead:first-child{display:none}
+.md2 .md2-r .split{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+.md2 .md2-r .split>aside{position:static!important;width:auto!important}
+body:not(.duo) .shell .of-md .of3{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+body:not(.duo) .shell .of-md .of3 .of3-d{display:none!important}
+body:not(.duo) .shell .of-md .of3>.ofx.on{box-shadow:0 0 0 2px var(--rose),0 14px 30px -18px rgb(206 58 122/.55)!important}

@@ -93,14 +93,36 @@ function patchNode(x, y) {
   const TAB_ROOTS = ['c09', 'c35', 'c36', 'c50', 'c60'];
   // a sheet or dialog belongs to the screen that opened it: moving to another screen (or picking the same one again) always closes it
   const closeOver = () => document.querySelectorAll('.scrim').forEach(x => x.remove());
+  // List + detail side by side on wide layouts (Duo open, iPad landscape): the list stays on the left, the chosen item's
+  // detail page is drawn on the right; tapping another item swaps the right side instead of leaving the page (Triet 25 Dec)
+  const MD = { c57: ['c58'], c13: ['c14', 'c15'], c16: ['c17'], c37: ['c38'], c54: ['c55'], c51: ['c52'], c43: ['c42'], c35: ['c31'] };
+  const mdOn = () => DUO ? innerWidth >= 700 : innerWidth >= 1100 && innerWidth > innerHeight;
+  window.mdOn = mdOn; S.md = S.md || {};
+  const mdKey = e => (e.dataset.go || '') + '|' + (e.dataset.set || e.dataset.act || '');
+  function mdApply(e) {
+    if (e.dataset.set) e.dataset.set.split(',').forEach(p => { const [k, v] = p.split('='); S.cur[k] = isNaN(v) ? v : +v; });
+    if (/^apOpen:/.test(e.dataset.act || '')) S.apSel = e.dataset.act.slice(7);
+  }
+  function mdWrap(id, body) {
+    const t = document.createElement('div'); t.innerHTML = body;
+    const sel = MD[id].map(d => `[data-go="${d}"]`).join(',') + (id === 'c35' ? ',[data-act^="apOpen:"]' : '');
+    const items = [...t.querySelectorAll(sel)].filter(e => !e.closest('.lx-bar2,.cta-dock,.lx-hact'));
+    if (!items.length) return body;
+    const el = items.find(e => mdKey(e) === S.md[id]) || items[0];
+    mdApply(el);
+    items.forEach(e => { e.dataset.md = mdKey(e); e.classList.toggle('md-on', e === el); if (e === el) e.setAttribute('aria-current', 'true'); });
+    const d = SC[el.dataset.go || 'c31']; let det = '';
+    try { det = d.render(); } catch (err) { console.error(err); }
+    return `<div class="lx of-md md2" data-duo-grid><div class="of-md-l md2-l">${t.innerHTML}</div><div class="of-md-r md2-r" aria-live="polite" data-md-of="${d.id}">${det}</div></div>`;
+  }
   function render(id, anim = true) {
     if (anim) closeOver();
-    if (!['c31', 'c29', 'c30', 'c32', 'c33', 'c34'].includes(id)) S.apSel = null; // the appointment opened from C35 lasts only inside its detail flow
+    if (!['c31', 'c29', 'c30', 'c32', 'c33', 'c34'].includes(id) && !(MD[id] && mdOn())) S.apSel = null; // the appointment opened from C35 lasts only inside its detail flow
     const def = SC[id] || SC.c09;
     const keepScroll = !anim && document.getElementById('view')?.scrollTop;
     current = def.id;
     let body;
-    try { body = def.render(); window.__lastBody = body; } catch (e) { console.error(e); body = '<p>Could not draw this screen.</p>'; }
+    try { body = def.render(); if (def.layout === 'shell' && MD[def.id] && mdOn()) body = mdWrap(def.id, body); window.__lastBody = body; } catch (e) { console.error(e); body = '<p>Could not draw this screen.</p>'; }
     const two = isDuoOpen() && def.layout === 'shell'; if (DUO) { setCmp(); Duo.fit(two); }
     const html = def.layout === 'shell' ? shell(def, `<div class="wrap">${body}</div>`) : body;
     // Same screen re-drawn after a tap (radio, chip, tab): patch the DOM in place so nothing jumps,
@@ -166,6 +188,7 @@ function patchNode(x, y) {
   document.addEventListener('click', e => {
     const el = e.target.closest('[data-act],[data-go]');
     if (!el) return;
+    if (el.dataset.md && MD[current] && mdOn()) { S.md[current] = el.dataset.md; mdApply(el); rerender(); return; }
     if (el.dataset.set) el.dataset.set.split(',').forEach(p => { const [k, v] = p.split('='); S.cur[k] = isNaN(v) ? v : +v; });
     if (el.dataset.act) { const [n, ...r] = el.dataset.act.split(':'); ACT[n] && ACT[n](r.join(':'), el, e); return; }
     if (el.dataset.go) { if (el.closest('#drawer')) document.getElementById('drawer').classList.remove('open'); H.length = 0; H.push(current); go(el.dataset.go); }

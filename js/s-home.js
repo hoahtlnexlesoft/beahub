@@ -345,7 +345,7 @@ const offerBig = ['20%', 'Free', '$15'];
 screen('c19', G2, 'Offers', {
   nav: 'home', title: 'Offers', crumb: salonCrumb(),
   render: () => {
-    const t = curT('offers', 'Available'), md = t === 'Available' && /[?&]duo=1/.test(location.search) && innerWidth >= 700; // open Duo: the list on the left, the chosen offer on the right
+    const t = curT('offers', 'Available'), md = t === 'Available' && window.mdOn && mdOn(); // open Duo: the list on the left, the chosen offer on the right
     const cur = D.offers.find(x => x.id === S.cur.offer) || D.offers[0], ci = Math.max(0, D.offers.indexOf(cur));
     return `${md ? `<div class="lx of-md" data-duo-grid><div class="lx of-md-l">` : ''}<div class="lx">
     <div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Members · Downtown</span><h1 style="font-size:34px">Little luxuries, on us.</h1></div>${seg(['Available', 'Used', 'Expired'], 'offers', 'Available')}</div>
