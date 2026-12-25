@@ -33,7 +33,7 @@ const Duo = (() => {
         const a = R[j].bottom - R[0].top, b = end - R[i].top + ph, h = R[j].height < 60 && a > 60;  // nor right after a title, a search field or tabs
         const side = L[i].closest('.side,aside'), lead = side && !side.contains(L[j]);
         const note = R[i].height < 60 && i < L.length - 1 && L[i].firstElementChild && L[i].firstElementChild.matches('svg') && !L[i].matches('button,a'); // a small note belongs under what came before it
-        const c = Math.max(a, b) + (b > a ? 24 : 0) + (h ? 160 : 0) + (note ? 160 : 0) - (lead ? 140 : 0) - (L[i].matches('.bk-step') ? 1e5 : 0);
+        const c = Math.max(a, b) + (b > a ? 24 : 0) + (h ? 160 : 0) + (note ? 160 : 0) - (lead ? 140 : 0) - (L[i].matches('.bk-step,[data-duo-right]') ? 1e5 : 0);
         if (c < best) { best = c; k = i; }
       }
       recipe[id] = { k, n: L.length };
@@ -46,5 +46,5 @@ const Duo = (() => {
     if (pull) right.prepend(pull);
     left.className = (cls + ' dcol').trim(); right.className = (cls + ' dcol').trim(); f.classList.add('dpair'); f.append(left, right); bar.forEach(b => f.append(b));
   }
-  return { fit, pair };
+  return { fit, pair, known: id => !!recipe[id] };
 })();

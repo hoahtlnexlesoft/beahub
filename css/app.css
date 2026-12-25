@@ -6291,8 +6291,8 @@ body.duo .dshell:not(.dwide)>.main{overflow-x:clip;clip-path:inset(0 0 0 0)}
 body.duo .dshell:not(.dwide) .view{padding-right:16px!important}
 body.duo .dshell:not(.dwide) .drail{padding-right:6px}
 /* ===== iPhone Duo spacing, tighter than the phone (Triet, 25 Dec): 12 page edge, 12 between blocks, 12 inside cards, 8 between tiles and list items; 16 only on photo heroes and pass cards ===== */
-.duo.cmp{--sp:12px}
-/* .main is drawn at .88 folded and open (rule above), so 488 here ends 6px before the hinge at 445 */
+.duo.cmp{--sp:12px;--duo-l:485px}
+/* the open page is drawn at .86 like the folded one: the hinge is at 445/.86 = 517, so the left column (24 + 485) ends 8px before it and the right one starts 8px after */
 .duo.cmp .dshell{grid-template-columns:minmax(0,1fr) 70px}
 .duo.cmp .dtop.dtop{padding:16px 12px 8px;gap:12px}.duo.cmp .dtop .ttl{gap:12px}
 .duo.cmp .dshell .view.view{padding:8px 12px 24px}
@@ -6310,10 +6310,10 @@ body.duo .dshell:not(.dwide) .drail{padding-right:6px}
 /* ===== iPhone Duo, open: the folded page in two columns, gutter on the hinge ===== */
 .dshell.dtwo{background:var(--aurora),var(--bg)}
 .dtwo .wrap{max-width:none}
-.dtwo .dpair{display:grid!important;grid-template-columns:488px minmax(0,1fr)!important;gap:12px!important;align-items:start;columns:auto}
+.dtwo .dpair{display:grid!important;grid-template-columns:var(--duo-l) minmax(0,1fr)!important;gap:12px!important;align-items:start;columns:auto}
 .dtwo .dpair>.dcol{display:grid;gap:12px!important;align-content:start;min-width:0;grid-template-columns:minmax(0,1fr);margin:0!important;padding:0!important}
 .dtwo .dpair>.lx-bar2{grid-column:1/-1}
-.dtwo .dsolo>*{width:100%;max-width:488px;margin-inline:auto}
+.dtwo .dsolo>*{width:100%;max-width:var(--duo-l);margin-inline:auto}
 .duo.cmp .dtwo aside.bk-step{display:grid;position:sticky;top:0}
 .duo.cmp .dtwo .view.view:has(aside.bk-step){padding-bottom:24px}
 .dtwo .dpair.dpair,.dtwo .dpair>.dcol.dcol{max-width:none;width:100%;min-width:0}
@@ -6323,19 +6323,19 @@ body.duo .dshell:not(.dwide) .drail{padding-right:6px}
 .dtwo .bk-step .bk-sph{height:56px;min-height:0}.dtwo .bk-step .bk-sb{gap:8px;padding:12px}
 .dtwo .bk-step .bk-sb>:is(p.mut,.xs):not(:first-child){display:none}
 .dtwo .dcol>*{margin-top:0!important}
-.dtwo .dsolo>.card{max-width:488px}
+.dtwo .dsolo>.card{max-width:var(--duo-l)}
 .duo.cmp .view .lx-g2:has(>.vc-card,>.lx-vch,>[class*="vc"]){gap:12px!important}
-.dtwo .view>.wrap.dsolo>.card{max-width:488px!important;margin-inline:auto}
+.dtwo .view>.wrap.dsolo>.card{max-width:var(--duo-l)!important;margin-inline:auto}
 /* search fills #res after mount, so its two halves are set here */
 .dtwo .view>.wrap.dsolo:has(>#res)>*{max-width:none}
-.dtwo .view>.wrap.dsolo:has(>#res)>.sbox{width:488px!important;margin-inline:0}
-.dtwo #res>.split{display:grid;grid-template-columns:488px minmax(0,1fr);gap:12px;align-items:start}
+.dtwo .view>.wrap.dsolo:has(>#res)>.sbox{width:var(--duo-l)!important;margin-inline:0}
+.dtwo #res>.split{display:grid;grid-template-columns:var(--duo-l) minmax(0,1fr);gap:12px;align-items:start}
 /* sheets keep the phone proportion instead of spanning both halves */
 body:has(.dtwo) .scrim.sheet{justify-items:center}
 body:has(.dtwo) .scrim.sheet .dlg{width:100%;max-width:560px}
 .dtwo .gb.dcol{grid-template-areas:none!important}.dtwo .gb.dcol>*{grid-area:auto!important}
 .dtwo #res>.g3{display:block;columns:2;column-gap:12px}.dtwo #res>.g3>.card{break-inside:avoid;margin:0 0 12px}
-.dtwo #res>.g3{display:grid;columns:auto;grid-template-columns:488px minmax(0,1fr);gap:12px}.dtwo #res>.g3>.card{margin:0;grid-column:2}.dtwo #res>.g3>.card:first-child{grid-column:1;grid-row:1/span 9}
+.dtwo #res>.g3{display:grid;columns:auto;grid-template-columns:var(--duo-l) minmax(0,1fr);gap:12px}.dtwo #res>.g3>.card{margin:0;grid-column:2}.dtwo #res>.g3>.card:first-child{grid-column:1;grid-row:1/span 9}
 /* two-column pages: the shorter column never stretches its cards or gaps to match the taller one */
 .lx-g2>.lx{align-content:start}
 .duo.cmp .view .lx-g2:has(>.lx){row-gap:12px!important}
@@ -6359,9 +6359,32 @@ body.dfold>.scrim>.dlg,body.dfold #toasts{zoom:.86}
 body.dfold .dshell .dtop{padding-left:24px!important;padding-right:20px!important}
 body.dfold .dshell .view{padding-left:24px!important;padding-right:20px!important}
 body.dfold .auth .form{padding-left:28px!important;padding-right:28px!important}
-body.duo:not(.dfold) .dtwo .view,body.duo:not(.dfold) .dtwo .dtop{padding-left:28px!important;padding-right:20px!important}
+body.duo:not(.dfold) .dtwo .view,body.duo:not(.dfold) .dtwo .dtop{padding-left:24px!important;padding-right:20px!important}
 /* Salon cards keep one height everywhere: address and status stay on one line (Triet 25 Dec) */
 .lc2 .lc2-addr{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lc2 .lc2-meta{flex-wrap:nowrap!important;min-width:0}
 .lc2 .lc2-st{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .lc2 .lc2-b{min-width:0}
+
+/* iPhone Duo open: same drawing scale as folded, so nothing changes size when it opens; 16px gutter centred on the hinge */
+body.duo:not(.dfold):has(.dtwo) #app{zoom:.86;height:100%}
+body.duo:not(.dfold):has(.dtwo)>.scrim>.dlg,body.duo:not(.dfold):has(.dtwo) #toasts{zoom:.86}
+.dtwo .dpair.dpair{column-gap:16px!important}.dtwo #res>:is(.split,.g3){column-gap:16px!important}
+/* one-card pages (verify, error, closed): picture on the left half, words and buttons on the right half */
+.dtwo .view>.wrap.dsolo:has(>.card)>.card{max-width:none!important;display:grid;grid-template-columns:var(--duo-l) minmax(0,1fr);column-gap:16px;align-content:center;min-height:440px;padding:24px 0!important}
+.dtwo .view>.wrap.dsolo>.card>*{grid-column:2;margin-right:24px}
+.dtwo .view>.wrap.dsolo>.card>:first-child{grid-column:1;grid-row:1/span 5;align-self:center;justify-self:center;margin:0}
+/* C10 Choose your salon: detail of the chosen salon, Duo open only */
+.lc3{display:contents}.lc3-i{display:none}
+.dtwo .lc3{display:grid;gap:12px;align-content:start}
+.duo.cmp .dtwo .lc3-i.lx-card.lx-card{display:grid;gap:12px;padding:8px 8px 12px!important}
+.lc3-ph{position:relative;height:216px;border-radius:14px;overflow:hidden}
+.lc3-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lc3-pill{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;background:rgb(255 255 255/.94);font-size:12.5px;font-weight:700;color:#3F7A21}
+.lc3-pill i{width:7px;height:7px;border-radius:50%;background:#7BB441}.lc3-pill.off{color:#7E5510}.lc3-pill.off i{background:#E0A63A}
+.lc3-t{padding:0 8px}.lc3-t h2{margin:0;font:500 26px/1.15 var(--serif);letter-spacing:-.01em}.lc3-t p{margin:4px 0 0;font-size:14px;color:var(--mut)}
+.lc3-f{margin:0 8px;border-top:1px solid var(--line)}.lc3-f>div{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:42px;border-bottom:1px solid var(--line);font-size:14px}
+.lc3-f dt{display:inline-flex;align-items:center;gap:8px;color:var(--mut)}.lc3-f dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.lc3-a{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 8px}.lc3-a .ct-act{justify-content:center;min-height:44px}
+.dtwo .view>.wrap.dsolo:has(>.card)>.card.card{align-content:center!important;row-gap:12px!important}
+.dtwo .view>.wrap.dsolo>.card>:first-child:is(svg),.dtwo .view>.wrap.dsolo>.card>:first-child svg{width:220px!important;height:auto!important;max-height:240px}

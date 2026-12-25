@@ -47,7 +47,14 @@ function patchNode(x, y) {
   // iPhone Duo inner display (open): the folded page's own blocks in two columns, one each side of the hinge (js/duo.js); controls stay on the trailing edge
   const isDuoOpen = () => DUO && innerWidth >= 700;
   let lastOpen = isDuoOpen();
-  addEventListener('resize', () => { const o = isDuoOpen(); if (DUO && o !== lastOpen) { lastOpen = o; render(current, false); } });
+  addEventListener('resize', () => { const o = isDuoOpen(); if (DUO && o !== lastOpen) { lastOpen = o; refold(); } });
+  // folding or unfolding redraws the page from scratch (the columns must be measured at the new size) and keeps what was typed or ticked
+  const FIELDS = '#app :is(input,textarea,select)';
+  function refold() {
+    const v = [...document.querySelectorAll(FIELDS)].map(e => [e.value, e.checked]);
+    app.dataset.sc = ''; render(current, false);
+    const n = [...document.querySelectorAll(FIELDS)]; if (n.length === v.length) n.forEach((e, i) => { if (e.type === 'checkbox' || e.type === 'radio') e.checked = v[i][1]; else if (e.type !== 'file' && e.value !== v[i][0]) { e.value = v[i][0]; e.dispatchEvent(new Event('input', { bubbles: true })); } });
+  }
   // the two floating pills (search / alerts / bag, then the main menu): Duo and iPad landscape share them
   const navPills = def => `<div class="dpill">${[['search', 'c11', 'Search', 0], ['bell', 'c12', 'Notifications', 1], ['bag', 'c39', 'Bag', 0]].map(([i, g, l, d]) => `<button class="dbtn" data-go="${g}" aria-label="${l}">${ic(i)}${d ? '<i class="dot"></i>' : ''}${i === 'bag' ? bagBadge() : ''}</button>`).join('')}</div>
       <div class="dpill dtabs">${NAV.map(([i, l, go, k]) => `<button class="dtab${def.nav === k ? ' on' : ''}" data-go="${go}" aria-current="${def.nav === k ? 'page' : 'false'}">${tabIc(k)}<span>${l}</span></button>`).join('')}</div>`;
@@ -96,7 +103,7 @@ function patchNode(x, y) {
     const html = def.layout === 'shell' ? shell(def, `<div class="wrap">${body}</div>`) : body;
     // Same screen re-drawn after a tap (radio, chip, tab): patch the DOM in place so nothing jumps,
     // scroll, images and typed text stay put and entrance animations don't replay. Screens with a mount hook redraw fully.
-    if (!anim && !def.mount && app.firstElementChild && app.dataset.sc === def.id) { const t = document.createElement('div'); t.innerHTML = html; if (two) Duo.pair(t, def.id); morph(app, t); }
+    if (!anim && !def.mount && app.firstElementChild && app.dataset.sc === def.id && (!two || Duo.known(def.id))) { const t = document.createElement('div'); t.innerHTML = html; if (two) Duo.pair(t, def.id); morph(app, t); }
     else { app.innerHTML = html; if (two) Duo.pair(app, def.id, true); }
     app.dataset.sc = def.id;
     const v = document.getElementById('view') || app.firstElementChild;

@@ -65,10 +65,11 @@ screen('c09', G2, 'Home', {
 
 screen('c10', G2, 'Choose salon', {
   // Each salon is a photo card: its own interior photo on the right, serif name, address, distance and hours,
-  // a ring that fills when chosen; then a quiet permission note and "Set as my salon"
+  // a ring that fills when chosen; then a quiet permission note and "Set as my salon".
+  // iPhone Duo open works like Mail: the list on the left, the chosen salon on the right (.lc3-i shows only there)
   nav: 'home', title: 'Choose your salon', crumb: 'Location',
   render: () => {
-    const pick = S.pickSalon || S.salon;
+    const pick = S.pickSalon || S.salon, p = D.salons.find(x => x.id === pick), today = D.hours[todayRow()];
     return `<label class="sbox lc-search">${ic('search', 18)}<input placeholder="Search salons" aria-label="Search salons"></label>
     <section class="sec"><div class="between"><span class="eyebrow">Near you</span><span class="mut sm">${D.salons.length} salons in Vancouver</span></div>
       <div class="lc2-list" role="radiogroup" aria-label="Salons">${D.salons.map(x => `<button class="lc2${pick === x.id ? ' on' : ''}" role="radio" aria-checked="${pick === x.id}" data-act="pickSalon:${x.id}">
@@ -79,7 +80,12 @@ screen('c10', G2, 'Choose salon', {
         </span>
         <span class="lc2-ph" aria-hidden="true">${PH(x.img || 'photo-1695527081827-fdbc4e77be9b', 600, '&h=600')}</span></button>`).join('')}</div></section>
     <div class="lc2-note">${ic('pin', 16)}<span>Location is off — showing every BeaHub salon.</span><button class="link" data-go="c72">Turn on</button></div>
-    <div class="lc-cta">${btn('Set as my salon', { act: 'setSalon', ic: 'check' })}</div>`;
+    <aside class="lc3" data-duo-right><section class="lx-card lc3-i" aria-label="${p.name} salon">
+      <div class="lc3-ph">${PH(p.img, 900, '&h=600')}<span class="lc3-pill ${p.open ? 'ok' : 'off'}"><i></i>${p.open ? 'Open now' : 'Closed'}</span></div>
+      <div class="lc3-t"><h2>${p.name}</h2><p>${p.addr}</p></div>
+      <dl class="lc3-f"><div><dt>${ic('clock', 16)}Today</dt><dd>${today[1]}</dd></div><div><dt>${ic('nav', 16)}Distance</dt><dd>${p.km}</dd></div><div><dt>${ic('phone', 16)}Phone</dt><dd>(604) 555-0188</dd></div></dl>
+      <div class="lc3-a"><button class="ct-act" data-act="toast:Opening Maps|${p.addr}|nav">${ic('nav', 14)}Directions</button><button class="ct-act" data-act="toast:Calling ${p.name}|(604) 555-0188|phone">${ic('phone', 14)}Call</button></div></section>
+    <div class="lc-cta">${btn('Set as my salon', { act: 'setSalon', ic: 'check' })}</div></aside>`;
   }
 });
 ACT.pickSalon = id => { S.pickSalon = id; rerender(); };
