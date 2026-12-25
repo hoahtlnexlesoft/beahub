@@ -6841,3 +6841,4 @@ html body.duo .dtwo .view>.wrap.dsolo>.card.state-card.state-card.state-card{dis
 html body.duo .dtwo .view>.wrap.dsolo>.card.state-card.state-card.state-card>*{grid-column:1!important;grid-row:auto!important;justify-self:center;margin-inline:0!important}
 html body.duo .dtwo .view>.wrap.dsolo>.card.state-card.state-card>.empty:first-child{margin-bottom:14px!important}
 html body.duo .dtwo .state-card.state-card>:is(.row,.lx-card){width:100%!important}
+html body .dtwo .dcol>.lx-bar2.dside:not(.on):not(#_dside){display:none!important}

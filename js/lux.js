@@ -73,7 +73,7 @@ function lxBarMount() {
   // appear as soon as the reader starts scrolling (like Airbnb / Fresha detail pages), hide again back at the top
   const v = document.getElementById('view'); let on = false, endSeen = false;
   // hide again when the page's own main button is on screen (top hero buttons, or the same action at the end of the page) — never show two
-  const ends = [...v.querySelectorAll('.btn.full, .lx-endcta')].filter(b => !bar.contains(b));
+  const ends = [...v.querySelectorAll('.btn.full, .lx-endcta'), anchor].filter(b => b && !bar.contains(b)); // the hero's own Book button counts too: on open Duo it can stay on screen beside the bar
   const set = () => { const n = v.scrollTop > 60 && !endSeen; if (n !== on) { on = n; bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', !on); } };
   if (ends.length) { const io = new IntersectionObserver(es => { endSeen = es.some(e => e.isIntersecting) || ends.some(b => { const r = b.getBoundingClientRect(), vr = v.getBoundingClientRect(); return r.top < vr.bottom - 90 && r.bottom > vr.top; }); set(); }, { root: v, threshold: 0.4 }); ends.forEach(b => io.observe(b)); }
   v.addEventListener('scroll', set, { passive: true }); set();
