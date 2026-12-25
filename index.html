@@ -47,8 +47,8 @@ aside{background:var(--side);border-right:1px solid var(--line);overflow:auto;pa
 .it.on{background:var(--rsoft);color:#A8235B;font-weight:700}
 .it.on small{color:#A8235B}
 main{position:relative;overflow:hidden;display:flex;flex-direction:column}
-#stage{flex:1;position:relative;display:grid;place-items:center;min-height:0}
-#holder{position:relative}
+#stage{flex:1;position:relative;display:grid;place-items:center;min-height:0;overflow:auto;padding:12px 20px}
+#holder{position:relative;margin:auto}
 .dev{position:absolute;left:0;top:0;transform-origin:0 0;transition:width .4s,height .4s}
 .cap{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px 16px}
 .cap b{font-size:15px}.cap small{font:500 12px "JetBrains Mono",monospace;color:var(--mut)}
@@ -255,7 +255,8 @@ const OPEN = DEV['duo-open'], OW = OPEN.w + OPEN.bz * 2, OH = OPEN.h + OPEN.bz *
 function scaleFor(k) {
   const sw = $('stage').clientWidth - 40, sh = $('stage').clientHeight - 24, d = DEV[k];
   // every phone (iPhone 16 Pro Max, Duo folded, Duo open) is drawn at one points-to-pixels scale, so the same card measures the same on each
-  if (isPhone(k)) { const P = DEV.i16, PW = P.w + P.bz * 2, PH = P.h + P.bz * 2; return Math.min(sw / OW, sh / OH, sw / PW, sh / PH, 1); }
+  // phones are drawn at real size (1:1) whatever the window height: a short window scrolls instead of shrinking the phone; only a window narrower than the phone scales it down
+  if (isPhone(k)) { const d2 = DEV[k], W2 = d2.w + d2.bz * 2; return Math.min(sw / W2, 1); }
   const el = frameEl(); return Math.min(sw / el.offsetWidth, sh / el.offsetHeight, 1);
 }
 function fit() {
@@ -287,7 +288,7 @@ function fold(dir, k) {
   }
   if (dir === 'open' && !fold.snapReady) { // reshape to the inner display, let the app re-lay out, then take the still
     morphDuo(openKey); ifr.style.transition = 'none'; ifr.style.opacity = '1';
-    const so0 = Math.min(($('stage').clientWidth - 40) / OW, ($('stage').clientHeight - 24) / OH, 1), hw0 = $('dev').querySelector('.f-hw');
+    const so0 = Math.min(($('stage').clientWidth - 40) / OW, 1), hw0 = $('dev').querySelector('.f-hw');
     $('dev').style.transform = `scale(${so0})`; hw0.style.clipPath = `polygon(${OW / 2}px -140px, calc(100% + 140px) -140px, calc(100% + 140px) calc(100% + 140px), ${OW / 2}px calc(100% + 140px))`;
     $('dev').querySelector('.d3').style.transform = `translateX(${-(OW / 4)}px)`; ifr.style.opacity = '0';
     fold.snapReady = true; animating = false; requestAnimationFrame(() => requestAnimationFrame(() => { animating = false; fold(dir, k); })); return;
@@ -299,7 +300,7 @@ function fold(dir, k) {
   leaf.innerHTML = `<div class="lf"><div class="lfs"><b class="lshf"></b></div></div><div class="lb"><div class="lg"><b class="lsh"></b><i class="hole" style="top:15px;right:35px;left:auto;transform:none;width:13px;height:13px"></i></div></div>`;
   leaf.style.cssText = `width:${OW / 2}px;height:${OH}px`; wrap.appendChild(leaf);
   const snap = snapshot(ifr, OPEN.w, OPEN.h); leaf.querySelector('.lfs').prepend(snap.el);
-  const so = Math.min(($('stage').clientWidth - 40) / OW, ($('stage').clientHeight - 24) / OH, 1);
+  const so = Math.min(($('stage').clientWidth - 40) / OW, 1);
   $('dev').style.transform = `scale(${so})`; $('holder').style.width = OW * so + 'px'; $('holder').style.height = OH * so + 'px';
   // Smooth by construction: the whole swing runs as compositor-only keyframes (transform + opacity), so nothing is repainted per frame
   // and the live app / still loading in the background cannot make it stutter. The base is clipped once per half of the swing.
