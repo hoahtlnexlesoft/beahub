@@ -182,7 +182,10 @@ function glassHeader() {
   if (!tp || !v) return;
   m.classList.add('gh');
   if (!v.dataset.pt) v.dataset.pt = parseFloat(getComputedStyle(v).paddingTop) || 0;
-  const fit = () => { const h = tp.offsetHeight; m.style.setProperty('--hh', h + 'px'); v.style.paddingTop = (h + +v.dataset.pt) + 'px'; v.style.scrollPaddingTop = h + 'px'; };
+  // the page starts the same distance under the header's lowest button or title on every screen: 16px on phone and Duo, 20px on iPad
+  const gap = () => document.body.matches('.cmp,.duo') ? 16 : 20;
+  const fit = () => { const h = tp.offsetHeight, t0 = tp.getBoundingClientRect().top;
+    const low = Math.max(0, ...[...tp.querySelectorAll('*')].filter(e => e.matches('button,a,input') || (!e.closest('svg') && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))).map(e => e.getBoundingClientRect()).filter(r => r.width && r.height).map(r => r.bottom - t0)); m.style.setProperty('--hh', h + 'px'); v.style.paddingTop = (low ? low + gap() : h + +v.dataset.pt) + 'px'; v.style.scrollPaddingTop = h + 'px'; };
   fit(); if (!tp._ro) { tp._ro = new ResizeObserver(fit); tp._ro.observe(tp); }
   const on = () => m.classList.toggle('scrolled', v.scrollTop > 4);
   on(); v.addEventListener('scroll', on, { passive: true });

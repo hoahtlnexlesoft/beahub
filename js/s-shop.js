@@ -303,7 +303,7 @@ const cardVisOld = (brand, last, exp, bg, def) => `<div class="gc" style="backgr
 screen('c48', G4, 'Payment methods', {
   nav: 'profile', title: 'Payment methods', crumb: 'Profile',
   render: () => `<div class="lx"><div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Wallet</span><h1 style="font-size:34px">Payment methods</h1></div></div>
-    <p class="mut" style="margin:-8px 0 0">Only one default card. Removing it will ask you to choose another.</p>
+    <p class="mut" style="margin:-4px 0 0">Only one default card. Removing it will ask you to choose another.</p>
     <div class="lx-g3">${[['VISA', '4242', '08/28', 'plum', 1, 'Visa ending 4242', 'Expires 08/28 · <em>default</em>'], ['Mastercard', '1881', '02/27', 'gold', 0, 'Mastercard ending 1881', 'Expires 02/27']].map(([b, l, e, bg, d, t, x]) => `${cardVis(b, l, e, bg, d, `<button class="cc2-edit" data-act="toast:Card options|Make default or remove|card" aria-label="Options for ${t}">${ic('edit', 16)}</button>`)}`).join('')}</div>
     <div class="wl-more">
       <button class="addnew wl-add" data-act="addCard"><span class="addnew-i">${ic('plus', 18)}</span><span class="bk-in"><b>Add a new card</b><small>Visa, Mastercard, Amex or Apple Pay</small></span>${ic('right', 16)}</button>
