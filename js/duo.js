@@ -44,7 +44,11 @@ const Duo = (() => {
     if (!bare) { const rg = document.createRange(); rg.setStartBefore(L[k]); rg.setEndAfter(f.lastElementChild); right.append(rg.extractContents()); } // bare: a filter left too few rows, the right half stays empty
     while (f.firstChild) left.append(f.firstChild);
     if (pull) right.prepend(pull);
-    left.className = (cls + ' dcol').trim(); right.className = (cls + ' dcol').trim(); f.classList.add('dpair'); f.append(left, right); bar.forEach(b => f.append(b));
+    left.className = (cls + ' dcol').trim(); right.className = (cls + ' dcol').trim(); f.classList.add('dpair');
+    // the same photo cards on both sides: equal halves, so every card is one size (kept while filters change)
+    const both = ['.lx-svc', '.lxp', '.tm-card', '.ofx', '.lx-gbtn'].some(t => left.querySelector(t) && right.querySelector(t));
+    if (measure && both && id !== 'c50') recipe[id].eq = true;
+    if (recipe[id] && recipe[id].eq) f.classList.add('deq'); f.append(left, right); bar.forEach(b => f.append(b));
   }
   return { fit, pair, known: id => !!recipe[id] };
 })();
