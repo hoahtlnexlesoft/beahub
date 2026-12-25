@@ -6941,3 +6941,14 @@ body:not(.duo) .shell .of-md .of3>.ofx.on{box-shadow:0 0 0 2px var(--rose),0 14p
 .md2-r .gfd>.gfd-b{order:-1}
 html body .md2 .md2-r .gfd.gfd{display:flex!important;flex-direction:column!important;grid-template-areas:none!important;gap:16px!important}
 html body .md2 .md2-r .gfd>*{width:auto!important;max-width:none!important;grid-area:auto!important}
+
+/* ===== Bea medallion → heading: 28px everywhere (C26, C41, C62, C68, C70, C71, C73, C74) ===== */
+html body .ok-bea:not(#_bea){margin-bottom:20px!important}
+html body .ok-bea+*:not(#_bea){margin-top:0!important}
+html body .view .state-card>.empty:first-child:not(#_bea){margin-bottom:16px!important;height:auto!important;min-height:0!important;line-height:0}
+html body .view :not(.state-card)>.empty>.bea-medal:not(#_bea){margin-bottom:20px!important}
+html body .es-dlg:has(.bea-medal):not(#_bea){margin-bottom:20px!important}
+html body .es-dlg:has(.bea-medal)+*:not(#_bea){margin-top:0!important}
+html body .view .state-card>.empty:first-child:has(.bea-sleepy):not(#_bea){margin-bottom:13px!important}
+html body .ds2 .es-dlg:has(.bea-medal):not(#_bea){margin-bottom:16px!important}
+html body .view :not(.state-card)>.empty>.bea-medal:not(#_bea2){margin-bottom:21px!important}
