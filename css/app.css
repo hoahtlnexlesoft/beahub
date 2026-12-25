@@ -2830,7 +2830,7 @@ i.nb{font-style:normal;white-space:nowrap}.cmp i.nb{display:block;font-weight:50
 .cmp .pi-l{font-size:14.5px}.cmp .pi-v{font-size:14px}
 /* bottom sheet (phone) / centred card (tablet) */
 /* overlays only dim the page, never blur it (Triet, 25 Dec) */
-:is(.scrim,.sh-ov){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgb(18 12 18/.5)!important}
+:is(.scrim,.sh-ov){-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgb(18 12 18/.62)!important}
 .scrim.sheet .dlg{gap:16px;padding:12px 24px 24px;border-radius:30px}
 .sh-grab{justify-self:center;width:40px;height:5px;border-radius:5px;background:var(--line)}
 .sh-h{display:flex;align-items:center;gap:12px}.sh-h h2{flex:1;font-size:22px}

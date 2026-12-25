@@ -183,4 +183,4 @@ and publish every file that differs (patch mode) — not just the ones you touch
 
 ### Overlays
 
-- Behind a sheet or dialog the page is dimmed with `rgb(18 12 18 / .5)` and stays sharp. **No blur on full-page overlays.** Frosted glass is only for small bars and chips (header, tab bar, pills on photos).
+- Behind a sheet or dialog the page is dimmed with `rgb(18 12 18 / .62)` and stays sharp. **No blur on full-page overlays.** Frosted glass is only for small bars and chips (header, tab bar, pills on photos).
