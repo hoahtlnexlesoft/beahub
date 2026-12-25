@@ -6549,3 +6549,6 @@ body.dfold .dshell:not(.dwide):not(.dtwo){grid-template-columns:minmax(0,1fr) 98
 .srn-hero .bea-medal{width:128px!important;height:128px!important}
 .hpw-art.hpw-bea .bea-medal{width:100%!important;height:auto!important;aspect-ratio:1}
 .bea-medal img.es-bea,.bea-medal.bea-celebrate img.es-bea,.bea-medal.bea-sleepy img.es-bea,.bea-medal.bea-honey img.es-bea{left:0!important;bottom:0!important;top:auto!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 0!important;padding-top:8%;box-sizing:border-box}
+/* every search field in the app is 44px tall (Search page was 60, Salons 48, Messages 56) */
+html body .view .sbox{height:44px!important;min-height:44px!important;padding-block:0!important;box-sizing:border-box}
+html body .view .sbox input{height:100%!important;min-width:0;text-overflow:ellipsis}

@@ -104,7 +104,7 @@ const srNone = v => `<section class="srn" aria-live="polite">
 </section>`;
 screen('c11', G2, 'Search', {
   nav: 'home', title: 'Search',
-  render: () => `<label class="sbox" style="width:100%;height:60px;display:flex;font-size:18px;border-color:var(--rose);box-shadow:0 0 0 4px var(--rsoft)">${ic('search')}<input id="q" placeholder="Search services, staff, or products" aria-label="Search" style="font-size:18px"></label>
+  render: () => `<label class="sbox" style="width:100%;display:flex;border-color:var(--rose);box-shadow:0 0 0 4px var(--rsoft)">${ic('search')}<input id="q" placeholder="Services, specialists, products" aria-label="Search" style="font-size:16px"></label>
     <div id="res"></div>`,
   mount: () => {
     const q = document.getElementById('q'), res = document.getElementById('res');
