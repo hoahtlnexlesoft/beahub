@@ -117,11 +117,11 @@ screen('c64', G6, 'Security', {
   nav: 'profile', title: 'Security', crumb: 'Profile',
   render: () => `${pfHead('Preferences', 'Security')}${subNav('c64')}<div class="split"><div class="sec">
     <div class="lx-card"><div class="list">${li('lock', 'Change password', 'Last changed 3 months ago', ic('right', 18), { act: 'pw' })}${li('face', 'Biometric unlock', 'Use Face ID on this device', sw('bio', true, 'Biometric unlock'))}</div></div>
-    <div class="lx-card"><h3 style="margin-bottom:8px">Active devices</h3><div class="list">${li('device', 'iPad Air · this device', 'Vancouver, BC · now', tag('Current', 'ok'))}${(S.devs ?? 1) ? li('laptop', 'MacBook Air', 'Vancouver, BC · 2 days ago', btn('Sign out', { k: 'ghost', sm: true, act: 'devOut' })) : ''}</div></div>
-    ${btn('Sign out all devices', { k: 'ghost', ic: 'out', act: 'devOut' })}
-  </div><aside class="side"><div class="lx-card" style="border-color:var(--bsoft)"><span class="eyebrow" style="color:var(--bad)">Danger zone</span><b>Delete account</b><p class="mut sm">Permanently remove your account and data.</p>${btn('Delete account', { k: 'ghost', full: true, go: 'c68' })}</div></aside></div>`
+    <div class="lx-card"><h3 style="margin-bottom:8px">Active devices</h3><div class="list">${li('device', 'iPad Air · this device', 'Vancouver, BC · now', tag('Current', 'ok'))}${(S.devs ?? 1) ? li('laptop', 'MacBook Air', 'Vancouver, BC · 2 days ago', btn('Sign out', { k: 'ghost', sm: true, act: 'devOut' })) : ''}</div>${(S.devs ?? 1) ? `<div class="dev-all">${btn('Sign out all other devices', { full: true, k: 'quiet', act: 'devAll' })}</div>` : ''}</div>
+  </div><aside class="side"><div class="lx-card" style="border-color:var(--bsoft)"><span class="eyebrow dz">Danger zone</span><b>Delete account</b><p class="mut sm">Permanently remove your account and data.</p>${btn('Delete account', { k: 'ghost', full: true, go: 'c68' })}</div></aside></div>`
 });
 ACT.devOut = () => { S.devs = 0; rerender(); toast('Signed out', 'MacBook Air', 'out'); };
+ACT.devAll = () => { S.devs = 0; rerender(); toast('Signed out', 'All other devices', 'out'); };
 ACT.pw = () => dialog(`<h2>Change password</h2><div class="field"><label for="pw-o">Current password</label><input class="inp" id="pw-o" type="password" autocomplete="current-password"></div><div class="field"><label for="pw-n">New password</label><input class="inp" id="pw-n" type="password" autocomplete="new-password"><span class="hint">At least 8 characters with one letter and one number.</span></div><div class="row">${btn('Cancel', { k: 'quiet' }).replace('<button', '<button data-close')}${btn('Update', { act: 'pwDo' })}</div>`);
 ACT.pwDo = () => { document.querySelector('.scrim')?.remove(); toast('Password updated', 'Other devices stay signed in', 'lock'); };
 

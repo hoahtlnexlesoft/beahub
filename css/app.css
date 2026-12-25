@@ -5916,3 +5916,8 @@ body{line-height:1.45}
 .vc-ic{display:grid;place-items:center;width:auto;height:auto;padding:0;background:none!important;box-shadow:none!important;color:var(--rose);line-height:0}
 .card .vc-ic>svg.i{width:64px!important;height:64px!important;stroke-width:1.5;filter:drop-shadow(0 8px 14px rgb(190 45 105/.22))}
 .cmp .card .vc-ic>svg.i{width:56px!important;height:56px!important}
+
+/* Security (C64): "all other devices" closes the device list it belongs to, as the card's own footer */
+.dev-all{margin:4px calc(var(--dvx,16px)*-1) calc(var(--dvx,16px)*-1);padding:4px 8px;border-top:1px solid var(--line)}
+.dev-all .btn.btn{width:100%!important;max-width:none!important;height:48px!important;font-size:15px!important}
+html body .eyebrow.dz.dz{color:light-dark(#B3261E,#F2A49E)!important}
