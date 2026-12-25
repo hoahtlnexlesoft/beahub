@@ -6952,3 +6952,6 @@ html body .es-dlg:has(.bea-medal)+*:not(#_bea){margin-top:0!important}
 html body .view .state-card>.empty:first-child:has(.bea-sleepy):not(#_bea){margin-bottom:13px!important}
 html body .ds2 .es-dlg:has(.bea-medal):not(#_bea){margin-bottom:16px!important}
 html body .view :not(.state-card)>.empty>.bea-medal:not(#_bea2){margin-bottom:21px!important}
+
+/* Gift cards list (C57): shorter cards — a wallet strip, not a full card face (Triet 25 Dec) */
+html body .view .gfl .lx-gbtn>.cc2.gcw:not(#_gfl){aspect-ratio:2.6/1!important;height:auto!important;min-height:0!important}
