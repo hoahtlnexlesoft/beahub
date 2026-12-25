@@ -5725,3 +5725,20 @@ body.duo #toasts{bottom:24px}
   .lx-hero.tall:not(.bd-hero) .lx-hmeta>.lx-m:nth-child(n+3){display:none}
   .lx-hero.tall:not(.bd-hero) .lx-hmeta>.lx-m{white-space:nowrap}
 }
+/* Home hero, phone (Triet 25 Dec): smaller headline and tighter spacing so the card leaves room on small iPhones */
+@media (max-width:760px){
+  .hm7-hero{padding:20px 18px 18px!important}
+  .hm7-in{gap:10px}
+  .hm7-hi{font-size:12.5px}
+  .hm7 .hm7-in .hm7-h{font-size:24px!important;line-height:1.12!important;margin:0 0 2px}
+  .hm7-sub{font-size:14px}
+  .hm7-appt{gap:12px;padding:10px 12px}
+  .hm7-date{width:48px;height:54px;border-radius:12px}.hm7-date b{font-size:22px}.hm7-date small{font-size:9.5px}
+  .hm7-at{gap:2px}.hm7-at>b{font-size:17px}.hm7-at>span{font-size:13px}
+  .hm7-acts{gap:16px;margin-top:2px}.hm7-acts .btn{height:44px;padding:0 18px}
+}
+/* small iPhones (SE / mini height): headline on one smaller size, meta line hidden */
+@media (max-width:760px) and (max-height:700px){
+  .hm7 .hm7-in .hm7-h{font-size:21px!important}
+  .hm7-meta{display:none!important}
+}
