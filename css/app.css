@@ -6228,3 +6228,11 @@ html body .view .lx-g2.lx-g2:has(>:nth-child(3)){gap:12px!important}}
 .dls .dl2-why{width:100%}.dls .dl2-r{min-height:52px}
 .dls .dl2-hint{padding:0 2px}
 .dls .dl2-why-off{margin:0 0 2px}
+/* Delete sheet: while blocked, the form is visibly locked; tapping grey Delete scrolls to the blocked card and nudges it */
+.dls-lockable{display:grid;gap:12px;width:100%}
+.dls-lockable[inert]{opacity:.45;filter:grayscale(1);pointer-events:none;user-select:none}
+.dls .btn[aria-disabled="true"]{background:#ECE8EA!important;color:#A39BA3!important;box-shadow:none!important;filter:none!important;background-image:none!important}
+.dls .btn[aria-disabled="true"] svg{color:#A39BA3!important}.dls .btn[aria-disabled="true"]::before,.dls .btn[aria-disabled="true"]::after{display:none!important}
+@keyframes dlsNudge{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.dls-blk.nudge{animation:dlsNudge .45s ease;box-shadow:0 0 0 4px rgb(226 168 107/.25)!important}
+@media (prefers-reduced-motion:reduce){.dls-blk.nudge{animation:none}}
