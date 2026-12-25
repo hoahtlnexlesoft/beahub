@@ -99,7 +99,7 @@ screen('c61', G6, 'Personal info', {
 screen('c62', G6, 'Verify contact', { keepH1: true,
   nav: 'profile', title: 'Verify contact', crumb: 'Profile',
   render: () => { const ph = S.piVc === 'phone', to = ph ? S.pi.phone : S.pi.email;
-    return `<section class="vf" data-duo-grid><div class="vf-l">${bea('search')}<h1>${ph ? 'Check your messages' : 'Check your email'}</h1><p>We sent a 6-digit code to<b>${esc(to)}</b></p></div>
+    return `<section class="vf" data-duo-grid><div class="vf-l">${bea(ph ? 'phone' : 'mail')}<h1>${ph ? 'Check your messages' : 'Check your email'}</h1><p>We sent a 6-digit code to<b>${esc(to)}</b></p></div>
     <div class="vf-r"><div class="vf-h"><b id="vf-t">Enter the code</b><span id="rs"></span></div>${otp()}
       <div class="vf-a">${btn(ph ? 'Change number' : 'Change email', { k: 'ghost', go: 'c61' })}${btn('Verify', { act: 'vc' })}</div>
       <p class="vf-n">${ic('clock', 16)}<span>Works for 10 minutes. ${ph ? 'Text rates may apply.' : 'Not there? Check spam.'}</span></p></div></section>`; },
