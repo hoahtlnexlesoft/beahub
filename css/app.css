@@ -6874,3 +6874,13 @@ body.dfold .dshell:not(.dtwo) .view .lx-bar2:not(.dock) .lx-b2in{position:relati
 body.dfold .dshell:not(.dtwo)>.main>.view.view.view:has(.lx-bar2:not(.dock)){padding-bottom:0!important}
 body.dfold .dshell:not(.dtwo) .view .lx-bar2:not(.dock){margin-bottom:28px!important}
 body.dfold .dshell:not(.dtwo) .view .wrap:has(.lx-bar2:not(.dock))>:last-child:not(:has(.lx-bar2)):not(.lx-bar2){margin-bottom:116px!important}
+
+/* C54 My vouchers: list; open Duo adds the chosen voucher on the right half */
+.vw-l{display:grid;gap:inherit;min-width:0;align-content:start}.vw-r{display:none}.vw .lx-vch[hidden]{display:none}.vw-none{margin:0;font-size:14px;color:var(--mut)}.vw-used .lx-vch{opacity:.6}
+html body .view .dtwo .vw,html body .dtwo .view .vw.vw{display:grid!important;grid-template-columns:var(--duo-l) minmax(0,1fr)!important;column-gap:var(--duo-g)!important;align-items:start}
+.dtwo .vw-l{gap:12px}.dtwo .vw .lx-g2{grid-template-columns:minmax(0,1fr)!important}
+.dtwo .vw-r{display:grid;gap:12px;align-content:start;min-width:0}
+.dtwo .vw .lx-vch.on{border-color:var(--ink)!important;box-shadow:0 0 0 1px var(--ink)!important;opacity:1}
+.vw-a{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.vw-a .btn.btn{width:100%!important;max-width:none!important;min-width:0;margin:0!important;padding-inline:12px!important}
+.vw-r .lx-card .btn.btn{margin-top:12px;width:auto!important;justify-self:start}
+.vx-pass.used .vx-top{filter:grayscale(.75);opacity:.8}.vx-pass.used .vx-st{color:var(--mut)}.vx-pass.used .vx-st i{background:#A8A0A6;box-shadow:none}

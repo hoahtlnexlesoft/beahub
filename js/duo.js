@@ -19,7 +19,7 @@ const Duo = (() => {
   const leaves = (el, out = []) => { for (const c of el.children) { if (c.matches(SKIP)) continue; if (opens(c)) leaves(c, out); else out.push(c); } return out; };
   const recipe = {};
   function pair(root, id, measure) {
-    const wrap = root.querySelector('.dtwo .view>.wrap'); if (!wrap || wrap.querySelector(':scope>[data-duo-grid]')) return; // [data-duo-grid] lays out its own two columns in CSS
+    const wrap = root.querySelector('.dtwo .view>.wrap'); if (!wrap) return; if (wrap.querySelector(':scope>[data-duo-grid]')) { recipe[id] = recipe[id] || { k: 0, n: 0 }; return; } // [data-duo-grid] lays out its own two columns in CSS
     let f = wrap; for (;;) { const k = [...f.children].filter(c => !c.matches(SKIP + ',.lx-pagehead,.pi-sub,nav.seg')); if (k.length === 1 && opens(k[0])) f = k[0]; else break; }
     // a product's name, price and Add to bag open the second column, next to the photo
     const pull = f.querySelector('.lxp-hero>.lxp-info'), ph = pull && measure ? pull.getBoundingClientRect().height + 12 : 0; if (pull) pull.remove();
