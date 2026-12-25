@@ -95,6 +95,13 @@ ACT.pickSalon = id => { S.pickSalon = id; rerender(); };
 ACT.setSalon = () => { const id = S.pickSalon || S.salon; S.salon = id; S.pickSalon = null; toast(`${salon().name} is now your salon.`, '', 'store'); go('c09'); };
 
 
+// Search · no results: Bea with the magnifier, what to try instead, popular picks, and a human way out
+const srNone = v => `<section class="srn" aria-live="polite">
+  <div class="srn-hero">${bea('search')}<h2>No results for “${esc(v.trim())}”</h2><p>We couldn’t find a service, specialist or product with that name. Check the spelling, or try one of these.</p></div>
+  <div class="srn-sec"><span class="srn-lb">Try instead</span><div class="srn-chips">${[['spark', 'Colour'], ['drop', 'Facial'], ['hand', 'Nails'], ['leaf', 'Massage'], ['user', 'Emily']].map(([i, t]) => `<button class="srn-chip" data-act="q:${t}">${ic(i, 16)}${t}</button>`).join('')}</div></div>
+  <div class="srn-sec"><span class="srn-lb">Popular at ${salon().name}</span><div class="card sr-trend srn-pop"><div class="list">${['col', 'fac', 'cut'].map(svc).filter(Boolean).map(svcRow).join('')}</div></div></div>
+  <div class="srn-help"><span class="srn-hi">${ic('chat', 20)}</span><span class="srn-ht"><b>Still can’t find it?</b><small>Ask the salon — they’ll help you book.</small></span><button class="srn-hb" data-go="c66">Ask</button></div>
+</section>`;
 screen('c11', G2, 'Search', {
   nav: 'home', title: 'Search',
   render: () => `<label class="sbox" style="width:100%;height:60px;display:flex;font-size:18px;border-color:var(--rose);box-shadow:0 0 0 4px var(--rsoft)">${ic('search')}<input id="q" placeholder="Search services, staff, or products" aria-label="Search" style="font-size:18px"></label>
@@ -113,11 +120,17 @@ screen('c11', G2, 'Search', {
         <div class="card"><h3>Services <span class="mut sm">${sv.length}</span></h3><div class="list">${sv.map(svcRow).join('') || '<p class="mut sm" style="padding:12px 0">No services</p>'}</div></div>
         <div class="card"><h3>Team <span class="mut sm">${st.length}</span></h3><div class="list">${st.map(s => `<button class="li" data-go="c17" data-set="staff=${s.id}">${av(s, 44)}<span class="t"><b>${s.name}</b><span>${s.role}</span></span></button>`).join('') || '<p class="mut sm" style="padding:12px 0">No one matches</p>'}</div></div>
         <div class="card"><h3>Products <span class="mut sm">${pd.length}</span></h3><div class="list">${pd.map(p => `<button class="li" data-go="c38" data-set="prod=${p.id}"><span class="art" style="width:52px;height:52px;flex:none">${ART.product(p.kind)}</span><span class="t"><b>${p.name}</b><span>${money(p.price)}</span></span></button>`).join('') || '<p class="mut sm" style="padding:12px 0">No products</p>'}</div></div></div>`
-        : empty('search', `No results for “${esc(q.value)}”`, 'Try a service like “colour”, a name like “Emily”, or a product.', btn('Browse services', { k: 'soft', go: 'c13' }));
+        : srNone(q.value);
     };
     q.addEventListener('input', run); ACT.q = v => { q.value = v; run(); q.focus(); };
     q.focus(); run();
   }
+});
+
+screen('c11b', G2, 'Search · no results', {
+  nav: 'home', title: 'Search', crumb: 'Home & discovery',
+  render: () => SC.c11.render(),
+  mount: a => { SC.c11.mount(a); const q = document.getElementById('q'); if (q) { q.value = 'lash lift'; q.dispatchEvent(new Event('input')); } }
 });
 
 // ---------- C12–C20 · rebuilt with the Lux kit (references: Dribbble/Behance salon & spa apps) ----------

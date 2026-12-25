@@ -6458,3 +6458,22 @@ body.duo .dshell.dshell.dshell{grid-template-columns:minmax(0,1fr) 88px}
 body.duo .dshell:not(.dwide) .drail.drail{padding-right:22px}
 body.duo .dshell .main>.dtop.dtop.dtop{padding-top:24px!important}
 body.dfold .dshell .main>.cta-dock.cta-dock{left:24px!important;right:20px!important}
+/* Bea animated loops: the WebP already moves, so no CSS motion on top */
+img.es-bea.is-anim{animation:none!important}
+/* Search · no results (C11b) */
+.srn{display:grid;gap:22px;padding-top:6px}
+.srn-hero{display:grid;justify-items:center;text-align:center;gap:8px;padding:8px 12px 4px}
+.srn-hero img.es-bea{width:150px;margin-bottom:4px}
+.srn-hero h2{margin:0;font:700 21px/1.25 "Be Vietnam Pro",sans-serif!important;letter-spacing:-.02em;color:var(--ink)}
+.srn-hero p{margin:0;max-width:34ch;font-size:14px;line-height:1.42;color:var(--mut,#6B646D)}
+.srn-sec{display:grid;gap:10px}
+.srn-lb{font:600 13px "Be Vietnam Pro",sans-serif;color:var(--ink)}
+.srn-chips{display:flex;flex-wrap:wrap;gap:8px}
+.srn-chip{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px 0 12px;border-radius:99px;border:1px solid var(--line,#E7DFDA);background:#fff;font:600 13.5px "Be Vietnam Pro",sans-serif;color:var(--ink);cursor:pointer}
+.srn-chip svg{color:#8A2E5C}
+.srn-pop{margin:0}
+.srn-help{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 12px;border-radius:20px;background:#FBF3F6;border:1px dashed #EBC6D6}
+.srn-hi{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#fff;color:#BE2D69}
+.srn-ht{flex:1;min-width:0;display:grid;gap:2px}.srn-ht b{font-size:14.5px;font-weight:600}.srn-ht small{font-size:12.5px;color:var(--mut,#6B646D)}
+.srn-hb{flex:none;min-height:40px;padding:0 18px;border-radius:99px;border:0;background:#1E1A1D;color:#fff;font:600 13.5px "Be Vietnam Pro",sans-serif;cursor:pointer}
+@media (min-width:761px){.srn{max-width:640px;margin:0 auto}}
