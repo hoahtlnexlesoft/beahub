@@ -6388,3 +6388,4 @@ body.duo:not(.dfold):has(.dtwo)>.scrim>.dlg,body.duo:not(.dfold):has(.dtwo) #toa
 .lc3-a{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 8px}.lc3-a .ct-act{justify-content:center;min-height:44px}
 .dtwo .view>.wrap.dsolo:has(>.card)>.card.card{align-content:center!important;row-gap:12px!important}
 .dtwo .view>.wrap.dsolo>.card>:first-child:is(svg),.dtwo .view>.wrap.dsolo>.card>:first-child svg{width:220px!important;height:auto!important;max-height:240px}
+.lc2-meta>.row,.lc2-note .link{white-space:nowrap;flex:none}
