@@ -6898,17 +6898,13 @@ html body .view .dtwo .vw,html body .dtwo .view .vw.vw{display:grid!important;gr
 .vx-pass.used .vx-top{filter:grayscale(.75);opacity:.8}.vx-pass.used .vx-st{color:var(--mut)}.vx-pass.used .vx-st i{background:#A8A0A6;box-shadow:none}
 /* Offers master–detail, compact (Triet 25 Dec): two small offer tiles per row, a short hero, a smaller code */
 html body .dtwo .of-md .of3:not(#_ofmd2){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
-html body .dtwo .of-md .of3>.ofx:not(#_ofmd2){height:auto!important;display:grid!important;grid-template-rows:84px auto;border-radius:18px!important;overflow:hidden;background:var(--surf)!important}
-html body .dtwo .of-md .of3>.ofx>.ofx-ph:not(#_ofmd2){position:relative!important;inset:auto!important;grid-row:1;width:100%!important;height:84px!important;-webkit-mask:none!important;mask:none!important;opacity:1!important}
-html body .dtwo .of-md .of3>.ofx>.ofx-ph img:not(#_ofmd2){width:100%;height:100%;object-fit:cover;object-position:center 35%}
-html body .dtwo .of-md .of3>.ofx>.ofx-ph::after:not(#_ofmd2){display:none}
-html body .dtwo .of-md .of3>.ofx .ofx-b:not(#_ofmd2){grid-row:2;position:static!important;padding:10px 12px 12px!important;gap:0!important;width:auto!important;align-content:start}
-html body .dtwo .of-md .of3>.ofx .ofx-tag:not(#_ofmd2){position:absolute;top:8px;left:8px;font-size:10.5px!important;padding:3px 8px!important;margin:0!important;background:rgb(255 255 255/.92)!important}
-html body .dtwo .of-md .of3>.ofx .of3-big:not(#_ofmd2){font-size:20px!important;line-height:1.1!important}
-html body .dtwo .of-md .of3>.ofx h3:not(#_ofmd2){font-size:13px!important;line-height:1.3!important;margin:2px 0 0;padding-right:32px;font-family:"Be Vietnam Pro",system-ui,sans-serif!important;font-weight:600!important;letter-spacing:0!important}
-html body .dtwo .of-md .of3>.ofx .of3-go:not(#_ofmd2){width:28px!important;height:28px!important;right:10px!important;bottom:12px!important;top:auto!important}
+html body .dtwo .of-md .of3>.ofx:not(#_ofmd2){height:140px!important;border-radius:18px!important}
+html body .dtwo .of-md .of3>.ofx .ofx-b:not(#_ofmd2){padding:12px!important;gap:2px!important;width:62%!important;align-content:start}
+html body .dtwo .of-md .of3>.ofx .ofx-tag:not(#_ofmd2){font-size:10.5px!important;padding:3px 8px!important;margin-bottom:6px;white-space:nowrap}
+html body .dtwo .of-md .of3>.ofx .of3-big:not(#_ofmd2){font-size:24px!important;line-height:1.1!important}
+html body .dtwo .of-md .of3>.ofx h3:not(#_ofmd2){font-size:15px!important;line-height:1.25!important;margin:2px 0 0}
+html body .dtwo .of-md .of3>.ofx .of3-go:not(#_ofmd2){width:30px!important;height:30px!important;right:10px!important;bottom:10px!important}
 html body .dtwo .of-md .of3>.ofx .of3-go svg:not(#_ofmd2){width:14px;height:14px}
 html body .dtwo .of-md-r .lx-hero .lx-hin:not(#_ofmd2){padding-top:28px!important;padding-bottom:14px!important;min-height:0!important}
 html body .dtwo .of-md-r .lx-hero:not(#_ofmd2){min-height:0!important;height:auto!important}
 html body .view .lx-ticket .lx-code:not(#_code2){font-size:18px!important;letter-spacing:.05em}
-html body .dtwo .of-md .of3>.ofx:not(.on) .of3-go:not(#_ofmd2){background:var(--bg,#f4f1f3)!important;box-shadow:none!important}
