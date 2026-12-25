@@ -6291,8 +6291,8 @@ body.duo .dshell:not(.dwide)>.main{overflow-x:clip;clip-path:inset(0 0 0 0)}
 body.duo .dshell:not(.dwide) .view{padding-right:16px!important}
 body.duo .dshell:not(.dwide) .drail{padding-right:6px}
 /* ===== iPhone Duo spacing, tighter than the phone (Triet, 25 Dec): 12 page edge, 12 between blocks, 12 inside cards, 8 between tiles and list items; 16 only on photo heroes and pass cards ===== */
-.duo.cmp{--sp:12px;--duo-l:485px}
-/* the open page is drawn at .86 like the folded one: the hinge is at 445/.86 = 517, so the left column (24 + 485) ends 8px before it and the right one starts 8px after */
+.duo.cmp{--sp:12px;--duo-l:477px;--duo-g:32px}
+/* the open page is drawn at .86 like the folded one: the hinge is at 445/.86 = 517, so the left column (24 + 477) ends 16px before it and the right one starts 16px after */
 .duo.cmp .dshell{grid-template-columns:minmax(0,1fr) 70px}
 .duo.cmp .dtop.dtop{padding:16px 12px 8px;gap:12px}.duo.cmp .dtop .ttl{gap:12px}
 .duo.cmp .dshell .view.view{padding:8px 12px 24px}
@@ -6366,12 +6366,12 @@ body.duo:not(.dfold) .dtwo .view,body.duo:not(.dfold) .dtwo .dtop{padding-left:2
 .lc2 .lc2-st{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .lc2 .lc2-b{min-width:0}
 
-/* iPhone Duo open: same drawing scale as folded, so nothing changes size when it opens; 16px gutter centred on the hinge */
+/* iPhone Duo open: same drawing scale as folded, so nothing changes size when it opens; 32px gutter centred on the hinge */
 body.duo:not(.dfold):has(.dtwo) #app{zoom:.86;height:100%}
 body.duo:not(.dfold):has(.dtwo)>.scrim>.dlg,body.duo:not(.dfold):has(.dtwo) #toasts{zoom:.86}
-.dtwo .dpair.dpair{column-gap:16px!important}.dtwo #res>:is(.split,.g3){column-gap:16px!important}
+html body .dtwo .dpair.dpair.dpair{column-gap:var(--duo-g)!important}html body .dtwo #res>:is(.split,.g3){column-gap:var(--duo-g)!important}
 /* one-card pages (verify, error, closed): picture on the left half, words and buttons on the right half */
-.dtwo .view>.wrap.dsolo:has(>.card)>.card{max-width:none!important;display:grid;grid-template-columns:var(--duo-l) minmax(0,1fr);column-gap:16px;align-content:center;min-height:440px;padding:24px 0!important}
+.dtwo .view>.wrap.dsolo:has(>.card)>.card{max-width:none!important;display:grid;grid-template-columns:var(--duo-l) minmax(0,1fr);column-gap:var(--duo-g);align-content:center;min-height:440px;padding:24px 0!important}
 .dtwo .view>.wrap.dsolo>.card>*{grid-column:2;margin-right:24px}
 .dtwo .view>.wrap.dsolo>.card>:first-child{grid-column:1;grid-row:1/span 5;align-self:center;justify-self:center;margin:0}
 /* C10 Choose your salon: detail of the chosen salon, Duo open only */
