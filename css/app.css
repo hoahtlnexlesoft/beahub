@@ -6356,5 +6356,16 @@ html body .view .pf3-code{padding:12px 20px;gap:6px}
 
 /* Duo closed, every screen (shell pages, onboarding, sign-in, sheets, toasts): iPhone-sized buttons, type and cards.
    The whole app is drawn at 0.86 on the 466pt outer display (Triet 25 Dec) */
-body.duo.cmp #app{zoom:.86;height:100%}
-body.duo.cmp>.scrim>.dlg,body.duo.cmp #toasts{zoom:.86}
+body.dfold #app{zoom:.86;height:100%}
+body.dfold>.scrim>.dlg,body.dfold #toasts{zoom:.86}
+/* iPhone Duo (Triet 25 Dec): roomier side margins. Folded pages 24px / 20px beside the rail; the open two-column
+   page keeps its hinge-aligned columns and gets 32px outer margins */
+body.dfold .dshell .dtop{padding-left:24px!important;padding-right:20px!important}
+body.dfold .dshell .view{padding-left:24px!important;padding-right:20px!important}
+body.dfold .auth .form{padding-left:28px!important;padding-right:28px!important}
+body.duo:not(.dfold) .dtwo .view,body.duo:not(.dfold) .dtwo .dtop{padding-left:28px!important;padding-right:20px!important}
+/* Salon cards keep one height everywhere: address and status stay on one line (Triet 25 Dec) */
+.lc2 .lc2-addr{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc2 .lc2-meta{flex-wrap:nowrap!important;min-width:0}
+.lc2 .lc2-st{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lc2 .lc2-b{min-width:0}
