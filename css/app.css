@@ -5879,3 +5879,11 @@ button.pih-go{cursor:pointer}
 .obx-body .obx-h{font-size:clamp(32px,9vw,40px)!important}
 .pq-card .pq-t{font-size:26px!important}
 .rd2-dock .btn{max-width:none!important}
+
+/* List rows: the hover tint hugs the row — the same 8px on all four sides of its content, well clear of the card edge */
+.pi-r,button.lx-row{position:relative;isolation:isolate}
+html body .view :is(button.pi-r,button.lx-row):hover{background:none!important}
+.pi-r::after,button.lx-row::after{content:"";position:absolute;z-index:-1;inset:1px 4px;border-radius:14px;background:light-dark(#F6F5F7,rgb(255 255 255/.06));opacity:0;transition:opacity .15s;pointer-events:none}
+button.lx-row::after{inset:4px}
+@media (hover:hover){:is(.pi-r,button.lx-row):hover::after{opacity:1}}
+:is(.pi-r,button.lx-row):active::after{opacity:1}
