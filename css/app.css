@@ -6934,3 +6934,10 @@ body:not(.duo) .shell .of-md>.of-md-l{position:sticky;top:0;align-self:start;dis
 body:not(.duo) .shell .of-md .of3{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
 body:not(.duo) .shell .of-md .of3 .of3-d{display:none!important}
 body:not(.duo) .shell .of-md .of3>.ofx.on{box-shadow:0 0 0 2px var(--rose),0 14px 30px -18px rgb(206 58 122/.55)!important}
+/* List + detail: the gift card itself is already on the left, so the detail starts at its code (Triet 25 Dec) */
+.md2-r .gfd-a>.cc2{display:none!important}
+.md2-r .gfd-a:not(:has(>:not(.cc2))){display:none!important}
+.md2-r .gfd{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+.md2-r .gfd>.gfd-b{order:-1}
+html body .md2 .md2-r .gfd.gfd{display:flex!important;flex-direction:column!important;grid-template-areas:none!important;gap:16px!important}
+html body .md2 .md2-r .gfd>*{width:auto!important;max-width:none!important;grid-area:auto!important}
