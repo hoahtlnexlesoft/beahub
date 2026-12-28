@@ -277,6 +277,15 @@ screen('c31', G3, 'Booking details', {
   }
 });
 
+// C32 states drawn as the same gold watch dial as the live code, straight on the dark card, no plate behind
+const ciDial = k => {
+  const g = `ci4${k}`, tick = `<circle cx="80" cy="80" r="75" fill="none" stroke="rgb(240 210 150/.38)" stroke-width="4.5" stroke-dasharray="1.2 6.654" transform="rotate(-90.45 80 80)"/><circle cx="80" cy="80" r="64" fill="none" stroke="rgb(255 255 255/.14)" stroke-width="2.5"/>`;
+  const art = k === 'early'
+    // the gold arc runs 8:00 to 10:00, the window when check-in is open; the hands show 8:00
+    ? `<path d="M24.6 112A64 64 0 0 1 24.6 48" stroke-width="4"/>${[0, 90, 180].map(a => `<path d="M80 27v7" transform="rotate(${a} 80 80)" stroke-width="2.5"/>`).join('')}<path d="M80 80V42" stroke="#fff" stroke-width="3.4"/><path d="M80 80L56.6 93.5" stroke="#fff" stroke-width="3.4"/><circle cx="80" cy="80" r="4.5" fill="url(#${g})" stroke="none"/>`
+    : `<path d="M80 16A64 64 0 0 1 86.7 16.35" stroke-width="4"/><path d="M61 50h38M61 110h38" stroke-width="3.4"/><path d="M66 50v8c0 10 14 14 14 22s-14 12-14 22v8M94 50v8c0 10-14 14-14 22s14 12 14 22v8" stroke-width="2.8"/><path d="M71.5 105c1-6 5-9 8.5-11.500 3.500 2.500 7.500 5.500 8.500 11.500z" fill="url(#${g})" stroke-width="1.500"/>`;
+  return `<svg class="ci4-dial" viewBox="0 0 160 160" aria-hidden="true"><defs><linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="20" y1="20" x2="140" y2="140"><stop offset="0" stop-color="#FBE9B8"/><stop offset=".5" stop-color="#E4BC6C"/><stop offset="1" stop-color="#B98238"/></linearGradient></defs>${tick}<g fill="none" stroke="url(#${g})" stroke-linecap="round" stroke-linejoin="round">${art}</g></svg>`;
+};
 screen('c32', G3, 'Check-in', {
   nav: 'bookings', title: 'Check in', crumb: 'Booking',
   render: () => {
@@ -288,8 +297,8 @@ screen('c32', G3, 'Check-in', {
         <p class="ci4-cap">Show this code at reception, or tap when you arrive.</p>
         <button class="btn full ci4-btn" data-act="checkin">${ic('check', 20)}I'm at reception</button>`,
       'Checked in': `<div class="ci2-state">${succ()}<h2>You're checked in</h2><p>Take a seat. ${st.name} will be with you shortly.</p></div>`,
-      Expired: `<div class="ci2-state"><div class="es-dlg">${esArt('qr')}</div><h2>This code has expired</h2><p>Codes last 60 seconds. Get a fresh one.</p></div><button class="btn full ci4-btn" data-act="tab:ci:Ready">${ic('refresh', 20)}Get a new code</button>`,
-      'Too early': `<div class="ci2-state"><div class="es-dlg">${esArt('sun')}</div><h2>Check-in opens at 8:00 AM</h2><p>Come back on Sat, 4 Apr, two hours before your visit.</p></div>`
+      Expired: `<div class="ci2-state">${ciDial('expired')}<h2>This code has expired</h2><p>Codes last 60 seconds. Get a fresh one.</p></div><button class="btn full ci4-btn" data-act="tab:ci:Ready">${ic('refresh', 20)}Get a new code</button>`,
+      'Too early': `<div class="ci2-state">${ciDial('early')}<h2>Check-in opens at 8:00 AM</h2><p>Come back on Sat, 4 Apr, two hours before your visit.</p></div>`
     }[mode];
     const chip = { Ready: '<span class="ci2-chip ok"><i></i>Check-in open</span>', 'Checked in': '<span class="ci2-chip ok"><i></i>Checked in</span>', Expired: '<span class="ci2-chip warn"><i></i>Code expired</span>', 'Too early': '<span class="ci2-chip"><i></i>Opens 8:00 AM</span>' }[mode];
     return `<div class="split ci2-wrap"><section class="ci4" aria-label="Check-in pass">
