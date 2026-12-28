@@ -346,14 +346,17 @@ screen('c18a', G2, 'Directions', {
   nav: 'home', title: 'Directions', crumb: 'Salon',
   render: () => {
     const s = D.salons.find(x => x.id === S.cur.map) || salon(), m = MAPS[s.id], km = parseFloat(s.km), mode = S.mpMode || 'Walk', go = S.mpGo;
+    if (MAP_LIVE) return `<div class="split mp mp-live"><section class="mp-map" aria-label="Google Maps"><iframe title="Google Maps: route to BeaHub ${s.name}" src="${mapEmbed(s.addr, mode)}" allow="fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe></section>
+      <aside class="side"><section class="card mp-c"><div class="mp-hd"><span><small>${s.addr}</small><h2>BeaHub ${s.name}</h2></span><span class="lc2-st ${s.open ? 'ok' : 'off'}"><i></i>${s.open ? 'Open now' : s.until.replace(/^Closed · opens/, 'Opens')}</span></div>
+        <div class="mp-m" role="radiogroup" aria-label="How you are travelling">${Object.keys(MODES).map(k => `<button role="radio" aria-checked="${k === mode}" class="${k === mode ? 'on' : ''}" data-act="mpMode:${k}"><b>${k}</b></button>`).join('')}</div>
+        ${btn('Check in', { ic: 'qr', full: true, go: 'c32' })}</section></aside></div>`;
     const [a, unit] = m.steps[0], list = [...m.steps.map(x => [x[0], x[1], x[2]]), [`BeaHub ${s.name}`, s.addr]];
     return `<div class="split mp"><section class="mp-map" aria-label="Map">${mpSvg(m, s.name)}
       ${go ? `<div class="mp-now" role="status"><span class="mp-ar" id="mp-ar">${go === 'done' ? ic('check', 22) : `<i style="transform:rotate(${m.steps[0][2]}deg)">${ART_UP}</i>`}</span><span><b id="mp-t">${go === 'done' ? "You've arrived" : a}</b><small id="mp-d">${go === 'done' ? `BeaHub ${s.name}` : unit}</small></span></div>` : ''}</section>
       <aside class="side"><section class="card mp-c"><div class="mp-hd"><span><small>${go === 'done' ? 'You are at' : 'To'} BeaHub ${s.name}</small><h2>${mpMin(km, mode)} min <em>${s.km}</em></h2></span><span class="lc2-st ${s.open ? 'ok' : 'off'}"><i></i>${s.open ? 'Open now' : s.until.replace(/^Closed · opens/, 'Opens')}</span></div>
         <div class="mp-m" role="radiogroup" aria-label="How you are travelling">${Object.keys(MODES).map(k => `<button role="radio" aria-checked="${k === mode}" class="${k === mode ? 'on' : ''}" data-act="mpMode:${k}"><b>${k}</b><small>${mpMin(km, k)} min</small></button>`).join('')}</div>
         ${go === 'done' ? btn('Check in', { ic: 'qr', full: true, go: 'c32' }) : go ? btn('End route', { k: 'ghost', ic: 'x', full: true, act: 'mpEnd' }) : btn('Start', { ic: 'nav', full: true, act: 'mpStart' })}</section>
-      <section class="card mp-c"><ol class="mp-s">${list.map(([t, d, r], i) => `<li data-mp="${i}"><span class="mp-n">${r === undefined ? ic('pin', 18) : `<i style="transform:rotate(${r}deg)">${ART_UP}</i>`}</span><span><b>${t}</b><small>${d}</small></span></li>`).join('')}</ol></section>
-      <a class="mp-g" href="${mapUrl(s.addr)}" target="_blank" rel="noopener">Open in Google Maps${ic('out', 14)}</a></aside></div>`;
+      <section class="card mp-c"><ol class="mp-s">${list.map(([t, d, r], i) => `<li data-mp="${i}"><span class="mp-n">${r === undefined ? ic('pin', 18) : `<i style="transform:rotate(${r}deg)">${ART_UP}</i>`}</span><span><b>${t}</b><small>${d}</small></span></li>`).join('')}</ol></section></aside></div>`;
   },
   mount: () => {
     if (S.mpGo === 'done') mpAt(1); else if (S.mpGo) mpRun();

@@ -8,8 +8,9 @@ function btn(label, o = {}) {
   const cls = ['btn', o.k, o.sm && 'sm', o.full && 'full', o.cls].filter(Boolean).join(' ');
   return `<button class="${cls}"${at({ 'data-go': o.go, 'data-act': o.act, 'data-set': o.set, id: o.id, disabled: o.dis ? 'disabled' : null, 'aria-label': o.aria })}>${o.ic ? ic(o.ic, 18) : ''}${label}${o.ar ? ic('arrow', 18) : ''}</button>`;
 }
-// The same route on Google Maps, for the one link that leaves the app
-const mapUrl = addr => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(addr + ', BC, Canada')}`;
+// Google Maps itself, shown inside the device (C18A). claude.ai does not let a page frame another site, so the artifact keeps the drawn map.
+const MAP_LIVE = /(^|\.)(github\.io|vercel\.app|localhost)$/.test(location.hostname);
+const mapEmbed = (addr, mode) => `https://www.google.com/maps?saddr=${encodeURIComponent('Burrard Station, Vancouver, BC')}&daddr=${encodeURIComponent(addr + ', BC, Canada')}&dirflg=${{ Walk: 'w', Bike: 'b', Drive: 'd' }[mode]}&output=embed`;
 // Directions open inside the app (C18A), for the salon at this address (Triet 28 Dec: stay in the device)
 const mapSal = addr => (D.salons.find(x => x.addr === addr) || D.salons[0]).id;
 const mapA = (addr, html) => html.replace(/ data-(act|go)="[^"]*"/, '').replace(/^<button/, `<button data-go="c18a" data-set="map=${mapSal(addr)}" aria-label="Directions to ${addr}"`);
