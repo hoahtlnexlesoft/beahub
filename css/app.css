@@ -7687,5 +7687,5 @@ html body .ci4 .ci4-btn:not(#_ci){width:100%!important;max-width:none!important;
 .ci4-stub dd{margin:0;max-width:100%;font-size:14px;line-height:1.3;font-weight:700;overflow-wrap:anywhere}
 .cmp .ci4{--px:16px}
 /* pass ends level with the cards beside it */
-.duo:not(.cmp) .ci4-ring{width:178px;height:178px}
-@media (orientation:landscape){body:not(.cmp):not(.duo) .ci4-ring{width:160px;height:160px}body:not(.cmp):not(.duo) .ci4-in b{font-size:46px}}
+.duo:not(.dfold):not(.tab) .ci4-ring{width:178px;height:178px}
+.tland .ci4-ring{width:154px;height:154px}.tland .ci4-in b{font-size:43px}.tland .ci4-in{gap:6px}
