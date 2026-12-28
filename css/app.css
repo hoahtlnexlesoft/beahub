@@ -7563,3 +7563,12 @@ body.tland .auth>.form::before,body.tland .auth>.form::after{display:none!import
 html body:is(.tport,.tland) .auth .soc-row:not(#_so):not(#_s2){display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
 :is(body.tport,body.tland) .auth .soc-row .soc{width:100%!important;min-width:0;justify-content:center}
 :is(body.tport,body.tland) .auth .soc-row .soc-pre{display:none}
+/* iPad shows its own status bar across the top (--sat): the rail's Duo clock goes, and header and rail start below the bar, 14 under it (Triet 28 Dec) */
+body.tab{--tz:1}body.tport:has(.dtwo){--tz:.86}
+html body.tab .drail>.dstat:not(#_tb){display:none!important}
+html body.tab .dshell .main>.dtop.dtop:not(#_tb){padding-top:calc((var(--sat,0px) + 14px)/var(--tz))!important}
+html body.tab .dshell .drail.drail:not(#_tb){padding-top:calc((var(--sat,0px) + 14px)/var(--tz))!important}
+html body.tland:not(.cmp) .auth .apx-top:not(#_tb){top:calc(14px + var(--sat,0px))!important}
+html body.tland:not(.cmp) .auth .form>div>button.row.link:first-child:not(#_tb){top:calc(20px + var(--sat,0px))!important}
+html body.tland:not(.cmp) .auth .form:has(>div>button.row.link:first-child):not(#_tb){padding-top:calc(60px + var(--sat,0px))!important}
+html body .pq-x:not(#_tb){top:calc(14px + var(--sat,0px))!important} /* C72: close button under the status bar */

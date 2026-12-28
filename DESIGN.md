@@ -190,6 +190,7 @@ and publish every file that differs (patch mode) — not just the ones you touch
 
 - Every overlay opens in the same place, never in the middle (Triet 28 Dec: "tôi thích nó nằm right/bottom hơn"). Phone and Duo folded: a sheet from the bottom edge. Duo open, iPad and the staff app: a 400-wide card at the bottom right. `sheet(icon, title, body)` for anything you enter, choose or read (closed with X); `dialog(html)` for yes/no questions (Sign out? Remove card? Cancel visit?). Both get the grab handle. Every overlay covers the tab bar.
 - A sheet's header is the title and the X only, no icon beside the title (Triet 28 Dec: "bỏ icon này"). The `icon` argument is kept but not drawn.
+- iPad (`body.tab`) uses the Duo open layout but shows the system status bar across the top: the rail's own clock (`.dstat`) stays hidden, and header, rail and sign-in logo start below the bar (`--sat`). Check with `python3 tools/statusbar-audit.py`, it must say OK (Triet 28 Dec: "status bar trùng nhau").
 - The space under the page header equals the space above it: 24 on Duo (folded and open), 16 on phone, 20 on iPad. It is set once in `glassHeader()` (`js/lux.js`); never add padding above the first block of a page. Check with `python3 tools/header-gap-audit.py` (Triet 28 Dec).
 
 - Behind a sheet or dialog the page is dimmed with `rgb(18 12 18 / .62)` and stays sharp. **No blur on full-page overlays.** Frosted glass is only for small bars and chips (header, tab bar, pills on photos).
