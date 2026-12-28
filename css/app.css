@@ -7816,3 +7816,42 @@ html body.tport .rd2-row{font-size:15px}
 html body.tport.tpc .view .gfd:not(#_p1){grid-template-columns:minmax(0,1fr)!important}
 html body.tport.tpc .view .gfd>*:not(#_p1):not(#_p2){grid-column:1!important;grid-row:auto!important}
 html body.tport.tpc .gfd>.gfd-a:not(#_p1){width:100%;max-width:440px;justify-self:center}
+.mp-now{position:absolute;left:12px;right:12px;top:12px;display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;color:#fff;background:#18141A;box-shadow:0 12px 24px -12px rgb(12 10 13/.5)}
+.mp-now>span:last-child{display:grid;gap:2px;min-width:0}.mp-now b{font-size:15px;line-height:1.3;font-weight:600}.mp-now small{font-size:13px;color:rgb(255 255 255/.72)}
+.mp-ar{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:rgb(255 255 255/.12)}
+.mp-ar i,.mp-n i{display:grid;transition:transform .35s}.mp-ar i svg{width:22px;height:22px}.mp-n i svg{width:18px;height:18px}
+html body .view .mp-c:not(#_mp){display:grid;gap:12px;padding:16px!important}
+.mp-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.mp-hd small{font-size:13px;color:var(--mut)}
+html body .view .mp-hd h2:not(#_mp){margin:2px 0 0;font:600 24px/1.2 var(--sans,"Be Vietnam Pro",sans-serif);color:var(--ink)}
+.mp-hd em{font-style:normal;font-weight:500;font-size:15px;color:var(--mut)}
+.mp-m{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mp-m button{display:grid;gap:2px;justify-items:center;padding:8px;min-height:48px;border-radius:12px;border:1px solid var(--hair);background:var(--surf);font:inherit;color:var(--ink);cursor:pointer}
+.mp-m b{font-size:14px;font-weight:600}.mp-m small{font-size:12px;color:var(--mut)}
+.mp-m .on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.mp-m button:focus-visible,.mp-g:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.mp-s{list-style:none;margin:0;padding:0;display:grid}
+.mp-s li{display:flex;align-items:center;gap:12px;padding:12px 0;transition:opacity .2s}
+.mp-s li:first-child{padding-top:0}.mp-s li:last-child{padding-bottom:0}.mp-s li+li{border-top:1px solid var(--div)}
+.mp-s li>span:last-child{display:grid;gap:2px;min-width:0}.mp-s b{font-size:14px;line-height:1.35;font-weight:600}.mp-s small{font-size:13px;color:var(--mut)}
+.mp-n{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:var(--bg);color:var(--ink)}
+.mp-s .done{opacity:.5}.mp-s .on{opacity:1}.mp-s .on .mp-n{color:#fff;background:#18141A}.mp-s .on .mp-n svg{color:#fff}
+.mp-g{justify-self:center;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;font-size:13px;font-weight:600;color:var(--mut);text-decoration:none}.mp-g:hover{color:var(--ink)}
+.dtwo .mp-map{height:calc(100vh - 120px);max-height:640px}
+.cmp:not(.duo) .mp-map{height:min(34vh,320px)}
+.cmp:not(.duo) .mp-map:has(.mp-now)>svg{height:calc(100% + 80px)} /* keeps the pin clear of the banner */
+
+/* iPad landscape: menu in the header (Triet 28 Dec, chosen over the side rail). Title left, menu in the middle, search / bell / bag right; the page has the full width in two equal halves */
+html body.tland.cmp{--duo-g:24px;--duo-l:calc((100vw - 72px)/2)}
+html body.tland .dshell.dshell.dshell.dtwo:not(#_tp){grid-template-columns:minmax(0,1fr)!important}
+html body.tland .dshell .main>.dtop:not(#_tp){padding-left:24px!important;padding-right:24px!important}
+html body.tland .dshell .main>.view:not(#_tp){padding-left:24px!important;padding-right:24px!important}
+.tnav{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:2px;height:52px;padding:4px;border-radius:999px;background:light-dark(rgb(255 255 255/.94),rgb(44 36 45/.94));box-shadow:0 0 0 1px light-dark(rgb(43 26 43/.05),rgb(255 255 255/.08)),0 10px 28px -16px rgb(43 26 43/.4)}
+.tnav .tn{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 15px 0 12px;border-radius:999px;font-size:13.5px;font-weight:600;letter-spacing:-.005em;color:var(--mut);white-space:nowrap;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.tnav .tn svg,.tnav .tn .tab-ic{width:20px!important;height:20px!important;flex:none}
+.tnav .tn:hover{color:var(--ink);background:light-dark(rgb(43 26 43/.04),rgb(255 255 255/.06))}
+.tnav .tn.on{color:var(--rink);background:var(--rsoft)}
+.tnav .tn:focus-visible{outline:2px solid var(--rose);outline-offset:-2px}
+html body.tland .dtop>.ibtn[data-go]:not(#_tp){width:44px!important;height:44px!important}html body.tland .dtop>.ibtn[data-go]:not(#_tp) svg.i{width:21px!important;height:21px!important}
+html body.tland .dtwo .view .ofn:not(#_a):not(#_b){grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px} /* C69: the same two halves as every page */
+.tnav.sm .tn:not(.on) :is(svg,.tab-ic){display:none}.tnav.sm .tn:not(.on){padding:0 14px} /* 1024-wide iPads: words only, as in Apple's own tab bar, so long page titles stay clear */
