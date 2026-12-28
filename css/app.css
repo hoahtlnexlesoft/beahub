@@ -7018,3 +7018,11 @@ html body .view div.rv-when{cursor:default!important}
 html body .view :is(.rv-appt,.rv-in,.cf-card .cf-t) small:not(#_rvs){font-size:11px!important;font-weight:700!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:var(--mut)!important}
 html body .view :is(.rv-appt,.rv-in) .rv-cal small:not(#_rvs){color:var(--rose)!important;letter-spacing:.1em!important}
 html body .view :is(.rv-appt,.rv-in) .rv-cal small:last-child:not(#_rvs){color:var(--mut)!important;letter-spacing:.04em!important;text-transform:none!important;font-weight:600!important}
+/* C28 booking confirmed actions (Triet 28 Dec): one block of equal-width buttons — the pink "Add to calendar" spans the
+   full width, Share and Done split the row below at the same height and corner, soft white fills instead of outlines */
+html body .cf .cf-acts{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;width:100%!important;max-width:400px!important;margin:16px auto 0!important}
+html body .cf .cf-acts>.btn{grid-column:1/-1!important;width:100%!important;max-width:none!important;justify-self:stretch!important;min-height:52px;border-radius:16px!important;justify-content:center}
+html body .cf .cf-acts>.cf-2{display:contents!important}
+html body .cf .cf-acts .cf-2>.btn{width:100%!important;min-height:48px;border-radius:16px!important;justify-content:center;background:#fff!important;border:0!important;box-shadow:0 1px 2px rgb(30 18 30/.06),0 6px 16px -10px rgb(30 18 30/.25)!important;color:var(--ink)!important;font-weight:650}
+html body .cf .cf-acts .cf-2>.btn:hover{background:#FBF7F9!important}
+html body .cf .cf-acts .cf-2>.btn svg{color:var(--rose)}
