@@ -40,7 +40,15 @@ function patchNode(x, y) {
     });
   }
   addEventListener('resize', () => { const v = document.getElementById('app'); v && fitHeroes(v); });
-  const DUO = /[?&]duo=1/.test(location.search);
+  // iPad works like the iPhone Duo open (Triet 28 Dec): the folded page's own blocks dealt into two equal halves, controls on the trailing edge.
+  // Landscape at the iPad's own scale; portrait at the Duo's compact scale, and a page with one main block stays one column (Duo folded).
+  // The desktop website (1400 and wider) keeps its sidebar layout; phones keep theirs.
+  const tabMode = () => /[?&]duo=1/.test(location.search) ? '' : innerWidth >= 1000 && innerWidth < 1400 && innerWidth > innerHeight ? 'land' : innerWidth >= 700 && innerWidth < 1000 && innerHeight > innerWidth ? 'port' : '';
+  const TAB = tabMode(), TLAND = TAB === 'land';
+  const DUO = /[?&]duo=1/.test(location.search) || !!TAB;
+  if (TAB) document.body.classList.add('tab', 't' + TAB);
+  // rotating the iPad swaps the whole layout model, so start fresh
+  addEventListener('resize', () => { if (tabMode() !== TAB) location.reload(); });
   { const m = location.search.match(/[?&]sat=(\d+)/); if (m) document.documentElement.style.setProperty('--sat', m[1] + 'px'); }
   if (DUO) document.body.classList.add('duo');
   const setCmp = () => (document.body.classList.toggle('dfold', DUO && innerWidth < 700), document.body.classList.toggle('cmp', DUO ? innerWidth < 700 || !!SC[current] && SC[current].layout === 'shell' : innerWidth <= 560)); setCmp(); addEventListener('resize', setCmp); // narrow list rows

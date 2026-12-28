@@ -7530,3 +7530,5 @@ html body .view .ad3-list>.wl-gift{border-radius:18px}
 .ad4-map .lx-map{position:absolute;inset:0;width:100%;height:100%!important;border-radius:0;margin:0}.ad4-map .lx-map>:not(svg){display:none!important}.ad4-map .lx-map svg{width:100%;height:100%}
 html body .view .ad4-map>.btn.btn.btn{position:absolute;right:12px;bottom:12px;width:auto!important;max-width:none!important;height:40px!important;padding:0 14px!important;font-size:13.5px!important;background:var(--surf)!important}
 .ad4-e{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0;border:0;background:none;font:600 13.5px/1 inherit;font-family:inherit;color:var(--rink);cursor:pointer}
+/* iPad landscape = iPhone Duo open: same two-half layout, at the iPad's own scale */
+body.tland:not(.dfold):has(.dtwo) #app,body.tland:not(.dfold):has(.dtwo)>.scrim>.dlg,body.tland:not(.dfold):has(.dtwo) #toasts{zoom:1}
