@@ -7291,3 +7291,7 @@ html body .view .op-card:not(#_vx2):not(#_g){row-gap:var(--tt)!important}
 html body .view .op-card>*+*+*:not(#_vx2):not(#_g){margin-top:calc(var(--gap) - var(--tt))!important}
 html body .view .op-list:not(#_vx2):not(#_g){row-gap:var(--gap)!important}
 html body .view :not(.op-card)+.op-card:not(#_vx2):not(#_g):not(#_h){margin-top:var(--ts)!important}
+/* C40a on the one-gap rule: no inset on a list without a frame, 12/16 between the ways to pay, title close to its list */
+html body .view .pm2 .pmx-list:not(#_a):not(#_b){padding:0!important;row-gap:var(--gap)!important}
+html body .view .pm2-grp:not(#_a):not(#_b){row-gap:var(--tt)!important}
+html body .view .pm2-grp+.pm2-grp:not(#_a):not(#_b){margin-top:var(--ts)!important}
