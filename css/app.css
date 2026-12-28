@@ -7872,3 +7872,4 @@ html body.tport.tpc .gb-prev:not(#_p1):not(#_p2){width:100%!important;max-width:
 html body.tport.tpc .gb-prev>*:not(#_p1){width:100%!important;max-width:none!important}
 html body.tport.tpc .gb-prev>.gbc:not(#_p1){aspect-ratio:auto!important;height:248px!important}
 html body.tport.tpc .pcd>.cc2:not(#_p1):not(#_p2){width:100%!important;max-width:none!important;aspect-ratio:auto!important;height:248px!important;padding:24px!important;margin:0!important}
+html body.tport.tpc .gb-prev>.gbc .gbc-art:not(#_p1){width:232px!important;height:232px!important;inset:auto 104px 4px auto!important}
