@@ -7307,3 +7307,11 @@ html body .view .pm2-grp+.pm2-grp:not(#_a):not(#_b){margin-top:var(--ts)!importa
 .ship-tt small{font-size:12px;color:var(--mut);white-space:nowrap}
 .ship-t .ship-p{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}
 .ship-t:not(.on) .ship-p{color:var(--mut);font-weight:600}
+/* C40: why Pay is locked, and which voucher is applied (Triet 28 Dec) */
+.co-hint{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:2px 0 0;padding:6px;border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--rink,#B4235F);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.co-hint[hidden]{display:none}
+@keyframes coFlash{0%,100%{background:transparent}30%{background:#FCE8F1}}
+.co-flash{animation:coFlash 1.2s ease 2;border-radius:12px}
+.of4-sel{display:flex;align-items:center;gap:8px;margin:0;padding:8px 12px;border-radius:12px;background:#F3F9EC;font-size:13px;color:#3F6E1C}
+.of4-sel svg{flex:none;color:#4E8A22}
+.of4-sel b{font-weight:700}

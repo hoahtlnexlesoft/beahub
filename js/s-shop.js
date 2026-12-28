@@ -184,6 +184,7 @@ const offersCard = () => {
   return `<div class="card flat col of4"><div class="of4-h"><span class="eyebrow">Offers</span><small class="mut">One voucher per order</small></div>
     <div class="of4-in"><input class="inp" id="bag-v" placeholder="Promo or voucher" aria-label="Promo or voucher code" autocapitalize="characters">${btn('Apply', { k: 'ghost', act: 'shopV' })}</div>
     ${mine.length ? `<div class="of4-c" role="radiogroup" aria-label="Your vouchers">${mine.map(v => `<button class="chip of4-chip${on === v.code ? ' on' : ''}" role="radio" aria-checked="${on === v.code}" data-act="shopPick:${v.code}" title="${v.title} · ${v.exp}">${ic(on === v.code ? 'check' : 'tag', 16)}${v.code} · ${v.val}</button>`).join('')}</div>` : ''}
+    ${on && mine.some(v => v.code === on) ? (v => `<p class="of4-sel">${ic('check', 14)}<span><b>${v.title}</b> · ${v.exp.replace('Valid until', 'Expires')}</span></p>`)(mine.find(v => v.code === on)) : ''}
     ${on && !mine.some(v => v.code === on) ? `<div class="of4-v on"><span class="of4-ic">${ic('check', 18)}</span><span class="of4-t"><b>${on} applied</b></span><button class="link" data-act="shopPick:${on}">Remove</button></div>` : ''}</div>`;
 };
 screen('c40', G4, 'Checkout', {
@@ -197,8 +198,12 @@ screen('c40', G4, 'Checkout', {
     ${check('terms', true, 'I agree to the terms of sale and return policy.')}
     ${note('Charged in CAD. Payment does not advance your order. It stays pending until the salon confirms.')}
   </div>${bagAside('Place order & pay', 'place', { foot: 'Payment does not advance your order. It stays pending until the salon confirms.' }).replace('<aside class="side">', '<aside class="side" data-duo-right>')}</div>`,
-  mount: () => document.getElementById('terms').addEventListener('change', e => document.getElementById('cta').disabled = !e.target.checked)
+  mount: () => { const t = document.getElementById('terms'), c = document.getElementById('cta'); if (!t || !c) return;
+    // the pay button is on the other side from the terms box on wide layouts, so say why it is locked (Triet 28 Dec)
+    const h = document.createElement('button'); h.className = 'co-hint'; h.type = 'button'; h.dataset.act = 'toTerms'; h.innerHTML = `${ic('info', 14)}Agree to the terms to continue`; c.after(h);
+    const sync = () => { c.disabled = !t.checked; h.hidden = t.checked; }; t.addEventListener('change', sync); sync(); }
 });
+ACT.toTerms = () => { const t = document.getElementById('terms'); if (!t) return; const l = t.closest('label') || t; l.scrollIntoView({ behavior: 'smooth', block: 'center' }); l.classList.remove('co-flash'); void l.offsetWidth; l.classList.add('co-flash'); t.focus({ preventScroll: true }); };
 ACT.shopQ = c => { S.shopVoucher = c; rerender(); toast('Voucher applied', `${c} · 10% off`, 'tag'); };
 ACT.ship = v => { S.ship = v; rerender(); };
 ACT.place = (_, el) => { el.innerHTML = '<span class="spin"></span>Placing order…'; el.disabled = true; later(() => { S.lastOrder = bagTotals(); S.bag = {}; go('c41'); }, 1300); };
