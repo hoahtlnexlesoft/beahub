@@ -215,9 +215,9 @@ const delSheet = blocked => {
   const why = [['moon', "I don't use it anymore"], ['shield', 'Privacy concerns'], ['mail', 'Too many emails'], ['chat', 'Something else']];
   const pick = "this.parentElement.querySelectorAll('.dl2-r').forEach(b=>{const on=b===this;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)})";
   if (blocked) {
-    const s = dialog(`<div class="sh-grab"></div><div class="dls dls-blocked"><div class="es-dlg">${LINE_ART.calLock}</div>
+    const s = dialog(`<div class="sh-grab"></div><button type="button" class="sh-x dls-x" data-close aria-label="Close">${ic('x', 18)}</button><div class="dls dls-blocked"><div class="es-dlg">${LINE_ART.calLock}</div>
   <h2>Finish your booking first</h2><p>You have a visit on <b>Sat, 4 Apr</b>. Cancel it or ask our team for help, then you can delete your account.</p>
-  <div class="dls-a">${btn('View booking', { full: true, ic: 'cal', go: 'c31' })}${btn('Contact support', { full: true, k: 'soft', ic: 'chat', go: 'c66' })}${btn('Close', { full: true, k: 'quiet' }).replace('<button', '<button data-close')}</div></div>`);
+  <div class="dls-a">${btn('View booking', { full: true, ic: 'cal', go: 'c31' })}${btn('Contact support', { full: true, k: 'soft', ic: 'chat', go: 'c66' })}</div></div>`);
     s.classList.add('sheet');
     new MutationObserver((_, o) => { if (s.isConnected) return; o.disconnect(); if (!document.querySelector('.dls') && /^#c68/.test(location.hash)) go('c64'); }).observe(document.body, { childList: true });
     return;
