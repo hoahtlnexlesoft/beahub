@@ -7142,3 +7142,12 @@ html body .view .side:has(>.rv-post):not(#_a)>*{margin-top:0!important;margin-bo
 html body.cmp .view .rv2 .rv-post:not(#_a):not(#_b){padding:0!important}
 /* the logo keeps its own pink and green on photos (Triet 28 Dec): the top of the photo is a little darker so both colours read */
 .obx-welcome .obx-shade::before,.apx-shade::before{content:"";position:absolute;inset:0 0 auto;height:24%;background:linear-gradient(180deg,rgb(24 12 24/.72) 0%,rgb(24 12 24/.5) 45%,rgb(24 12 24/0) 100%);pointer-events:none}
+/* Bea medallion: zoom in on the face, and a small state badge so the meaning reads at a glance */
+html body .bea-medal img.es-bea{transform:scale(1.22)!important;transform-origin:50% 34%!important}
+.bea-wrap{position:relative;display:inline-grid;place-items:center;justify-self:center;margin-inline:auto}
+.bea-badge{position:absolute;right:2px;bottom:6px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#fff;box-shadow:0 0 0 3px #fff,0 8px 16px -8px rgb(40 20 30/.45);z-index:2}
+.bea-badge svg{width:17px;height:17px}
+.bea-badge.is-warn{background:linear-gradient(180deg,#F2B14C,#D9891F)}
+.bea-badge.is-pink{background:linear-gradient(180deg,#E0528F,#BE2D69)}
+.bea-badge.is-plum{background:linear-gradient(180deg,#7A4A86,#563063)}
+.rt-dlg .bea-wrap .bea-badge,.vf-l .bea-wrap .bea-badge{width:30px;height:30px;right:0;bottom:4px}
