@@ -7641,3 +7641,7 @@ html body.tport .dtwo .srn-hero p:not(#_a){font-size:15px;max-width:40ch}
 html body.tport .dtwo .srn-chip:not(#_a){min-height:44px;padding:0 16px 0 13px;gap:7px;font-size:14px}
 html body.tport .dtwo .view>.wrap>.sr-pg:not(#_a):not(#_b){max-width:none!important;width:100%!important;justify-self:stretch!important}
 .dtwo .nt-wrap[data-duo-grid]>.nt-foot{grid-column:1;justify-self:center}
+/* iPhone Duo open: one even spacing step (21pt on screen) everywhere — screen edge → left half, left half → hinge → right half, right half → side controls, side controls → screen edge.
+   Apple HIG: split views keep the inner display symmetric around the hinge; layout margins stay consistent. */
+html body.duo.cmp:not(.dfold):not(.tab){--duo-l:481px;--duo-g:24px}
+html body.duo:not(.dfold):not(.tab) .dshell .main>.view:not(#_sp):not(#_sq),html body.duo:not(.dfold):not(.tab) .dshell .main>.dtop:not(#_sp):not(#_sq){padding-right:12px!important;padding-left:24px!important}
