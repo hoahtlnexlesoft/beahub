@@ -7460,3 +7460,56 @@ html body .view .wl-gift>:is(.wl-plus,.wl-gc):not(#_a){align-self:stretch;width:
 html body .view .wl-gift>.wl-gc:not(#_a){background:light-dark(#F6EAD6,rgb(214 176 138/.2));color:light-dark(#8A5A22,#E4C39A)}
 html body .view .wl-gift>.wl-gc:not(#_a)>i,html body .view .wl-gift>.wl-gc:not(#_a)::before,html body .view .wl-gift>.wl-gc:not(#_a)::after{display:none}
 html body .view .wl-gift>:is(.wl-plus,.wl-gc):not(#_a) svg{position:static;width:20px;height:20px;margin:0;color:inherit;filter:none}
+
+/* =====================================================================
+   C69 Offline, redone (Triet 28 Dec "làm lại page này cho đẹp"): Home's own dark hero with the visit and the pass, wallet passes that still work,
+   the salon with its photo, and one quiet row for what waits. Two columns on Duo open and iPad, one on phones.
+   ===================================================================== */
+html body .view .ofn:not(#_a){display:grid;gap:var(--gap);align-items:start}
+html body .view .ofn>*{display:grid;gap:var(--gap);min-width:0;align-content:start}
+@media (min-width:761px){html body:not(.cmp):not(.duo) .view .ofn:not(#_a){grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);column-gap:24px}}
+html body .view .ofn .ofn-h .hm7-hero:not(#_a){height:auto!important;min-height:0!important;margin:0!important}
+html body .view .ofn .hm7-hi:not(#_a){display:block!important;margin:0!important}
+html body .view .ofn .hm7-in .hm7-h:not(#_a){font-size:24px!important;line-height:1.15!important;white-space:normal}
+html body:not(.cmp):not(.duo) .view .ofn .hm7-in .hm7-h:not(#_a){font-size:32px!important}
+.ofn-cta{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap}
+.ofn-cta>span{font-size:13px;color:rgb(255 255 255/.72)}
+html body .view .ofn-bar:not(#_a){display:flex;align-items:center;gap:12px;padding:12px!important}
+.ofn-bi{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:#9A6A14;background:#FBF1DF}
+.ofn-bt{flex:1;min-width:0;display:grid;gap:2px}.ofn-bt b{font-size:15px;font-weight:700;color:var(--ink)}.ofn-bt>span{font-size:13px;color:var(--mut)}
+.ofn-try{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;font-size:13.5px;font-weight:700;color:#fff;background:#1B1119;cursor:pointer;position:relative}
+.ofn-try::after{content:"";position:absolute;inset:-4px}
+.ofn-w{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.ofn-c{position:relative;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;gap:2px;height:124px;padding:12px 14px;border-radius:18px;text-align:left;cursor:pointer;box-shadow:0 12px 24px -18px rgb(43 26 43/.55);transition:transform .2s ease}
+.ofn-c:active{transform:scale(.985)}
+.ofn-c.gold{color:#2A1B10;background:#EFE3D3 url(/assets/rewards-silk.jpg) center/cover}
+.ofn-c.wine{color:#fff;background:radial-gradient(120% 130% at 100% 100%,#A33A72 0%,rgb(163 58 114/0) 55%),linear-gradient(140deg,#7A2150,#3A0F2C)}
+.ofn-ct{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:700}
+.ofn-c b{align-self:center;font:500 32px/1 var(--serif)}
+.ofn-c b small{margin-left:5px;font:700 11px/1 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.ofn-cn{font-size:12px;font-weight:600;letter-spacing:.04em;opacity:.86}
+html body .view .ofn-s:not(#_a){padding:0!important;gap:0!important;overflow:hidden}
+.ofn-ph{position:relative;height:168px}.ofn-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ofn-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(27 15 27/0) 30%,rgb(27 15 27/.78))}
+.ofn-pt{position:absolute;z-index:1;left:14px;right:14px;bottom:12px;display:grid;gap:2px;color:#fff}
+.ofn-pt span{font-size:12.5px;font-weight:600;color:rgb(255 255 255/.82)}.ofn-pt b{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.ofn-sb{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px}
+.ofn-sb>span{flex:1;min-width:0;display:grid;gap:2px}.ofn-sb b{font-size:14.5px;font-weight:700;color:var(--ink)}.ofn-sb>span>span{font-size:13px;color:var(--mut)}
+.ofn-call{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:14px;font-size:14px;font-weight:700;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);background:var(--surf);cursor:pointer}
+.ofn-call svg{color:var(--rose)}
+html body .view .ofn-p:not(#_a){display:grid!important;grid-template-columns:repeat(4,1fr);gap:0!important;padding:14px 6px!important}
+.ofn-p>div{display:grid;justify-items:center;gap:8px;min-width:0}.ofn-p>div+div{border-left:1px solid var(--line)}
+.ofn-p span{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:var(--mut);background:var(--surf2)}
+.ofn-p b{font-size:12.5px;font-weight:600;color:var(--mut)}
+.ofn-n{display:flex;gap:8px;margin:0;padding:0 4px;font-size:13px;line-height:1.45;color:var(--mut)}.ofn-n svg{flex:none;margin-top:1px}
+/* two columns end on the same line: the salon photo takes the height that is left */
+html body .dtwo .view .ofn:not(#_a){grid-template-columns:minmax(0,477fr) minmax(0,375fr);column-gap:32px}
+html body .dtwo .view .ofn:not(#_a),html body:not(.cmp):not(.duo) .view .ofn:not(#_a){align-items:stretch}
+html body .dtwo .view .ofn-r,html body:not(.cmp):not(.duo) .view .ofn-r{grid-template-rows:minmax(0,1fr) auto}
+html body .dtwo .view .ofn-s:not(#_a),html body:not(.cmp):not(.duo) .view .ofn-s:not(#_a){display:grid!important;grid-template-rows:minmax(168px,1fr) auto}
+html body .dtwo .view .ofn-ph,html body:not(.cmp):not(.duo) .view .ofn-ph{height:auto;min-height:0}
+html body .dtwo .view .ofn-ph img,html body:not(.cmp):not(.duo) .view .ofn-ph img{position:absolute;inset:0}
+html body:not(.cmp):not(.duo) .view .ofn .ofn-h .hm7-hero:not(#_a){padding:24px!important}
+html body:is(.cmp,.duo) .view :not(.dtwo *).ofn-cta>span{display:none}
+html body .view .ofn>*>*+.sec:not(#_a):not(#_b){margin-top:var(--ts)!important}
+@media (min-width:761px) and (max-width:1000px){html body:not(.cmp):not(.duo) .view .ofn .hm7-in .hm7-h:not(#_a){font-size:26px!important}html body:not(.cmp):not(.duo) .view .ofn-cta>span{display:none}}

@@ -239,21 +239,26 @@ ACT.delSheet = () => delSheet(false);
 ACT.delDo = (_, el) => { el.innerHTML = '<span class="spin"></span>Deleting…'; el.disabled = true; later(() => { document.querySelectorAll('.scrim').forEach(x => x.remove()); toast('Account deleted', "You've been signed out", 'check'); go('c03'); }, 900); };
 
 // ---------- states ----------
+// Offline Home: the same dark hero as Home with what still works, then what is saved on the phone, the salon, and what waits for a connection
 screen('c69', G7, 'Offline', {
   nav: 'home', title: 'Home', crumb: 'Offline',
   render: () => {
-    const paused = [['cal', 'New bookings'], ['bag', 'Shop & checkout'], ['crown', 'Redeem rewards'], ['star', 'Reviews']];
-    return `<div class="ofl">
-    <section class="ofl-bar" role="status"><span class="ofl-bi">${ic('wifioff', 20)}</span><span class="ofl-bt"><b>You're offline</b><span>Saved on this phone · 9:38 AM</span></span><button class="ofl-retry" data-act="retry" aria-label="Retry connection">${ic('refresh', 16)}<span>Retry</span></button></section>
-    <div class="ofl-hi ln-row">${LINE_ART.offline}<div><p class="ofl-h" role="heading" aria-level="1">Good morning, Sarah</p><p>Everything you need for Saturday is saved on this phone.</p></div></div>
-    <div class="ofl-sec"><span class="ofl-lbl">${ic('check', 14)}Available offline</span>
-      <article class="lx-card ofl-appt"><div class="ofl-ah">${dateBlock(4, 'APR', true)}<div class="ofl-at"><span class="ofl-ey">Next appointment</span><b>Color Treatment</b><span>Emily R. · Sat 10:00–11:30</span><span>Downtown · 1188 Robson St</span></div></div>
-        <div class="ofl-acts"><button class="ofl-pass" data-go="c32">${ic('qr', 18)}<span><b>Check-in pass</b><small>Works without signal</small></span>${ic('right', 16)}</button></div></article>
-      <button class="lx-card ofl-vch" data-go="c55" data-set="voucher=WELCOME10"><span class="ofl-vl"><b>10%</b><small>off</small></span><span class="ofl-vt"><b>WELCOME10</b><span>Show it at reception</span></span>${ic('right', 16)}</button>
-    </div>
-    <div class="ofl-sec"><span class="ofl-lbl mut">${ic('wifioff', 14)}Back when you reconnect</span>
-      <section class="lx-card ofl-paused">${paused.map(([i, t]) => `<div class="ofl-p"><span class="ofl-pi">${ic(i, 18)}</span><b>${t}</b><span class="ofl-pt">Paused</span></div>`).join('')}</section>
-      <p class="ofl-note">${ic('shield', 14)}Payments are never retried on their own — nothing is charged until you're back online.</p>
+    const wait = [['cal', 'Booking'], ['bag', 'Shop'], ['crown', 'Rewards'], ['star', 'Reviews']], dt = D.salons[0];
+    return `<div class="ofn" data-duo-grid><div class="ofn-l">
+      <div class="hm7 ofn-h"><section class="hm7-hero"><span class="hm7-glow" aria-hidden="true"></span><span class="hm7-mark" aria-hidden="true">${ART.mark(260)}</span>
+        <div class="hm7-in"><p class="hm7-hi">Good morning, Sarah</p>
+          <h1 class="hm7-h">You're set for Saturday.</h1>
+          <button class="hm7-appt" data-go="c31" aria-label="Next appointment: Color Treatment with Emily R., Saturday 4 April, 10:00 to 11:30 AM"><span class="hm7-date"><small>Sat</small><b>4</b><small>Apr</small></span><span class="hm7-at"><em class="hm7-ok">Saved on this phone</em><b>10:00 – 11:30 AM</b><span>Color Treatment · Emily R.</span></span>${ic('right', 18)}</button>
+          <div class="ofn-cta">${btn('Show check-in pass', { ic: 'qr', go: 'c32' })}<span>Works without signal</span></div></div></section></div>
+      <section class="lx-card ofn-bar" role="status"><span class="ofn-bi">${ic('wifioff', 20)}</span><span class="ofn-bt"><b>No connection</b><span>Updated at 9:38 AM</span></span><button class="ofn-try" data-act="retry">Try again</button></section>
+      <section class="sec"><h2 class="flabel">Ready to use</h2><div class="ofn-w">
+        <button class="ofn-c gold" data-go="c55" data-set="voucher=WELCOME10" aria-label="Voucher WELCOME10, 10% off"><span class="ofn-ct">Voucher${ic('right', 14)}</span><b>10%<small>off</small></b><span class="ofn-cn">WELCOME10</span></button>
+        <button class="ofn-c wine" data-go="c58" data-set="gift=0" aria-label="Gift card, $75.00"><span class="ofn-ct">Gift card${ic('right', 14)}</span><b>$75</b><span class="ofn-cn">GC-8842-0192</span></button></div></section>
+    </div><div class="ofn-r">
+      <section class="lx-card ofn-s"><div class="ofn-ph">${PH(dt.img, 900)}<div class="ofn-pt"><span>Your salon</span><b>BeaHub ${dt.name}</b></div></div>
+        <div class="ofn-sb"><span><b>1188 Robson St</b><span>Saturday, 9:00 AM – 6:00 PM</span></span><button class="ofn-call" data-act="toast:Calling Downtown|(604) 555-0101|phone">${ic('phone', 16)}Call</button></div></section>
+      <section class="sec"><h2 class="flabel">Back when you reconnect</h2><div class="lx-card ofn-p">${wait.map(([i, t]) => `<div><span>${ic(i, 20)}</span><b>${t}</b></div>`).join('')}</div>
+        <p class="ofn-n">${ic('shield', 16)}<span>Nothing is charged while you're offline. Payments never retry on their own.</span></p></section>
     </div></div>`;
   }
 });
