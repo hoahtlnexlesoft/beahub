@@ -97,12 +97,21 @@ const ES_ART = {
 };
 const ES_BACK = { card: 1, alert: 1, cal: 1, scissors: 1, search: 1, user: 1, sun: 1, ticket: 1 };
 // Bea the bee: the brand mascot stands in for the line illustrations wherever a pose fits the moment
-const BEA = { cal: 'sleepy', bag: 'sleepy', bell: 'sleepy', moon: 'sleepy', sun: 'sleepy', scissors: 'search', search: 'search', user: 'search', qr: 'search', spark: 'honey', ticket: 'voucher', hourglass: 'expired', gift: 'voucher', alert: 'confused', trash: 'confused', card: 'confused', offline: 'confused', home: 'wave', signout: 'wave', permission: 'wave', booked: 'celebrate', order: 'celebrate' };
+const BEA = { cal: 'sleepy', bag: 'sleepy', bell: 'sleepy', moon: 'sleepy', scissors: 'search', search: 'search', user: 'search', spark: 'honey', ticket: 'voucher', hourglass: 'expired', gift: 'voucher', alert: 'confused', trash: 'confused', offline: 'confused', signout: 'wave', permission: 'wave', booked: 'celebrate', order: 'celebrate' };
 const BEA_ANIM = {}; // poses with a real animated loop (from Flow video, transparent WebP)
 const BEA_BADGE = {};
 const beaMedal = (pose, cls = '') => `<span class="es-art bea-medal bea-${pose}${BEA_ANIM[pose] ? ' is-anim' : ''}${cls ? ' ' + cls : ''}" aria-hidden="true"><img class="es-bea" src="/assets/bea/${pose}${BEA_ANIM[pose] ? '-anim' : '-bust'}.webp?v=5" alt="" decoding="async"></span>`;
 const bea = (pose, cls = '') => BEA_BADGE[pose] ? `<span class="bea-wrap">${beaMedal(pose, cls)}<i class="bea-badge is-${BEA_BADGE[pose][1]}" aria-hidden="true">${ic(BEA_BADGE[pose][0], 16)}</i></span>` : beaMedal(pose, cls);
+// Line spot illustrations (no character) for system moments — soft outline, pale fills, one rose accent, gold dots, ground shadow
+const LN = (body) => `<svg class="es-art ln-art" viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="108" rx="48" ry="6" class="ln-g"/>${body}<circle cx="30" cy="44" r="3.5" class="ln-gd"/><circle cx="134" cy="30" r="2.5" class="ln-rs"/><circle cx="138" cy="86" r="3" class="ln-rs"/><circle cx="24" cy="80" r="2" class="ln-gd"/></svg>`;
+const LINE_ART = {
+  card: LN(`<rect x="34" y="34" width="72" height="50" rx="8" class="ln-p"/><path d="M34 48h72" class="ln-s" stroke-width="7"/><rect x="44" y="60" width="14" height="10" rx="2.5" class="ln-gold"/><path d="M66 63h26M66 70h16" class="ln-l"/><path d="M110 50l18 6v13c0 11-8 18-18 22-10-4-18-11-18-22V56z" class="ln-a"/><rect x="103.5" y="66" width="13" height="10" rx="2" fill="#fff"/><path d="M106 66v-3a4 4 0 0 1 8 0v3" fill="none" stroke="#fff" stroke-width="2.4"/>`),
+  home: LN(`<path d="M72 92c-14-16-22-28-22-40a22 22 0 0 1 44 0c0 12-8 24-22 40z" class="ln-p"/><circle cx="72" cy="52" r="9" class="ln-gold"/><path d="M60 96h24" class="ln-l"/><circle cx="104" cy="78" r="15" class="ln-a"/><path d="M97 78h14" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>`),
+  qr: LN(`<rect x="42" y="28" width="60" height="60" rx="10" class="ln-p"/><rect x="51" y="37" width="16" height="16" rx="3" class="ln-l2"/><rect x="77" y="37" width="16" height="16" rx="3" class="ln-l2"/><rect x="51" y="63" width="16" height="16" rx="3" class="ln-l2"/><path d="M78 64h5M88 64h4M78 72h4M86 72h7M78 79h10" class="ln-l"/><circle cx="108" cy="82" r="16" class="ln-a"/><path d="M108 74v8l5 4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`),
+  sun: LN(`<circle cx="74" cy="60" r="30" class="ln-p"/><path d="M74 38v3M74 79v3M52 60h3M93 60h3" class="ln-l"/><path d="M74 60V46M74 60l10 6" fill="none" class="ln-hand"/><circle cx="74" cy="60" r="3" class="ln-gold"/><circle cx="112" cy="40" r="12" class="ln-gold"/><path d="M112 20v5M112 55v5M92 40h5M127 40h5M98 26l3.5 3.5M122.5 50.5L126 54M98 54l3.5-3.5M122.5 29.5L126 26" class="ln-ray"/>`)
+};
 const esArt = (icn, tone = '', badge) => {
+  if (LINE_ART[icn]) return LINE_ART[icn];
   if (BEA[icn]) return bea(badge === 'lock' ? 'confused' : BEA[icn]);
   let [b, body] = ES_ART[icn] || ES_ART.search; if (badge) b = badge;
   const back = ES_BACK[icn] ? '<rect x="40" y="20" width="48" height="46" rx="6" transform="rotate(9 64 43)" class="s"/>' : '';

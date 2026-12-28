@@ -7315,3 +7315,18 @@ html body .view .pm2-grp+.pm2-grp:not(#_a):not(#_b){margin-top:var(--ts)!importa
 .of4-sel{display:flex;align-items:center;gap:8px;margin:0;padding:8px 12px;border-radius:12px;background:#F3F9EC;font-size:13px;color:#3F6E1C}
 .of4-sel svg{flex:none;color:#4E8A22}
 .of4-sel b{font-weight:700}
+/* Line spot illustrations (system moments without the mascot) */
+.ln-art{width:150px;height:auto;overflow:visible;display:block;margin:0 auto}
+.es-dlg .ln-art{width:150px}
+.ln-art .ln-g{fill:light-dark(#F1EAE6,#2A2427)}
+.ln-art .ln-p{fill:light-dark(#fff,#241F23);stroke:light-dark(#A8968F,#8F817C);stroke-width:3;stroke-linejoin:round}
+.ln-art .ln-s{stroke:light-dark(#EFE5E1,#3A3236)}
+.ln-art .ln-l{fill:none;stroke:light-dark(#E2D6D1,#4A4045);stroke-width:3.2;stroke-linecap:round}
+.ln-art .ln-l2{fill:none;stroke:light-dark(#A8968F,#8F817C);stroke-width:3}
+.ln-art .ln-a{fill:#CE3A7A}
+.ln-art .ln-gold{fill:#C9A46A}
+.ln-art .ln-hand{stroke:light-dark(#A8968F,#8F817C);stroke-width:3.2;stroke-linecap:round}
+.ln-art .ln-ray{stroke:#C9A46A;stroke-width:2.6;stroke-linecap:round;fill:none}
+.ln-art .ln-gd{fill:#C9A46A;opacity:.85}
+.ln-art .ln-rs{fill:#E8A4B8}
+.ln-art .ln-a{stroke:light-dark(#fff,#241F23);stroke-width:3;paint-order:stroke}
