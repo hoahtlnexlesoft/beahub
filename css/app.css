@@ -7383,3 +7383,6 @@ html body .md2 .py-l>.lx-row.md-on::after{opacity:1;background:light-dark(#FBF1F
 .ofl-hi.ln-row{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px}
 .ofl-hi.ln-row .ln-art{width:112px;margin:0}
 @media (max-width:400px){.ofl-hi.ln-row .ln-art{width:92px}}
+/* Checkout on wide layouts: the summary starts level with the first card (Ship to), not with the Delivery/Pickup tabs (Triet 28 Dec) */
+body.duo .dpair:has(.lx-co>.seg)>.dcol:last-child{padding-top:56px!important}
+body:not(.duo) .split:has(>.lx-co>.seg)>aside{padding-top:62px}
