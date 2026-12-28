@@ -103,8 +103,8 @@ ACT.forWho = v => { S.book.forWho = v; rerender(); };
 // o: { d, mon, dow, range, sub, when: {go|act, label}, st, staff, role, staffGo, sal, whereAct, whereLabel }
 const FULL_DAY = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' };
 const apptParts = o => {
-  const tap = x => x ? (x.map ? ` href="${mapUrl(x.map)}" target="_blank" rel="noopener"` : x.go ? ` data-go="${x.go}"${x.set ? ` data-set="${x.set}"` : ''}` : ` data-act="${x.act}"`) : '';
-  const tag = x => x ? (x.map ? 'a' : 'button') : 'div';
+  const tap = x => x ? (x.go ? ` data-go="${x.go}"${x.set ? ` data-set="${x.set}"` : ''}` : ` data-act="${x.act}"`) : '';
+  const tag = x => x ? 'button' : 'div';
   return `<${tag(o.when)} class="rv-when"${tap(o.when)}${o.when ? ` aria-label="${o.when.aria || 'Change date and time'}"` : ''}><span class="rv-cal" aria-hidden="true"><small>${o.mon}</small><b>${o.d}</b><small>${o.dow}</small></span>
       <span class="rv-wt"><small>When</small><b>${o.range}</b><span>${o.sub}</span></span>${o.when && o.when.label ? `<span class="rv-chg">${o.when.label}</span>` : ''}</${tag(o.when)}>
     <div class="rv-grid">
@@ -193,7 +193,7 @@ screen('c26', G3, 'Confirmed', {
       <button class="cf-head" data-go="c31" aria-label="Open booking ${ref}"><span class="cf-ph">${ART.service(T.items[0] ? T.items[0].cat : 'Color')}</span><span class="cf-ht"><span class="tk-ok"><i></i>Confirmed</span><b class="cf-n">${T.items.map(s => s.name).join(' + ') || 'Color Treatment'}</b><small>Booking #${ref}</small></span>${ic('right', 18)}</button>
       <div class="cf-rows">
         <div class="rv-in">${apptParts({ d: S.book.day, mon: 'Apr', dow: dayName(S.book.day), range: timeRange(t0, T.min || 90), sub: `${FULL_DAY[dayName(S.book.day)]}, ${S.book.day} April · ${T.min || 90} min`, when: { act: `toast:Added to calendar|${dayName(S.book.day)}, ${S.book.day} Apr · ${t0}|cal`, label: '', aria: 'Add to calendar' },
-          st, staff: staffLabel(), role: st && st.role ? st.role : 'First available', staffTap: { go: 'c17', set: `staff=${st.id}`, aria: `${st.name}'s profile` }, sal, whereSub: 'Directions', whereTap: { map: sal.addr, aria: `Directions to ${sal.addr}, opens Google Maps` } })}</div>
+          st, staff: staffLabel(), role: st && st.role ? st.role : 'First available', staffTap: { go: 'c17', set: `staff=${st.id}`, aria: `${st.name}'s profile` }, sal, whereSub: 'Directions', whereTap: { go: 'c18a', set: `map=${sal.id}`, aria: `Directions to ${sal.addr}` } })}</div>
         <div class="cf-r"><span class="cf-ic">${ic('card', 20)}</span><span class="cf-t"><small>Payment</small><b>${payDone[S.book.pay] || 'Pay at the salon'}</b></span><span class="cf-amt"><b>${money(T.total)}</b>${saved > 0 ? `<small>You saved ${money(saved)}</small>` : ''}</span></div>
       </div>
       <div class="cf-foot"><span>${ic('shield', 16)}Free cancellation until ${dayName(S.book.day - 1)}, ${S.book.day - 1} Apr · ${t0}</span><span class="cf-fl"><button data-go="c29">Reschedule</button><button data-go="c30">Cancel</button></span></div>

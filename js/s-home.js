@@ -316,6 +316,77 @@ screen('c18', G2, 'Location details', { keepH1: true,
   }
 });
 
+// C18A Directions — the route drawn inside the app: map, travel mode, steps, and a guided walk-through on Start
+const MAPS = {
+  dt: { at: [350, 430], r: 45, h: [['W Georgia St', -230], ['Alberni St', -110], ['Robson St', 0, 1, 330], ['Haro St', 110], ['Barclay St', 220], ['Nelson St', 330]], v: [['Jervis St', -390], ['Bute St', -190], ['Thurlow St', 10], ['Burrard St', 210, 1], ['Hornby St', 410]], lx: -70, ly: 275,
+    park: [[-370, 240, 160, 70]], route: [[210, -110], [210, 0], [-150, 0]],
+    steps: [['Head southwest on Burrard St', '100 m', 0], ['Turn right onto Robson St', '300 m', 90]] },
+  mt: { at: [350, 480], r: 0, h: [['W 7th Ave', -240], ['W 8th Ave', -120], ['W Broadway', 0, 1, 285], ['W 10th Ave', 120], ['W 11th Ave', 240]], v: [['Trafalgar St', -390], ['Larch St', -190], ['Balsam St', 10], ['Vine St', 210], ['Yew St', 410]], lx: -90, ly: 180,
+    park: [[-170, 140, 160, 80]], route: [[300, -120], [210, -120], [210, 0], [-90, 0]],
+    steps: [['Head west on W 8th Ave', '1.8 km', 0], ['Turn left onto Vine St', '100 m', -90], ['Turn right onto W Broadway', '200 m', 90]] },
+  wf: { at: [410, 500], r: 45, h: [['Canada Place', -200, 1], ['W Cordova St', -100], ['W Hastings St', 0, 1], ['W Pender St', 110], ['Dunsmuir St', 220]], v: [['Burrard St', -200], ['Hornby St', -60], ['Howe St', 90], ['Granville St', 240, 1]], lx: 165, ly: 55, water: -255,
+    park: [[-180, -80, 100, 60]], route: [[-230, 0], [90, 0], [90, -200], [10, -200]],
+    steps: [['Head southeast on W Hastings St', '3.3 km', 0], ['Turn left onto Howe St', '250 m', -90], ['Turn left onto Canada Place', '50 m', -90]] }
+};
+const MODES = { Walk: [12, 0], Bike: [4, 0], Drive: [3, 2] };
+const mpMin = (km, m) => Math.max(1, Math.round(km * MODES[m][0] + MODES[m][1]));
+const mpSvg = (m, name) => {
+  const pts = m.route, d = 'M' + pts.map(p => p.join(' ')).join('L'), end = pts[pts.length - 1], up = -m.r;
+  const lab = (t, x, y, a, on) => `<text x="${x}" y="${y}" transform="rotate(${a} ${x} ${y})" class="mp-l${on ? ' on' : ''}" dy=".34em">${t}</text>`;
+  return `<svg viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map with the route to BeaHub ${name}"><g transform="translate(${m.at}) rotate(${m.r})">
+    ${m.water ? `<rect x="-1200" y="${m.water - 1200}" width="2400" height="1200" class="mp-w"/>` : ''}
+    ${m.park.map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" class="mp-pk"/>`).join('')}
+    ${m.h.map(([, y, on]) => `<path d="M-1200 ${y}H1200" class="mp-st${on ? ' on' : ''}"/>`).join('')}${m.v.map(([, x, on]) => `<path d="M${x} ${m.water ? m.water + 55 : -1200}V1200" class="mp-st${on ? ' on' : ''}"/>`).join('')}
+    ${m.h.map(([t, y, on, x]) => lab(t, x || m.lx, y, 0, on)).join('')}${m.v.map(([t, x, on]) => lab(t, x, m.ly, -90, on)).join('')}
+    <path d="${d}" class="mp-rc"/><path d="${d}" class="mp-r"/><path d="${d}" class="mp-rd" id="mp-rd" pathLength="100"/>
+    <g transform="translate(${end}) rotate(${up})"><ellipse cy="2" rx="12" ry="4" fill="rgb(30 20 26/.22)"/><path d="M0 0C-8-14-24-24-24-42a24 24 0 0 1 48 0C24-24 8-14 0 0Z" class="mp-pin"/><circle cy="-42" r="9" fill="#fff"/></g>
+    <g id="mp-me" transform="translate(${pts[0]})"><circle r="26" class="mp-hal"/><circle r="13" fill="#fff"/><circle r="9" class="mp-dot"/></g></g></svg>`;
+};
+screen('c18a', G2, 'Directions', {
+  nav: 'home', title: 'Directions', crumb: 'Salon',
+  render: () => {
+    const s = D.salons.find(x => x.id === S.cur.map) || salon(), m = MAPS[s.id], km = parseFloat(s.km), mode = S.mpMode || 'Walk', go = S.mpGo;
+    const [a, unit] = m.steps[0], list = [...m.steps.map(x => [x[0], x[1], x[2]]), [`BeaHub ${s.name}`, s.addr]];
+    return `<div class="split mp"><section class="mp-map" aria-label="Map">${mpSvg(m, s.name)}
+      ${go ? `<div class="mp-now" role="status"><span class="mp-ar" id="mp-ar">${go === 'done' ? ic('check', 22) : `<i style="transform:rotate(${m.steps[0][2]}deg)">${ART_UP}</i>`}</span><span><b id="mp-t">${go === 'done' ? "You've arrived" : a}</b><small id="mp-d">${go === 'done' ? `BeaHub ${s.name}` : unit}</small></span></div>` : ''}</section>
+      <aside class="side"><section class="card mp-c"><div class="mp-hd"><span><small>${go === 'done' ? 'You are at' : 'To'} BeaHub ${s.name}</small><h2>${mpMin(km, mode)} min <em>${s.km}</em></h2></span><span class="lc2-st ${s.open ? 'ok' : 'off'}"><i></i>${s.open ? 'Open now' : s.until.replace(/^Closed · opens/, 'Opens')}</span></div>
+        <div class="mp-m" role="radiogroup" aria-label="How you are travelling">${Object.keys(MODES).map(k => `<button role="radio" aria-checked="${k === mode}" class="${k === mode ? 'on' : ''}" data-act="mpMode:${k}"><b>${k}</b><small>${mpMin(km, k)} min</small></button>`).join('')}</div>
+        ${go === 'done' ? btn('Check in', { ic: 'qr', full: true, go: 'c32' }) : go ? btn('End route', { k: 'ghost', ic: 'x', full: true, act: 'mpEnd' }) : btn('Start', { ic: 'nav', full: true, act: 'mpStart' })}</section>
+      <section class="card mp-c"><ol class="mp-s">${list.map(([t, d, r], i) => `<li data-mp="${i}"><span class="mp-n">${r === undefined ? ic('pin', 18) : `<i style="transform:rotate(${r}deg)">${ART_UP}</i>`}</span><span><b>${t}</b><small>${d}</small></span></li>`).join('')}</ol></section>
+      <a class="mp-g" href="${mapUrl(s.addr)}" target="_blank" rel="noopener">Open in Google Maps${ic('out', 14)}</a></aside></div>`;
+  },
+  mount: () => {
+    if (S.mpGo === 'done') mpAt(1); else if (S.mpGo) mpRun();
+  }
+});
+const ART_UP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5.500 11.500 12 5l6.500 6.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const mpMap = () => MAPS[(D.salons.find(x => x.id === S.cur.map) || salon()).id];
+// place the dot at a share (0–1) of the route; returns the step it is on
+const mpAt = f => {
+  const m = mpMap(), P = m.route, L = P.slice(1).map((p, i) => Math.hypot(p[0] - P[i][0], p[1] - P[i][1])), T = L.reduce((a, b) => a + b, 0);
+  let x = f * T, i = 0; while (i < L.length - 1 && x > L[i]) x -= L[i++];
+  const k = Math.min(1, x / L[i]), me = document.getElementById('mp-me'); if (!me) return -1;
+  me.setAttribute('transform', `translate(${P[i][0] + (P[i + 1][0] - P[i][0]) * k} ${P[i][1] + (P[i + 1][1] - P[i][1]) * k})`);
+  document.getElementById('mp-rd').style.strokeDasharray = `${f * 100} 200`;
+  document.querySelectorAll('.mp-s li').forEach(li => { li.classList.toggle('done', +li.dataset.mp < i || f >= 1); li.classList.toggle('on', +li.dataset.mp === (f >= 1 ? P.length - 1 : i)); });
+  return i;
+};
+let mpT = 0;
+const mpRun = () => {
+  const id = ++mpT, t0 = performance.now(), m = mpMap(), ms = 3200 * m.steps.length; let was = 0;
+  const tick = t => {
+    if (id !== mpT || S.mpGo !== true || !document.getElementById('mp-me')) return;
+    const f = Math.min(1, (t - t0) / ms), i = mpAt(f);
+    if (i > 0 && i !== was) { was = i; const s = m.steps[i]; document.getElementById('mp-t').textContent = s[0]; document.getElementById('mp-d').textContent = s[1]; document.getElementById('mp-ar').firstElementChild.style.transform = `rotate(${s[2]}deg)`; }
+    if (f < 1) requestAnimationFrame(tick); else { S.mpGo = 'done'; rerender(); }
+  };
+  requestAnimationFrame(tick);
+};
+ACT.mpMode = k => { S.mpMode = k; rerender(); };
+ACT.mpStart = () => { S.mpGo = true; rerender(); requestAnimationFrame(() => document.querySelector('.mp-map').scrollIntoView({ block: 'center' })); }; // on a phone the map comes back into view
+addEventListener('hashchange', () => { if (!location.hash.startsWith('#c18a')) { S.mpGo = false; mpT++; } });
+ACT.mpEnd = () => { S.mpGo = false; mpT++; rerender(); };
+
 const GIFT3D = `<svg viewBox="0 0 260 240" width="100%" height="100%"><defs>
 <linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4DCE7"/></linearGradient>
 <linearGradient id="gs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F7E4EC"/><stop offset="1" stop-color="#E8C2D3"/></linearGradient>

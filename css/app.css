@@ -7701,3 +7701,37 @@ a.ct-act{gap:8px;cursor:pointer}a.ct-act:not(.dark){color:var(--ink)}html body a
 /* "Add photos" tile: dashed outline drawn as an SVG inset 1px inside the tile (never clipped at a fractional edge); short, fine dashes */
 html body .ph-add label:not(#_ph):not(#_p2){border:0!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='1' y='1' rx='15' ry='15' fill='none' stroke='%23E18AAE' stroke-width='1.6' stroke-dasharray='4 3.5' stroke-linecap='round' style='width:calc(100%25 - 2px);height:calc(100%25 - 2px)'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-size:100% 100%!important}
 html body .ph-add label:not(#_ph):not(#_p2):hover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='1' y='1' rx='15' ry='15' fill='none' stroke='%23CE3A7A' stroke-width='1.6' stroke-dasharray='4 3.5' stroke-linecap='round' style='width:calc(100%25 - 2px);height:calc(100%25 - 2px)'/%3E%3C/svg%3E")!important}
+
+/* ===== C18A Directions inside the app (Triet 28 Dec) ===== */
+.mp-map{position:relative;overflow:hidden;min-width:0;height:min(46vh,420px);border-radius:20px;background:#EFEAE4;box-shadow:inset 0 0 0 1px rgb(30 20 26/.06)}
+.mp-map>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mp-w{fill:#CFE0E8}.mp-pk{fill:#D7E5C8}
+.mp-st{fill:none;stroke:#FBF9F6;stroke-width:24}.mp-st.on{stroke:#fff;stroke-width:36}
+.mp-l{font:500 17px var(--sans,"Be Vietnam Pro",sans-serif);fill:#8B7F78;text-anchor:middle}.mp-l.on{font-weight:600;fill:#4E433D}
+.mp-rc,.mp-r,.mp-rd{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mp-rc{stroke:#fff;stroke-width:20}.mp-r{stroke:#D43D80;stroke-width:11}.mp-rd{stroke:#E9B3CB;stroke-width:11;stroke-dasharray:0 200}
+.mp-pin{fill:#1E1418}.mp-hal{fill:rgb(75 130 40/.2)}.mp-dot{fill:#4F8A2B}
+.mp-now{position:absolute;left:12px;right:12px;top:12px;display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;color:#fff;background:#18141A;box-shadow:0 12px 24px -12px rgb(12 10 13/.5)}
+.mp-now>span:last-child{display:grid;gap:2px;min-width:0}.mp-now b{font-size:15px;line-height:1.3;font-weight:600}.mp-now small{font-size:13px;color:rgb(255 255 255/.72)}
+.mp-ar{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:rgb(255 255 255/.12)}
+.mp-ar i,.mp-n i{display:grid;transition:transform .35s}.mp-ar i svg{width:22px;height:22px}.mp-n i svg{width:18px;height:18px}
+html body .view .mp-c:not(#_mp){display:grid;gap:12px;padding:16px!important}
+.mp-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.mp-hd small{font-size:13px;color:var(--mut)}
+html body .view .mp-hd h2:not(#_mp){margin:2px 0 0;font:600 24px/1.2 var(--sans,"Be Vietnam Pro",sans-serif);color:var(--ink)}
+.mp-hd em{font-style:normal;font-weight:500;font-size:15px;color:var(--mut)}
+.mp-m{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mp-m button{display:grid;gap:2px;justify-items:center;padding:8px;min-height:48px;border-radius:12px;border:1px solid var(--hair);background:var(--surf);font:inherit;color:var(--ink);cursor:pointer}
+.mp-m b{font-size:14px;font-weight:600}.mp-m small{font-size:12px;color:var(--mut)}
+.mp-m .on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.mp-m button:focus-visible,.mp-g:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.mp-s{list-style:none;margin:0;padding:0;display:grid}
+.mp-s li{display:flex;align-items:center;gap:12px;padding:12px 0;transition:opacity .2s}
+.mp-s li:first-child{padding-top:0}.mp-s li:last-child{padding-bottom:0}.mp-s li+li{border-top:1px solid var(--div)}
+.mp-s li>span:last-child{display:grid;gap:2px;min-width:0}.mp-s b{font-size:14px;line-height:1.35;font-weight:600}.mp-s small{font-size:13px;color:var(--mut)}
+.mp-n{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:var(--bg);color:var(--ink)}
+.mp-s .done{opacity:.5}.mp-s .on{opacity:1}.mp-s .on .mp-n{color:#fff;background:#18141A}.mp-s .on .mp-n svg{color:#fff}
+.mp-g{justify-self:center;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;font-size:13px;font-weight:600;color:var(--mut);text-decoration:none}.mp-g:hover{color:var(--ink)}
+.dtwo .mp-map{height:calc(100vh - 120px);max-height:640px}
+.cmp:not(.duo) .mp-map{height:min(34vh,320px)}
+.cmp:not(.duo) .mp-map:has(.mp-now)>svg{height:calc(100% + 80px)} /* keeps the pin clear of the banner */
