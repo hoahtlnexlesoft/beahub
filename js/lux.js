@@ -136,7 +136,8 @@ function vcSheet(ctx) {
   <div class="sh-sheet vc-sheet" role="dialog" aria-modal="true" aria-labelledby="vc-t">
     <span class="sh-grab" aria-hidden="true"></span>
     <div class="between"><h2 id="vc-t" class="sh-t">Your vouchers</h2><button class="sh-x" data-act="vcClose" aria-label="Close">${ic('x', 18)}</button></div>
-    <label class="vc-in">${ic('tag', 18)}<input id="vc-code" placeholder="Have a code? Enter it here" aria-label="Voucher code" autocapitalize="characters" autocomplete="off"><button type="button" data-act="vcApply:${ctx}">Apply</button></label>
+    <label class="vc-in">${ic('tag', 18)}<input id="vc-code" placeholder="Have a code? Enter it here" aria-label="Voucher code" aria-describedby="vc-err" autocapitalize="characters" autocomplete="off"><button type="button" data-act="vcApply:${ctx}">Apply</button></label>
+    <p class="vc-err" id="vc-err" role="alert" hidden>${ic('alert', 16)}<span></span></p>
     <p class="vt-note">One voucher per ${ctx === 'shop' ? 'order' : 'booking'}.${ctx === 'book' ? ' Points can be combined with a voucher.' : ''}</p>
     <div class="vt-list">${c.list().map((v, i) => vcTicket(v, i, v.code === code, ctx)).join('')}</div>
     ${code ? `<button class="btn full" data-act="vcClose">Use ${code}</button>` : `<button class="btn quiet full" data-act="vcClose">Close</button>`}
@@ -153,9 +154,20 @@ ACT.vcPick = a => {
   const btn = sh.querySelector('.btn.full');
   if (btn) { btn.className = cur ? 'btn full' : 'btn ghost full'; btn.textContent = cur ? `Use ${cur}` : 'Close'; }
 };
-ACT.vcApply = ctx => { const i = document.getElementById('vc-code'), code = (i.value || '').trim().toUpperCase(), c = VC_CTX[ctx];
-  if (c.list().some(v => v.code === code) || D.vouchers.some(v => v.code === code && (ctx === 'book' ? !v.shopOnly : true))) { c.set(code); S.vcSheet = null; rerender(); toast('Voucher applied', code, 'tag'); }
-  else { i.closest('.vc-in').classList.add('bad'); toast("That code doesn't work", 'Check the spelling or pick a voucher below', 'info'); } };
+// Typed codes: the answer shows right under the field, inside the sheet (a toast behind the sheet looked like nothing happened) (Triet 28 Dec)
+const vcErr = (code, ctx) => { const v = D.vouchers.find(x => x.code === code);
+  if (!code) return 'Enter your code first.';
+  if (!v) return `We can't find “${code}”. Check the spelling or pick a voucher below.`;
+  if (ctx === 'book' && v.shopOnly) return `${code} only works on shop orders.`;
+  if (ctx === 'shop' && !VC_CTX.shop.list().includes(v)) return `${code} only works on salon bookings.`;
+  return ''; };
+const vcSay = msg => { const box = document.querySelector('.vc-sheet .vc-in'), p = document.getElementById('vc-err'), i = document.getElementById('vc-code'); if (!box || !p) return;
+  box.classList.toggle('bad', !!msg); p.hidden = !msg; p.lastElementChild.textContent = msg; i.setAttribute('aria-invalid', !!msg); };
+ACT.vcApply = ctx => { const i = document.getElementById('vc-code'), code = (i.value || '').trim().toUpperCase(), msg = vcErr(code, ctx);
+  if (msg) { vcSay(msg); i.focus({ preventScroll: true }); return; }
+  VC_CTX[ctx].set(code); S.vcSheet = null; rerender(); toast('Voucher applied', `${code} · you save ${money(VC_CTX[ctx].save())}`, 'check'); };
+document.addEventListener('input', e => { if (e.target.id === 'vc-code') vcSay(''); });
+document.addEventListener('keydown', e => { if (e.target.id === 'vc-code' && e.key === 'Enter') { e.preventDefault(); e.target.closest('.vc-in').querySelector('button').click(); } });
 
 // ===== One date picker for the whole app: a bottom sheet with the iOS-style wheel (same as Personal info → Date of birth) =====
 const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];

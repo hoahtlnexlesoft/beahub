@@ -7183,3 +7183,10 @@ html body:not(.cmp):not(.duo) .view.view>.wrap>.md2>:is(.md2-l,.md2-r):not(#_a):
 .od-steps li.done i{background:var(--leaf,#7BB441)!important;border-color:var(--leaf,#7BB441)!important}
 .od-steps li.done::before{background:var(--leaf,#7BB441)!important}
 .od-steps li.done i::after{content:"";width:9px;height:5px;border:solid #fff;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+
+/* Voucher sheet: the reason a code was refused, right under the field (Triet 28 Dec) */
+html body .vc-sheet .vc-err{display:flex;align-items:flex-start;gap:8px;margin:0;font-size:13px;line-height:1.4;font-weight:500;color:var(--bad);text-align:left}
+html body .vc-sheet .vc-err[hidden]{display:none}
+html body .vc-sheet .vc-err svg{flex:none;margin-top:1px}
+html body .vc-sheet .vc-err span{min-width:0;overflow-wrap:anywhere}
+html body .vc-sheet .vc-in.bad{outline-color:var(--bad)!important}

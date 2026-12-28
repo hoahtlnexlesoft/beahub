@@ -174,7 +174,7 @@ screen('c39', G4, 'Your bag', {
 ACT.rm = id => { delete S.bag[id]; rerender(); toast('Removed from bag', prd(id).name, 'trash'); };
 ACT.bq = a => { const [id, d] = a.split(':'); S.bag[id] = Math.max(0, Math.min(9, (S.bag[id] || 0) + +d)); if (!S.bag[id]) delete S.bag[id]; rerender(); };
 ACT.shopPick = c => { S.shopVoucher = S.shopVoucher === c ? null : c; rerender(); if (S.shopVoucher) toast('Voucher applied', c, 'tag'); };
-ACT.shopV = () => { if (S.shopVoucher) { S.shopVoucher = null; rerender(); return; } const v = (document.getElementById('bag-v').value || '').trim().toUpperCase(); if (D.vouchers.some(x => x.code === v)) { S.shopVoucher = v; rerender(); toast('Voucher applied', v, 'tag'); } else { const i = document.getElementById('bag-v'); i.style.borderColor = 'var(--bad)'; toast('That code does not work', 'Try WELCOME10', 'alert'); } };
+ACT.shopV = () => { if (S.shopVoucher) { S.shopVoucher = null; rerender(); return; } const v = (document.getElementById('bag-v').value || '').trim().toUpperCase(); const why = vcErr(v, 'shop'); if (!why) { S.shopVoucher = v; rerender(); toast('Voucher applied', v, 'tag'); } else { const i = document.getElementById('bag-v'); i.style.borderColor = 'var(--bad)'; toast("That code didn't work", why, 'alert'); } };
 
 const cardLabel = { visa: 'Visa ending 4242 · default', mc: 'Mastercard ending 1881', gift: 'Gift card GC-8842-0192' };
 screen('c40', G4, 'Checkout', {
