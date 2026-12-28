@@ -188,7 +188,7 @@ and publish every file that differs (patch mode) — not just the ones you touch
 
 ### Overlays
 
-- Phone and Duo folded: anything you enter, choose or read (password, address, card, terms, pickers) opens as a sheet from the bottom, via `sheet(icon, title, body)`, closed with X. Only a plain yes/no question (Sign out? Delete? Cancel visit?) sits in the middle, via `dialog()`. On iPad both are centred. Every overlay covers the tab bar.
+- Every overlay opens in the same place, never in the middle (Triet 28 Dec: "tôi thích nó nằm right/bottom hơn"). Phone and Duo folded: a sheet from the bottom edge. Duo open, iPad and the staff app: a 400-wide card at the bottom right. `sheet(icon, title, body)` for anything you enter, choose or read (closed with X); `dialog(html)` for yes/no questions (Sign out? Remove card? Cancel visit?). Both get the grab handle. Every overlay covers the tab bar.
 - A sheet's header is the title and the X only, no icon beside the title (Triet 28 Dec: "bỏ icon này"). The `icon` argument is kept but not drawn.
 - The space under the page header equals the space above it: 24 on Duo (folded and open), 16 on phone, 20 on iPad. It is set once in `glassHeader()` (`js/lux.js`); never add padding above the first block of a page. Check with `python3 tools/header-gap-audit.py` (Triet 28 Dec).
 
@@ -200,7 +200,7 @@ and publish every file that differs (patch mode) — not just the ones you touch
 - Outer margin is 24 on every side, folded and open.
 - The swing (1 s) shows only finished stills of the app, never the live page. No dark screen, no loading state, first and last frame equal the resting device.
 - The splash is not redrawn on fold, so the logo animation plays once.- Search (C11, C11B): one ordered list — field, then the left part (recent, categories, help / first result group / no-result message), then the right part (trending or the other groups). Stacked on phones and folded Duo; side by side on the open Duo, with the right part starting level with the field. Empty result groups are not shown; one single group gets the trending list beside it.
-- Sheets on the open Duo are as wide as the screen and cut at the hinge (`Duo.sheets` in js/duo.js): left = what it is about, right = what to do and the button. Choices sit in two columns. The order of the content is the same as folded, so folding stacks it back. Yes/no questions stay small centred alerts.
+- Sheets on the open Duo keep their phone layout and float on the right. Yes/no questions open in the same place.
 - One-task pages: no card frame. C62 (has a form): stacked when folded, one part on each side of the hinge when open. C70 and C71 (message only): one stack, Bea above the text, in the middle of the screen on every device; on the open Duo the gap between the two buttons falls on the hinge.
 - Section titles sit on the card they name: 6 between title and card (`--tt`), and the gap above is the normal block gap plus 8 (`--ts`), on every page and device. Titles line up with the card's left edge. Check with `python3 tools/title-gap-audit.py`.
 - C59 on the open Duo is the iPad landscape layout: form left, card preview and payment right.

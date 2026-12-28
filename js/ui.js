@@ -144,13 +144,13 @@ function toast(t, d = '', icn = 'check') {
 }
 function dialog(html) {
   const s = document.createElement('div');
-  s.className = 'scrim'; s.innerHTML = `<div class="dlg" role="dialog" aria-modal="true">${html}</div>`;
+  s.className = 'scrim sheet'; s.innerHTML = `<div class="dlg" role="dialog" aria-modal="true">${html.includes('sh-grab') ? '' : '<div class="sh-grab"></div>'}${html}</div>`;
   s.addEventListener('click', e => { if (e.target === s || e.target.closest('[data-close]')) s.remove(); });
   document.body.appendChild(s); queueMicrotask(() => Duo.sheets()); // after the caller has marked it as a sheet
   const d = s.firstElementChild; d.tabIndex = -1; d.focus({ preventScroll: true }); // focus the dialog itself, so no button opens with a ring
   return s;
 }
-// Enter, choose or look at something = sheet from the bottom (centred on iPad). A plain yes/no question = dialog() in the middle.
+// Every overlay opens in one place, yes/no questions too (Triet 28 Dec): a sheet from the bottom on phone and Duo folded, a card at the bottom right on Duo open and iPad. Nothing opens in the middle.
 function sheet(icon, title, body) {
   const s = dialog(`<div class="sh-grab"></div><header class="sh-h"><h2>${title}</h2><button class="sh-x" data-close aria-label="Close">${ic('x', 18)}</button></header>${body}`);
   s.classList.add('sheet'); setTimeout(() => s.querySelector('input')?.focus({ preventScroll: true }), 300);

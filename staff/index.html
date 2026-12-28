@@ -34,6 +34,9 @@ body:not(.native){--sat:26px}.screen:has(.srail) .sbar>:first-child{color:#fff}
 #app{flex:1;min-height:0;position:relative}
 .screen #toasts{position:absolute}
 .screen .scrim{position:absolute}
+/* like the customer app: every dialog opens at the bottom right of the iPad screen, not in the middle (Triet 28 Dec) */
+html body .screen .scrim.sheet:not(#_shr):not(#_st){position:absolute!important;display:block!important;padding:0!important}
+html body .screen .scrim.sheet>.dlg.dlg:not(#_shr):not(#_st){position:absolute!important;left:auto!important;top:auto!important;right:24px!important;bottom:24px!important;width:400px!important;max-width:calc(100% - 48px)!important;max-height:calc(100% - 48px)!important;margin:0!important;border-radius:28px!important;transform:none!important;overflow:auto;animation:shr-in .34s cubic-bezier(.2,.8,.2,1) both!important}
 body.native #device{position:fixed;inset:0;transform:none!important;border-radius:0;padding:0;box-shadow:none;width:auto!important;height:auto!important}
 body.native .screen{border-radius:0}body.native .sbar{display:none}body.native .tb,body.native #device::before{display:none}
 /* ---------- staff shell ---------- */
