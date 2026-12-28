@@ -7601,3 +7601,5 @@ body.duo.dfold .auth .form .lead{font-size:13.5px!important}
 html body .auth .soc-row:not(#_so):not(#_s2){display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
 html body .auth .soc-row:not(#_so) .soc{width:100%!important;min-width:0;justify-content:center}
 html body .auth .soc-row .soc-pre{display:none!important}
+/* Welcome (C03): the main button and the Apple / Google buttons share one height and type size on every device */
+html body .obx .obx-body .obx-cta.full:not(#_so):not(#_s2),html body .obx .obx-row .obx-glass:not(#_so):not(#_s2){height:46px!important;min-height:46px!important;padding-block:0!important;font-size:14px!important}
