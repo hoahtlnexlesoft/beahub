@@ -297,7 +297,7 @@ screen('c32', G3, 'Check-in', {
         <p class="ci4-cap">Show this code at reception, or tap when you arrive.</p>
         <button class="btn full ci4-btn" data-act="checkin">${ic('check', 20)}I'm at reception</button>`,
       'Checked in': `<div class="ci2-state">${succ()}<h2>You're checked in</h2><p>Take a seat. ${st.name} will be with you shortly.</p></div>`,
-      Expired: `<div class="ci2-state">${ciDial('expired')}<h2>This code has expired</h2><p>Codes last 60 seconds. Get a fresh one.</p></div><button class="btn full ci4-btn" data-act="tab:ci:Ready">${ic('refresh', 20)}Get a new code</button>`,
+      Expired: `<div class="ci2-state">${ciDial('expired')}<h2>This code has expired</h2><p>Codes last 60 seconds. Get a fresh one.</p></div><button class="btn full ci4-btn" data-act="ciNew">${ic('refresh', 20)}Get a new code</button>`,
       'Too early': `<div class="ci2-state">${ciDial('early')}<h2>Check-in opens at 8:00 AM</h2><p>Come back on Sat, 4 Apr, two hours before your visit.</p></div>`
     }[mode];
     const chip = { Ready: '<span class="ci2-chip ok"><i></i>Check-in open</span>', 'Checked in': '<span class="ci2-chip ok"><i></i>Checked in</span>', Expired: '<span class="ci2-chip warn"><i></i>Code expired</span>', 'Too early': '<span class="ci2-chip"><i></i>Opens 8:00 AM</span>' }[mode];
@@ -315,9 +315,16 @@ screen('c32', G3, 'Check-in', {
   mount: () => {
     if (!document.getElementById('ci-code')) return;
     let t = 60; const r = document.getElementById('ci-r');
-    every(() => { const el = document.getElementById('ci-t'); if (!el) return; t--; if (t <= 0) { t = 60; S.ciCode = String(1000 + Math.floor(Math.random() * 9000)); document.getElementById('ci-code').textContent = S.ciCode; } el.textContent = `New in ${t}s`; r.style.strokeDashoffset = 628.4 * (1 - t / 60); }, 1000);
+    every(() => { const el = document.getElementById('ci-t'); if (!el) return; t--; if (t <= 0) { t = 60; document.getElementById('ci-code').textContent = ciFresh(); } el.textContent = `New in ${t}s`; r.style.strokeDashoffset = 628.4 * (1 - t / 60); }, 1000);
   }
 });
+// Expired → a different code, a full 60 seconds, and the live pass again; the button shows it is working meanwhile
+const ciFresh = () => { let c; do c = String(1000 + Math.floor(Math.random() * 9000)); while (c === (S.ciCode || '5708')); return (S.ciCode = c); };
+ACT.ciNew = () => {
+  const b = document.querySelector('.ci4-btn'); if (!b || b.classList.contains('ci4-load')) return;
+  b.classList.add('ci4-load'); b.setAttribute('aria-busy', 'true'); b.innerHTML = `${ic('refresh', 20)}Getting your code`;
+  setTimeout(() => { ciFresh(); S.tab.ci = 'Ready'; if (b.isConnected) { rerender(); toast('New code ready', 'Show it at reception within 60 seconds', 'check'); } }, 800);
+};
 ACT.checkin = () => { S.checkedIn = true; S.tab.ci = 'Checked in'; rerender(); toast('Checked in', 'Emily knows you are here', 'check'); };
 
 // one receipt per payment (S.cur.rc): Payments & receipts (C49) shows the chosen one beside its list

@@ -7692,3 +7692,5 @@ html body .ci4 .ci4-btn:not(#_ci){width:100%!important;max-width:none!important;
 
 /* C32 states: gold dial in place of the white plate art */
 .ci4-dial{display:block;width:124px;height:124px;margin-bottom:4px}
+.ci4-load svg{animation:ci4spin .8s linear infinite}@keyframes ci4spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ci4-load svg{animation:none}}
