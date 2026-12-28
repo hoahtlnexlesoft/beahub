@@ -7632,3 +7632,11 @@ html body .view .srn-hero:not(#_a):not(#_b){margin-top:12px!important}
 .dtwo .nt-wrap[data-duo-grid]>.nt-sec:only-of-type{grid-column:1}
 .dtwo .nt-wrap[data-duo-grid]>.lx-card{grid-column:1/-1}
 .dtwo .nt-wrap[data-duo-grid]>.nt-foot{grid-column:1/-1;justify-self:center}
+/* Search on iPad portrait (C11, C11B, Triet 28 Dec "làm giống iphone 16"): one column in the phone's order, in every state, so typing never moves the field */
+html body.tport .dtwo .view>.wrap:has(>.sr-pg):not(#_a):not(#_b){grid-template-columns:minmax(0,1fr)!important}
+html body.tport .dtwo #res :is(.split>.sec,.sr-trend,.sr-l,.sr-r,.srn-l,.srn-r):not(#_a):not(#_b),html body.tport .dtwo #res>:is(.split,.sr-res,.srn)>*:not(#_a):not(#_b){grid-column:1!important;grid-row:auto!important}
+html body.tport .dtwo .srn-hero:not(#_a):not(#_b){padding:0 12px 12px!important}
+html body.tport .dtwo .srn-hero h2:not(#_a){font-size:24px!important}
+html body.tport .dtwo .srn-hero p:not(#_a){font-size:15px;max-width:40ch}
+html body.tport .dtwo .srn-chip:not(#_a){min-height:44px;padding:0 16px 0 13px;gap:7px;font-size:14px}
+html body.tport .dtwo .view>.wrap>.sr-pg:not(#_a):not(#_b){max-width:none!important;width:100%!important;justify-self:stretch!important}
