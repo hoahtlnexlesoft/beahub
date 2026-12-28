@@ -18,7 +18,7 @@ J = r"""()=>{
  const nm=x=>x.tagName.toLowerCase()+'.'+[...x.classList].slice(0,3).join('.'), res=[];
  for(const a of B){ if(!a.s||a.h<34||a.e.closest('.chips,.srn-chips,.otp,.ss-row,.lx-scroll')) continue; // next block below in the same column
    const n=B.filter(b=>b!==a&&b.t>=a.b-6&&Math.min(a.r,b.r)-Math.max(a.l,b.l)>Math.min(a.r-a.l,b.r-b.l)*.5).sort((x,y)=>x.t-y.t)[0];
-   if(!n||(n.s?n.h<34:!n.e.closest('.note,p'))) continue; if(n.e.matches('.sum-ch')) continue;
+   if(!n||(n.s?n.h<34:!n.e.closest('.note,p'))) continue; if(n.e.matches('.sum-ch')||n.e.closest('.srn-hero')) continue; // C11b: the picture stands 24 clear of the field
    let c=a.e; while(c&&!c.contains(n.e)) c=c.parentElement; let x=a.e; while(x.parentElement!==c) x=x.parentElement; let y=n.e; while(y.parentElement!==c) y=y.parentElement;
    const C=cs(c); if(c===view||c.id==='app') continue;
    if(x.matches('.between,h2,h3,.flabel,.eyebrow')&&x.querySelector('h2,h3,.eyebrow')) continue; // a title over its card

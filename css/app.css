@@ -7623,3 +7623,5 @@ html body.tport .dtwo .view .wrap .sbox.sr-pg:not(#_sr),html body.tport .dtwo .v
 html body.tport .dtwo #res>.split>.sr-trend:not(#_sr),html body.tport .dtwo .sr-res>.sr-r:not(#_sr),html body.tport .dtwo .srn-r:not(#_sr){grid-column:1!important;grid-row:auto!important}
 /* iPad portrait: the tab bar is a compact pill centred at the bottom, not stretched edge to edge */
 html body.tport .tshell>.tabs:not(#_tp):not(#_t2){left:50%!important;right:auto!important;width:min(460px,calc(100% - 48px))!important;transform:translateX(-50%)!important}
+/* C11b: the picture stands clear of the search field, on every device (Triet 28 Dec) */
+html body .view .srn-hero:not(#_a):not(#_b){margin-top:12px!important}
