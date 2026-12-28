@@ -7840,20 +7840,13 @@ html body .view .mp-hd h2:not(#_mp){margin:2px 0 0;font:600 24px/1.2 var(--sans,
 .cmp:not(.duo) .mp-map{height:min(34vh,320px)}
 .cmp:not(.duo) .mp-map:has(.mp-now)>svg{height:calc(100% + 80px)} /* keeps the pin clear of the banner */
 
-/* iPad landscape: menu in the header (Triet 28 Dec, chosen over the side rail). Title left, menu in the middle, search / bell / bag right; the page has the full width in two equal halves */
+/* iPad landscape (Triet 28 Dec): the phone's menu at the bottom, search / bell / bag in the header, the page at full width in two equal halves */
 html body.tland.cmp{--duo-g:24px;--duo-l:calc((100vw - 72px)/2)}
 html body.tland .dshell.dshell.dshell.dtwo:not(#_tp){grid-template-columns:minmax(0,1fr)!important}
 html body.tland .dshell .main>.dtop:not(#_tp){padding-left:24px!important;padding-right:24px!important}
 html body.tland .dshell .main>.view:not(#_tp){padding-left:24px!important;padding-right:24px!important}
-.tnav{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:2px;height:52px;padding:4px;border-radius:999px;background:light-dark(rgb(255 255 255/.94),rgb(44 36 45/.94));box-shadow:0 0 0 1px light-dark(rgb(43 26 43/.05),rgb(255 255 255/.08)),0 10px 28px -16px rgb(43 26 43/.4)}
-.tnav .tn{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 15px 0 12px;border-radius:999px;font-size:13.5px;font-weight:600;letter-spacing:-.005em;color:var(--mut);white-space:nowrap;cursor:pointer;transition:background-color .2s ease,color .2s ease}
-.tnav .tn svg,.tnav .tn .tab-ic{width:20px!important;height:20px!important;flex:none}
-.tnav .tn:hover{color:var(--ink);background:light-dark(rgb(43 26 43/.04),rgb(255 255 255/.06))}
-.tnav .tn.on{color:var(--rink);background:var(--rsoft)}
-.tnav .tn:focus-visible{outline:2px solid var(--rose);outline-offset:-2px}
 html body.tland .dtop>.ibtn[data-go]:not(#_tp){width:44px!important;height:44px!important}html body.tland .dtop>.ibtn[data-go]:not(#_tp) svg.i{width:21px!important;height:21px!important}
 html body.tland .dtwo .view .ofn:not(#_a):not(#_b){grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px} /* C69: the same two halves as every page */
-.tnav.sm .tn:not(.on) :is(svg,.tab-ic){display:none}.tnav.sm .tn:not(.on){padding:0 14px} /* 1024-wide iPads: words only, as in Apple's own tab bar, so long page titles stay clear */
 html body.tport.tpc .gfd>:is(.gfd-b,.gfd-w):not(#_p1):not(#_p2):not(#_p3){display:contents!important}
 html body.tport.tpc .gfd .gfd-a>.cc2:not(#_p1){width:100%!important;max-width:none!important;aspect-ratio:auto!important;height:248px!important;padding:24px!important;border-radius:22px 22px 0 0!important;box-shadow:none!important}
 html body.tport.tpc .gfd .gfd-c:not(#_p1){margin-top:calc(var(--gap)*-1)!important;border-radius:0 0 22px 22px!important;border-top:0!important;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:1fr auto auto 1fr;column-gap:24px;row-gap:6px;align-items:center;padding:24px!important;order:1}
@@ -7893,3 +7886,10 @@ html body.tport.tpw .lx:has(>.lx-rwtop)>.lx-split>.lx>.lx-card:not(#_p1){display
 html body.tport.tpw .lx:has(>.lx-rwtop)>.lx-split>.lx>.lx-card>.lx-list:not(#_p1){flex:1;display:grid!important;grid-auto-rows:1fr;align-items:stretch}
 html body.tport.tpw .lx:has(>.lx-rwtop) .hpw-art:not(#_p1){width:92px!important;right:10px!important;bottom:10px!important}
 html body.tport.tpw .lx:has(>.lx-rwtop) .hpw .lx-steps li:last-child>div:not(#_p1){padding-right:104px!important}
+html body.tland .dshell>.main{position:relative}
+html body.tland .tshell>.tabs:not(#_tp):not(#_t2){left:50%!important;right:auto!important;width:min(460px,calc(100% - 48px))!important;transform:translateX(-50%)!important;bottom:20px!important}
+html body.tland .dshell .main>.view:not(#_tp):not(:has(.md2)){padding-bottom:124px!important}
+html body.tland .view.view>.wrap>.md2>:is(.md2-l,.md2-r):not(#_a):not(#_b):not(#_c):not(#_d){padding-bottom:124px!important}
+/* the sticky total + button stands above the menu, never behind it */
+html body.tland .dshell .main .lx-bar2.dock:not(#_p1):not(#_p2){left:0!important;right:0!important;bottom:118px!important;width:min(560px,calc(100% - 48px))!important;margin-inline:auto!important;transform:none!important}
+html body.tland .dshell .main>.view:not(#_tp):not(#_p1):has(~.tshell .lx-bar2.dock){padding-bottom:220px!important}
