@@ -68,8 +68,8 @@ const D = {
     { id: 'ORD-001', date: [14, 'FEB'], items: '2 × Silk Repair Shampoo', n: 2, total: 64.00, st: 'Completed' }
   ],
   payments: [
-    { m: 'April 2026', rows: [['Color Treatment · Downtown', 'Sat, 4 Apr · Visa 4242', 'Paid', 132.04, 'c33', 'Appointments'], ['ORD-003 · Shop', 'Mon, 6 Apr · Visa 4242', 'Pending', 92.66, 'c42', 'Orders']] },
-    { m: 'February 2026', rows: [['Glow Facial · Downtown', 'Thu, 12 Feb · Visa 4242', 'Paid', 107.35, 'c33', 'Appointments'], ['Gift card purchase', 'Sun, 1 Feb · Visa 4242', 'Paid', 50.00, 'c58', 'Orders']] }
+    { m: 'April 2026', rows: [['Color Treatment · Downtown', 'Sat, 4 Apr · Visa 4242', 'Paid', 132.04, 'c33', 'Appointments', 'rc=ct'], ['ORD-003 · Shop', 'Mon, 6 Apr · Visa 4242', 'Pending', 92.66, 'c42', 'Orders', 'order=ORD-003']] },
+    { m: 'February 2026', rows: [['Glow Facial · Downtown', 'Thu, 12 Feb · Visa 4242', 'Paid', 107.35, 'c33', 'Appointments', 'rc=gf'], ['Gift card purchase', 'Sun, 1 Feb · Visa 4242', 'Paid', 50.00, 'c33', 'Orders', 'rc=gc']] }
   ]
 };
 

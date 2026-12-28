@@ -7334,3 +7334,42 @@ html body .view .pm2-grp+.pm2-grp:not(#_a):not(#_b){margin-top:var(--ts)!importa
 .co-terms{padding-top:4px}
 .co-terms .check{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.45;color:var(--ink)}
 .co-terms .check a{color:var(--rink,#B4235F);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+
+/* Payment methods (C48) + Card details (C48b): equal cards in the list, the chosen card's details beside it (Triet 28 Dec) */
+.pcl{display:grid;gap:var(--gap)}
+@media (min-width:761px){.pcl{grid-template-columns:1fr 1fr}}
+.pcl .cc2{cursor:pointer}
+.pcl .cc2-edit{pointer-events:none}.pcl .cc2-edit svg{color:#fff}
+.wl-plus{flex:none;width:46px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--surf2);border:1px dashed color-mix(in srgb,var(--ink) 30%,transparent);color:var(--ink)}
+.pcd-f{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.pcd-f>span{color:var(--mut)}.pcd-f>b{font-weight:600;text-align:right}
+.pcd-i>.lx-ch+.pcd-f{border-top:0;padding-top:4px}
+.pcd-d{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--line)}
+.pcd-d>span:first-child{display:grid;gap:2px}.pcd-d b{font-size:14.5px}.pcd-d small{font-size:12.5px;color:var(--mut)}
+html body .view .pcd-d .btn.btn.btn{width:auto!important;max-width:none!important;flex:none;height:40px!important;padding:0 16px!important;font-size:13.5px!important}
+.pcd-ok{display:inline-flex;align-items:center;gap:6px;flex:none;font-size:13px;font-weight:600;color:#3B6E1C}
+.pcd-v{font-weight:600}
+.pcd-e{display:flex;align-items:center;gap:12px;margin:0;font-size:14px;color:var(--mut)}
+html body .view .pcd .btn.pcd-rm.pcd-rm{color:#B3261E!important;justify-self:center}
+.md2-r .pcd>.cc2{display:none}
+.md2 .md2-l .pcl{grid-template-columns:minmax(0,1fr)!important}
+.md2 .md2-l .pcl .cc2{aspect-ratio:auto;height:172px}
+body:not(.duo) .md2 .md2-l .pcl .cc2{height:200px}
+.md2 .md2-l .wl-more{grid-template-columns:minmax(0,1fr)!important}
+@media (min-width:761px){.pcd>.cc2{width:min(100%,420px);justify-self:center}}
+/* the card body sets its own rhythm */
+html body .view .lx-card.pcd-i:not(#_a):not(#_b){row-gap:0!important}
+.pcd-i>.lx-ch{padding-bottom:12px}.pcd-i>.lx-ch+.pcd-f{border-top:1px solid var(--line);padding-top:10px}
+/* Payments (C49, C48b): amount and status on the row itself, status under the amount */
+.py-r{display:inline-flex;align-items:center;gap:10px;flex:none}.py-r>svg{color:var(--mut)}
+.py-a{display:grid;gap:2px;justify-items:end;text-align:right}.py-a b{font-size:14.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.py-a small{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600}
+.py-a small::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.py-a .ok{color:#3B6E1C}.py-a .warn{color:#97500A}
+html body .view .lx-row:has(>.py-r):not(#_a){display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center}
+/* the receipt beside its list: no second total, no link back to the same list */
+.md2-r .rc-sum,.md2-r .rc-links [data-go="c49"]{display:none!important}
+.md2-r .rc-wrap,.md2-r .rc-wrap>.rc{width:100%;max-width:none}
+html body .md2 .py-l>.lx-row.md-on:not(#_a){box-shadow:none!important}
+html body .md2 .py-l>.lx-row.md-on::after{opacity:1;background:light-dark(#FBF1F5,rgb(255 255 255/.08));box-shadow:inset 0 0 0 1.5px var(--rose)}
+.rc-bc .lx-bar{animation:none}

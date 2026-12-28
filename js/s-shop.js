@@ -332,25 +332,51 @@ ACT.addAddr = () => sheet('pin', 'Address', `${sheetField('Label', 'ad-l', 'Home
 ACT.saveAddr = () => { const s = document.getElementById('ad-s').value.trim(); if (!s) { document.getElementById('ad-s').focus(); return; } S.addrs.push([document.getElementById('ad-l').value || 'Other', s, `${document.getElementById('ad-c').value}, BC ${document.getElementById('ad-p').value}`, 0]); document.querySelector('.scrim').remove(); rerender(); toast('Address saved', s, 'pin'); };
 
 const cardVisOld = (brand, last, exp, bg, def) => `<div class="gc" style="background:${bg}"><div class="between"><b>${brand}</b>${def ? '<span class="tag" style="background:rgb(255 255 255/.2);color:#fff">Default</span>' : ''}</div><div><div class="serif" style="font-size:24px;letter-spacing:.12em">•••• ${last}</div><div class="between" style="opacity:.85;font-size:13px"><span>Sarah Johnson</span><span>${exp}</span></div></div></div>`;
+// Wallet: the cards are a list; each one opens its own page (C48b). Open Duo and iPad landscape show both side by side (MD in app.js).
+S.cards = [{ k: 'VISA', n: 'Visa', l: 4242, e: '08/28', bg: 'plum' }, { k: 'Mastercard', n: 'Mastercard', l: 1881, e: '02/27', bg: 'gold' }];
+S.cardDef = 4242; S.cur.pcard = 4242;
 screen('c48', G4, 'Payment methods', {
   nav: 'profile', title: 'Payment methods', crumb: 'Profile',
   render: () => `<div class="lx"><div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Wallet</span><h1 style="font-size:34px">Payment methods</h1></div></div>
-    <p class="mut" style="margin:-4px 0 0">Only one default card. Removing it will ask you to choose another.</p>
-    <div class="lx-g3">${[['VISA', '4242', '08/28', 'plum', 1, 'Visa ending 4242', 'Expires 08/28 · <em>default</em>'], ['Mastercard', '1881', '02/27', 'gold', 0, 'Mastercard ending 1881', 'Expires 02/27']].map(([b, l, e, bg, d, t, x]) => `${cardVis(b, l, e, bg, d, `<button class="cc2-edit" data-act="toast:Card options|Make default or remove|card" aria-label="Options for ${t}">${ic('edit', 16)}</button>`)}`).join('')}</div>
+    <div class="pcl">${S.cards.map(c => cardVis(c.k, c.l, c.e, c.bg, c.l === S.cardDef, `<span class="cc2-edit" aria-hidden="true">${ic('right', 16)}</span>`).replace('<div class="cc2', `<div role="button" tabindex="0" data-go="c48b" data-set="pcard=${c.l}" aria-label="${c.n} ending ${c.l}${c.l === S.cardDef ? ', default' : ''}" class="cc2`)).join('')}</div>
     <div class="wl-more">
-      <button class="addnew wl-add" data-act="addCard"><span class="addnew-i">${ic('plus', 18)}</span><span class="bk-in"><b>Add a new card</b><small>Visa, Mastercard, Amex or Apple Pay</small></span>${ic('right', 16)}</button>
+      <button class="wl-gift wl-new" data-act="addCard"><span class="wl-plus" aria-hidden="true">${ic('plus', 18)}</span><span class="bk-in"><b>Add a new card</b><small>Visa, Mastercard, Amex or Apple Pay</small></span>${ic('right', 16)}</button>
       <button class="wl-gift" data-go="c57"><span class="wl-gc" aria-hidden="true"><i></i>${ic('gift', 16)}</span><span class="bk-in"><b>Gift cards</b><small>Use at checkout · $25.00</small></span><span class="wl-n">2 active</span>${ic('right', 16)}</button></div></div>`
 });
+screen('c48b', G4, 'Card details', {
+  nav: 'profile', title: 'Card details', crumb: 'Payment methods',
+  render: () => {
+    const c = S.cards.find(x => x.l === S.cur.pcard) || S.cards[0], def = c.l === S.cardDef, a = S.addrs[0] || ['', 'Not added', ''];
+    const tx = D.payments.flatMap(g => g.rows).filter(r => r[1].includes('Visa ' + c.l)).slice(0, 4);
+    const row = (t, v) => `<div class="pcd-f"><span>${t}</span><b>${v}</b></div>`;
+    return `<div class="lx pcd">${cardVis(c.k, c.l, c.e, c.bg, def)}
+      <section class="lx-card pcd-i"><div class="lx-ch"><h3>${c.n} ending ${c.l}</h3></div>${row('Name on card', 'Sarah Johnson')}${row('Expires', c.e)}${row('Billing address', a[1])}
+        <div class="pcd-d"><span><b>Default card</b><small>${def ? 'Used first for visits and orders' : 'Use this card first from now on'}</small></span>${def ? `<span class="pcd-ok">${ic('check', 16)}In use</span>` : btn('Make default', { k: 'ghost', act: 'cardDefault:' + c.l })}</div></section>
+      ${lxCard('Recent payments', tx.length ? `<div class="lx-list">${tx.map(r => payRow(r)).join('')}</div>` : `<p class="pcd-e">${ic('receipt', 20)}No payments with this card yet.</p>`)}
+      ${btn('Remove card', { k: 'quiet', cls: 'pcd-rm', act: 'cardRemove:' + c.l })}</div>`;
+  }
+});
+ACT.cardDefault = l => { S.cardDef = +l; const c = S.cards.find(x => x.l === +l); rerender(); toast('Default card changed', `${c.n} ending ${l}`, 'card'); };
+ACT.cardRemove = l => {
+  const c = S.cards.find(x => x.l === +l), next = S.cards.find(x => x.l !== +l && c.l === S.cardDef);
+  dialog(`<div class="es-dlg">${esArt('card', 'bad')}</div><h2>Remove this card?</h2><p class="mut"><b style="color:var(--ink)">${c.n} ending ${l}</b> will be removed from your wallet.${next ? ` ${next.n} ending ${next.l} becomes your default card.` : ''}</p><div class="row">${btn('Keep it', { k: 'quiet' }).replace('<button', '<button data-close')}${btn('Remove', { k: 'danger', act: 'cardRemoveDo:' + l })}</div>`);
+};
+ACT.cardRemoveDo = l => {
+  document.querySelector('.scrim')?.remove(); const c = S.cards.find(x => x.l === +l); S.cards = S.cards.filter(x => x !== c);
+  if (S.cardDef === c.l) S.cardDef = S.cards[0]?.l; S.cur.pcard = S.cards[0]?.l; S.md.c48 = null;
+  if (location.hash.startsWith('#c48b') || !S.cards.length) go('c48', false); else rerender(); toast('Card removed', `${c.n} ending ${l}`, 'trash');
+};
 ACT.addCard = () => sheet('card', 'Add a card', `<div class="es-dlg">${esArt('card')}</div><p class="mut">Cards are entered in our payment partner's secure form, so BeaHub never sees your full number. This prototype does not open that form.</p>${btn('Got it', { full: true }).replace('<button', '<button data-close')}`);
 
+// a payment: what and when on the left, how much and its status on the right, always on one line
+const payRow = ([t, d, st, v, go2, , set]) => { const [n, at] = t.split(' · '); return lxRow({ go: go2, set, i: t.includes('ORD') ? 'bag' : t.includes('Gift') ? 'gift' : 'receipt', t: n, d: at ? `${d.split(' · ')[0]} · ${at}` : d, r: `<span class="py-r"><span class="py-a"><b>${money(v)}</b><small class="${st === 'Paid' ? 'ok' : 'warn'}">${st}</small></span>${ic('right', 16)}</span>` }); };
 screen('c49', G4, 'Payments & receipts', {
   nav: 'profile', title: 'Payments & receipts', crumb: 'Profile',
   render: () => {
     const t = curT('pay', 'All');
     return `<div class="lx"><div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">All transactions</span><h1 style="font-size:34px">Payments & receipts</h1></div>${seg(['All', 'Appointments', 'Orders'], 'pay', 'All')}</div>
-    ${lxFacts([['wallet', 'Spent this year', '$392.00'], ['receipt', 'Receipts', '4 stored'], ['crown', 'Points earned', '+22']])}
-    ${D.payments.map(g => { const rows = g.rows.filter(r => t === 'All' || r[5] === t); return rows.length ? lxCard(g.m, `<div class="lx-list">${rows.map(([a, b, st, v, go2]) => lxRow({ go: go2, i: a.includes('ORD') ? 'bag' : a.includes('Gift') ? 'gift' : 'receipt', t: a, d: b, r: `<span class="row" style="gap:12px">${tag(st, st === 'Paid' ? 'ok' : 'warn')}<b style="min-width:76px;text-align:right">${money(v)}</b><span class="lx-chev">${ic('right', 16)}</span></span>` })).join('')}</div>`) : ''; }).join('')}
-    ${note('Receipts are stored snapshots. Taxes are never recalculated.')}</div>`;
+    ${lxFacts([['wallet', 'Spent', '$392.00'], ['receipt', 'Receipts', '4 stored'], ['crown', 'Points', '+22']])}
+    ${D.payments.map(g => { const rows = g.rows.filter(r => t === 'All' || r[5] === t); return rows.length ? lxCard(g.m, `<div class="lx-list py-l">${rows.map(r => payRow(r)).join('')}</div>`) : ''; }).join('')}</div>`;
   }
 });
 

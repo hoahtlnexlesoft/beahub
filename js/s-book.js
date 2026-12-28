@@ -310,25 +310,32 @@ screen('c32', G3, 'Check-in', {
 });
 ACT.checkin = () => { S.checkedIn = true; S.tab.ci = 'Checked in'; rerender(); toast('Checked in', 'Emily knows you are here', 'check'); };
 
+// one receipt per payment (S.cur.rc): Payments & receipts (C49) shows the chosen one beside its list
+const RCPT = {
+  ct: { no: 'RCP-2026-0481', d: 'Sat, 4 Apr', at: '11:34 AM', who: 'Emily R.', l: [['Color Treatment · 90 min', '$120.00'], ['Voucher WELCOME10', '–$12.00', 'neg'], ['Tax (13%)', '$14.04'], ['Tip', '$10.00']], tot: '$132.04', pts: '+132 points', by: 'earned on this visit', n: 'Color Treatment' },
+  gf: { no: 'RCP-2026-0212', d: 'Thu, 12 Feb', at: '3:10 PM', who: 'Priya S.', l: [['Glow Facial · 60 min', '$95.00'], ['Tax (13%)', '$12.35']], tot: '$107.35', pts: '+107 points', by: 'earned on this visit', n: 'Glow Facial' },
+  gc: { no: 'RCP-2026-0177', d: 'Sun, 1 Feb', at: '9:26 AM', l: [['Gift card', '$50.00']], tot: '$50.00', n: 'Gift card' }
+};
+S.cur.rc = 'ct';
 screen('c33', G3, 'Receipt', {
   nav: 'bookings', title: 'Receipt', crumb: 'Payments',
   render: () => {
-    const L = (a, b, c = '') => `<div class="rc-l ${c}"><span>${a}</span><i></i><span>${b}</span></div>`;
+    const r = RCPT[S.cur.rc] || RCPT.ct, L = (a, b, c = '') => `<div class="rc-l ${c}"><span>${a}</span><i></i><span>${b}</span></div>`;
     return `<div class="split"><div class="rc-wrap"><article class="rc">
     <header class="rc-hd">${ART.logo(30)}<p>${salon().name} · 1188 Robson St, Vancouver<br>(604) 555-0101</p><span class="rc-paid">${ic('check', 13)}Paid</span></header>
-    <div class="rc-no"><small>Receipt no.</small><b>RCP-2026-0481</b><small>Sat, 4 Apr 2026 · 11:34 AM</small></div>
-    <div class="rc-sec">${L('Customer', 'Sarah Johnson')}${L('Phone', D.user.phone)}${L('Specialist', 'Emily R.')}</div>
-    <div class="rc-sec">${L('Color Treatment · 90 min', '$120.00')}${L('Voucher WELCOME10', '–$12.00', 'neg')}${L('Tax (13%)', '$14.04')}${L('Tip', '$10.00')}</div>
-    <div class="rc-tot"><span>Total paid</span><b>$132.04</b><small>CAD · Visa •••• 4242</small></div>
-    <div class="rc-bc"><div class="lx-bar" aria-hidden="true"></div><small>RCP-2026-0481</small></div>
-    <p class="rc-ty">Thank you for visiting BeaHub.</p>
+    <div class="rc-no"><small>Receipt no.</small><b>${r.no}</b><small>${r.d} 2026 · ${r.at}</small></div>
+    <div class="rc-sec">${L('Customer', 'Sarah Johnson')}${L('Phone', D.user.phone)}${r.who ? L('Specialist', r.who) : ''}</div>
+    <div class="rc-sec">${r.l.map(x => L(...x)).join('')}</div>
+    <div class="rc-tot"><span>Total paid</span><b>${r.tot}</b><small>CAD · Visa •••• 4242</small></div>
+    <div class="rc-bc"><div class="lx-bar" aria-hidden="true"></div><small>${r.no}</small></div>
+    <p class="rc-ty">Thank you for ${r.who ? 'visiting' : 'choosing'} BeaHub.</p>
     <p class="rc-fine">Stored snapshot · America/Vancouver · tax is never recalculated</p></article></div>
     <aside class="side rc-side">
-      <div class="lx-card rc-sum"><div class="rc-sh"><span class="lx-ey">Total paid</span><span class="rc-paid">${ic('check', 13)}Paid</span></div><b class="serif rc-amt">$132.04</b>
-        <span class="rc-meth">${ic('card', 16)}Visa •••• 4242 · Sat, 4 Apr · 11:34 AM</span>
-        <span class="rc-pts">${ic('crown', 16)}<span><b>+132 points</b> earned on this visit</span></span></div>
-      <div class="rc-acts2">${btn('Download PDF', { ic: 'download', full: true, act: 'toast:Receipt downloaded|RCP-2026-0481.pdf|check' })}${btn('Email PDF', { k: 'ghost', ic: 'mail', act: 'toast:Receipt sent|sarah@email.com|mail' })}${btn('Share', { k: 'ghost', ic: 'share', act: 'toast:Link copied|Receipt RCP-2026-0481|share' })}</div>
-      <div class="lx-card rc-links"><div class="lx-list">${lxRow({ i: 'star', t: 'Write a review', d: 'Tell Emily how it went', go: 'c34' })}${lxRow({ i: 'cal', t: 'View booking', d: 'Color Treatment · Sat, 4 Apr', go: 'c31' })}${lxRow({ i: 'receipt', t: 'All payments', d: 'Receipts and refunds', go: 'c49' })}${lxRow({ i: 'chat', t: 'Something not right?', d: 'Contact the Downtown salon', act: 'toast:Calling Downtown|(604) 555-0101|phone' })}</div></div>
+      <div class="lx-card rc-sum"><div class="rc-sh"><span class="lx-ey">Total paid</span><span class="rc-paid">${ic('check', 13)}Paid</span></div><b class="serif rc-amt">${r.tot}</b>
+        <span class="rc-meth">${ic('card', 16)}Visa •••• 4242 · ${r.d} · ${r.at}</span>
+        ${r.pts ? `<span class="rc-pts">${ic('crown', 16)}<span><b>${r.pts}</b> ${r.by}</span></span>` : ''}</div>
+      <div class="rc-acts2">${btn('Download PDF', { ic: 'download', full: true, act: `toast:Receipt downloaded|${r.no}.pdf|check` })}${btn('Email PDF', { k: 'ghost', ic: 'mail', act: 'toast:Receipt sent|sarah@email.com|mail' })}${btn('Share', { k: 'ghost', ic: 'share', act: `toast:Link copied|Receipt ${r.no}|share` })}</div>
+      <div class="lx-card rc-links"><div class="lx-list">${r.who ? lxRow({ i: 'star', t: 'Write a review', d: `Tell ${r.who.split(' ')[0]} how it went`, go: 'c34' }) : lxRow({ i: 'gift', t: 'My gift cards', d: 'Balances and codes', go: 'c57' })}${r === RCPT.ct ? lxRow({ i: 'cal', t: 'View booking', d: `${r.n} · ${r.d}`, go: 'c31' }) : ''}${lxRow({ i: 'receipt', t: 'All payments', d: 'Receipts and refunds', go: 'c49' })}${lxRow({ i: 'chat', t: 'Something not right?', d: 'Contact the Downtown salon', act: 'toast:Calling Downtown|(604) 555-0101|phone' })}</div></div>
     </aside></div>`;
   }
 });
