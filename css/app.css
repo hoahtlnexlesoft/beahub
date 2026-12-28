@@ -7513,3 +7513,4 @@ html body:not(.cmp):not(.duo) .view .ofn .ofn-h .hm7-hero:not(#_a){padding:24px!
 html body:is(.cmp,.duo) .view :not(.dtwo *).ofn-cta>span{display:none}
 html body .view .ofn>*>*+.sec:not(#_a):not(#_b){margin-top:var(--ts)!important}
 @media (min-width:761px) and (max-width:1000px){html body:not(.cmp):not(.duo) .view .ofn .hm7-in .hm7-h:not(#_a){font-size:26px!important}html body:not(.cmp):not(.duo) .view .ofn-cta>span{display:none}}
+html body .view .vx-act.acts:not(#_a):not(#_b){row-gap:var(--gap)!important}
