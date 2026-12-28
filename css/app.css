@@ -7789,3 +7789,30 @@ body:is(.dfold,:not(.duo)) .mo-ft{right:12px;width:auto}
 body:is(.dfold,:not(.duo)) .mo-card{left:0;right:0;bottom:0;width:auto;padding:16px 16px 28px;border-radius:24px 24px 0 0}
 body:is(.dfold,:not(.duo)) .mo-m button{padding:0 11px}
 body:is(.dfold,:not(.duo)) .mo-map>svg{height:calc(100% - 70px)}
+/* iPad portrait · detail pages: a short card beside a tall one was stretched and left empty (Triet 28 Dec, C14). Each card takes the row and sets its points in columns */
+html body.tport.tpw .lx-g2:has(>.lx-card>:is(.lx-checks,.lx-list)):not(#_p1){grid-template-columns:minmax(0,1fr)!important}
+html body.tport.tpw .lx-card>.lx-checks:not(#_p1){grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:16px!important}
+html body.tport.tpw .lx-card>.lx-checks:has(>:nth-child(4)):not(#_p1){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html body.tport.tpw .lx-g2>.lx-card>.lx-list:not(#_p1){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:16px!important}
+html body.tport.tpw .lx-g2>.lx-card>.lx-list>.lx-row:not(#_p1){border:0!important;box-shadow:none!important;align-items:center!important;margin:0!important;padding:0!important}html body.tport.tpw .lx-g2>.lx-card>.lx-list:not(#_p1){padding-top:0!important}
+html body.tport.tpw .lx-g2>.lx-card>.lx-list>.lx-row::before,html body.tport.tpw .lx-g2>.lx-card>.lx-list>.lx-row::after{display:none!important}
+/* C52: the other rewards fill the page under the terms on iPad portrait only */
+.rw-more{display:none!important}
+html body.tport.tpw .view .rw-more:not(#_p1){display:grid!important}
+/* C18: four amenities on one line, no grey box inside the card */
+html body.tport .am-grid:not(#_p1){grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;background:none!important;border-radius:0!important;overflow:visible!important}
+html body.tport .am-grid>.am-it:not(#_p1){padding:0 12px!important;gap:12px!important}
+html body.tport .am-grid>.am-it:first-child:not(#_p1){padding-left:0!important}
+html body.tport .am-it:not(#_p1)::before{display:none!important}
+html body.tport .am-it:not(:last-child):not(#_p1)::after{content:"";display:block!important;position:absolute;right:0;top:4px;bottom:4px;width:1px;background:var(--div,var(--line))!important}
+/* C53: one column in the order of the decision: the reward, the points, the button */
+html body.tport .view .rd2:not(#_p1){grid-template-columns:minmax(0,1fr)!important}
+html body.tport .view .rd2>*:not(#_p1):not(#_p2){grid-column:1!important;grid-row:auto!important}
+html body.tport .rd2>.rd2-hero:not(#_p1){min-height:320px!important;height:320px!important}
+html body.tport .rd2-hero .rd2-ph img{object-position:50% 28%}
+html body.tport .rd2>.rd2-math:not(#_p1){padding:20px!important}
+html body.tport .rd2-row{font-size:15px}
+/* C58 on iPad portrait: same single column as C53 */
+html body.tport.tpc .view .gfd:not(#_p1){grid-template-columns:minmax(0,1fr)!important}
+html body.tport.tpc .view .gfd>*:not(#_p1):not(#_p2){grid-column:1!important;grid-row:auto!important}
+html body.tport.tpc .gfd>.gfd-a:not(#_p1){width:100%;max-width:440px;justify-self:center}

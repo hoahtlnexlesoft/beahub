@@ -60,7 +60,8 @@ screen('c52', G5, 'Reward details', {
       actions: pts ? btn(`Redeem for ${r.cost} points`, { go: 'c53', dis: D.user.points < r.cost, ar: true }) : btn(r.unit === 'visits' ? 'Book a visit' : 'Add your birthday', { go: r.unit === 'visits' ? 'c21' : 'c61', ar: true }),
       side: `<div class="lx-glassbox"><span class="lx-over">Value<br><span style="text-transform:none;letter-spacing:0;font-weight:500;font-size:12px">Balance ${D.user.points.toLocaleString('en-US')} pts</span></span><span class="lx-big">${val ? val : 'Free'}</span></div>` })}
     ${lxFacts([['wallet', 'Value', val ? val + '.00' : 'One service'], ['clock', 'Validity', '90 days'], ['pin', 'Where', 'All BeaHub salons'], ['user', 'Eligibility', 'Earning at this salon']])}
-    <div class="lx-g2">${lxCard('Terms', lxChecks([r.note, 'One reward per redemption', 'Not combinable with other vouchers', 'Valid for 90 days after redemption']))}${lxCard('Good to know', '<p class="mut" style="margin:0">Your points are deducted only after you confirm. If anything fails, your balance stays unchanged.</p>')}</div></div>`;
+    <div class="lx-g2">${lxCard('Terms', lxChecks([r.note, 'One reward per redemption', 'Not combinable with other vouchers', 'Valid for 90 days after redemption']))}${lxCard('Good to know', '<p class="mut" style="margin:0">Your points are deducted only after you confirm. If anything fails, your balance stays unchanged.</p>')}</div>
+    <section class="sec rw-more">${sech('More rewards', 'c51')}<div class="lx-grid">${D.rewards.filter(x => x.id !== r.id).slice(0, 3).map(rwCard).join('')}</div></section></div>`;
   }
 });
 
