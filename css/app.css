@@ -7224,3 +7224,21 @@ html body .view .vc-card .vcx.on:not(#_vx2),html body .view .op-list :is(.vcx.on
 .ship-opts .opt .rd{flex:none}
 .ship-opts .ship-p{font-weight:700;font-size:14px;color:var(--ink)}
 .ship-opts .opt:not(.on) .ship-p{color:var(--mut);font-weight:600}
+/* C40 Offers v4 (Triet 28 Dec) */
+.of4{gap:12px!important}
+.of4-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.of4-h small{font-size:12px}
+.of4-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:stretch}
+.of4-in .inp,.of4-in .btn{height:48px!important;min-height:48px!important;margin:0!important;border-radius:14px!important}
+.of4-in .btn{padding:0 20px!important}
+.of4-l{display:grid;gap:8px}
+.of4-v{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1px solid var(--line,#EEE8EB);border-radius:16px;background:#fff;font:inherit;text-align:left;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.of4-v:hover{border-color:color-mix(in srgb,var(--rose) 35%,transparent)}
+.of4-v.on{border-color:var(--green,#7BB441);background:#F3F9EC}
+.of4-ic{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--rsoft);color:var(--rose)}
+.of4-v.on .of4-ic{background:#E2F1D2;color:#4E8A22}
+.of4-t{display:grid;gap:2px;min-width:0}
+.of4-t b{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.of4-t small{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.of4-v .rd{width:20px;height:20px;border-radius:50%;border:1.5px solid #CFC7CC;flex:none}
+.of4-v.on .rd{border:6px solid var(--green,#7BB441)}

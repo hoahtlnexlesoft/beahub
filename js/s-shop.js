@@ -177,6 +177,15 @@ ACT.shopPick = c => { S.shopVoucher = S.shopVoucher === c ? null : c; rerender()
 ACT.shopV = () => { if (S.shopVoucher) { S.shopVoucher = null; rerender(); return; } const v = (document.getElementById('bag-v').value || '').trim().toUpperCase(); const why = vcErr(v, 'shop'); if (!why) { S.shopVoucher = v; rerender(); toast('Voucher applied', v, 'tag'); } else { const i = document.getElementById('bag-v'); i.style.borderColor = 'var(--bad)'; toast("That code didn't work", why, 'alert'); } };
 
 const cardLabel = { visa: 'Visa ending 4242 · default', mc: 'Mastercard ending 1881', gift: 'Gift card GC-8842-0192' };
+// C40 Offers (Triet 28 Dec): code field and button share one height; your usable vouchers are listed as choices
+// (one per order); the applied one shows as a green row with Remove
+const offersCard = () => {
+  const mine = D.vouchers.filter(v => !vcErr(v.code, 'shop')).slice(0, 3), on = S.shopVoucher;
+  return `<div class="card flat col of4"><div class="of4-h"><span class="eyebrow">Offers</span><small class="mut">One voucher per order</small></div>
+    <div class="of4-in"><input class="inp" id="bag-v" placeholder="Promo or voucher code" aria-label="Promo or voucher code" autocapitalize="characters">${btn('Apply', { k: 'ghost', act: 'shopV' })}</div>
+    ${mine.length ? `<div class="of4-l" role="radiogroup" aria-label="Your vouchers">${mine.map(v => `<button class="of4-v${on === v.code ? ' on' : ''}" role="radio" aria-checked="${on === v.code}" data-act="shopPick:${v.code}"><span class="of4-ic">${ic('tag', 18)}</span><span class="of4-t"><b>${v.val} · ${v.title}</b><small>${v.code} · ${v.exp.replace('Valid until', 'Expires')}</small></span><span class="rd"></span></button>`).join('')}</div>` : ''}
+    ${on && !mine.some(v => v.code === on) ? `<div class="of4-v on"><span class="of4-ic">${ic('check', 18)}</span><span class="of4-t"><b>${on} applied</b></span><button class="link" data-act="shopPick:${on}">Remove</button></div>` : ''}</div>`;
+};
 screen('c40', G4, 'Checkout', {
   nav: 'shop', title: 'Checkout',
   render: () => (S.mode = curT('mode', 'Delivery') === 'Pickup' ? 'pickup' : 'delivery', '') + `<div class="split"><div class="lx lx-co"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Secure checkout</span><h1 style="font-size:34px">Checkout</h1></div>${seg(['Delivery', 'Pickup'], 'mode', S.mode === 'pickup' ? 'Pickup' : 'Delivery')}
@@ -184,7 +193,7 @@ screen('c40', G4, 'Checkout', {
       : `<div class="card row"><span class="ico rose">${ic('pin')}</span><span style="flex:1;display:grid"><span class="eyebrow">Ship to</span><b>Sarah Johnson · Home</b><span class="mut sm">88 Pacific Blvd, Vancouver, BC V6B 5A3</span></span>${btn('Edit', { k: 'ghost', sm: true, go: 'c47' })}</div>
       <div class="card flat col ship-grp" role="radiogroup" aria-label="Shipping"><span class="eyebrow">Shipping</span><div class="ship-opts">${opt(S.ship === 'std', 'Standard', '2–4 business days', 'ship:std', '<span class="ship-p">Free</span>')}${opt(S.ship === 'exp', 'Express', 'Next business day', 'ship:exp', '<span class="ship-p">$12.00</span>')}</div></div>`}
     <button class="card flat hov row" data-go="c40a" style="text-align:left"><span class="ico">${ic('card')}</span><span style="flex:1;display:grid"><span class="eyebrow">Payment</span><b>${S.card === 'gift' ? 'Gift card' : 'Credit or debit card'}</b><span class="mut sm">${cardLabel[S.card || 'visa']}</span></span><span class="link sm">Change</span></button>
-    <div class="card flat col" style="gap:12px"><span class="eyebrow">Offers</span><div class="row" style="gap:12px"><input class="inp" id="bag-v" placeholder="Promo or voucher" value="${S.shopVoucher || ''}" aria-label="Promo or voucher" style="flex:1">${btn(S.shopVoucher ? 'Remove' : 'Apply', { k: 'ghost', act: 'shopV' })}</div>${S.shopVoucher ? '' : `<button class="chip" data-act="shopQ:WELCOME10" style="justify-self:start">${ic('tag', 16)}WELCOME10 · 10% off</button>`}</div>
+    ${offersCard()}
     ${check('terms', true, 'I agree to the terms of sale and return policy.')}
     ${note('Charged in CAD. Payment does not advance your order. It stays pending until the salon confirms.')}
   </div>${bagAside('Place order & pay', 'place', { foot: 'Payment does not advance your order. It stays pending until the salon confirms.' })}</div>`,
