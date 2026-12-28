@@ -7514,3 +7514,6 @@ html body:is(.cmp,.duo) .view :not(.dtwo *).ofn-cta>span{display:none}
 html body .view .ofn>*>*+.sec:not(#_a):not(#_b){margin-top:var(--ts)!important}
 @media (min-width:761px) and (max-width:1000px){html body:not(.cmp):not(.duo) .view .ofn .hm7-in .hm7-h:not(#_a){font-size:26px!important}html body:not(.cmp):not(.duo) .view .ofn-cta>span{display:none}}
 html body .view .vx-act.acts:not(#_a):not(#_b){row-gap:var(--gap)!important}
+/* Support chat quick topics: compact chips, text centred in the pill (Triet 28 Dec) */
+html body .ch-q{gap:6px!important}
+html body .ch-q .chip{display:inline-flex!important;align-items:center!important;justify-content:center!important;height:32px!important;min-height:0!important;padding:1px 12px 0!important;line-height:1!important;font-size:13px!important;font-weight:600!important;border-radius:999px!important}
