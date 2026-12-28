@@ -150,7 +150,7 @@ screen('c12', G2, 'Notifications', {
     const acts = n => n.ic === 'cal' ? `<span class="nt-acts">${btn('View booking', { sm: true, k: 'ink', go: 'c31' })}${btn('Add to calendar', { sm: true, k: 'ghost', act: 'toast:Added to calendar|Sat, 4 Apr · 10:00 AM|cal' })}</span>` : '';
     const row = n => `<div class="nt${n.unread ? ' un' : ''}" data-go="${n.go}" role="button" tabindex="0">${lead(n)}<div class="nt-b"><div class="nt-top"><b>${n.t}</b><time>${n.at}</time></div><p>${n.d}</p>${acts(n)}</div>${n.unread ? '<span class="nt-dot" aria-label="Unread"></span>' : ''}</div>`;
     const groups = ['Today', 'Earlier'].map(g => [g, D.notifs.filter(n => n.g === g && (f === 'All' || n.unread))]).filter(([, r]) => r.length);
-    return `<div class="nt-wrap">
+    return `<div class="nt-wrap" data-duo-grid>
       <div class="nt-tabs" role="tablist">${['All', 'Unread'].map(t => `<button role="tab" aria-selected="${f === t}" class="${f === t ? 'on' : ''}" data-act="tab:notif:${t}">${t}${t === 'Unread' && unread ? `<span class="nt-n">${unread}</span>` : ''}</button>`).join('')}<div class="nt-tr">${unread ? `<button class="link sm" data-act="readall">${ic('check', 15)}Mark all read</button>` : '<span class="mut sm">All caught up</span>'}</div></div>
       ${groups.length ? groups.map(([g, r]) => `<section class="nt-sec"><h2>${g}</h2><div class="nt-list">${r.map(row).join('')}</div></section>`).join('')
         : `<div class="lx-card">${empty('bell', "You're all caught up", 'New reminders, order updates and rewards will show here.')}</div>`}

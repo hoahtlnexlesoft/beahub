@@ -7625,3 +7625,10 @@ html body.tport .dtwo #res>.split>.sr-trend:not(#_sr),html body.tport .dtwo .sr-
 html body.tport .tshell>.tabs:not(#_tp):not(#_t2){left:50%!important;right:auto!important;width:min(460px,calc(100% - 48px))!important;transform:translateX(-50%)!important}
 /* C11b: the picture stands clear of the search field, on every device (Triet 28 Dec) */
 html body .view .srn-hero:not(#_a):not(#_b){margin-top:12px!important}
+/* Notifications on two-half screens (Duo open, iPad): tabs across the top, Today and Earlier side by side starting on the same line */
+.dtwo .nt-wrap[data-duo-grid]{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:var(--duo-g,24px)!important;row-gap:12px!important;max-width:none!important;align-items:start}
+.dtwo .nt-wrap[data-duo-grid]>.nt-tabs{grid-column:1/-1}
+.dtwo .nt-wrap[data-duo-grid]>.nt-sec{grid-row:2;margin:0!important}
+.dtwo .nt-wrap[data-duo-grid]>.nt-sec:only-of-type{grid-column:1}
+.dtwo .nt-wrap[data-duo-grid]>.lx-card{grid-column:1/-1}
+.dtwo .nt-wrap[data-duo-grid]>.nt-foot{grid-column:1/-1;justify-self:center}
