@@ -7214,3 +7214,13 @@ html body .view .op-card>h3:not(#_vx2){font-family:"Be Vietnam Pro",system-ui,sa
 html body .view .op-card:not(#_vx2){gap:8px!important}
 html body .view .op-card>p:not(#_vx2){margin:0!important}
 html body .view .vc-card .vcx.on:not(#_vx2),html body .view .op-list :is(.vcx.on,.opt):not(#_vx2){box-shadow:var(--lift)!important}
+/* C40 Checkout (Triet 28 Dec): the two shipping choices sit together in one card, like Ship to / Payment / Offers,
+   so they read as one choice and not as separate sections */
+.ship-grp{gap:4px!important}
+.ship-grp .eyebrow{color:var(--green-d,#4E8A22)}
+.ship-opts{display:grid}
+.ship-opts .opt{width:100%;margin:0!important;padding:12px 2px!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;align-items:center}
+.ship-opts .opt+.opt{border-top:1px solid var(--line,#EEE8EB)!important}
+.ship-opts .opt .rd{flex:none}
+.ship-opts .ship-p{font-weight:700;font-size:14px;color:var(--ink)}
+.ship-opts .opt:not(.on) .ship-p{color:var(--mut);font-weight:600}
