@@ -7082,3 +7082,8 @@ html body .cf .cf-acts .cf-2>.btn svg{color:var(--rose)}
 .rv2 .rv-pub svg{flex:none;margin-top:1px}
 .rv2 .rv-post{display:grid;gap:8px;padding:16px!important}
 .rv2 .rv-post .btn{width:100%!important;max-width:none!important;min-height:52px;border-radius:16px!important}
+/* chosen review photos (Triet 28 Dec) */
+.ph-add .ph-slot{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--bg2,#F3EFF1)}
+.ph-add .ph-slot img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-add .ph-x{position:absolute;top:6px;right:6px;display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:50%;background:rgb(32 27 34/.72);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.ph-add .ph-x:hover{background:rgb(32 27 34/.88)}

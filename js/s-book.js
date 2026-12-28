@@ -343,7 +343,11 @@ function multi(list, key) {
   return `<div class="chips">${list.map(x => `<button class="chip${sel.includes(x) ? ' on' : ''}" data-act="multi:${key}:${x}" aria-pressed="${sel.includes(x)}">${sel.includes(x) ? ic('check', 16) : ''}${x}</button>`).join('')}</div>`;
 }
 ACT.multi = a => { const [k, ...v] = a.split(':'), x = v.join(':'); const s = S.filter[k] = Array.isArray(S.filter[k]) ? S.filter[k] : []; s.includes(x) ? s.splice(s.indexOf(x), 1) : s.push(x); rerender(); };
-const photos = (lbl = 'Add photos', n = 3) => `<div class="field"><span class="flabel">${lbl} <small class="mut">· up to ${n}</small></span><div class="ph-add">${Array.from({ length: n }, (_, k) => `<label aria-label="Add photo ${k + 1}"><span class="ph-in"><span class="ph-ic">${ic('camera', 26)}</span><small>${k ? 'Add' : 'Add photo'}</small></span><input type="file" accept="image/*" hidden></label>`).join('')}</div></div>`;
+const photos = (lbl = 'Add photos', n = 3) => { S.ph = S.ph || {}; const got = S.ph[lbl] || []; // chosen photos stay through re-renders (Triet 28 Dec)
+  return `<div class="field"><span class="flabel">${lbl} <small class="mut">· up to ${n}</small></span><div class="ph-add">${Array.from({ length: n }, (_, k) => got[k]
+    ? `<div class="ph-slot has"><img src="${got[k]}" alt="Photo ${k + 1}"><button class="ph-x" data-act="phDel:${lbl}|${k}" aria-label="Remove photo ${k + 1}">${ic('x', 14)}</button></div>`
+    : `<label aria-label="Add photo ${k + 1}" data-ph="${lbl}|${k}"><span class="ph-in"><span class="ph-ic">${ic('camera', 26)}</span><small>${k ? 'Add' : 'Add photo'}</small></span><input type="file" accept="image/*" hidden></label>`).join('')}</div></div>`; };
+ACT.phDel = a => { const i = a.lastIndexOf('|'), l = a.slice(0, i), k = +a.slice(i + 1); (S.ph[l] || []).splice(k, 1); rerender(); };
 screen('c34', G3, 'Write review', {
   nav: 'bookings', title: 'Write a review', crumb: 'Booking',
   // Balanced for wide layouts (Triet 28 Dec): left = the visit, rating and quick tags; right = words, photos and Post
@@ -354,4 +358,7 @@ screen('c34', G3, 'Write review', {
     <div class="card rv-post">${btn('Post review', { full: true, act: 'post', dis: !S.rating.visit })}${S.rating.visit ? '<p class="rv-hint">Posts as Sarah J.</p>' : `<p class="rv-hint">${ic('star', 13)}Tap a star rating to post</p>`}</div></aside></div>`
 });
 ACT.post = () => { go('c35'); toast('Review posted', 'Thank you for your feedback.', 'star'); };
-document.addEventListener('change', e => { const f = e.target; if (f.type === 'file' && f.files[0]) { const lab = f.closest('label'); const u = URL.createObjectURL(f.files[0]); lab.style.background = `center/cover url(${u})`; lab.firstElementChild.style.display = 'none'; } });
+document.addEventListener('change', e => { const f = e.target; if (f.type !== 'file' || !f.files[0]) return; const lab = f.closest('label'); if (!lab) return;
+  const u = URL.createObjectURL(f.files[0]), key = lab.dataset.ph;
+  if (key) { const i = key.lastIndexOf('|'), l = key.slice(0, i); S.ph = S.ph || {}; const arr = S.ph[l] = S.ph[l] || []; arr.push(u); rerender(); return; }
+  lab.style.setProperty('background', `center/cover no-repeat url(${u})`, 'important'); lab.firstElementChild.style.display = 'none'; });
