@@ -178,7 +178,7 @@ const fmtDay = v => { const [d, m, y] = (v || '').split(' '); const i = ['Jan', 
 function dateSheet(o) {
   const MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], [a, b] = o.years;
   const [d, m, y] = (o.value || `1 ${MO[0]} ${Math.round((a + b) / 2)}`).split(' ');
-  const sc = dialog(`<div class="sh-grab"></div><header class="sh-h"><span class="pi-ic">${ic(o.icon || 'cal', 18)}</span><h2>${o.t}</h2><button class="sh-x" data-close aria-label="Close">${ic('x', 18)}</button></header>
+  const sc = dialog(`<div class="sh-grab"></div><header class="sh-h"><h2>${o.t}</h2><button class="sh-x" data-close aria-label="Close">${ic('x', 18)}</button></header>
     <div class="wh" role="group" aria-label="${o.t}">${whCol('d', Array.from({ length: 31 }, (_, i) => String(i + 1)), d)}${whCol('m', MO, m)}${whCol('y', Array.from({ length: b - a + 1 }, (_, i) => String(a + i)), y)}<i class="wh-band"></i></div>
     ${o.note ? `<p class="sh-note">${o.note}</p>` : ''}<button class="btn full" data-ds>${o.cta || 'Save'}</button>`);
   sc.classList.add('sheet'); whMount(sc);
@@ -197,10 +197,10 @@ function glassHeader() {
   if (!tp || !v) return;
   m.classList.add('gh');
   if (!v.dataset.pt) v.dataset.pt = parseFloat(getComputedStyle(v).paddingTop) || 0;
-  // the page starts the same distance under the header's lowest button or title on every screen: 16px on phone and Duo, 20px on iPad
-  const gap = () => document.body.matches('.cmp,.duo') ? 16 : 20;
+  // the page starts the same distance under the header's lowest button or title on every screen: 24px on Duo (the same as above the header), 16px on phone, 20px on iPad. Rects are in screen px, padding is in page px, hence the zoom
+  const gap = () => document.body.matches('.duo') ? 24 : document.body.matches('.cmp') ? 16 : 20;
   const fit = () => { const h = tp.offsetHeight, t0 = tp.getBoundingClientRect().top;
-    const low = Math.max(0, ...[...tp.querySelectorAll('*')].filter(e => e.matches('button,a,input') || (!e.closest('svg') && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))).map(e => e.getBoundingClientRect()).filter(r => r.width && r.height).map(r => r.bottom - t0)); m.style.setProperty('--hh', h + 'px'); v.style.paddingTop = (low ? low + gap() : h + +v.dataset.pt) + 'px'; v.style.scrollPaddingTop = h + 'px'; m.style.setProperty('--vt', v.style.paddingTop); };
+    const low = Math.max(0, ...[...tp.querySelectorAll('*')].filter(e => e.matches('button,a,input') || (!e.closest('svg') && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))).map(e => e.getBoundingClientRect()).filter(r => r.width && r.height).map(r => r.bottom - t0)); m.style.setProperty('--hh', h + 'px'); v.style.paddingTop = (low ? low / (tp.currentCSSZoom || 1) + gap() : h + +v.dataset.pt) + 'px'; v.style.scrollPaddingTop = h + 'px'; m.style.setProperty('--vt', v.style.paddingTop); };
   fit(); if (!tp._ro) { tp._ro = new ResizeObserver(fit); tp._ro.observe(tp); }
   const on = () => m.classList.toggle('scrolled', v.scrollTop > 4 || [...v.querySelectorAll('.md2>*')].some(e => e.scrollTop > 4)); // list + detail: each side scrolls on its own
   on(); if (!v._gh) { v._gh = 1; v.addEventListener('scroll', on, { passive: true, capture: true }); } // once per page, not once per redraw

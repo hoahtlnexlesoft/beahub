@@ -152,7 +152,7 @@ function dialog(html) {
 }
 // Enter, choose or look at something = sheet from the bottom (centred on iPad). A plain yes/no question = dialog() in the middle.
 function sheet(icon, title, body) {
-  const s = dialog(`<div class="sh-grab"></div><header class="sh-h"><span class="pi-ic">${ic(icon, 18)}</span><h2>${title}</h2><button class="sh-x" data-close aria-label="Close">${ic('x', 18)}</button></header>${body}`);
+  const s = dialog(`<div class="sh-grab"></div><header class="sh-h"><h2>${title}</h2><button class="sh-x" data-close aria-label="Close">${ic('x', 18)}</button></header>${body}`);
   s.classList.add('sheet'); setTimeout(() => s.querySelector('input')?.focus({ preventScroll: true }), 300);
   return s;
 }

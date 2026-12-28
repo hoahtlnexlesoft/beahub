@@ -77,7 +77,7 @@ const piRow = k => { const r = PI[k], ok = r.ok ? r.ok() : null; return `<button
 ACT.piEdit = k => {
   const r = PI[k];
   const body = r.opts ? `<div class="sh-opts" role="radiogroup">${r.opts.map(o => { const sub = r.sub && r.sub(o); return `<button class="sh-o${o === r.v() ? ' on' : ''}" role="radio" aria-checked="${o === r.v()}" data-act="piPick:${k}:${o}"><span class="sh-ot"><b>${o}</b>${sub ? `<small>${sub}</small>` : ''}</span><i class="sh-rd">${ic('check', 14)}</i></button>`; }).join('')}</div>` : `${r.f()}${r.note ? `<p class="sh-note">${r.note}</p>` : ''}<button class="btn full" data-act="piSave:${k}">${r.verify ? 'Save & send code' : 'Save'}</button>`;
-  const sc = dialog(`<div class="sh-grab"></div><header class="sh-h"><span class="pi-ic">${ic(ICONS[r.i] ? r.i : 'user', 18)}</span><h2>${r.t}</h2><button class="sh-x" data-close aria-label="Close">${ic('x', 18)}</button></header>${body}`);
+  const sc = dialog(`<div class="sh-grab"></div><header class="sh-h"><h2>${r.t}</h2><button class="sh-x" data-close aria-label="Close">${ic('x', 18)}</button></header>${body}`);
   sc.classList.add('sheet'); r.mount && r.mount(sc); setTimeout(() => sc.querySelector('input')?.focus(), 250);
 };
 ACT.piPick = a => { const i = a.indexOf(':'), k = a.slice(0, i), o = a.slice(i + 1); S.pi[k] = o; document.querySelector('.scrim')?.remove(); rerender(); toast(PI[k].t + ' updated', o, 'check'); };
