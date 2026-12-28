@@ -7591,3 +7591,6 @@ html body.duo:not(.dfold):not(.tab) .auth .soc-row .soc-pre{display:none}
 :is(body.tport,body.tland,body.duo:not(.dfold)) .auth>.form h1{font-size:24px!important;line-height:1.2!important;letter-spacing:-.01em}
 :is(body.tport,body.tland,body.duo:not(.dfold)) .auth>.form .lead{font-size:14px!important}
 body.duo:not(.dfold):not(.tab) .auth>.form{zoom:.86}
+/* Sign-in flow: the main button and the Apple / Google buttons share one height */
+html body .auth .form .btn.full,html body .auth .soc-row:not(#_so) .soc{height:46px!important;min-height:46px!important;padding-block:0!important}
+html body .auth .soc-row:not(#_so) .soc{border-radius:999px}
