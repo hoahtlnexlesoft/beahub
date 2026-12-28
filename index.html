@@ -390,7 +390,10 @@ function onLoad() {
   } catch (e) {}
 }
 // follow navigation that happens inside the app
-setInterval(() => { try { const h = iframe && idOf(iframe.contentWindow.location.hash.slice(1)); if (h && h !== st.id && (LISTS[st.app] || []).some(r => r[0] === h)) { st.id = h; save(); list(); ui(); history.replaceState(null, '', hashFor(h)); } } catch (e) {} }, 500);
+let linkTo = '', linkEnd = 0; // screen named by the link: while the frame is still loading an older screen, steer it there instead of following it
+setInterval(() => { try { const h = iframe && idOf(iframe.contentWindow.location.hash.slice(1));
+  if (linkTo && h) { if (h === linkTo || Date.now() > linkEnd) linkTo = ''; else { iframe.contentWindow.location.hash = linkTo; return; } }
+  if (h && h !== st.id && (LISTS[st.app] || []).some(r => r[0] === h)) { st.id = h; save(); list(); ui(); history.replaceState(null, '', hashFor(h)); } } catch (e) {} }, 500);
 
 // ---------- controls ----------
 // readable URLs: #c02-onboarding (the id alone still works)
@@ -482,7 +485,8 @@ function grid() {
 // ---------- start ----------
 addEventListener('hashchange', () => { // URL edited by hand
   const id = idOf(location.hash.slice(1)), hdk = dkOf(location.hash.slice(1));
-  if (hdk && hdk !== st.dk) { st.dk = hdk; if (id) st.id = id; save(); go(); list(); return; }
+  if (hdk && hdk !== st.dk) { st.dk = hdk; if (id) { st.id = id; linkTo = id; linkEnd = Date.now() + 6000; } save(); go(); list(); return; }
+  if (id) { linkTo = id; linkEnd = Date.now() + 6000; }
   if (!id || id === st.id) { ui(); return; }
   const app = id[0] === 's' ? 'staff' : 'customer';
   if (app !== st.app) { st.app = app; if (app === 'staff' && isPhone(st.dk)) st.dk = 'tablet-land'; st.id = id; save(); mount(true); list(); } else pick(id);

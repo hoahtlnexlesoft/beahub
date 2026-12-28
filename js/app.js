@@ -213,6 +213,15 @@ function patchNode(x, y) {
   ACT.add = (id) => { S.bag[id] = (S.bag[id] || 0) + 1; toast('Added to your bag', prd(id).name, 'bag'); S.bagBump = true; rerender(); S.bagBump = false; };
   ACT.toast = (a) => { const [t, d, i] = a.split('|'); toast(t, d, i || 'check'); };
 
+  // links to other sites: inside the device preview the app sits in a frame of its own, so the page around it opens the link
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[target="_blank"][href^="http"]'); if (!a || window.parent === window) return;
+    try {
+      const d = window.parent.document, x = d.createElement('a');
+      x.href = a.href; x.target = '_blank'; x.rel = 'noopener'; x.style.display = 'none';
+      d.body.appendChild(x); e.preventDefault(); x.click(); x.remove();
+    } catch (err) {}
+  });
   document.addEventListener('click', e => {
     const el = e.target.closest('[data-act],[data-go]');
     if (!el) return;
