@@ -7569,8 +7569,6 @@ html body.tab .drail>.dstat:not(#_tb){display:none!important}
 html body.tab .dshell .main>.dtop.dtop:not(#_tb){padding-top:calc((var(--sat,0px) + 14px)/var(--tz))!important}
 html body.tab .dshell .drail.drail:not(#_tb){padding-top:calc((var(--sat,0px) + 14px)/var(--tz))!important}
 html body.tland:not(.cmp) .auth .apx-top:not(#_tb){top:calc(14px + var(--sat,0px))!important}
-html body.tland:not(.cmp) .auth .form>div>button.row.link:first-child:not(#_tb){top:calc(20px + var(--sat,0px))!important}
-html body.tland:not(.cmp) .auth .form:has(>div>button.row.link:first-child):not(#_tb){padding-top:calc(60px + var(--sat,0px))!important}
 html body .pq-x:not(#_tb){top:calc(14px + var(--sat,0px))!important} /* C72: close button under the status bar */
 html body.cmp .pq:not(#_tb){padding-top:calc(66px + var(--sat,0px))!important}
 html body .soc-row:not(#_tb){gap:var(--gap)!important}html body.tland .auth .form>div:not(#_tb){gap:var(--gap)!important} /* sign-in screens keep the page gap */
@@ -7603,3 +7601,15 @@ html body .auth .soc-row:not(#_so) .soc{width:100%!important;min-width:0;justify
 html body .auth .soc-row .soc-pre{display:none!important}
 /* Welcome (C03): the main button and the Apple / Google buttons share one height and type size on every device */
 html body .obx .obx-body .obx-cta.full:not(#_so):not(#_s2),html body .obx .obx-row .obx-glass:not(#_so):not(#_s2){height:46px!important;min-height:46px!important;padding-block:0!important;font-size:14px!important}
+html body.tport .auth .apx-top:not(#_tb){top:calc(14px + var(--sat,0px))!important}
+/* iPad portrait: the iPhone's menu. Tabs along the bottom, bell and bag in the header, the page takes the full width in two equal halves (Triet 28 Dec) */
+html body.tport.cmp{--duo-g:24px;--duo-l:calc((100vw/.86 - 72px)/2)}
+html body.tport .dshell.dshell.dshell.dtwo:not(#_tp){grid-template-columns:minmax(0,1fr)!important}
+html body.tport .dshell .main>.dtop:not(#_tp),html body.tport .dshell .main>.view:not(#_tp){padding-right:24px!important}
+html body.tport .dshell>.main{position:relative}
+.tshell.tshell{position:absolute;inset:auto 0 0 0;z-index:46;display:block;height:0;min-height:0;width:auto;background:none}
+html body.tport .tshell>.tabs:not(#_tp){left:24px!important;right:24px!important;width:auto!important;transform:none!important;bottom:24px!important}
+.tshell::before{content:"";position:absolute;inset:auto 0 0 0;height:128px;pointer-events:none;background:linear-gradient(0deg,var(--bg) 38%,transparent)}
+html body.tport .dshell .main>.view:not(#_tp):not(:has(.md2)){padding-bottom:132px!important}
+html body.tport .view.view>.wrap>.md2>:is(.md2-l,.md2-r):not(#_a):not(#_b):not(#_c){padding-bottom:132px!important}
+html body.tport .dtop>.ibtn[data-go]:not(#_tp){width:44px!important;height:44px!important}html body.tport .dtop>.ibtn[data-go]:not(#_tp) svg.i{width:22px!important;height:22px!important}
