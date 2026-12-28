@@ -323,7 +323,13 @@ screen('c33', G3, 'Receipt', {
     <div class="rc-bc"><div class="lx-bar" aria-hidden="true"></div><small>RCP-2026-0481</small></div>
     <p class="rc-ty">Thank you for visiting BeaHub.</p>
     <p class="rc-fine">Stored snapshot · America/Vancouver · tax is never recalculated</p></article></div>
-    <aside class="side"><div class="rc-acts">${btn('Download PDF', { ic: 'download', act: 'toast:Receipt downloaded|RCP-2026-0481.pdf|check' })}${btn('Email PDF', { k: 'ghost', ic: 'mail', act: 'toast:Receipt sent|sarah@email.com|mail' })}${btn('Write a review', { k: 'ghost', ic: 'star', go: 'c34' })}${btn('All payments', { k: 'ghost', ic: 'receipt', go: 'c49' })}</div></aside></div>`;
+    <aside class="side rc-side">
+      <div class="lx-card rc-sum"><div class="rc-sh"><span class="lx-ey">Total paid</span><span class="rc-paid">${ic('check', 13)}Paid</span></div><b class="serif rc-amt">$132.04</b>
+        <span class="rc-meth">${ic('card', 16)}Visa •••• 4242 · Sat, 4 Apr · 11:34 AM</span>
+        <span class="rc-pts">${ic('crown', 16)}<span><b>+132 points</b> earned on this visit</span></span></div>
+      <div class="rc-acts2">${btn('Download PDF', { ic: 'download', full: true, act: 'toast:Receipt downloaded|RCP-2026-0481.pdf|check' })}${btn('Email PDF', { k: 'ghost', ic: 'mail', act: 'toast:Receipt sent|sarah@email.com|mail' })}${btn('Share', { k: 'ghost', ic: 'share', act: 'toast:Link copied|Receipt RCP-2026-0481|share' })}</div>
+      <div class="lx-card rc-links"><div class="lx-list">${lxRow({ i: 'star', t: 'Write a review', d: 'Tell Emily how it went', go: 'c34' })}${lxRow({ i: 'cal', t: 'View booking', d: 'Color Treatment · Sat, 4 Apr', go: 'c31' })}${lxRow({ i: 'receipt', t: 'All payments', d: 'Receipts and refunds', go: 'c49' })}${lxRow({ i: 'chat', t: 'Something not right?', d: 'Contact the Downtown salon', act: 'toast:Calling Downtown|(604) 555-0101|phone' })}</div></div>
+    </aside></div>`;
   }
 });
 

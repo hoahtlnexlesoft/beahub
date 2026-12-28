@@ -7056,3 +7056,21 @@ html body .cf .cf-acts .cf-2>.btn svg{color:var(--rose)}
 .rs2>.sec>*{margin:0!important}
 .rs2-slots .slot:not(.on):not(.off){background:#F5F2F4!important;border:0!important;box-shadow:none!important}
 .rs2-slots .slot:not(.on):not(.off):hover{background:#EFE9ED!important}
+/* C33 Receipt side panel (Triet 28 Dec): total, payment and points up top, actions, then related links — so the right
+   side carries real content next to the long receipt */
+.rc-side{display:grid!important;gap:14px;align-content:start}
+.rc-sum{display:grid!important;gap:8px;padding:20px!important}
+.rc-sh{display:flex;align-items:center;justify-content:space-between}
+.rc-amt{font-size:40px;line-height:1.05;letter-spacing:-.01em;color:var(--ink)}
+.rc-meth{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.rc-meth svg{color:var(--mut)}
+.rc-pts{display:flex;align-items:center;gap:10px;margin-top:6px;padding:10px 12px;border-radius:14px;background:#FFF6E3;font-size:13px;color:#7A5A12}
+.rc-pts svg{color:#C98A12;flex:none}
+.rc-pts b{color:#5C430B}
+.rc-acts2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rc-acts2>.btn{width:100%!important;max-width:none!important;min-height:48px;border-radius:16px!important;justify-content:center}
+.rc-acts2>.btn:first-child{grid-column:1/-1;min-height:52px}
+.rc-acts2>.btn.ghost{background:#fff!important;border:0!important;box-shadow:0 1px 2px rgb(30 18 30/.06),0 6px 16px -10px rgb(30 18 30/.25)!important;color:var(--ink)!important}
+.rc-acts2>.btn.ghost svg{color:var(--rose)}
+.rc-links{padding:4px 16px!important}
+.rc-side>*{margin:0!important}
