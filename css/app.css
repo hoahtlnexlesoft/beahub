@@ -7455,3 +7455,8 @@ body:not(.duo) .split:has(>.lx-co>.seg)>aside{padding-top:62px}
 .dlg .dls-x:hover{background:light-dark(#ECE4E8,#352C32)}
 .dlg .dls-x:focus-visible{outline:2px solid var(--rose,#CE3A7A);outline-offset:2px}
 .pf3-grp>.ln-intro.ln-flat{margin-bottom:0} /* C67: the list below keeps the page gap */
+/* C48 rows: flat icon tiles, exactly as tall as the two lines of text beside them (Triet 28 Dec) */
+html body .view .wl-gift>:is(.wl-plus,.wl-gc):not(#_a){align-self:stretch;width:auto;height:auto;aspect-ratio:1;flex:none;display:grid;place-items:center;border:0;border-radius:10px;box-shadow:none;transform:none;background:light-dark(#F1F0F2,rgb(255 255 255/.09));color:var(--ink);overflow:hidden}
+html body .view .wl-gift>.wl-gc:not(#_a){background:light-dark(#F6EAD6,rgb(214 176 138/.2));color:light-dark(#8A5A22,#E4C39A)}
+html body .view .wl-gift>.wl-gc:not(#_a)>i,html body .view .wl-gift>.wl-gc:not(#_a)::before,html body .view .wl-gift>.wl-gc:not(#_a)::after{display:none}
+html body .view .wl-gift>:is(.wl-plus,.wl-gc):not(#_a) svg{position:static;width:20px;height:20px;margin:0;color:inherit;filter:none}
