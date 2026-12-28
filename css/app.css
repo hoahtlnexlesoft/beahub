@@ -7694,3 +7694,7 @@ html body .ci4 .ci4-btn:not(#_ci){width:100%!important;max-width:none!important;
 .ci4-dial{display:block;width:124px;height:124px;margin-bottom:4px}
 .ci4-load svg{animation:ci4spin .8s linear infinite}@keyframes ci4spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.ci4-load svg{animation:none}}
+/* Directions buttons are links to Google Maps: same look as the button versions */
+a:is(.btn,.ct-act,.cf-link,.hm7-link,.rv-cell,.li){text-decoration:none;-webkit-tap-highlight-color:transparent}
+a.cf-link{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}a.rv-cell{color:inherit}
+a.ct-act{gap:8px;cursor:pointer}a.ct-act:not(.dark){color:var(--ink)}html body a.li,html body a.li b{color:var(--ink)}

@@ -8,6 +8,9 @@ function btn(label, o = {}) {
   const cls = ['btn', o.k, o.sm && 'sm', o.full && 'full', o.cls].filter(Boolean).join(' ');
   return `<button class="${cls}"${at({ 'data-go': o.go, 'data-act': o.act, 'data-set': o.set, id: o.id, disabled: o.dis ? 'disabled' : null, 'aria-label': o.aria })}>${o.ic ? ic(o.ic, 18) : ''}${label}${o.ar ? ic('arrow', 18) : ''}</button>`;
 }
+// Every "Directions" button is a real link to the route on Google Maps, starting from where the guest is (Triet 28 Dec)
+const mapUrl = addr => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(addr + ', BC, Canada')}`;
+const mapA = (addr, html) => html.replace(/^<button/, `<a href="${mapUrl(addr)}" target="_blank" rel="noopener" aria-label="Directions to ${addr}, opens Google Maps"`).replace(/<\/button>$/, '</a>').replace(/ data-(act|go)="[^"]*"/, '').replace(/ type="button"/, '');
 const ibtn = (icn, o = {}) => `<button class="ibtn"${at({ 'data-go': o.go, 'data-act': o.act, 'aria-label': o.aria || icn })}>${ic(icn)}${o.dot ? '<i class="dot"></i>' : ''}</button>`;
 const tag = (t, k = '') => `<span class="tag ${k}">${t}</span>`;
 const stars = (r, n) => `<span class="stars"><svg viewBox="0 0 256 256">${ICONS.starf}</svg>${r}${n != null ? `<span class="mut" style="font-weight:500">(${n})</span>` : ''}</span>`;

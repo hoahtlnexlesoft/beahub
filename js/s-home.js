@@ -34,7 +34,7 @@ screen('c09', G2, 'Home', {
         <span class="hm7-date"><small>Sat</small><b>4</b><small>Apr</small></span>
         <span class="hm7-at"><em class="hm7-ok">Confirmed · in 4 days</em><b>10:00 – 11:30 AM</b><span>Color Treatment</span><span class="hm7-meta">${st.name}<i></i>${ic('pin', 13)}${salon().name}</span></span>
         ${ic('right', 18)}</button>
-      <div class="hm7-acts">${btn('View booking', { go: 'c31', ar: true })}<button class="hm7-link" data-go="c18">${ic('nav', 16)}Directions</button></div>`
+      <div class="hm7-acts">${btn('View booking', { go: 'c31', ar: true })}${mapA(salon().addr, `<button class="hm7-link">${ic('nav', 16)}Directions</button>`)}</div>`
       : `<p class="hm7-hi">${hmGreeting()}, ${D.user.first}</p>
       <h1 class="hm7-h">Treat yourself <br>this week.</h1>
       <p class="hm7-sub">Your favourite specialists have times open from today.</p>
@@ -87,7 +87,7 @@ screen('c10', G2, 'Choose salon', {
       <div class="lc3-ph">${PH(p.img, 900, '&h=600')}<span class="lc3-pill ${p.open ? 'ok' : 'off'}"><i></i>${p.open ? 'Open now' : 'Closed'}</span></div>
       <div class="lc3-t"><h2>${p.name}</h2><p>${p.addr}</p></div>
       <dl class="lc3-f"><div><dt>${ic('clock', 16)}Today</dt><dd>${today[1]}</dd></div><div><dt>${ic('nav', 16)}Distance</dt><dd>${p.km}</dd></div><div><dt>${ic('phone', 16)}Phone</dt><dd>(604) 555-0188</dd></div></dl>
-      <div class="lc3-a"><button class="ct-act" data-act="toast:Opening Maps|${p.addr}|nav">${ic('nav', 14)}Directions</button><button class="ct-act" data-act="toast:Calling ${p.name}|(604) 555-0188|phone">${ic('phone', 14)}Call</button></div></section>
+      <div class="lc3-a">${mapA(p.addr, `<button class="ct-act">${ic('nav', 14)}Directions</button>`)}<button class="ct-act" data-act="toast:Calling ${p.name}|(604) 555-0188|phone">${ic('phone', 14)}Call</button></div></section>
     <div class="lc-cta">${btn('Set as my salon', { act: 'setSalon', ic: 'check' })}</div></aside>`;
   }
 });
@@ -297,11 +297,11 @@ screen('c18', G2, 'Location details', { keepH1: true,
     return `<div class="lx">
     ${lxHero({ img: ART.storefront(), tall: true, eyebrow: 'BeaHub salon', pill: s.open ? lxPill('Open now', 'ok') : lxPill(s.until), title: s.name, sub: s.addr,
       meta: `${lxM('clock', s.until)}${lxM('nav', s.km + ' from you')}`,
-      actions: `${btn('Get directions', { ic: 'nav', act: `toast:Opening Maps|${s.addr}|nav` })}${btn('Call the salon', { k: 'lite', ic: 'phone', act: `toast:Calling ${s.name}|(604) 555-0188|phone` })}` })}
+      actions: `${mapA(s.addr, btn('Get directions', { ic: 'nav' }))}${btn('Call the salon', { k: 'lite', ic: 'phone', act: `toast:Calling ${s.name}|(604) 555-0188|phone` })}` })}
     <section class="fu-card" aria-label="Where to find ${s.name}">
       <div class="fu-map">${lxMap(s.name)}</div>
       <div class="fu-row">${lxIc('pin')}<span class="lx-rt"><b>${s.addr.split(',')[0]}</b><span>${s.addr.split(',').slice(1).join(',').trim()} · ${s.km} from you</span></span>
-        <span class="fu-acts"><button class="ct-act" data-act="toast:Address copied|${s.addr}|copy">Copy</button><button class="ct-act dark" data-act="toast:Opening Maps|${s.addr}|nav">${ic('nav', 14)}Directions</button></span></div>
+        <span class="fu-acts"><button class="ct-act" data-act="toast:Address copied|${s.addr}|copy">Copy</button>${mapA(s.addr, `<button class="ct-act dark">${ic('nav', 14)}Directions</button>`)}</span></div>
     </section>
     <div class="fu-two">
     ${lxCard('Opening hours', `<div class="lx-hours">${D.hours.map(([d, h], k) => `<div class="${k === today ? 'today' : ''}"><span>${d}</span><span>${h}</span></div>`).join('')}</div>`)}

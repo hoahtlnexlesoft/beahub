@@ -103,8 +103,8 @@ ACT.forWho = v => { S.book.forWho = v; rerender(); };
 // o: { d, mon, dow, range, sub, when: {go|act, label}, st, staff, role, staffGo, sal, whereAct, whereLabel }
 const FULL_DAY = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' };
 const apptParts = o => {
-  const tap = x => x ? (x.go ? ` data-go="${x.go}"${x.set ? ` data-set="${x.set}"` : ''}` : ` data-act="${x.act}"`) : '';
-  const tag = x => x ? 'button' : 'div';
+  const tap = x => x ? (x.map ? ` href="${mapUrl(x.map)}" target="_blank" rel="noopener"` : x.go ? ` data-go="${x.go}"${x.set ? ` data-set="${x.set}"` : ''}` : ` data-act="${x.act}"`) : '';
+  const tag = x => x ? (x.map ? 'a' : 'button') : 'div';
   return `<${tag(o.when)} class="rv-when"${tap(o.when)}${o.when ? ` aria-label="${o.when.aria || 'Change date and time'}"` : ''}><span class="rv-cal" aria-hidden="true"><small>${o.mon}</small><b>${o.d}</b><small>${o.dow}</small></span>
       <span class="rv-wt"><small>When</small><b>${o.range}</b><span>${o.sub}</span></span>${o.when && o.when.label ? `<span class="rv-chg">${o.when.label}</span>` : ''}</${tag(o.when)}>
     <div class="rv-grid">
@@ -193,7 +193,7 @@ screen('c26', G3, 'Confirmed', {
       <button class="cf-head" data-go="c31" aria-label="Open booking ${ref}"><span class="cf-ph">${ART.service(T.items[0] ? T.items[0].cat : 'Color')}</span><span class="cf-ht"><span class="tk-ok"><i></i>Confirmed</span><b class="cf-n">${T.items.map(s => s.name).join(' + ') || 'Color Treatment'}</b><small>Booking #${ref}</small></span>${ic('right', 18)}</button>
       <div class="cf-rows">
         <div class="rv-in">${apptParts({ d: S.book.day, mon: 'Apr', dow: dayName(S.book.day), range: timeRange(t0, T.min || 90), sub: `${FULL_DAY[dayName(S.book.day)]}, ${S.book.day} April · ${T.min || 90} min`, when: { act: `toast:Added to calendar|${dayName(S.book.day)}, ${S.book.day} Apr · ${t0}|cal`, label: '', aria: 'Add to calendar' },
-          st, staff: staffLabel(), role: st && st.role ? st.role : 'First available', staffTap: { go: 'c17', set: `staff=${st.id}`, aria: `${st.name}'s profile` }, sal, whereSub: 'Directions', whereTap: { act: `toast:Opening Maps|${sal.addr}|pin`, aria: `Directions to ${sal.addr}` } })}</div>
+          st, staff: staffLabel(), role: st && st.role ? st.role : 'First available', staffTap: { go: 'c17', set: `staff=${st.id}`, aria: `${st.name}'s profile` }, sal, whereSub: 'Directions', whereTap: { map: sal.addr, aria: `Directions to ${sal.addr}, opens Google Maps` } })}</div>
         <div class="cf-r"><span class="cf-ic">${ic('card', 20)}</span><span class="cf-t"><small>Payment</small><b>${payDone[S.book.pay] || 'Pay at the salon'}</b></span><span class="cf-amt"><b>${money(T.total)}</b>${saved > 0 ? `<small>You saved ${money(saved)}</small>` : ''}</span></div>
       </div>
       <div class="cf-foot"><span>${ic('shield', 16)}Free cancellation until ${dayName(S.book.day - 1)}, ${S.book.day - 1} Apr · ${t0}</span><span class="cf-fl"><button data-go="c29">Reschedule</button><button data-go="c30">Cancel</button></span></div>
@@ -254,8 +254,8 @@ screen('c31', G3, 'Booking details', {
     const upcoming = ['Confirmed', 'Awaiting confirmation', 'Checked in'].includes(s0), done = s0 === 'Completed', cancelled = s0 === 'Cancelled', noshow = s0 === 'No-show';
     const toneMap = { ok: 'ok', warn: 'warn', bad: 'bad', mute: '' };
     const actions = upcoming
-      ? `${s0 === 'Awaiting confirmation' ? btn('Directions', { ic: 'nav', go: 'c18' }) : btn('Show check-in code', { ic: 'qr', go: 'c32' }) + btn('Directions', { k: 'lite', ic: 'nav', go: 'c18' })}${btn('Add to calendar', { k: 'lite', ic: 'cal', act: `toast:Added to calendar|${day} · ${time}|cal` })}`
-      : `${btn('Book again', { ic: 'plus', act: svc ? `bookSvc:${svc.id}` : '', go: svc ? undefined : 'c21' })}${btn('Directions', { k: 'lite', ic: 'nav', go: 'c18' })}`;
+      ? `${s0 === 'Awaiting confirmation' ? mapA(sal.addr, btn('Directions', { ic: 'nav' })) : btn('Show check-in code', { ic: 'qr', go: 'c32' }) + mapA(sal.addr, btn('Directions', { k: 'lite', ic: 'nav' }))}${btn('Add to calendar', { k: 'lite', ic: 'cal', act: `toast:Added to calendar|${day} · ${time}|cal` })}`
+      : `${btn('Book again', { ic: 'plus', act: svc ? `bookSvc:${svc.id}` : '', go: svc ? undefined : 'c21' })}${mapA(sal.addr, btn('Directions', { k: 'lite', ic: 'nav' }))}`;
     const tiles = upcoming ? [['cal', 'Reschedule', 'Change time', 'c29'], ['x', 'Cancel', 'Free until 24 h', 'c30'], ['receipt', 'Receipt', 'After the visit', 'c33'], ['star', 'Review', 'Rate your visit', 'c34']]
       : done ? [['receipt', 'Receipt', 'Paid ' + b.pz, 'c33'], ['star', 'Review', 'Rate your visit', 'c34'], ['plus', 'Book again', 'Same service', 'c21'], ['user', who.name, 'View profile', 'c17']]
       : [['plus', 'Book again', 'Same service', 'c21'], ['user', who.name, 'View profile', 'c17']];
@@ -269,7 +269,7 @@ screen('c31', G3, 'Booking details', {
     <div class="bd-acts">${tiles.map(([i, t, d, g]) => `<button data-go="${g}"${g === 'c17' ? ` data-set="staff=${who.id}"` : ''}><span class="pi-ic">${ic(ICONS[i] ? i : 'user', 18)}</span><span class="bk-in"><b>${t}</b><small>${d}</small></span></button>`).join('')}</div>
     <div class="split bd-pg"><div class="sec">
       <section class="rv-appt" aria-label="Your appointment">${apptParts({ d: b.d, mon: b.m, dow, range: time, sub: `${FULL_DAY[dow]}, ${b.d} ${({ Jan: 'January', Feb: 'February', Mar: 'March', Apr: 'April', May: 'May', Jun: 'June', Jul: 'July', Aug: 'August', Sep: 'September', Oct: 'October', Nov: 'November', Dec: 'December' })[b.m] || b.m} · ${b.dur || svc?.min || 60} min`,
-        when: upcoming ? { go: 'c29', label: 'Change', aria: 'Reschedule this visit' } : null, st: who, staff: who.name, role: who.role, staffTap: { go: 'c17', set: `staff=${who.id}`, aria: `${who.name}'s profile` }, sal, whereSub: 'Directions', whereTap: { go: 'c18', aria: `Directions to ${sal.addr}` } })}</section>
+        when: upcoming ? { go: 'c29', label: 'Change', aria: 'Reschedule this visit' } : null, st: who, staff: who.name, role: who.role, staffTap: { go: 'c17', set: `staff=${who.id}`, aria: `${who.name}'s profile` }, sal, whereSub: 'Salon details', whereTap: { go: 'c18', aria: `${sal.name} salon details` } })}</section>
       <div class="card"><h3>Services</h3>${pr(`${b.sv} · ${b.dur || svc?.min || 60} min`, money2(sub))}${pr(done || cancelled || noshow ? 'Tax' : 'Estimated tax', money2(tax))}${pr(done ? 'Total paid' : cancelled || noshow ? 'Total (not charged)' : 'Estimated total', b.pz, 'tot')}</div>
       <div class="card flat row">${lxIc('wallet')}<span style="display:grid"><span class="eyebrow">Payment</span><b>${pay[0]}</b><span class="mut sm">${pay[1]}</span></span></div>
       <div class="card flat"><h3>Policy</h3><p class="mut">Free cancellation until 24 hours before your visit. Late cancellations may incur a fee set by the salon.</p></div>
@@ -308,7 +308,7 @@ screen('c32', G3, 'Check-in', {
       <dl class="ci4-stub"><div><dt>Guest</dt><dd>${D.user.first} ${D.user.last || 'Johnson'}</dd></div><div><dt>Time</dt><dd>10:00 AM</dd></div><div><dt>With</dt><dd>${st.name}</dd></div></dl></section>
       <aside class="side"><div class="card ci2-info">
         <div class="ci2-r"><span class="pi-ic">${ic('cal', 22)}</span><span><small>Appointment</small><b>Sat, 4 Apr · 10:00 – 11:30 AM</b><em>Color Treatment</em></span></div>
-        <div class="ci2-r"><span class="pi-ic">${ic('pin', 22)}</span><span><small>BeaHub ${sal.name}</small><b>${sal.addr}</b></span><button class="cf-link" data-act="toast:Opening Maps|${sal.addr}|pin">Directions</button></div>
+        <div class="ci2-r"><span class="pi-ic">${ic('pin', 22)}</span><span><small>BeaHub ${sal.name}</small><b>${sal.addr}</b></span>${mapA(sal.addr, '<button class="cf-link">Directions</button>')}</div>
         <div class="ci2-tip">${ic('sun', 18)}<span>Turn up your brightness for a faster scan. Each code works once.</span></div></div>
       <div class="card tint col"><span class="flabel">Check-in states (preview)</span>${seg(['Ready', 'Checked in', 'Expired', 'Too early'], 'ci', 'Ready')}</div>${btn('Back to booking', { k: 'ghost', go: 'c31', full: true })}</aside></div>`;
   },
