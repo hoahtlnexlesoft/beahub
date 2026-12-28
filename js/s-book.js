@@ -208,13 +208,19 @@ screen('c29', G3, 'Reschedule', {
   nav: 'bookings', title: 'Reschedule', crumb: 'Booking',
   render: () => {
     const nd = S.cur.rd || 6, nt = S.cur.rt || '2:00 PM';
-    return `<div class="split"><div class="sec">
-      ${lxHero({ img: ART.service('Color'), eyebrow: 'Current booking', pill: lxPill('Confirmed', 'ok'), title: 'Sat, 4 Apr · 10:00 AM', sub: 'Color Treatment · Emily R. · Downtown' })}
-      ${note('You can reschedule up to 24 hours before your appointment. The original specialist will be released if you choose a different one.')}
-      <div class="card" style="display:grid;gap:16px">${dateStrip(nd, 'rd')}
-        <div class="col"><span class="flabel">Afternoon</span><div class="slots">${['1:00', '1:30', '2:00', '2:30', '3:00', '3:30'].map(t => `<button class="slot${nt === t + ' PM' ? ' on' : ''}${taken(nd, t) ? ' off' : ''}" data-act="rt:${t} PM">${t}</button>`).join('')}</div></div></div>
-      ${note('Same service, same duration. Times subject to availability.', 'clock')}
-    </div><aside class="side"><div class="lx-card"><span class="lx-ey">New time</span><h2 class="bk-t" style="font-size:28px">${dayName(nd)}, ${nd} Apr<br>${nt}</h2><p class="mut sm">Color Treatment · Emily R. · 90 min</p>${btn('Confirm new time', { full: true, act: 'resched' })}${btn('Keep current time', { full: true, k: 'quiet', act: 'back' })}</div></aside></div>`;
+    // Reschedule v2 (Triet 28 Dec): the current booking as a compact row, one card to pick the new day and time,
+    // the policy as a quiet footer; the summary shows from → to with full-width actions
+    const slots = ['1:00', '1:30', '2:00', '2:30', '3:00', '3:30'];
+    return `<div class="split rs2"><div class="sec">
+      <div class="lx-card rs2-cur"><span class="bk-svph">${ART.service('Color')}</span><div class="rs2-ct"><span class="lx-ey">Current booking</span><b>Sat, 4 Apr · 10:00 AM</b><small>Color Treatment · Emily R. · Downtown</small></div><span class="tk-ok"><i></i>Confirmed</span></div>
+      <section class="lx-card rs2-pick" aria-label="Choose a new time">${dateStrip(nd, 'rd')}
+        <div class="rs2-slots"><span class="flabel">Afternoon</span><div class="slots">${slots.map(t => `<button class="slot${nt === t + ' PM' ? ' on' : ''}${taken(nd, t) ? ' off' : ''}"${taken(nd, t) ? ' aria-disabled="true" title="Taken"' : ''} data-act="rt:${t} PM">${t}</button>`).join('')}</div></div>
+        <p class="rs2-f">${ic('clock', 16)}<span>Same service and duration. Times subject to availability.</span></p></section>
+      <p class="rs2-pol">${ic('info', 16)}<span>You can reschedule up to 24 hours before your appointment. Choosing a different specialist releases the original one.</span></p>
+    </div><aside class="side"><div class="lx-card rs2-sum"><span class="lx-ey">Your new time</span>
+      <div class="rs2-ft"><div class="rs2-from"><small>From</small><s>Sat, 4 Apr · 10:00 AM</s></div><span class="rs2-arr">${ic('down', 16)}</span><div class="rs2-to"><small>To</small><b>${dayName(nd)}, ${nd} Apr · ${nt}</b></div></div>
+      <p class="rs2-m">Color Treatment · Emily R. · 90 min</p>
+      <div class="rs2-acts">${btn('Confirm new time', { full: true, act: 'resched' })}${btn('Keep current time', { full: true, k: 'quiet', act: 'back' })}</div></div></aside></div>`;
   }
 });
 ACT.rd = d => { S.cur.rd = +d; rerender(); };
