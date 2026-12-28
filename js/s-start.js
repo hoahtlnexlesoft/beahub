@@ -177,7 +177,7 @@ screen('c04', G1, 'Sign in', {
       ${btn('Sign in', { full: true, act: 'signin', id: 'si-btn' })}
     </form>
     <div class="row mut xs" style="gap:12px"><hr class="hr" style="flex:1">OR<hr class="hr" style="flex:1"></div>
-    <div class="soc-row"><button type="button" class="soc" data-act="apple">${ic('apple', 20)}<span class="soc-pre">Continue with </span>Apple</button><button type="button" class="soc" data-act="google">${G_LOGO}<span class="soc-pre">Continue with </span>Google</button></div>
+    <div class="soc-row"><button type="button" class="soc" data-act="apple">${ic('apple', 20)}<span class="soc-l"><span class="soc-pre">Continue with </span>Apple</span></button><button type="button" class="soc" data-act="google">${G_LOGO}<span class="soc-l"><span class="soc-pre">Continue with </span>Google</span></button></div>
     <p class="sm mut">New to BeaHub? <button class="link" data-go="c05">Create an account</button></p>`)
 });
 ACT.peek = id => { const i = document.getElementById(id); i.type = i.type === 'password' ? 'text' : 'password'; };
@@ -204,7 +204,7 @@ screen('c05', G1, 'Create account', {
       ${btn('Create account', { full: true, act: 'signup' })}
     </form>
     <div class="row mut xs" style="gap:12px"><hr class="hr" style="flex:1">OR<hr class="hr" style="flex:1"></div>
-    <div class="soc-row"><button type="button" class="soc" data-act="apple">${ic('apple', 20)}<span class="soc-pre">Continue with </span>Apple</button><button type="button" class="soc" data-act="google">${G_LOGO}<span class="soc-pre">Continue with </span>Google</button></div>
+    <div class="soc-row"><button type="button" class="soc" data-act="apple">${ic('apple', 20)}<span class="soc-l"><span class="soc-pre">Continue with </span>Apple</span></button><button type="button" class="soc" data-act="google">${G_LOGO}<span class="soc-l"><span class="soc-pre">Continue with </span>Google</span></button></div>
     <p class="sm mut">Already have an account? <button class="link" data-go="c04">Sign in</button></p>`),
   mount: () => {
     const pw = document.getElementById('ca-pw');

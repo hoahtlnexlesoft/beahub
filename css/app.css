@@ -7594,3 +7594,6 @@ body.duo:not(.dfold):not(.tab) .auth>.form{zoom:.86}
 /* Sign-in flow: the main button and the Apple / Google buttons share one height */
 html body .auth .form .btn.full,html body .auth .soc-row:not(#_so) .soc{height:46px!important;min-height:46px!important;padding-block:0!important}
 html body .auth .soc-row:not(#_so) .soc{border-radius:999px}
+/* Duo folded sign-in: title and lead at the same quiet size as Duo open */
+body.duo.dfold .auth .form h1{font-size:22px!important;line-height:1.2!important;letter-spacing:-.01em}
+body.duo.dfold .auth .form .lead{font-size:13.5px!important}
