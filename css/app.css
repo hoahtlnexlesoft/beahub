@@ -7153,3 +7153,16 @@ html body .bea-medal img.es-bea{transform:scale(1.22)!important;transform-origin
 .rt-dlg .bea-wrap .bea-badge,.vf-l .bea-wrap .bea-badge{width:30px;height:30px;right:0;bottom:4px}
 /* New close-up Bea set: show the whole square, no zoom */
 html body .bea-medal img.es-bea{transform:none!important;object-position:50% 50%!important}
+
+/* ===== Review posted: success sheet (C34, C46) ===== */
+html body .rvok{display:grid;justify-items:center;text-align:center;gap:0;padding:8px 4px 4px}
+html body .rvok .ok-bea{margin-bottom:24px!important}
+html body .rvok h2{font-family:var(--serif);font-size:26px;font-weight:500;line-height:1.2;margin:0;color:var(--ink)}
+html body .rvok-st{display:flex;gap:4px;margin:12px 0 10px;color:var(--hair)}
+html body .rvok-st span{display:grid;color:#e4dde2}
+html body .rvok-st span.on{color:#e9a23b}
+html body .rvok-st span.on svg{fill:currentColor}
+html body .rvok>p{margin:0 0 24px;max-width:320px;font-size:15px;line-height:1.5}
+html body .rvok-acts{display:grid;gap:10px;width:100%}
+html body .rvok-st span.on svg *{fill:currentColor!important;stroke:currentColor!important}
+html body .scrim .dlg .rvok h2{font-family:var(--serif)!important;font-size:26px!important;font-weight:500!important;letter-spacing:0!important}

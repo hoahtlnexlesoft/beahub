@@ -357,7 +357,16 @@ screen('c34', G3, 'Write review', {
     <aside class="side"><div class="card col rv-card">${field('Tell us more (optional)', '', { id: 'rv-t', area: true, ph: 'What did you love? What could be better?', hint: 'Up to 500 characters.' })}${photos()}</div>
     <div class="card rv-post">${btn('Post review', { full: true, act: 'post', dis: !S.rating.visit })}${S.rating.visit ? '<p class="rv-hint">Posts as Sarah J.</p>' : `<p class="rv-hint">${ic('star', 13)}Tap a star rating to post</p>`}</div></aside></div>`
 });
-ACT.post = () => { go('c35'); toast('Review posted', 'Thank you for your feedback.', 'star'); };
+// After posting a review: a success sheet with Bea, the stars given and one clear next step (Triet 28 Dec)
+const reviewDone = (n, what, home, again) => {
+  const stars = Array.from({ length: 5 }, (_, k) => `<span class="${k < n ? 'on' : ''}">${ic('star', 22)}</span>`).join('');
+  const s = dialog(`<div class="sh-grab"></div><div class="rvok">${succ()}<h2>Thanks, ${D.user.first}!</h2><div class="rvok-st" role="img" aria-label="${n} out of 5 stars">${stars}</div>
+    <p class="mut">Your review for ${what} is posted. You can edit or delete it within 24 hours.</p>
+    <div class="rvok-acts">${btn('Done', { full: true, go: home }).replace('<button', '<button data-close')}${again ? btn(again[0], { k: 'ghost', full: true, ...again[1] }).replace('<button', '<button data-close') : ''}</div></div>`);
+  s.classList.add('sheet', 'rvok-sheet');
+  S.ph = {}; // the photos went with the review
+};
+ACT.post = () => { const st = S.book.staff === 'any' ? stf('er') : stf(S.book.staff) || stf('er'); reviewDone(S.rating.visit || 5, st.name, 'c35', ['Book again', { act: 'another' }]); };
 document.addEventListener('change', e => { const f = e.target; if (f.type !== 'file' || !f.files[0]) return; const lab = f.closest('label'); if (!lab) return;
   const u = URL.createObjectURL(f.files[0]), key = lab.dataset.ph;
   if (key) { const i = key.lastIndexOf('|'), l = key.slice(0, i); S.ph = S.ph || {}; const arr = S.ph[l] = S.ph[l] || []; arr.push(u); rerender(); return; }

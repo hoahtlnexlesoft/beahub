@@ -275,7 +275,7 @@ screen('c46', G4, 'Review product', {
     <div class="card col" style="gap:24px">${rateBlock('prod')}<div class="field"><span class="flabel">What stood out?</span>${multi(['Great quality', 'As described', 'Fast delivery', 'Good value', 'Would buy again'], 'pr')}</div>${field('Tell us more (optional)', '', { id: 'pr-t', area: true, ph: 'How does it feel? Would you buy it again?' })}</div>
     <div class="rp-post">${btn('Post review', { full: true, act: 'postP', dis: !S.rating.prod })}</div></div></div>`
 });
-ACT.postP = () => { go('c43'); toast('Review posted', 'Thank you for your feedback.', 'star'); };
+ACT.postP = () => reviewDone(S.rating.prod || 5, 'this product', 'c43', ['Shop again', { go: 'c36' }]);
 
 screen('c47', G4, 'Addresses', {
   nav: 'profile', title: 'Addresses', crumb: 'Profile',
