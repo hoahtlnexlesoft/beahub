@@ -7,7 +7,7 @@ function pane(o = {}) {
     <div class="apx-body"><p class="obx-eb">${o.eb}</p><p class="apx-h">${o.t}</p><p class="apx-p">${o.d}</p></div></aside>`;
 }
 // phones: a photo header that fades into a sheet holding the form (same language as Onboarding); tablets show the same photo beside the form
-const AUTH_P = { c04: 'photo-1626383137804-ff908d2753a2', c05: 'photo-1562322140-8baeececf3df', c06: 'photo-1600334129128-685c5582fd35', c07: 'photo-1570172619644-dfd03ed5d881', c08: 'photo-1604654894610-df63bc536371' };
+const AUTH_P = { c04: 'photo-1626383137804-ff908d2753a2', c05: 'photo-1605980625982-b128a7e7fde2', c06: 'photo-1600334129128-685c5582fd35', c07: 'photo-1604654894610-df63bc536371', c08: 'photo-1633681926035-ec1ac984418a' };
 const authId = () => (location.hash.match(/c0\d/) || ['c04'])[0];
 const auth = (p, f) => { const id = authId();
   return `<div class="auth">${p}<div class="auth-hero">${PH(AUTH_P[id] || AUTH_P.c04, 1200)}<span></span></div><section class="form"><div>${f}</div></section></div>`; };
@@ -112,7 +112,7 @@ screen('c01', G1, 'Splash', {
 
 // ---------- Onboarding & Welcome: illustrated scene, wavy edge, dark panel (game-like, premium) ----------
 function obScene(kind) { // real photography, slow Ken Burns drift, one quiet glass card with real data
-  const P = { book: 'photo-1600334129128-685c5582fd35', team: 'photo-1562322140-8baeececf3df', rewards: 'photo-1570172619644-dfd03ed5d881', welcome: 'photo-1626383137804-ff908d2753a2' };
+  const P = { book: 'photo-1600334129128-685c5582fd35', team: 'photo-1605980625982-b128a7e7fde2', rewards: 'photo-1604654894610-df63bc536371', welcome: 'photo-1626383137804-ff908d2753a2' };
   const mas = D.services.find(x => x.id === 'mas'), st = D.staff[0];
   const glass = {
     book: `<span class="ob-gi">${ic('cal', 18)}</span><div><b>${mas.name}</b><small>${mas.min} min · ${money(mas.price)} · Today, 2:30 PM</small></div><span class="ob-gk">${ic('star', 13)}${mas.rate}</span>`,
@@ -129,7 +129,8 @@ const obWave = () => { // layered pointed (triangle) edge into the panel
   <svg class="ob-edge v" viewBox="0 0 60 400" preserveAspectRatio="none" aria-hidden="true"><path d="${zv(30, 46, 26, 10)}" fill="#7B3E68" opacity=".55"/><path d="${zv(44, 34, 22, 22)}" fill="#4E2647"/><path d="${zv(56, 26, 16, 4)}" fill="#2B1A2B"/></svg>`;
 };
 // ---------- Onboarding & Welcome, after the strongest salon shots on Dribbble: full-bleed photo, soft fade to plum, serif headline over the image ----------
-const OBX_P = { book: 'photo-1600334129128-685c5582fd35', team: 'photo-1562322140-8baeececf3df', rewards: 'photo-1570172619644-dfd03ed5d881', welcome: 'photo-1626383137804-ff908d2753a2' };
+// No recognisable faces in Getting started: photo licences do not cover the people in them (Triet 28 Dec, see assets/PHOTO-CREDITS.md)
+const OBX_P = { book: 'photo-1600334129128-685c5582fd35', team: 'photo-1605980625982-b128a7e7fde2', rewards: 'photo-1604654894610-df63bc536371', welcome: 'photo-1626383137804-ff908d2753a2' };
 const obx = (kind, top, body) => `<div class="obx obx-${kind}"><div class="obx-photo">${PH(OBX_P[kind], 1600)}</div><div class="obx-shade"></div>
   <header class="obx-top">${top}</header><div class="obx-body">${body}</div></div>`;
 const SLIDES = [
@@ -156,7 +157,7 @@ screen('c03', G1, 'Welcome', {
   render: () => obx('welcome', `${ART.logo(26)}<button class="obx-skip" data-go="c02">Intro</button>`,
     `<p class="obx-eb">Salon · Spa · Rewards</p><h1 class="obx-h">Your salon,<br><em>on your time.</em></h1><p class="obx-p">Book, shop and earn rewards at the salon you love.</p>
      <button class="obx-cta full" data-go="c04"><span>Continue with mobile or email</span><i>${ic('right', 18)}</i></button>
-     <div class="obx-row"><button class="obx-glass" data-act="apple">${ic('apple')}Apple</button><button class="obx-glass" data-act="google">${G_LOGO}Google</button></div>
+     <div class="obx-row"><button class="obx-glass" data-act="apple">${ic('apple')}Continue with Apple</button><button class="obx-glass" data-act="google">${G_LOGO}Continue with Google</button></div>
      <p class="obx-foot"><button data-go="c09">Continue without an account</button></p>
      <p class="obx-legal" style="margin-top:-8px">Browsing only — points, vouchers and visit history need a customer account.</p>
      <p class="obx-legal">By continuing you agree to our <a href="#c67">Terms</a> and <a href="#c67">Privacy Policy</a>.</p>`)
@@ -176,7 +177,7 @@ screen('c04', G1, 'Sign in', {
       ${btn('Sign in', { full: true, act: 'signin', id: 'si-btn' })}
     </form>
     <div class="row mut xs" style="gap:12px"><hr class="hr" style="flex:1">OR<hr class="hr" style="flex:1"></div>
-    <div class="soc-row"><button type="button" class="soc" data-act="google">${G_LOGO}Google</button><button type="button" class="soc" data-act="apple">${ic('apple', 20)}Apple</button></div>
+    <div class="soc-row"><button type="button" class="soc" data-act="apple">${ic('apple', 20)}Continue with Apple</button><button type="button" class="soc" data-act="google">${G_LOGO}Continue with Google</button></div>
     <p class="sm mut">New to BeaHub? <button class="link" data-go="c05">Create an account</button></p>`)
 });
 ACT.peek = id => { const i = document.getElementById(id); i.type = i.type === 'password' ? 'text' : 'password'; };
@@ -202,8 +203,8 @@ screen('c05', G1, 'Create account', {
       ${check('ca-o', true, 'Send me offers and salon news. You can change this anytime.')}
       ${btn('Create account', { full: true, act: 'signup' })}
     </form>
-    <div class="row mut xs" style="gap:12px"><hr class="hr" style="flex:1">OR SIGN UP WITH<hr class="hr" style="flex:1"></div>
-    <div class="soc-row"><button type="button" class="soc" data-act="google">${G_LOGO}Google</button><button type="button" class="soc" data-act="apple">${ic('apple', 20)}Apple</button></div>
+    <div class="row mut xs" style="gap:12px"><hr class="hr" style="flex:1">OR<hr class="hr" style="flex:1"></div>
+    <div class="soc-row"><button type="button" class="soc" data-act="apple">${ic('apple', 20)}Continue with Apple</button><button type="button" class="soc" data-act="google">${G_LOGO}Continue with Google</button></div>
     <p class="sm mut">Already have an account? <button class="link" data-go="c04">Sign in</button></p>`),
   mount: () => {
     const pw = document.getElementById('ca-pw');
