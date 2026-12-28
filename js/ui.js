@@ -99,8 +99,8 @@ const ES_BACK = { card: 1, alert: 1, cal: 1, scissors: 1, search: 1, user: 1, su
 // Bea the bee: the brand mascot stands in for the line illustrations wherever a pose fits the moment
 const BEA = { cal: 'sleepy', bag: 'sleepy', bell: 'sleepy', moon: 'sleepy', sun: 'sleepy', scissors: 'search', search: 'search', user: 'search', qr: 'search', spark: 'honey', ticket: 'voucher', hourglass: 'expired', gift: 'voucher', alert: 'confused', trash: 'confused', card: 'confused', offline: 'confused', home: 'wave', signout: 'wave', permission: 'wave', booked: 'celebrate', order: 'celebrate' };
 const BEA_ANIM = {}; // poses with a real animated loop (from Flow video, transparent WebP)
-const BEA_BADGE = { confused: ['help', 'warn'], expired: ['hourglass', 'warn'], search: ['search', 'pink'], sleepy: ['moon', 'plum'] };
-const beaMedal = (pose, cls = '') => `<span class="es-art bea-medal bea-${pose}${BEA_ANIM[pose] ? ' is-anim' : ''}${cls ? ' ' + cls : ''}" aria-hidden="true"><img class="es-bea" src="/assets/bea/${pose}${BEA_ANIM[pose] ? '-anim' : '-bust'}.webp?v=3" alt="" decoding="async"></span>`;
+const BEA_BADGE = {};
+const beaMedal = (pose, cls = '') => `<span class="es-art bea-medal bea-${pose}${BEA_ANIM[pose] ? ' is-anim' : ''}${cls ? ' ' + cls : ''}" aria-hidden="true"><img class="es-bea" src="/assets/bea/${pose}${BEA_ANIM[pose] ? '-anim' : '-bust'}.webp?v=5" alt="" decoding="async"></span>`;
 const bea = (pose, cls = '') => BEA_BADGE[pose] ? `<span class="bea-wrap">${beaMedal(pose, cls)}<i class="bea-badge is-${BEA_BADGE[pose][1]}" aria-hidden="true">${ic(BEA_BADGE[pose][0], 16)}</i></span>` : beaMedal(pose, cls);
 const esArt = (icn, tone = '', badge) => {
   if (BEA[icn]) return bea(badge === 'lock' ? 'confused' : BEA[icn]);

@@ -7151,3 +7151,5 @@ html body .bea-medal img.es-bea{transform:scale(1.22)!important;transform-origin
 .bea-badge.is-pink{background:linear-gradient(180deg,#E0528F,#BE2D69)}
 .bea-badge.is-plum{background:linear-gradient(180deg,#7A4A86,#563063)}
 .rt-dlg .bea-wrap .bea-badge,.vf-l .bea-wrap .bea-badge{width:30px;height:30px;right:0;bottom:4px}
+/* New close-up Bea set: show the whole square, no zoom */
+html body .bea-medal img.es-bea{transform:none!important;object-position:50% 50%!important}
