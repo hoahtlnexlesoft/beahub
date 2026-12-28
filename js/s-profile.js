@@ -214,12 +214,18 @@ const delSheet = blocked => {
   const lose = [['cal', 'Bookings', 'Visit history'], ['crown', 'Points', `${D.user.points.toLocaleString('en-US')} pts`], ['receipt', 'Orders', 'All receipts'], ['gift', 'Gift cards', 'Balance']];
   const why = [['moon', "I don't use it anymore"], ['shield', 'Privacy concerns'], ['mail', 'Too many emails'], ['chat', 'Something else']];
   const pick = "this.parentElement.querySelectorAll('.dl2-r').forEach(b=>{const on=b===this;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)})";
+  if (blocked) {
+    const s = dialog(`<div class="sh-grab"></div><div class="dls dls-blocked"><div class="es-dlg">${LINE_ART.calLock}</div>
+  <h2>Finish your booking first</h2><p>You have a visit on <b>Sat, 4 Apr</b>. Cancel it or ask our team for help, then you can delete your account.</p>
+  <div class="dls-a">${btn('View booking', { full: true, ic: 'cal', go: 'c31' })}${btn('Contact support', { full: true, k: 'soft', ic: 'chat', go: 'c66' })}${btn('Close', { full: true, k: 'quiet' }).replace('<button', '<button data-close')}</div></div>`);
+    s.classList.add('sheet');
+    new MutationObserver((_, o) => { if (s.isConnected) return; o.disconnect(); if (!document.querySelector('.dls') && /^#c68/.test(location.hash)) go('c64'); }).observe(document.body, { childList: true });
+    return;
+  }
   const s = dialog(`<div class="sh-grab"></div><div class="dls"><div class="es-dlg">${esArt('trash', 'bad')}</div>
   <h2>Delete your account?</h2><p>This can't be undone. Your profile and access to BeaHub are removed for good.</p>
-  ${blocked ? `<section class="dl2-block dls-blk" role="alert"><span class="dl2-bi">${ic('lock', 20)}</span><div><b>You can't delete it yet</b><p>You have an active booking on Sat, 4 Apr. Cancel it or contact support first.</p></div>
-    <div class="dl2-ba"><button class="dl2-chip" data-go="c31">${ic('cal', 16)}View booking</button><button class="dl2-chip" data-go="c66">${ic('chat', 16)}Contact support</button></div></section>` : ''}
   <div class="dls-f"><span class="dls-lb">What you'll lose</span><div class="dlz">${lose.map(([i, t, d]) => `<div class="dlz-r"><span class="dlz-i">${ic(i, 18)}</span><span class="dlz-t"><b>${t}</b><span>${d}</span></span></div>`).join('')}</div></div>
-  ${blocked ? `<div class="dls-a">${btn('Close', { full: true, k: 'quiet' }).replace('<button', '<button data-close')}</div>` : `<div class="dls-lockable"><div class="dls-f"><span class="dls-lb">Why are you leaving? <small>Optional</small></span><div class="dl2-why" role="radiogroup">${why.map(([i, t], k) => `<button type="button" class="dl2-r${k ? '' : ' on'}" role="radio" aria-checked="${!k}" onclick="${pick}"><span class="dl2-ri">${ic(i, 18)}</span><span class="dl2-rt">${t}</span><span class="dl2-rd" aria-hidden="true"></span></button>`).join('')}</div></div>
+  ${`<div class="dls-lockable"><div class="dls-f"><span class="dls-lb">Why are you leaving? <small>Optional</small></span><div class="dl2-why" role="radiogroup">${why.map(([i, t], k) => `<button type="button" class="dl2-r${k ? '' : ' on'}" role="radio" aria-checked="${!k}" onclick="${pick}"><span class="dl2-ri">${ic(i, 18)}</span><span class="dl2-rt">${t}</span><span class="dl2-rd" aria-hidden="true"></span></button>`).join('')}</div></div>
   <div class="dls-f"><span class="dls-lb">Confirm it's you</span><label class="dl2-pw">${ic('lock', 18)}<input id="dls-pw" type="password" autocomplete="current-password" placeholder="Re-enter your password" aria-label="Password" oninput="document.getElementById('dls-go').disabled=!this.value.trim()"></label><span class="dl2-hint">We ask for your password so nobody else can delete your account.</span></div></div>
   <div class="dls-a">${btn('Delete permanently', { full: true, k: 'danger', dis: true, act: 'delDo', ic: 'trash' }).replace('<button', '<button id="dls-go"')}${btn('Keep my account', { full: true, k: 'quiet' }).replace('<button', '<button data-close')}</div>`}</div>`);
   s.classList.add('sheet');

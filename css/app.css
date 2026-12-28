@@ -7421,3 +7421,8 @@ body:not(.duo) .split:has(>.lx-co>.seg)>aside{padding-top:62px}
 .ch-in .inp{height:48px;border-radius:999px;padding:0 18px}
 .ch-send{display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:linear-gradient(135deg,#D84A86,#B92B66);color:#fff;cursor:pointer;box-shadow:0 8px 18px -10px rgb(185 43 102/.7)}
 .ch-av{color:#fff;font-size:18px;font-weight:600}
+/* Blocked delete sheet: one pink action, support as an outline button */
+.dls-blocked .dls-a .btn:nth-child(2){background:light-dark(#fff,#1F1A1E)!important;color:var(--ink)!important;border:1px solid light-dark(#E6DEE2,#3A3036)!important;box-shadow:none!important;background-image:none!important}
+.dls-blocked .dls-a .btn:nth-child(2)::before,.dls-blocked .dls-a .btn:nth-child(2)::after{display:none!important}
+.dls-blocked>p{max-width:34ch;margin-inline:auto}
+.dls-blocked>p b{color:var(--ink);font-weight:600}
