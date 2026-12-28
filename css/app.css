@@ -7621,3 +7621,5 @@ html body .obx .obx-row .soc-pre{display:none!important}
 html body.tport .dtwo .view .wrap:not(#_sr):has(>.sr-pg),html body.tport .dtwo .view .wrap :not(#_sr):has(>.sr-pg){grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;width:100%!important;max-width:640px!important;margin-inline:auto!important;justify-content:center}
 html body.tport .dtwo .view .wrap .sbox.sr-pg:not(#_sr),html body.tport .dtwo .view .wrap>.sbox.sr-pg:not(#_sr){width:100%!important;max-width:none!important}
 html body.tport .dtwo #res>.split>.sr-trend:not(#_sr),html body.tport .dtwo .sr-res>.sr-r:not(#_sr),html body.tport .dtwo .srn-r:not(#_sr){grid-column:1!important;grid-row:auto!important}
+/* iPad portrait: the tab bar is a compact pill centred at the bottom, not stretched edge to edge */
+html body.tport .tshell>.tabs:not(#_tp):not(#_t2){left:50%!important;right:auto!important;width:min(460px,calc(100% - 48px))!important;transform:translateX(-50%)!important}
