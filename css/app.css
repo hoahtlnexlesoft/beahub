@@ -7451,3 +7451,4 @@ body:not(.duo) .split:has(>.lx-co>.seg)>aside{padding-top:62px}
   html body:not(.cmp):not(.duo) .view .dzc:not(#_pt2){justify-items:stretch}
 }
 @media (min-width:760px) and (max-width:1100px){html body:not(.cmp):not(.duo) .view .split .bk-who2:not(#_pt2){grid-template-columns:minmax(0,1fr)!important}}
+.ch-dlg>.sh-grab{align-self:center!important;flex:none}
