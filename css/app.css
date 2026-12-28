@@ -7739,3 +7739,43 @@ html body .view .mp-hd h2:not(#_mp){margin:2px 0 0;font:600 24px/1.2 var(--sans,
 .mp-live .mp-m button{align-content:center}
 html body.cmp:not(:has(.dtwo)) .mp-live .mp-map{height:max(320px,calc(100vh - 480px))}
 .mp-hd .lc2-st{flex:none;white-space:nowrap;font-size:13px}html body .view .mp-live .mp-hd h2:not(#_mp){font-size:20px}
+/* ===== iPad portrait: one reading order (Triet 28 Dec) =====
+   .tpw browsing pages: full width, three or four cards a row. .tpc forms and details: one centred column. Lists with a detail beside them keep two halves (PORT2 in js/app.js). */
+html body.tport.cmp #app{zoom:.86;height:100%}html body.tport.cmp{--tz:.86}
+html body.tport.cmp>.scrim>.dlg,html body.tport.cmp #toasts{zoom:.86}
+html body.tport .dshell.dshell.dshell:not(#_p1){grid-template-columns:minmax(0,1fr)!important}
+html body.tport .dshell .main>.dtop:not(#_p1),html body.tport .dshell .main>.view:not(#_p1):not(#_p2){padding-left:24px!important;padding-right:24px!important}
+html body.tport.tpc .view>.wrap:not(#_p1){width:100%!important;max-width:640px!important;margin-inline:auto!important}
+html body.tport.tpw .view>.wrap:not(#_p1){width:100%!important;max-width:none!important}
+/* appointment and other list+detail pages: the photo header on the right collapsed because its row could shrink */
+html body .md2>.md2-r:not(#_a){grid-auto-rows:max-content}
+/* iPad portrait · Home: search first, then one reading order */
+html body.tport .view .hm7>.hm7-search:not(#_p1){display:flex!important;order:-1;width:100%;max-width:520px;margin-inline:auto!important}
+html body.tport .hm7-hero:not(#_p1){min-height:0!important}
+html body.tport .hm7-in>.hm7-hi:not(#_p1){display:block!important}
+html body.tport .hm7-h:not(#_p1){font-size:30px!important;line-height:1.15!important}
+html body.tport .hm7-h br{display:none}
+/* rows of 3 or 4 */
+html body.tport.tpw .lx-grid:not(#_p1){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html body.tport.tpw .lx-grid>.lx-svc:not(#_p1):not(#_p2){grid-column:auto!important;height:auto!important;min-height:0!important;aspect-ratio:3/4!important}
+html body.tport.tpw .lx-grid>.lx-svc .lx-sdesc:not(#_p1){display:none!important}
+html body.tport.tpw .tm-all:not(#_p1),html body.tport.tpw .shp-best .lxp-grid:not(#_p1),html body.tport.tpw .sec>.lxp-grid:not(#_p1){grid-template-columns:repeat(4,minmax(0,1fr))!important}
+html body.tport.tpw .lx-sp2:not(#_p1){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html body.tport.tpw .lx-sp2>.tm-card:not(#_p1){aspect-ratio:16/10!important;height:auto!important}
+html body.tport.tpw .lx-sp2>.tm-card img{object-position:50% 22%}
+/* booking bar sits above the tab bar, as on iPhone */
+html body.tport .dshell .main>.lx-bar2.dock:not(#_p1){left:0!important;right:0!important;bottom:122px!important;width:min(640px,calc(100% - 48px))!important;margin-inline:auto!important;transform:none!important}
+html body.tport .dshell .main>.view:not(#_tp):not(#_p1):has(~.cta-dock){padding-bottom:230px!important}
+/* iPad portrait · small fixes after leaving the two halves */
+html body.tport.tpc .lc-search:not(#_p1){width:100%!important;max-width:none!important}
+html body.tport.tpw .lx-split .btn.full[data-act="useOffer"]:not(#_p1):not(#_bf):not(#_p2){display:none!important}
+html body.tport .bk-staff:not(#_p1){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html body.tport .bk-staff>*:not(#_p1){aspect-ratio:1/1!important;height:auto!important}
+html body.tport .gb-prev:not(#_p1){justify-self:center!important;margin-inline:auto!important}
+html body.tport .pih:not(#_p1){grid-template-columns:auto minmax(0,1fr) auto!important}
+html body.tport .pih .pih-id:not(#_p1){padding-left:0!important;padding-right:0!important}
+html body.tport .pih .pih-id p:not(#_p1){white-space:nowrap;font-size:14px}html body.tport .pih:not(#_p1){column-gap:16px!important;align-items:end!important}
+html body.tport button.pih-go small:not(#_p1){width:auto;max-width:140px;font-size:12.5px;text-align:right}
+/* readable on the plum card */
+.lx-anysp .lx-ey{color:#B9E39A!important}
+html body .lx-g2:has(>.lx>.pf3-grp)>.lx:not(#_p1){margin-top:0!important}

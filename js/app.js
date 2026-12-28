@@ -54,7 +54,11 @@ function patchNode(x, y) {
   const setCmp = () => (document.body.classList.toggle('dfold', DUO && innerWidth < 700), document.body.classList.toggle('cmp', DUO ? innerWidth < 700 || !!SC[current] && SC[current].layout === 'shell' : innerWidth <= 560)); setCmp(); addEventListener('resize', setCmp); // narrow list rows
   // iPhone Duo: status bar, toolbar and tab bar sit in a vertical column on the trailing edge (Apple HIG, Designing for iPhone Duo)
   // iPhone Duo inner display (open): the folded page's own blocks in two columns, one each side of the hinge (js/duo.js); controls stay on the trailing edge
-  const isDuoOpen = () => DUO && innerWidth >= 700;
+  // iPad portrait reads top to bottom like the folded Duo (Triet 28 Dec, after looking at Airbnb, Booking and Sephora on iPad): browsing pages use the full
+  // width with three or four cards a row (.tpw), forms and details sit in one centred column (.tpc). Only a list with its detail beside it stays in two halves.
+  const PORT2 = ['c35', 'c43', 'c47', 'c48', 'c49', 'c54', 'c57', 'c38'], PORTW = ['c09', 'c13', 'c14', 'c15', 'c16', 'c17', 'c18', 'c19', 'c20', 'c36', 'c37', 'c50', 'c51', 'c52', 'c60'];
+  const isDuoOpen = (id = current) => DUO && innerWidth >= 700 && (TAB !== 'port' || PORT2.includes(id));
+  const setPort = id => { if (TAB !== 'port') return; const c = document.body.classList; c.toggle('tpw', PORTW.includes(id)); c.toggle('tpc', !PORTW.includes(id) && !PORT2.includes(id)); };
   let lastOpen = isDuoOpen();
   addEventListener('resize', () => { const o = isDuoOpen(); if (DUO && o !== lastOpen) { lastOpen = o; refold(); } });
   // folding or unfolding redraws the page from scratch (the columns must be measured at the new size) and keeps what was typed or ticked
@@ -73,7 +77,7 @@ function patchNode(x, y) {
   const tabBar = def => `<nav class="tabs" aria-label="Main">${NAV.map(([i, l, go, k]) => `<button class="${k === 'shop' ? 'mid' : ''}${def.nav === k ? ' on' : ''}" data-go="${go}"${def.nav === k ? ' aria-current="page"' : ''}><span class="tb-i">${tabIc(k)}</span>${l}</button>`).join('')}</nav>`;
   function duoShell(def, body) {
     const bag = bagTotals().count, back = def.back !== false && (def.back || H.length > 1 || !TAB_ROOTS.includes(def.id));
-    const open = isDuoOpen(), port = TAB === 'port'; // iPad portrait: the menu of the iPhone, tabs along the bottom and bell + bag in the header (Triet 28 Dec)
+    const open = isDuoOpen(def.id), port = TAB === 'port'; // iPad portrait: the menu of the iPhone, tabs along the bottom and bell + bag in the header (Triet 28 Dec)
     return `<div class="dshell${open ? ' dtwo' : ''}"><div class="main">${def.quiet ? `<header class="top dtop tq"><div class="ttl"></div>${ibtn('x', { go: def.close || 'c09', aria: 'Close' })}</header>` : `<header class="top dtop">${back ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div class="ttl"><div><div class="crumb">${(typeof def.crumb === 'function' ? def.crumb() : def.crumb) || def.g}</div><span>${def.title || def.n}</span></div></div>${port ? hdrIcons(bag) : ''}</header>`}<div class="view" id="view">${body}</div>${port ? `<div class="shell tshell">${tabBar(def)}</div></div></div>` : `</div>
       <nav class="drail" aria-label="Main"><div class="dstat"><b>9:41</b><span><svg viewBox="0 0 18 12" width="15" height="10"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 26 12" width="22" height="10"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/></svg></span></div>
       ${navPills(def)}</nav></div>`}`;
@@ -105,7 +109,7 @@ function patchNode(x, y) {
   // List + detail side by side on wide layouts (Duo open, iPad landscape): the list stays on the left, the chosen item's
   // detail page is drawn on the right; tapping another item swaps the right side instead of leaving the page (Triet 25 Dec)
   const MD = { c57: ['c58'], c47: ['c47b'], c48: ['c48b'], c49: ['c33', 'c42'], c13: ['c14', 'c15'], c16: ['c17'], c37: ['c38'], c54: ['c55'], c51: ['c52'], c43: ['c42'], c35: ['c31'] };
-  const mdOn = () => DUO ? innerWidth >= 700 : innerWidth >= 1100 && innerWidth > innerHeight;
+  const mdOn = (id = current) => DUO ? isDuoOpen(id) : innerWidth >= 1100 && innerWidth > innerHeight;
   window.mdOn = mdOn; S.md = S.md || {};
   const mdKey = e => (e.dataset.go || '') + '|' + (e.dataset.set || e.dataset.act || '');
   function mdApply(e) {
@@ -138,13 +142,13 @@ function patchNode(x, y) {
   function render(id, anim = true) {
     const md0 = !anim && current === id && mdPane('l') ? { k: mdSel(), l: mdPane('l').scrollTop, r: mdPane('r').scrollTop } : null;
     if (anim) closeOver();
-    if (!['c31', 'c29', 'c30', 'c32', 'c33', 'c34'].includes(id) && !(MD[id] && mdOn())) S.apSel = null; // the appointment opened from C35 lasts only inside its detail flow
+    if (!['c31', 'c29', 'c30', 'c32', 'c33', 'c34'].includes(id) && !(MD[id] && mdOn(id))) S.apSel = null; // the appointment opened from C35 lasts only inside its detail flow
     const def = SC[id] || SC.c09;
     const keepScroll = !anim && document.getElementById('view')?.scrollTop;
     current = def.id;
     let body;
-    try { body = def.render(); if (def.layout === 'shell' && MD[def.id] && mdOn()) body = mdWrap(def.id, body); window.__lastBody = body; } catch (e) { console.error(e); body = '<p>Could not draw this screen.</p>'; }
-    const two = isDuoOpen() && def.layout === 'shell'; if (DUO) { setCmp(); Duo.fit(two); }
+    try { body = def.render(); if (def.layout === 'shell' && MD[def.id] && mdOn(def.id)) body = mdWrap(def.id, body); window.__lastBody = body; } catch (e) { console.error(e); body = '<p>Could not draw this screen.</p>'; }
+    setPort(def.id); const two = isDuoOpen(def.id) && def.layout === 'shell'; if (DUO) { setCmp(); Duo.fit(two); }
     const html = def.layout === 'shell' ? shell(def, `<div class="wrap">${body}</div>`) : body;
     // the frame of the page (header state, measured offsets) lives through a redraw; losing it for a moment made the header's edge flash on every tap
     const hold = anim ? null : (() => { const m = app.querySelector('.main'), v = document.getElementById('view'), tp = m && m.querySelector(':scope>.top');
