@@ -8,12 +8,12 @@ function btn(label, o = {}) {
   const cls = ['btn', o.k, o.sm && 'sm', o.full && 'full', o.cls].filter(Boolean).join(' ');
   return `<button class="${cls}"${at({ 'data-go': o.go, 'data-act': o.act, 'data-set': o.set, id: o.id, disabled: o.dis ? 'disabled' : null, 'aria-label': o.aria })}>${o.ic ? ic(o.ic, 18) : ''}${label}${o.ar ? ic('arrow', 18) : ''}</button>`;
 }
-// Google Maps itself, shown inside the device (C18A). claude.ai does not let a page frame another site, so the artifact keeps the drawn map.
+// Directions open Google Maps over the whole device screen, the way a phone switches to its maps app (Triet 28 Dec).
+// claude.ai does not let a page frame another site, so the artifact shows a drawn map in the same full-screen view.
 const MAP_LIVE = /(^|\.)(github\.io|vercel\.app|localhost)$/.test(location.hostname);
 const mapEmbed = (addr, mode) => `https://www.google.com/maps?saddr=${encodeURIComponent('Burrard Station, Vancouver, BC')}&daddr=${encodeURIComponent(addr + ', BC, Canada')}&dirflg=${{ Walk: 'w', Bike: 'b', Drive: 'd' }[mode]}&output=embed`;
-// Directions open inside the app (C18A), for the salon at this address (Triet 28 Dec: stay in the device)
 const mapSal = addr => (D.salons.find(x => x.addr === addr) || D.salons[0]).id;
-const mapA = (addr, html) => html.replace(/ data-(act|go)="[^"]*"/, '').replace(/^<button/, `<button data-go="c18a" data-set="map=${mapSal(addr)}" aria-label="Directions to ${addr}"`);
+const mapA = (addr, html) => html.replace(/ data-(act|go)="[^"]*"/, '').replace(/^<button/, `<button data-act="maps:${mapSal(addr)}" aria-label="Directions to ${addr}"`);
 const ibtn = (icn, o = {}) => `<button class="ibtn"${at({ 'data-go': o.go, 'data-act': o.act, 'aria-label': o.aria || icn })}>${ic(icn)}${o.dot ? '<i class="dot"></i>' : ''}</button>`;
 const tag = (t, k = '') => `<span class="tag ${k}">${t}</span>`;
 const stars = (r, n) => `<span class="stars"><svg viewBox="0 0 256 256">${ICONS.starf}</svg>${r}${n != null ? `<span class="mut" style="font-weight:500">(${n})</span>` : ''}</span>`;

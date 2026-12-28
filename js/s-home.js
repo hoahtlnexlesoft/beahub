@@ -316,7 +316,7 @@ screen('c18', G2, 'Location details', { keepH1: true,
   }
 });
 
-// C18A Directions — the route drawn inside the app: map, travel mode, steps, and a guided walk-through on Start
+// Directions — the maps app over the whole screen (see mapEmbed in ui.js); MAPS is the drawn stand-in for claude.ai
 const MAPS = {
   dt: { at: [350, 430], r: 45, h: [['W Georgia St', -230], ['Alberni St', -110], ['Robson St', 0, 1, 330], ['Haro St', 110], ['Barclay St', 220], ['Nelson St', 330]], v: [['Jervis St', -390], ['Bute St', -190], ['Thurlow St', 10], ['Burrard St', 210, 1], ['Hornby St', 410]], lx: -70, ly: 275,
     park: [[-370, 240, 160, 70]], route: [[210, -110], [210, 0], [-150, 0]],
@@ -342,53 +342,49 @@ const mpSvg = (m, name) => {
     <g transform="translate(${end}) rotate(${up})"><ellipse cy="2" rx="12" ry="4" fill="rgb(30 20 26/.22)"/><path d="M0 0C-8-14-24-24-24-42a24 24 0 0 1 48 0C24-24 8-14 0 0Z" class="mp-pin"/><circle cy="-42" r="9" fill="#fff"/></g>
     <g id="mp-me" transform="translate(${pts[0]})"><circle r="26" class="mp-hal"/><circle r="13" fill="#fff"/><circle r="9" class="mp-dot"/></g></g></svg>`;
 };
-screen('c18a', G2, 'Directions', {
-  nav: 'home', title: 'Directions', crumb: 'Salon',
-  render: () => {
-    const s = D.salons.find(x => x.id === S.cur.map) || salon(), m = MAPS[s.id], km = parseFloat(s.km), mode = S.mpMode || 'Walk', go = S.mpGo;
-    if (MAP_LIVE) return `<div class="split mp mp-live"><section class="mp-map" aria-label="Google Maps"><iframe title="Google Maps: route to BeaHub ${s.name}" src="${mapEmbed(s.addr, mode)}" allow="fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe></section>
-      <aside class="side"><section class="card mp-c"><div class="mp-hd"><span><small>${s.addr}</small><h2>BeaHub ${s.name}</h2></span><span class="lc2-st ${s.open ? 'ok' : 'off'}"><i></i>${s.open ? 'Open now' : s.until.replace(/^Closed · opens/, 'Opens')}</span></div>
-        <div class="mp-m" role="radiogroup" aria-label="How you are travelling">${Object.keys(MODES).map(k => `<button role="radio" aria-checked="${k === mode}" class="${k === mode ? 'on' : ''}" data-act="mpMode:${k}"><b>${k}</b></button>`).join('')}</div>
-        ${btn('Check in', { ic: 'qr', full: true, go: 'c32' })}</section></aside></div>`;
-    const [a, unit] = m.steps[0], list = [...m.steps.map(x => [x[0], x[1], x[2]]), [`BeaHub ${s.name}`, s.addr]];
-    return `<div class="split mp"><section class="mp-map" aria-label="Map">${mpSvg(m, s.name)}
-      ${go ? `<div class="mp-now" role="status"><span class="mp-ar" id="mp-ar">${go === 'done' ? ic('check', 22) : `<i style="transform:rotate(${m.steps[0][2]}deg)">${ART_UP}</i>`}</span><span><b id="mp-t">${go === 'done' ? "You've arrived" : a}</b><small id="mp-d">${go === 'done' ? `BeaHub ${s.name}` : unit}</small></span></div>` : ''}</section>
-      <aside class="side"><section class="card mp-c"><div class="mp-hd"><span><small>${go === 'done' ? 'You are at' : 'To'} BeaHub ${s.name}</small><h2>${mpMin(km, mode)} min <em>${s.km}</em></h2></span><span class="lc2-st ${s.open ? 'ok' : 'off'}"><i></i>${s.open ? 'Open now' : s.until.replace(/^Closed · opens/, 'Opens')}</span></div>
-        <div class="mp-m" role="radiogroup" aria-label="How you are travelling">${Object.keys(MODES).map(k => `<button role="radio" aria-checked="${k === mode}" class="${k === mode ? 'on' : ''}" data-act="mpMode:${k}"><b>${k}</b><small>${mpMin(km, k)} min</small></button>`).join('')}</div>
-        ${go === 'done' ? btn('Check in', { ic: 'qr', full: true, go: 'c32' }) : go ? btn('End route', { k: 'ghost', ic: 'x', full: true, act: 'mpEnd' }) : btn('Start', { ic: 'nav', full: true, act: 'mpStart' })}</section>
-      <section class="card mp-c"><ol class="mp-s">${list.map(([t, d, r], i) => `<li data-mp="${i}"><span class="mp-n">${r === undefined ? ic('pin', 18) : `<i style="transform:rotate(${r}deg)">${ART_UP}</i>`}</span><span><b>${t}</b><small>${d}</small></span></li>`).join('')}</ol></section></aside></div>`;
-  },
-  mount: () => {
-    if (S.mpGo === 'done') mpAt(1); else if (S.mpGo) mpRun();
-  }
-});
 const ART_UP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5.500 11.500 12 5l6.500 6.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const mpMap = () => MAPS[(D.salons.find(x => x.id === S.cur.map) || salon()).id];
 // place the dot at a share (0–1) of the route; returns the step it is on
-const mpAt = f => {
-  const m = mpMap(), P = m.route, L = P.slice(1).map((p, i) => Math.hypot(p[0] - P[i][0], p[1] - P[i][1])), T = L.reduce((a, b) => a + b, 0);
+const mpAt = (box, m, f) => {
+  const P = m.route, L = P.slice(1).map((p, i) => Math.hypot(p[0] - P[i][0], p[1] - P[i][1])), T = L.reduce((a, b) => a + b, 0);
   let x = f * T, i = 0; while (i < L.length - 1 && x > L[i]) x -= L[i++];
-  const k = Math.min(1, x / L[i]), me = document.getElementById('mp-me'); if (!me) return -1;
-  me.setAttribute('transform', `translate(${P[i][0] + (P[i + 1][0] - P[i][0]) * k} ${P[i][1] + (P[i + 1][1] - P[i][1]) * k})`);
-  document.getElementById('mp-rd').style.strokeDasharray = `${f * 100} 200`;
-  document.querySelectorAll('.mp-s li').forEach(li => { li.classList.toggle('done', +li.dataset.mp < i || f >= 1); li.classList.toggle('on', +li.dataset.mp === (f >= 1 ? P.length - 1 : i)); });
+  const k = Math.min(1, x / L[i]);
+  box.querySelector('#mp-me').setAttribute('transform', `translate(${P[i][0] + (P[i + 1][0] - P[i][0]) * k} ${P[i][1] + (P[i + 1][1] - P[i][1]) * k})`);
+  box.querySelector('#mp-rd').style.strokeDasharray = `${f * 100} 200`;
   return i;
 };
-let mpT = 0;
-const mpRun = () => {
-  const id = ++mpT, t0 = performance.now(), m = mpMap(), ms = 3200 * m.steps.length; let was = 0;
-  const tick = t => {
-    if (id !== mpT || S.mpGo !== true || !document.getElementById('mp-me')) return;
-    const f = Math.min(1, (t - t0) / ms), i = mpAt(f);
-    if (i > 0 && i !== was) { was = i; const s = m.steps[i]; document.getElementById('mp-t').textContent = s[0]; document.getElementById('mp-d').textContent = s[1]; document.getElementById('mp-ar').firstElementChild.style.transform = `rotate(${s[2]}deg)`; }
-    if (f < 1) requestAnimationFrame(tick); else { S.mpGo = 'done'; rerender(); }
+ACT.maps = (id, from) => {
+  document.querySelector('.mapo')?.remove();
+  const s = D.salons.find(x => x.id === id) || salon(), m = MAPS[s.id], km = parseFloat(s.km), st = document.querySelector('.drail>.dstat');
+  let mode = 'Walk', run = 0;
+  const el = document.createElement('div');
+  el.className = 'mapo' + (MAP_LIVE ? ' live' : ''); el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', `Directions to BeaHub ${s.name}`);
+  el.innerHTML = `<header class="mo-top"><button class="mo-back">${ic('left', 18)}BeaHub</button><div class="mo-m" role="radiogroup" aria-label="How you are travelling">${Object.keys(MODES).map(k => `<button role="radio" data-m="${k}">${k}</button>`).join('')}</div>${st && st.offsetWidth ? `<span class="mo-st" aria-hidden="true">${st.innerHTML}</span>` : ''}</header>
+    <div class="mo-map">${MAP_LIVE ? '' : mpSvg(m, s.name) + `<div class="mo-ft"><p><i class="a"></i>Your location</p><p><i class="b"></i>${s.addr}</p></div><div class="mo-card"></div>`}</div>`;
+  const close = () => { run++; removeEventListener('hashchange', close); el.classList.add('out'); setTimeout(() => el.remove(), 260); from && from.isConnected && from.focus({ preventScroll: true }); };
+  const card = on => { // stand-in only: time and distance, then the step being walked
+    const c = el.querySelector('.mo-card'), ft = el.querySelector('.mo-ft'), min = `${mpMin(km, mode)} min <em>(${s.km})</em>`;
+    ft.classList.toggle('go', on !== undefined);
+    if (on === undefined) { ft.innerHTML = `<p><i class="a"></i>Your location</p><p><i class="b"></i>${s.addr}</p>`; mpAt(el, m, 0); }
+    else ft.innerHTML = on === 'done' ? `<span class="mp-ar">${ic('check', 22)}</span><span><b>You've arrived</b><small>BeaHub ${s.name}</small></span>` : `<span class="mp-ar"><i style="transform:rotate(${m.steps[on][2]}deg)">${ART_UP}</i></span><span><b>${m.steps[on][0]}</b><small>${m.steps[on][1]}</small></span>`;
+    c.innerHTML = `<h2>${min}</h2><p>${on === 'done' ? s.addr : m.steps[on || 0][0].replace(/^.* (on|onto) /, 'via ')}</p><button class="btn full mo-go">${on === undefined ? ic('nav', 18) + 'Start' : on === 'done' ? 'Back to BeaHub' : 'End'}</button>`;
+    c.querySelector('.mo-go').onclick = () => { if (on === 'done') return close(); if (on !== undefined) { run++; return card(); } go(); };
   };
-  requestAnimationFrame(tick);
+  const go = () => {
+    const me = ++run, t0 = performance.now(), ms = 3200 * m.steps.length; let was = 0; card(0);
+    const tick = t => { if (me !== run) return; const f = Math.min(1, Math.max(0, (t - t0) / ms)), i = mpAt(el, m, f); if (f >= 1) return card('done'); if (i !== was) card(was = i); requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  };
+  const pick = k => {
+    mode = k; run++;
+    el.querySelectorAll('[data-m]').forEach(b => { b.classList.toggle('on', b.dataset.m === k); b.setAttribute('aria-checked', b.dataset.m === k); });
+    if (MAP_LIVE) el.querySelector('.mo-map').innerHTML = `<iframe title="Google Maps: route to BeaHub ${s.name}" src="${mapEmbed(s.addr, k)}" allow="fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>`; else card();
+  };
+  el.addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) pick(b.dataset.m); });
+  el.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  document.body.appendChild(el); pick(mode);
+  if (!MAP_LIVE) new ResizeObserver(([e]) => { const r = e.contentRect; el.querySelector('.mo-map>svg').setAttribute('viewBox', r.width > r.height * 1.1 ? '-150 -60 1400 1020' : '0 0 800 900'); }).observe(el.querySelector('.mo-map')); // wide screens see more streets, not bigger ones
+  const back = el.querySelector('.mo-back'); back.onclick = close; back.focus({ preventScroll: true }); addEventListener('hashchange', close);
 };
-ACT.mpMode = k => { S.mpMode = k; rerender(); };
-ACT.mpStart = () => { S.mpGo = true; rerender(); requestAnimationFrame(() => document.querySelector('.mp-map').scrollIntoView({ block: 'center' })); }; // on a phone the map comes back into view
-addEventListener('hashchange', () => { if (!location.hash.startsWith('#c18a')) { S.mpGo = false; mpT++; } });
-ACT.mpEnd = () => { S.mpGo = false; mpT++; rerender(); };
 
 const GIFT3D = `<svg viewBox="0 0 260 240" width="100%" height="100%"><defs>
 <linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4DCE7"/></linearGradient>
