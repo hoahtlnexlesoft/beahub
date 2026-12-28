@@ -155,7 +155,7 @@ screen('c66', G6, 'Help & support', {
   render: () => `${pfHead('Support', 'How can we help?')}${subNav('c66')}<label class="sbox" style="width:100%;display:flex;height:56px">${ic('search')}<input placeholder="Search help articles" aria-label="Search help articles"></label>
     <div class="g4 pf-help">${[['cal', 'Bookings', 12], ['card', 'Payments', 8], ['crown', 'Rewards', 6], ['user', 'Account', 9]].map(([i, t, n]) => `<button class="card flat hov" style="display:grid;gap:12px;text-align:left" data-act="toast:${t} articles|Opening the help centre|${i}">${lxIc(i)}<b>${t}</b><span class="mut sm">${n} articles</span></button>`).join('')}</div>
     <div class="split"><div class="lx-card"><h3 style="margin-bottom:8px">Contact</h3><div class="list">${li('phone', 'Call Downtown', D.user.phone, '')}${li('mail', 'Email the salon', 'hello@beahub.ca', '')}${li('nav', 'Directions', '1188 Robson St', ic('right', 18), { go: 'c18' })}</div></div>
-    <div class="lx-card acts">${btn('Chat with support', { full: true, ic: 'chat', act: 'toast:Support chat|A team member will reply in a few minutes|chat' })}${btn('Report a problem', { full: true, k: 'ghost', ic: 'alert', go: 'c70' })}<p class="xs mut" style="text-align:center">BeaHub 1.0.0 · build 742</p></div></div>`
+    <div class="lx-card acts">${btn('Chat with support', { full: true, ic: 'chat', act: 'chatOpen' })}${btn('Report a problem', { full: true, k: 'ghost', ic: 'alert', go: 'c70' })}<p class="xs mut" style="text-align:center">BeaHub 1.0.0 · build 742</p></div></div>`
 });
 
 screen('c67', G6, 'About & legal', {
@@ -339,3 +339,21 @@ document.addEventListener('change', e => {
   S.userImg = f ? URL.createObjectURL(f) : D.user.img;
   rerender(); toast('Profile photo updated', '', 'camera');
 });
+
+// Support chat (Triet 28 Dec): a sheet with the conversation, quick topics and a composer; replies are simulated
+S.chat = S.chat || [{ me: 0, t: 'Hi Sarah 👋 This is Mia from BeaHub Downtown. How can we help today?', at: '2:41 PM' }];
+const chatBody = () => `<div class="ch-who"><span class="ch-av serif" aria-hidden="true">M</span><span><b>Mia · BeaHub Support</b><small><i></i>Online · replies in a few minutes</small></span></div>
+  <div class="ch-log" id="chLog" aria-live="polite">${S.chat.map(m => `<div class="ch-m${m.me ? ' me' : ''}"><p>${m.t}</p><small>${m.at}</small></div>`).join('')}</div>
+  ${S.chat.length < 2 ? `<div class="ch-q">${['Change a booking', 'Where is my order?', 'Refund or return', 'Something else'].map(q => `<button class="chip" data-act="chatSend:${q}">${q}</button>`).join('')}</div>` : ''}
+  <form class="ch-in" data-chat><input class="inp" id="chTxt" placeholder="Write a message" aria-label="Message" autocomplete="off"><button class="ch-send" type="submit" aria-label="Send">${ic('arrow', 18)}</button></form>`;
+const chatNow = () => new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+ACT.chatOpen = () => { const s = sheet('chat', 'Support chat', `<div class="ch">${chatBody()}</div>`); s.querySelector('.dlg').classList.add('ch-dlg'); chatScroll(); };
+const chatScroll = () => { const l = document.getElementById('chLog'); if (l) l.scrollTop = l.scrollHeight; };
+const chatPaint = () => { const c = document.querySelector('.ch'); if (!c) return; c.innerHTML = chatBody(); chatScroll(); document.getElementById('chTxt')?.focus({ preventScroll: true }); };
+ACT.chatSend = q => {
+  const t = (q || '').trim(); if (!t) return;
+  S.chat.push({ me: 1, t, at: chatNow() }); chatPaint();
+  const l = document.getElementById('chLog'); if (l) { l.insertAdjacentHTML('beforeend', '<div class="ch-m ch-typing"><p><i></i><i></i><i></i></p></div>'); chatScroll(); }
+  setTimeout(() => { S.chat.push({ me: 0, t: /booking/i.test(t) ? 'Of course. Your next visit is Sat, 4 Apr at 10:00 AM with Emily. Would you like a different day or time?' : /order/i.test(t) ? 'Your order BH-1043 is being packed and should ship tomorrow. I will send the tracking link here.' : /refund|return/i.test(t) ? 'No problem. Which item would you like to return? Unopened products can be returned within 30 days.' : 'Thanks! A team member has your message and will reply here shortly.', at: chatNow() }); chatPaint(); }, 1400);
+};
+document.addEventListener('submit', e => { if (!e.target.matches('[data-chat]')) return; e.preventDefault(); const i = document.getElementById('chTxt'); const v = i.value; i.value = ''; ACT.chatSend(v); });
