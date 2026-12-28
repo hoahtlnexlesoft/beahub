@@ -99,19 +99,26 @@ screen('c24', G3, 'A few details', {
 });
 ACT.forWho = v => { S.book.forWho = v; rerender(); };
 
-// Review: the appointment at a glance — a calendar tile with the time range, then who and where; each part opens its step
+// The appointment at a glance (C25 review, C26 confirmed, C31 details): a calendar tile with the time range, then who and where.
+// o: { d, mon, dow, range, sub, when: {go|act, label}, st, staff, role, staffGo, sal, whereAct, whereLabel }
+const FULL_DAY = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' };
+const apptParts = o => {
+  const tap = x => x ? (x.go ? ` data-go="${x.go}"${x.set ? ` data-set="${x.set}"` : ''}` : ` data-act="${x.act}"`) : '';
+  const tag = x => x ? 'button' : 'div';
+  return `<${tag(o.when)} class="rv-when"${tap(o.when)}${o.when ? ` aria-label="${o.when.aria || 'Change date and time'}"` : ''}><span class="rv-cal" aria-hidden="true"><small>${o.mon}</small><b>${o.d}</b><small>${o.dow}</small></span>
+      <span class="rv-wt"><small>When</small><b>${o.range}</b><span>${o.sub}</span></span>${o.when && o.when.label ? `<span class="rv-chg">${o.when.label}</span>` : ''}</${tag(o.when)}>
+    <div class="rv-grid">
+      <${tag(o.staffTap)} class="rv-cell"${tap(o.staffTap)}${o.staffTap ? ` aria-label="${o.staffTap.aria || 'Specialist'}"` : ''}>${o.st ? av(o.st, 40) : `<span class="rv-ic">${ic('user', 20)}</span>`}<span class="rv-t"><small>With</small><b>${o.staff}</b><span>${o.role}</span></span></${tag(o.staffTap)}>
+      <${tag(o.whereTap)} class="rv-cell"${tap(o.whereTap)}${o.whereTap ? ` aria-label="${o.whereTap.aria || 'Salon'}"` : ''}><span class="rv-ic">${ic('pin', 20)}</span><span class="rv-t"><small>Where</small><b>${o.sal.name}</b><span>${o.whereSub || o.sal.addr.split(',')[0]}</span></span></${tag(o.whereTap)}>
+    </div>`;
+};
+const timeRange = (t0, min) => { const t1 = addMin(t0, min); return `${t0.split(' ')[1] === t1.split(' ')[1] ? t0.split(' ')[0] : t0} – ${t1}`; };
 const rvAppt = T => {
-  const st = S.book.staff === 'any' ? null : stf(S.book.staff), sal = salon(), d = S.book.day || 4;
-  const t0 = S.book.time || '10:00 AM', t1 = addMin(t0, T.min || 90), same = t0.split(' ')[1] === t1.split(' ')[1];
-  const full = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' }[dayName(d)];
+  const st = S.book.staff === 'any' ? null : stf(S.book.staff), sal = salon(), d = S.book.day || 4, min = T.min || 90;
   const who = S.book.forWho === 'me' ? D.user.first + ' ' + D.user.last : 'Your guest';
   return `<section class="rv-appt" aria-label="Your appointment">
-    <button class="rv-when" data-go="c23" aria-label="Change date and time"><span class="rv-cal" aria-hidden="true"><small>Apr</small><b>${d}</b><small>${dayName(d)}</small></span>
-      <span class="rv-wt"><small>When</small><b>${same ? t0.split(' ')[0] : t0} – ${t1}</b><span>${full}, ${d} April · ${T.min || 90} min</span></span><span class="rv-chg">Change</span></button>
-    <div class="rv-grid">
-      <button class="rv-cell" data-go="c22" aria-label="Change specialist">${st ? av(st, 40) : `<span class="rv-ic">${ic('user', 20)}</span>`}<span class="rv-t"><small>With</small><b>${staffLabel()}</b><span>${st && st.role ? st.role : 'First available'}</span></span></button>
-      <button class="rv-cell" data-go="c18" aria-label="Change salon"><span class="rv-ic">${ic('pin', 20)}</span><span class="rv-t"><small>Where</small><b>${sal.name}</b><span>${sal.addr.split(',')[0]}</span></span></button>
-    </div>
+    ${apptParts({ d, mon: 'Apr', dow: dayName(d), range: timeRange(S.book.time || '10:00 AM', min), sub: `${FULL_DAY[dayName(d)]}, ${d} April · ${min} min`, when: { go: 'c23', label: 'Change' },
+      st, staff: staffLabel(), role: st && st.role ? st.role : 'First available', staffTap: { go: 'c22', aria: 'Change specialist' }, sal, whereTap: { go: 'c18', aria: 'Change salon' } })}
     <button class="rv-for" data-go="c24" aria-label="Change who this visit is for"><span class="rv-ic sm">${ic('heart', 16)}</span><span>For <b>${who}</b></span>${ic('right', 16)}</button>
   </section>`;
 };
@@ -185,9 +192,8 @@ screen('c26', G3, 'Confirmed', {
     <article class="cf-card">
       <button class="cf-head" data-go="c31" aria-label="Open booking ${ref}"><span class="cf-ph">${ART.service(T.items[0] ? T.items[0].cat : 'Color')}</span><span class="cf-ht"><span class="tk-ok"><i></i>Confirmed</span><b class="cf-n">${T.items.map(s => s.name).join(' + ') || 'Color Treatment'}</b><small>Booking #${ref}</small></span>${ic('right', 18)}</button>
       <div class="cf-rows">
-        <div class="cf-r"><span class="cf-ic">${ic('cal', 20)}</span><span class="cf-t"><small>Date and time</small><b>${dayName(S.book.day)}, ${S.book.day} Apr · ${t0.split(' ')[1] === t1.split(' ')[1] ? t0.split(' ')[0] : t0} – ${t1}</b></span></div>
-        <div class="cf-r"><span class="cf-ic cf-av">${av(st, 40)}</span><span class="cf-t"><small>Specialist</small><b>${staffLabel()}${st && st.role ? ` · <span class="mut">${st.role}</span>` : ''}</b></span></div>
-        <div class="cf-r"><span class="cf-ic">${ic('pin', 20)}</span><span class="cf-t"><small>BeaHub ${sal.name}</small><b>${sal.addr}</b></span><button class="cf-link" data-act="toast:Opening Maps|${sal.addr}|pin">Directions</button></div>
+        <div class="rv-in">${apptParts({ d: S.book.day, mon: 'Apr', dow: dayName(S.book.day), range: timeRange(t0, T.min || 90), sub: `${FULL_DAY[dayName(S.book.day)]}, ${S.book.day} April · ${T.min || 90} min`, when: { act: `toast:Added to calendar|${dayName(S.book.day)}, ${S.book.day} Apr · ${t0}|cal`, label: '', aria: 'Add to calendar' },
+          st, staff: staffLabel(), role: st && st.role ? st.role : 'First available', staffTap: { go: 'c17', set: `staff=${st.id}`, aria: `${st.name}'s profile` }, sal, whereSub: 'Directions', whereTap: { act: `toast:Opening Maps|${sal.addr}|pin`, aria: `Directions to ${sal.addr}` } })}</div>
         <div class="cf-r"><span class="cf-ic">${ic('card', 20)}</span><span class="cf-t"><small>Payment</small><b>${payDone[S.book.pay] || 'Pay at the salon'}</b></span><span class="cf-amt"><b>${money(T.total)}</b>${saved > 0 ? `<small>You saved ${money(saved)}</small>` : ''}</span></div>
       </div>
       <div class="cf-foot"><span>${ic('shield', 16)}Free cancellation until ${dayName(S.book.day - 1)}, ${S.book.day - 1} Apr · ${t0}</span><span class="cf-fl"><button data-go="c29">Reschedule</button><button data-go="c30">Cancel</button></span></div>
@@ -256,9 +262,10 @@ screen('c31', G3, 'Booking details', {
       meta: `${lxM('pin', sal.addr)}${lxM('clock', (b.dur || svc?.min || 60) + ' min')}`, actions })}
     <div class="bd-acts">${tiles.map(([i, t, d, g]) => `<button data-go="${g}"${g === 'c17' ? ` data-set="staff=${who.id}"` : ''}><span class="pi-ic">${ic(ICONS[i] ? i : 'user', 18)}</span><span class="bk-in"><b>${t}</b><small>${d}</small></span></button>`).join('')}</div>
     <div class="split bd-pg"><div class="sec">
+      <section class="rv-appt" aria-label="Your appointment">${apptParts({ d: b.d, mon: b.m, dow, range: time, sub: `${FULL_DAY[dow]}, ${b.d} ${({ Jan: 'January', Feb: 'February', Mar: 'March', Apr: 'April', May: 'May', Jun: 'June', Jul: 'July', Aug: 'August', Sep: 'September', Oct: 'October', Nov: 'November', Dec: 'December' })[b.m] || b.m} · ${b.dur || svc?.min || 60} min`,
+        when: upcoming ? { go: 'c29', label: 'Change', aria: 'Reschedule this visit' } : null, st: who, staff: who.name, role: who.role, staffTap: { go: 'c17', set: `staff=${who.id}`, aria: `${who.name}'s profile` }, sal, whereSub: 'Directions', whereTap: { go: 'c18', aria: `Directions to ${sal.addr}` } })}</section>
       <div class="card"><h3>Services</h3>${pr(`${b.sv} · ${b.dur || svc?.min || 60} min`, money2(sub))}${pr(done || cancelled || noshow ? 'Tax' : 'Estimated tax', money2(tax))}${pr(done ? 'Total paid' : cancelled || noshow ? 'Total (not charged)' : 'Estimated total', b.pz, 'tot')}</div>
-      <div class="g2"><button class="card flat hov row" data-go="c17" data-set="staff=${who.id}" style="text-align:left">${av(who, 56)}<span style="display:grid"><span class="eyebrow">Specialist</span><b>${who.name}</b><span class="mut sm">${who.role} · ${sal.name}</span></span></button>
-      <div class="card flat row">${lxIc('wallet')}<span style="display:grid"><span class="eyebrow">Payment</span><b>${pay[0]}</b><span class="mut sm">${pay[1]}</span></span></div></div>
+      <div class="card flat row">${lxIc('wallet')}<span style="display:grid"><span class="eyebrow">Payment</span><b>${pay[0]}</b><span class="mut sm">${pay[1]}</span></span></div>
       <div class="card flat"><h3>Policy</h3><p class="mut">Free cancellation until 24 hours before your visit. Late cancellations may incur a fee set by the salon.</p></div>
     </div><aside class="side"><div class="card"><h3>Status</h3><div class="timeline">${steps.map(([t, d], k) => `<div class="tl ${k <= reached ? 'done' : k === reached + 1 ? 'cur' : ''}${(cancelled || noshow) && k === steps.length - 1 ? ' end' : ''}"><span class="d">${k <= reached ? ic((cancelled || noshow) && k === steps.length - 1 ? 'x' : 'check') : ''}</span><div><b>${t}</b><p class="mut sm">${d}</p></div></div>`).join('')}</div></div></aside></div>`;
   }

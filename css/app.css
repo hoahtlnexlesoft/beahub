@@ -7009,3 +7009,12 @@ html body .view .rv-appt{container-type:inline-size}
 @container (max-width:350px){html body .view .rv-when{gap:12px;padding:14px}html body .view .rv-cal{width:52px}html body .view .rv-wt b{font-size:19px}html body .view .rv-chg{padding:5px 9px;font-size:12.5px}html body .view .rv-cell{padding:12px 12px 12px 14px;gap:8px}html body .view .rv-cell .av{width:36px!important;height:36px!important}html body .view .rv-ic{width:36px;height:36px}}
 @container (max-width:300px){html body .view .rv-chg{display:none}html body .view .rv-when{grid-template-columns:auto minmax(0,1fr)}html body .view .rv-grid{grid-template-columns:1fr}html body .view .rv-cell+.rv-cell{border-left:0;border-top:1px solid var(--div,var(--hair))}}
 html body .view .rv-appt .rv-for{border-top:1px solid var(--div,var(--hair))!important}html body .view .rv-appt .rv-cell+.rv-cell{border-left:1px solid var(--div,var(--hair))!important}@container (max-width:300px){html body .view .rv-appt .rv-cell+.rv-cell{border-left:0!important;border-top:1px solid var(--div,var(--hair))!important}}
+/* the same appointment block inside the Confirmed card (C26) */
+html body .view .rv-in{display:grid;container-type:inline-size;border-bottom:1px solid var(--div,var(--hair))}
+html body .view .rv-in :is(.rv-when,.rv-cell){appearance:none;background:none;border:0;margin:0;width:100%;font:inherit;color:inherit;text-align:left;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;min-height:44px}
+html body .view .rv-in .rv-cell+.rv-cell{border-left:1px solid var(--div,var(--hair))!important}
+html body .view div.rv-when{cursor:default!important}
+@media (hover:hover){html body .view .rv-in>button:hover,html body .view .rv-in .rv-cell:hover{background:color-mix(in srgb,var(--bg) 60%,transparent)}}
+html body .view :is(.rv-appt,.rv-in,.cf-card .cf-t) small:not(#_rvs){font-size:11px!important;font-weight:700!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:var(--mut)!important}
+html body .view :is(.rv-appt,.rv-in) .rv-cal small:not(#_rvs){color:var(--rose)!important;letter-spacing:.1em!important}
+html body .view :is(.rv-appt,.rv-in) .rv-cal small:last-child:not(#_rvs){color:var(--mut)!important;letter-spacing:.04em!important;text-transform:none!important;font-weight:600!important}
