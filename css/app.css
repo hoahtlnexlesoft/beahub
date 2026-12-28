@@ -7517,3 +7517,16 @@ html body .view .vx-act.acts:not(#_a):not(#_b){row-gap:var(--gap)!important}
 /* Support chat quick topics: compact chips, text centred in the pill (Triet 28 Dec) */
 html body .ch-q{gap:6px!important}
 html body .ch-q .chip{display:inline-flex!important;align-items:center!important;justify-content:center!important;height:32px!important;min-height:0!important;padding:1px 12px 0!important;line-height:1!important;font-size:13px!important;font-weight:600!important;border-radius:999px!important}
+
+/* Addresses (C47) + Address details (C47b): one card per address in the list, everything about the chosen one beside it (Triet 28 Dec) */
+html body .view .ad4{display:flex;align-items:center;gap:14px;width:100%;padding:12px 16px 12px 12px;border-radius:18px;border:1px solid var(--hair);background:var(--surf);box-shadow:var(--lift);text-align:left;font:inherit;color:inherit;cursor:pointer}
+.ad4>.ad3-map{width:72px;height:72px;pointer-events:none}
+.ad4-b{flex:1;min-width:0;display:grid;gap:3px;font-size:14px;line-height:1.35}.ad4-b b{font-size:16px;font-weight:600}.ad4-b small{font-size:13px;color:var(--mut)}
+.ad4>svg:last-child{flex:none;color:var(--mut)}
+html body .view .ad3-list>.wl-gift{border-radius:18px}
+@media (min-width:761px){.ad3-list>.wl-gift{grid-column:1/-1}}
+.md2 .md2-l .ad3-list{grid-template-columns:minmax(0,1fr)!important}
+.ad4-map{position:relative;height:200px;border-radius:var(--r-card,22px);overflow:hidden;border:1px solid var(--hair);box-shadow:var(--lift)}
+.ad4-map .lx-map{position:absolute;inset:0;width:100%;height:100%!important;border-radius:0;margin:0}.ad4-map .lx-map>:not(svg){display:none!important}.ad4-map .lx-map svg{width:100%;height:100%}
+html body .view .ad4-map>.btn.btn.btn{position:absolute;right:12px;bottom:12px;width:auto!important;max-width:none!important;height:40px!important;padding:0 14px!important;font-size:13.5px!important;background:var(--surf)!important}
+.ad4-e{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0;border:0;background:none;font:600 13.5px/1 inherit;font-family:inherit;color:var(--rink);cursor:pointer}

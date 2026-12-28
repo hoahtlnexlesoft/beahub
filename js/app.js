@@ -95,7 +95,7 @@ function patchNode(x, y) {
   const closeOver = () => document.querySelectorAll('.scrim').forEach(x => x.remove());
   // List + detail side by side on wide layouts (Duo open, iPad landscape): the list stays on the left, the chosen item's
   // detail page is drawn on the right; tapping another item swaps the right side instead of leaving the page (Triet 25 Dec)
-  const MD = { c57: ['c58'], c48: ['c48b'], c49: ['c33', 'c42'], c13: ['c14', 'c15'], c16: ['c17'], c37: ['c38'], c54: ['c55'], c51: ['c52'], c43: ['c42'], c35: ['c31'] };
+  const MD = { c57: ['c58'], c47: ['c47b'], c48: ['c48b'], c49: ['c33', 'c42'], c13: ['c14', 'c15'], c16: ['c17'], c37: ['c38'], c54: ['c55'], c51: ['c52'], c43: ['c42'], c35: ['c31'] };
   const mdOn = () => DUO ? innerWidth >= 700 : innerWidth >= 1100 && innerWidth > innerHeight;
   window.mdOn = mdOn; S.md = S.md || {};
   const mdKey = e => (e.dataset.go || '') + '|' + (e.dataset.set || e.dataset.act || '');
@@ -185,7 +185,7 @@ function patchNode(x, y) {
   function clearTimers() { timers.splice(0).forEach(t => { clearInterval(t); clearTimeout(t); }); }
 
   // After a reload the history is empty: go up to the screen's tab root instead of leaving the user without a way back
-  ACT.back = () => { H.pop(); const p = H[H.length - 1] || ({ c14: 'c13', c15: 'c13', c17: 'c16', c20: 'c19', c38: 'c37', c42: 'c43', c44: 'c42', c45: 'c42', c46: 'c43', c52: 'c51', c53: 'c52', c55: 'c54', c58: 'c57', c48b: 'c48', c31: 'c35', c32: 'c31', c33: 'c31', c34: 'c31', c29: 'c31', c30: 'c31' }[current]) || ({ home: 'c09', bookings: 'c35', shop: 'c36', rewards: 'c50', profile: 'c60' }[(SC[current] || {}).nav] || 'c09'); go(p === current ? 'c09' : p, false); };
+  ACT.back = () => { H.pop(); const p = H[H.length - 1] || ({ c14: 'c13', c15: 'c13', c17: 'c16', c20: 'c19', c38: 'c37', c42: 'c43', c44: 'c42', c45: 'c42', c46: 'c43', c52: 'c51', c53: 'c52', c55: 'c54', c58: 'c57', c47b: 'c47', c48b: 'c48', c31: 'c35', c32: 'c31', c33: 'c31', c34: 'c31', c29: 'c31', c30: 'c31' }[current]) || ({ home: 'c09', bookings: 'c35', shop: 'c36', rewards: 'c50', profile: 'c60' }[(SC[current] || {}).nav] || 'c09'); go(p === current ? 'c09' : p, false); };
   // Chip / segment taps: when only the selected state changes (nothing else on the screen depends on it),
   // flip the classes in place — no redraw, so forms keep typed text, scroll and nothing jumps.
   const selOnly = (store, k, val, el, sel) => {

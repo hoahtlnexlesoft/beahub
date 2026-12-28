@@ -309,27 +309,39 @@ screen('c46', G4, 'Review product', {
 });
 ACT.postP = () => reviewDone(S.rating.prod || 5, 'this product', 'c43', ['Shop again', { go: 'c36' }]);
 
+// Addresses are a list; each one opens its own page (C47b). Open Duo and iPad landscape show both side by side (MD in app.js, Triet 28 Dec).
+const adIc = n => n === 'Home' ? 'home' : n === 'Work' ? 'store' : 'pin';
+S.cur.addr = 0;
 screen('c47', G4, 'Addresses', {
   nav: 'profile', title: 'Addresses', crumb: 'Profile',
   render: () => `<div class="lx ad3-wrap">
-    <div class="ad3-list">${S.addrs.map(([n, a, c, d], i) => `<article class="ad3${d ? ' def' : ''}">
-      <div class="ad3-top"><button class="ad3-map" data-act="addrMap:${i}" aria-label="Open ${n} on the map">${lxMap(n)}<i class="ad3-pin">${ic(n === 'Home' ? 'home' : n === 'Work' ? 'store' : 'pin', 15)}</i><span class="ad3-zoom">${ic('arrow', 12)}</span></button>
-        <div class="ad3-b"><div class="ad3-t"><b>${n}</b>${d ? '<span class="ad3-def"><i></i>Default</span>' : ''}</div><p>${a}<br>${c}</p><small>Sarah Johnson · (604) 555-0101</small></div></div>
-      <div class="ad3-acts"><button data-act="addrMap:${i}">${ic('nav', 15)}Map</button><button data-act="addAddr">${ic('edit', 15)}Edit</button>${d ? '' : `<button data-act="defAddr:${i}">${ic('check', 15)}Set default</button>`}<button class="del" aria-label="Delete ${n}" data-act="${d ? 'toast:Choose another default first|Your default address cannot be deleted|alert' : `delAddr:${i}`}">${ic('trash', 15)}</button></div></article>`).join('')}
-    <button class="addnew ad3-add" data-act="addAddr"><span class="addnew-i">${ic('plus', 18)}</span><span class="bk-in"><b>Add a new address</b><small>Home, work or a gift recipient</small></span>${ic('right', 16)}</button></div>
-    <p class="ad3-note">${ic('info', 16)}At least one address is needed for delivery at checkout.</p></div>`
+    <div class="ad3-list">${S.addrs.map(([n, a, c, d], i) => `<button class="ad4" data-go="c47b" data-set="addr=${i}"><span class="ad3-map" aria-hidden="true">${lxMap(n)}<i class="ad3-pin">${ic(adIc(n), 15)}</i></span>
+        <span class="ad4-b"><span class="ad3-t"><b>${n}</b>${d ? '<span class="ad3-def"><i></i>Default</span>' : ''}</span><span>${a}</span><small>${c}</small></span>${ic('right', 16)}</button>`).join('')}
+    <button class="wl-gift wl-new" data-act="addAddr"><span class="wl-plus" aria-hidden="true">${ic('plus', 18)}</span><span class="bk-in"><b>Add a new address</b><small>Home, work or a gift recipient</small></span>${ic('right', 16)}</button></div></div>`
+});
+screen('c47b', G4, 'Address details', {
+  nav: 'profile', title: 'Address details', crumb: 'Addresses',
+  render: () => {
+    const i = S.addrs[S.cur.addr] ? S.cur.addr : 0, [n, a, c, d] = S.addrs[i], row = (t, v) => `<div class="pcd-f"><span>${t}</span><b>${v}</b></div>`;
+    return `<div class="lx pcd"><div class="ad4-map" role="img" aria-label="Map of ${esc(a)}">${lxMap(n)}<i class="ad3-pin lg">${ic(adIc(n), 20)}</i>${btn('Open in Maps', { k: 'ghost', ic: 'nav', act: `toast:Opening Maps|${a}|nav` })}</div>
+      <section class="lx-card pcd-i"><div class="lx-ch"><h3>${n}</h3><button class="ad4-e" data-act="editAddr:${i}">${ic('edit', 15)}Edit</button></div>${row('Address', `${a}<br>${c}`)}${row('Recipient', 'Sarah Johnson')}${row('Phone', '(604) 555-0101')}
+        <div class="pcd-d"><span><b>Default address</b><small>${d ? 'Used first for deliveries' : 'Deliver here first from now on'}</small></span>${d ? `<span class="pcd-ok">${ic('check', 16)}In use</span>` : btn('Make default', { k: 'ghost', act: `defAddr:${i}` })}</div></section>
+      ${d ? `<p class="ad3-note">${ic('info', 16)}To delete this address, make another one your default first.</p>` : btn('Delete address', { k: 'quiet', cls: 'pcd-rm', act: `delAddr:${i}` })}</div>`;
+  }
 });
 S.addrs = [['Home', '88 Pacific Blvd', 'Vancouver, BC V6B 5A3', 1], ['Work', '1055 West Georgia St', 'Vancouver, BC V6E 3P3', 0]];
-// tapping an address (or its map) opens it on a map sheet: big map, pin, address, then Open in Maps / Copy
-ACT.addrMap = i => { const [n, a, c] = S.addrs[i], im = n === 'Home' ? 'home' : n === 'Work' ? 'store' : 'pin'; sheet(im, n, `<div class="ad3-sheet"><div class="ad3-big">${lxMap(n)}<i class="ad3-pin lg">${ic(im, 20)}</i></div>
-  <h3>${a}</h3><p class="mut" style="margin:0">${c}</p>
-  <div class="row">${btn('Copy address', { k: 'ghost', ic: 'copy', act: `toast:Address copied|${a}|copy` })}${btn('Open in Maps', { ic: 'nav', act: 'toast:Opening Maps|' + a + '|nav' })}</div></div>`); };
 ACT.defAddr = i => { S.addrs.forEach((a, k) => a[3] = +(k == i)); rerender(); toast('Default address updated', S.addrs[i][0], 'pin'); };
 // deleting asks first (it can't be undone); the dialog names the address so the right one goes
 ACT.delAddr = i => { const [n, a, c] = S.addrs[i]; dialog(`<div class="es-dlg">${esArt('home', 'bad')}</div><h2>Delete this address?</h2><p class="mut"><b style="color:var(--ink)">${n}</b> · ${a}, ${c} will be removed from your saved addresses. This can't be undone.</p><div class="row">${btn('Keep it', { k: 'quiet' }).replace('<button', '<button data-close')}${btn('Delete', { k: 'danger', act: `delAddrDo:${i}` })}</div>`); };
-ACT.delAddrDo = i => { document.querySelector('.scrim')?.remove(); const n = S.addrs[i][0]; S.addrs.splice(i, 1); rerender(); toast('Address deleted', n, 'trash'); };
-ACT.addAddr = () => sheet('pin', 'Address', `${sheetField('Label', 'ad-l', 'Home')}${sheetField('Street', 'ad-s', '', 'autocomplete="street-address"')}<div class="sh-2">${sheetField('City', 'ad-c', 'Vancouver')}${sheetField('Postal code', 'ad-p', '', 'autocomplete="postal-code"')}</div>${btn('Save address', { full: true, act: 'saveAddr' })}`);
-ACT.saveAddr = () => { const s = document.getElementById('ad-s').value.trim(); if (!s) { document.getElementById('ad-s').focus(); return; } S.addrs.push([document.getElementById('ad-l').value || 'Other', s, `${document.getElementById('ad-c').value}, BC ${document.getElementById('ad-p').value}`, 0]); document.querySelector('.scrim').remove(); rerender(); toast('Address saved', s, 'pin'); };
+ACT.delAddrDo = i => { document.querySelector('.scrim')?.remove(); const n = S.addrs[i][0]; S.addrs.splice(i, 1); S.cur.addr = 0; S.md.c47 = null; if (location.hash.startsWith('#c47b')) go('c47', false); else rerender(); toast('Address deleted', n, 'trash'); };
+// one sheet to add or edit: an existing address comes filled in and is saved in place
+const addrSheet = (i = '') => { const [n, a, c] = S.addrs[i] || ['', '', 'Vancouver, BC '], [city, pc = ''] = c.split(', BC ');
+  sheet('pin', i === '' ? 'Add an address' : 'Edit address', `${sheetField('Label', 'ad-l', esc(n), 'placeholder="Home, Work, Mom…"')}${sheetField('Street', 'ad-s', esc(a), 'autocomplete="street-address"')}<div class="sh-2">${sheetField('City', 'ad-c', esc(city))}${sheetField('Postal code', 'ad-p', esc(pc), 'autocomplete="postal-code"')}</div>${btn('Save address', { full: true, act: `saveAddr:${i}` })}`); };
+ACT.addAddr = () => addrSheet();
+ACT.editAddr = i => addrSheet(+i);
+ACT.saveAddr = i => { const v = k => esc(document.getElementById('ad-' + k).value.trim()), s = v('s'); if (!s) { document.getElementById('ad-s').focus(); return; }
+  const k = i ? +i : S.addrs.length; S.addrs[k] = [v('l') || 'Other', s, `${v('c')}, BC ${v('p')}`.trim(), S.addrs[k]?.[3] || 0]; S.cur.addr = k; S.md.c47 = `c47b|addr=${k}`;
+  document.querySelector('.scrim').remove(); rerender(); toast(i ? 'Address updated' : 'Address saved', s, 'pin'); };
 
 const cardVisOld = (brand, last, exp, bg, def) => `<div class="gc" style="background:${bg}"><div class="between"><b>${brand}</b>${def ? '<span class="tag" style="background:rgb(255 255 255/.2);color:#fff">Default</span>' : ''}</div><div><div class="serif" style="font-size:24px;letter-spacing:.12em">•••• ${last}</div><div class="between" style="opacity:.85;font-size:13px"><span>Sarah Johnson</span><span>${exp}</span></div></div></div>`;
 // Wallet: the cards are a list; each one opens its own page (C48b). Open Duo and iPad landscape show both side by side (MD in app.js).
