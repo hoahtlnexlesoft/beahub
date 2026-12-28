@@ -99,6 +99,22 @@ screen('c24', G3, 'A few details', {
 });
 ACT.forWho = v => { S.book.forWho = v; rerender(); };
 
+// Review: the appointment at a glance — a calendar tile with the time range, then who and where; each part opens its step
+const rvAppt = T => {
+  const st = S.book.staff === 'any' ? null : stf(S.book.staff), sal = salon(), d = S.book.day || 4;
+  const t0 = S.book.time || '10:00 AM', t1 = addMin(t0, T.min || 90), same = t0.split(' ')[1] === t1.split(' ')[1];
+  const full = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' }[dayName(d)];
+  const who = S.book.forWho === 'me' ? D.user.first + ' ' + D.user.last : 'Your guest';
+  return `<section class="rv-appt" aria-label="Your appointment">
+    <button class="rv-when" data-go="c23" aria-label="Change date and time"><span class="rv-cal" aria-hidden="true"><small>Apr</small><b>${d}</b><small>${dayName(d)}</small></span>
+      <span class="rv-wt"><small>When</small><b>${same ? t0.split(' ')[0] : t0} – ${t1}</b><span>${full}, ${d} April · ${T.min || 90} min</span></span><span class="rv-chg">Change</span></button>
+    <div class="rv-grid">
+      <button class="rv-cell" data-go="c22" aria-label="Change specialist">${st ? av(st, 40) : `<span class="rv-ic">${ic('user', 20)}</span>`}<span class="rv-t"><small>With</small><b>${staffLabel()}</b><span>${st && st.role ? st.role : 'First available'}</span></span></button>
+      <button class="rv-cell" data-go="c18" aria-label="Change salon"><span class="rv-ic">${ic('pin', 20)}</span><span class="rv-t"><small>Where</small><b>${sal.name}</b><span>${sal.addr.split(',')[0]}</span></span></button>
+    </div>
+    <button class="rv-for" data-go="c24" aria-label="Change who this visit is for"><span class="rv-ic sm">${ic('heart', 16)}</span><span>For <b>${who}</b></span>${ic('right', 16)}</button>
+  </section>`;
+};
 const payLabel = { card: 'Visa •••• 4242', salon: 'Pay at the salon', link: 'Payment link', gift: 'Gift card + salon' };
 screen('c25', G3, 'Review booking', {
   nav: 'bookings', title: 'Book a visit', crumb: 'Booking',
@@ -107,7 +123,7 @@ screen('c25', G3, 'Review booking', {
     return `<div class="split wide"><div class="sec">${bookHead(5, 'Review booking', '')}
       <div class="card hold bk-hold"><span class="hold-ring" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" stroke="var(--rsoft)" stroke-width="3.5" fill="none"/><circle id="hold-c" cx="32" cy="32" r="27" stroke="var(--rose)" stroke-width="3.5" fill="none" stroke-dasharray="170" stroke-dashoffset="0" stroke-linecap="round" style="transition:stroke-dashoffset 1s linear"/></svg>${ic('hourglass', 24)}</span>
         <div style="flex:1"><b>Your time is held</b><p class="mut sm">Confirm before it runs out.</p></div><span class="bk-hold-t" id="hold">5:00</span></div>
-      <div class="pi-box bk-appt"><button class="pi-r" data-go="c23"><span class="pi-ic">${ic('cal', 18)}</span><span class="pi-l">When</span><span class="pi-v"><span>${when()}</span></span>${ic('right', 16)}</button><button class="pi-r" data-go="c22"><span class="pi-ic">${ic('user', 18)}</span><span class="pi-l">With</span><span class="pi-v"><span>${staffLabel()}</span></span>${ic('right', 16)}</button><button class="pi-r" data-go="c24"><span class="pi-ic">${ic('heart', 18)}</span><span class="pi-l">For</span><span class="pi-v"><span>${S.book.forWho === 'me' ? D.user.first + ' ' + D.user.last : 'Your guest'}</span></span>${ic('right', 16)}</button><button class="pi-r" data-go="c18"><span class="pi-ic">${ic('pin', 18)}</span><span class="pi-l">Where</span><span class="pi-v"><span>${salon().name}</span></span>${ic('right', 16)}</button></div>
+      ${rvAppt(T)}
       <div class="card op-card"><h3>Offers and points</h3>
         <div class="op-list">${vcRow('book')}
         <div class="col">

@@ -6978,3 +6978,34 @@ html body.duo:has(.dtwo) .scrim.sheet>.dlg:not(#_shr),html body.duo:has(.dtwo) .
 @media (prefers-reduced-motion:reduce){html body .scrim.sheet>.dlg,html body .sh-sheet{animation:none!important}}
 /* a sheet drawn inside a page pane must rise above the other pane and the side rail while it is open */
 html body *:has(.sh-sheet):not(html,body):not(#_shz){z-index:300!important}
+
+/* ===== Review booking (C25): the appointment at a glance (Triet 28 Dec) ===== */
+html body .view .rv-appt{display:grid;background:var(--surf);border:1px solid var(--hair);border-radius:var(--r-card,22px);box-shadow:var(--lift);overflow:hidden}
+html body .view .rv-appt :is(.rv-when,.rv-cell,.rv-for){appearance:none;background:none;border:0;margin:0;width:100%;font:inherit;color:inherit;text-align:left;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;min-height:44px}
+html body .view .rv-appt button:focus-visible{outline:2px solid var(--rose);outline-offset:-2px}
+html body .view .rv-when{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px}
+html body .view .rv-cal{display:grid;justify-items:center;width:58px;padding:6px 0 7px;border-radius:14px;background:linear-gradient(180deg,#fbeef4,#f6e3ec);color:var(--rose);line-height:1.1}
+html body .view .rv-cal small{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+html body .view .rv-cal small:last-child{color:var(--mut);letter-spacing:.04em;text-transform:none;font-weight:600}
+html body .view .rv-cal b{font-family:var(--serif);font-size:26px;font-weight:500;color:var(--ink);line-height:1.05}
+html body .view .rv-wt,html body .view .rv-t{display:grid;gap:1px;min-width:0}
+html body .view .rv-appt small{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+html body .view .rv-wt b{font-family:var(--serif);font-size:21px;font-weight:500;color:var(--ink);line-height:1.25;white-space:nowrap}
+html body .view .rv-wt>span,html body .view .rv-t>span{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .view .rv-chg{font-size:13px;font-weight:600;color:var(--rose);padding:6px 10px;border-radius:999px;background:var(--rsoft)}
+html body .view .rv-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--div,var(--hair))}
+html body .view .rv-cell{display:grid!important;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;padding:14px 16px;min-width:0}
+html body .view .rv-cell+.rv-cell{border-left:1px solid var(--div,var(--hair))}
+html body .view .rv-t b{font-size:15px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .view .rv-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--bg);color:var(--ink)}
+html body .view .rv-ic.sm{width:30px;height:30px;border-radius:10px;color:var(--rose);background:var(--rsoft)}
+html body .view .rv-cell .av{flex:none}
+html body .view .rv-for{display:grid!important;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--div,var(--hair));font-size:14px;color:var(--mut)}
+html body .view .rv-for b{color:var(--ink);font-weight:600}
+html body .view .rv-for>svg{color:var(--mut)}
+@media (hover:hover){html body .view .rv-appt>button:hover,html body .view .rv-cell:hover{background:color-mix(in srgb,var(--bg) 60%,transparent)}}
+html body .view .rv-appt>button:active,html body .view .rv-cell:active{background:var(--bg)}
+html body .view .rv-appt{container-type:inline-size}
+@container (max-width:350px){html body .view .rv-when{gap:12px;padding:14px}html body .view .rv-cal{width:52px}html body .view .rv-wt b{font-size:19px}html body .view .rv-chg{padding:5px 9px;font-size:12.5px}html body .view .rv-cell{padding:12px 12px 12px 14px;gap:8px}html body .view .rv-cell .av{width:36px!important;height:36px!important}html body .view .rv-ic{width:36px;height:36px}}
+@container (max-width:300px){html body .view .rv-chg{display:none}html body .view .rv-when{grid-template-columns:auto minmax(0,1fr)}html body .view .rv-grid{grid-template-columns:1fr}html body .view .rv-cell+.rv-cell{border-left:0;border-top:1px solid var(--div,var(--hair))}}
+html body .view .rv-appt .rv-for{border-top:1px solid var(--div,var(--hair))!important}html body .view .rv-appt .rv-cell+.rv-cell{border-left:1px solid var(--div,var(--hair))!important}@container (max-width:300px){html body .view .rv-appt .rv-cell+.rv-cell{border-left:0!important;border-top:1px solid var(--div,var(--hair))!important}}
