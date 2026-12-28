@@ -97,7 +97,7 @@ const ES_ART = {
 };
 const ES_BACK = { card: 1, alert: 1, cal: 1, scissors: 1, search: 1, user: 1, sun: 1, ticket: 1 };
 // Bea the bee: the brand mascot stands in for the line illustrations wherever a pose fits the moment
-const BEA = { cal: 'sleepy', bag: 'sleepy', bell: 'sleepy', moon: 'sleepy', scissors: 'search', search: 'search', user: 'search', spark: 'honey', ticket: 'voucher', hourglass: 'expired', gift: 'voucher', alert: 'confused', trash: 'confused', offline: 'confused', signout: 'wave', permission: 'wave', booked: 'celebrate', order: 'celebrate' };
+const BEA = { cal: 'sleepy', bag: 'sleepy', bell: 'sleepy', moon: 'sleepy', scissors: 'search', search: 'search', user: 'search', spark: 'honey', ticket: 'voucher', hourglass: 'expired', gift: 'voucher', alert: 'confused', offline: 'confused', permission: 'wave', booked: 'celebrate', order: 'celebrate' };
 const BEA_ANIM = {}; // poses with a real animated loop (from Flow video, transparent WebP)
 const BEA_BADGE = {};
 const beaMedal = (pose, cls = '') => `<span class="es-art bea-medal bea-${pose}${BEA_ANIM[pose] ? ' is-anim' : ''}${cls ? ' ' + cls : ''}" aria-hidden="true"><img class="es-bea" src="/assets/bea/${pose}${BEA_ANIM[pose] ? '-anim' : '-bust'}.webp?v=5" alt="" decoding="async"></span>`;
@@ -105,6 +105,10 @@ const bea = (pose, cls = '') => BEA_BADGE[pose] ? `<span class="bea-wrap">${beaM
 // Line spot illustrations (no character) for system moments — soft outline, pale fills, one rose accent, gold dots, ground shadow
 const LN = (body) => `<svg class="es-art ln-art" viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="108" rx="48" ry="6" class="ln-g"/>${body}<circle cx="30" cy="44" r="3.5" class="ln-gd"/><circle cx="134" cy="30" r="2.5" class="ln-rs"/><circle cx="138" cy="86" r="3" class="ln-rs"/><circle cx="24" cy="80" r="2" class="ln-gd"/></svg>`;
 const LINE_ART = {
+  trash: LN(`<rect x="38" y="24" width="62" height="74" rx="9" class="ln-p"/><circle cx="69" cy="50" r="11" class="ln-gold"/><path d="M52 80c2-10 9-15 17-15s15 5 17 15" class="ln-l2" fill="none"/><circle cx="108" cy="80" r="16" class="ln-a"/><path d="M101 74h14M104.5 74v12h7V74" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M105 71.5h6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>`),
+  calX: LN(`<rect x="38" y="30" width="68" height="64" rx="9" class="ln-p"/><path d="M38 46h68" class="ln-s" stroke-width="7"/><path d="M54 24v12M90 24v12" class="ln-l2"/><path d="M50 60h8M64 60h8M78 60h8M50 74h8M64 74h8" class="ln-l"/><circle cx="110" cy="82" r="16" class="ln-a"/><path d="M104 76l12 12M116 76l-12 12" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>`),
+  cardX: LN(`<rect x="34" y="34" width="72" height="50" rx="8" class="ln-p"/><path d="M34 48h72" class="ln-s" stroke-width="7"/><rect x="44" y="60" width="14" height="10" rx="2.5" class="ln-gold"/><path d="M66 63h26M66 70h16" class="ln-l"/><circle cx="108" cy="82" r="15" class="ln-a"/><path d="M101 82h14" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>`),
+  signout: LN(`<path d="M50 22h40a6 6 0 0 1 6 6v68H44V28a6 6 0 0 1 6-6z" class="ln-p"/><path d="M58 30h30v58H58z" class="ln-l2" fill="none"/><circle cx="82" cy="60" r="3" class="ln-gold"/><path d="M36 96h72" class="ln-l"/><circle cx="114" cy="56" r="16" class="ln-a"/><path d="M107 56h14M116 50l6 6-6 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`),
   secure: LN(`<rect x="48" y="22" width="46" height="78" rx="9" class="ln-p"/><path d="M64 30h14" class="ln-l"/><circle cx="71" cy="58" r="11" class="ln-l2"/><path d="M66 58h10M71 53v10" class="ln-l"/><path d="M71 86h0" class="ln-l"/><path d="M108 48l18 6v13c0 11-8 18-18 22-10-4-18-11-18-22V54z" class="ln-a"/><path d="M100.5 67l5 5 9.5-10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`),
   legal: LN(`<rect x="40" y="20" width="58" height="76" rx="8" class="ln-p"/><path d="M50 34h28M50 44h38M50 54h22" class="ln-l"/><path d="M50 70h38M50 82h38" class="ln-l"/><circle cx="64" cy="70" r="5" class="ln-ring"/><circle cx="78" cy="82" r="5" class="ln-ring"/><path d="M114 40l18 6v13c0 11-8 18-18 22-10-4-18-11-18-22V46z" class="ln-a"/><path d="M107 61h14" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>`),
   offline: LN(`<path d="M50 78h52a16 16 0 0 0 1-32 22 22 0 0 0-42-5 15 15 0 0 0-11 37z" class="ln-p"/><path d="M62 60a20 20 0 0 1 28 0M68 67a11 11 0 0 1 16 0" class="ln-l"/><circle cx="76" cy="73" r="2.6" class="ln-gold"/><path d="M58 50l36 32" stroke="#CE3A7A" stroke-width="3.4" stroke-linecap="round"/><rect x="104" y="62" width="22" height="36" rx="5" class="ln-p"/><path d="M110 92l4 3 7-8" fill="none" stroke="#C9A46A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 -14)"/>`),
@@ -115,6 +119,7 @@ const LINE_ART = {
 };
 const lnIntro = (k, t, d, cls = '') => `<section class="lx-card ln-intro ${cls}">${LINE_ART[k]}<div><h3>${t}</h3><p>${d}</p></div></section>`;
 const esArt = (icn, tone = '', badge) => {
+  if (tone === 'bad' && LINE_ART[icn + 'X']) return LINE_ART[icn + 'X'];
   if (LINE_ART[icn]) return LINE_ART[icn];
   if (BEA[icn]) return bea(badge === 'lock' ? 'confused' : BEA[icn]);
   let [b, body] = ES_ART[icn] || ES_ART.search; if (badge) b = badge;
