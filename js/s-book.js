@@ -346,11 +346,12 @@ ACT.multi = a => { const [k, ...v] = a.split(':'), x = v.join(':'); const s = S.
 const photos = (lbl = 'Add photos', n = 3) => `<div class="field"><span class="flabel">${lbl} <small class="mut">· up to ${n}</small></span><div class="ph-add">${Array.from({ length: n }, (_, k) => `<label aria-label="Add photo ${k + 1}"><span class="ph-in"><span class="ph-ic">${ic('camera', 26)}</span><small>${k ? 'Add' : 'Add photo'}</small></span><input type="file" accept="image/*" hidden></label>`).join('')}</div></div>`;
 screen('c34', G3, 'Write review', {
   nav: 'bookings', title: 'Write a review', crumb: 'Booking',
-  render: () => `<div class="split"><div class="sec">${lxHero({ img: ART.service('Color'), eyebrow: 'Your visit · 4 Apr 2026', title: 'How was your visit?', sub: 'Color Treatment with Emily R. · Downtown' })}
-    <div class="card col rv-card">${rateBlock('visit')}<div class="field"><span class="flabel">What stood out?</span>${multi(['Great service', 'On time', 'Friendly', 'Clean', 'Good value'], 'rv')}</div>
-    ${field('Tell us more (optional)', '', { id: 'rv-t', area: true, ph: 'What did you love? What could be better?', hint: 'Up to 500 characters. Reviews are public with your first name and last initial.' })}${photos()}</div>
-    ${note('You can edit or delete your review within 24 hours of posting.')}</div>
-    <aside class="side"><div class="card rv-post"><div class="rv-who">${av(stf('er'), 44)}<span><small>Your review for</small><b>Emily R. · Senior Stylist</b></span></div>${btn('Post review', { full: true, act: 'post', dis: !S.rating.visit })}${S.rating.visit ? '<p class="rv-hint">Posts as Sarah J.</p>' : `<p class="rv-hint">${ic('star', 13)}Tap a star rating above to post</p>`}</div></aside></div>`
+  // Balanced for wide layouts (Triet 28 Dec): left = the visit, rating and quick tags; right = words, photos and Post
+  render: () => `<div class="split rv2"><div class="sec">${lxHero({ img: ART.service('Color'), eyebrow: 'Your visit · 4 Apr 2026', title: 'How was your visit?', sub: 'Color Treatment with Emily R. · Downtown' })}
+    <div class="card col rv-card">${rateBlock('visit')}<div class="field"><span class="flabel">What stood out?</span>${multi(['Great service', 'On time', 'Friendly', 'Clean', 'Good value'], 'rv')}</div></div>
+    <div class="card rv-who2"><div class="rv-who">${av(stf('er'), 44)}<span><small>Your review for</small><b>Emily R. · Senior Stylist</b></span></div><p class="rv-pub">${ic('info', 15)}<span>Reviews show your first name and last initial. You can edit or delete within 24 hours.</span></p></div></div>
+    <aside class="side"><div class="card col rv-card">${field('Tell us more (optional)', '', { id: 'rv-t', area: true, ph: 'What did you love? What could be better?', hint: 'Up to 500 characters.' })}${photos()}</div>
+    <div class="card rv-post">${btn('Post review', { full: true, act: 'post', dis: !S.rating.visit })}${S.rating.visit ? '<p class="rv-hint">Posts as Sarah J.</p>' : `<p class="rv-hint">${ic('star', 13)}Tap a star rating to post</p>`}</div></aside></div>`
 });
 ACT.post = () => { go('c35'); toast('Review posted', 'Thank you for your feedback.', 'star'); };
 document.addEventListener('change', e => { const f = e.target; if (f.type === 'file' && f.files[0]) { const lab = f.closest('label'); const u = URL.createObjectURL(f.files[0]); lab.style.background = `center/cover url(${u})`; lab.firstElementChild.style.display = 'none'; } });
