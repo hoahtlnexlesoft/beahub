@@ -7426,3 +7426,28 @@ body:not(.duo) .split:has(>.lx-co>.seg)>aside{padding-top:62px}
 .dls-blocked .dls-a .btn:nth-child(2)::before,.dls-blocked .dls-a .btn:nth-child(2)::after{display:none!important}
 .dls-blocked>p{max-width:34ch;margin-inline:auto}
 .dls-blocked>p b{color:var(--ink);font-weight:600}
+
+/* ===== iPad portrait: two columns like iPad landscape (Triet 28 Dec). Left = the content, right = summary, price and the main button, which stays in view ===== */
+@media (min-width:760px) and (max-width:1100px){
+  html body:not(.cmp):not(.duo) .view :is(.split,.lx-split):not(#_pt):has(>:nth-child(2)):not(:has(>.sr-trend)){display:grid!important;grid-template-columns:minmax(0,1fr) 320px!important;gap:16px!important;align-items:start!important}
+  html body:not(.cmp):not(.duo) .view :is(.split,.lx-split):not(#_pt)>*{min-width:0;grid-column:auto!important}
+  html body:not(.cmp):not(.duo) .view :is(.split,.lx-split):not(#_pt)>aside{position:sticky!important;top:0!important;display:grid;grid-template-columns:minmax(0,1fr)!important;gap:16px}
+}
+@media (min-width:760px) and (max-width:1100px){html body:not(.cmp):not(.duo) .view .btn.full:not(#_bf2):not(.lx-bar2 *,.lx-hact *,.auth *){max-width:none!important}}
+@media (min-width:760px) and (max-width:1100px){
+  html body:not(.cmp):not(.duo) .view .split>aside>:is(.card,.lx-card):not(#_pt2):has(>.btn.full){display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  html body:not(.cmp):not(.duo) .view .bk-sb:not(#_pt2):has(>.bk-who){grid-template-columns:minmax(0,1fr)!important;gap:14px!important;padding:16px!important}
+  html body:not(.cmp):not(.duo) .view .bk-sb:not(#_pt2):has(>.bk-who)>*{grid-column:1!important;grid-row:auto!important}
+  html body:not(.cmp):not(.duo) .view .bk-sb:not(#_pt2):has(>.bk-who)>.bk-tot{border-left:0!important;padding:0!important}
+  html body:not(.cmp):not(.duo) .view .bk-steps li:not(#_pt2):not(.cur) b{display:none!important}
+  html body:not(.cmp):not(.duo) .view .bk-pick:not(#_pt2){grid-template-columns:minmax(0,1fr)!important}
+  html body:not(.cmp):not(.duo) .view .split .bk-card>.g2:not(#_pt2){grid-template-columns:minmax(0,1fr)!important}
+  html body:not(.cmp):not(.duo) .view .split .lxb-row:not(#_pt2){display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;gap:12px!important}
+  html body:not(.cmp):not(.duo) .view .split .lxb-row>.row:not(#_pt2){grid-column:1/-1;margin:0!important;justify-content:space-between!important}
+  html body:not(.cmp):not(.duo) .view .split .ph-add:not(#_pt2){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  html body:not(.cmp):not(.duo) .view .split>aside .ph-add:not(#_pt2){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html body:not(.cmp):not(.duo) .view .lx-split>aside .lx-dt:not(#_pt2)>*{white-space:nowrap;font-size:12px!important;padding-inline:6px!important}
+  html body:not(.cmp):not(.duo) .view .ci2-wrap>aside .seg button:not(#_pt2){font-size:11.5px!important;padding-inline:2px!important;letter-spacing:0!important;white-space:nowrap}
+  html body:not(.cmp):not(.duo) .view .dzc:not(#_pt2){justify-items:stretch}
+}
+@media (min-width:760px) and (max-width:1100px){html body:not(.cmp):not(.duo) .view .split .bk-who2:not(#_pt2){grid-template-columns:minmax(0,1fr)!important}}
