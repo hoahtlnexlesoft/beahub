@@ -7559,3 +7559,7 @@ body.tland .auth>.pane .apx-body{max-width:calc(100% - 440px - 56px)}
 body.tland .auth>.form{position:absolute!important;top:50%!important;bottom:auto!important;transform:translateY(-50%);max-height:calc(100% - 48px - var(--sat,0px));right:32px!important;left:auto!important;width:440px!important;min-height:0!important;margin:0!important;padding:28px 26px!important;border-radius:30px!important;background:light-dark(rgb(250 247 248/.97),rgb(28 22 26/.96))!important;box-shadow:0 24px 60px -20px rgb(20 8 16/.45),0 0 0 1px rgb(255 255 255/.5)!important;backdrop-filter:blur(18px);overflow:auto!important;align-content:start!important;z-index:2}
 body.tland .auth>.form>div{max-width:none!important;width:100%!important;margin:0!important}
 body.tland .auth>.form::before,body.tland .auth>.form::after{display:none!important}
+/* iPad sign-in panel: Apple and Google side by side on one row */
+html body:is(.tport,.tland) .auth .soc-row:not(#_so):not(#_s2){display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+:is(body.tport,body.tland) .auth .soc-row .soc{width:100%!important;min-width:0;justify-content:center}
+:is(body.tport,body.tland) .auth .soc-row .soc-pre{display:none}
