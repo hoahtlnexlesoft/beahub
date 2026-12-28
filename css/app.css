@@ -7617,3 +7617,7 @@ html body.tport .dtop>.ibtn[data-go]:not(#_tp){width:44px!important;height:44px!
 html body .obx .obx-row:not(#_so):not(#_s2){display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;flex-direction:unset}
 html body .obx .obx-row .obx-glass:not(#_so){width:100%!important;min-width:0;justify-content:center}
 html body .obx .obx-row .soc-pre{display:none!important}
+/* Search on iPad portrait (C11, C11b): one centred column like the iPhone; what sat on the right drops under the results (Triet 28 Dec) */
+html body.tport .dtwo .view .wrap:not(#_sr):has(>.sr-pg),html body.tport .dtwo .view .wrap :not(#_sr):has(>.sr-pg){grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;width:100%!important;max-width:640px!important;margin-inline:auto!important;justify-content:center}
+html body.tport .dtwo .view .wrap .sbox.sr-pg:not(#_sr),html body.tport .dtwo .view .wrap>.sbox.sr-pg:not(#_sr){width:100%!important;max-width:none!important}
+html body.tport .dtwo #res>.split>.sr-trend:not(#_sr),html body.tport .dtwo .sr-res>.sr-r:not(#_sr),html body.tport .dtwo .srn-r:not(#_sr){grid-column:1!important;grid-row:auto!important}

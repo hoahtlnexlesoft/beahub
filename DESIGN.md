@@ -192,6 +192,7 @@ and publish every file that differs (patch mode) — not just the ones you touch
 - A sheet's header is the title and the X only, no icon beside the title (Triet 28 Dec: "bỏ icon này"). The `icon` argument is kept but not drawn.
 - iPad (`body.tab`) uses the Duo open layout but shows the system status bar across the top: the rail's own clock (`.dstat`) stays hidden, and header, rail and sign-in logo start below the bar (`--sat`). Check with `python3 tools/statusbar-audit.py`, it must say OK (Triet 28 Dec: "status bar trùng nhau").
 - iPad portrait uses the iPhone's menu (Triet 28 Dec: "menu trên tablet đứng nên giống iPhone 16"): the tab bar along the bottom, 24 from the edges, bell and bag in the header, no side rail; the page has the full width in two equal halves. iPad landscape and Duo keep the side rail. Both tab bars come from `tabBar()` in js/app.js.
+- Search on iPad portrait (C11, C11b) is one centred 640 column like the iPhone: field, results, then what sits on the right elsewhere (Triet 28 Dec).
 - The space under the page header equals the space above it: 24 on Duo (folded and open), 16 on phone, 20 on iPad. It is set once in `glassHeader()` (`js/lux.js`); never add padding above the first block of a page. Check with `python3 tools/header-gap-audit.py` (Triet 28 Dec).
 
 - Behind a sheet or dialog the page is dimmed with `rgb(18 12 18 / .62)` and stays sharp. **No blur on full-page overlays.** Frosted glass is only for small bars and chips (header, tab bar, pills on photos).
