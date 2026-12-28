@@ -7454,3 +7454,4 @@ body:not(.duo) .split:has(>.lx-co>.seg)>aside{padding-top:62px}
 .dlg .dls-x{position:absolute;top:14px;right:14px;z-index:3;width:36px;height:36px;border:0;border-radius:50%;display:grid;place-items:center;background:light-dark(#F4EFF1,#2A2328);color:var(--ink);cursor:pointer}
 .dlg .dls-x:hover{background:light-dark(#ECE4E8,#352C32)}
 .dlg .dls-x:focus-visible{outline:2px solid var(--rose,#CE3A7A);outline-offset:2px}
+.pf3-grp>.ln-intro.ln-flat{margin-bottom:0} /* C67: the list below keeps the page gap */
