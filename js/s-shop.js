@@ -191,12 +191,12 @@ screen('c40', G4, 'Checkout', {
   render: () => (S.mode = curT('mode', 'Delivery') === 'Pickup' ? 'pickup' : 'delivery', '') + `<div class="split"><div class="lx lx-co"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Secure checkout</span><h1 style="font-size:34px">Checkout</h1></div>${seg(['Delivery', 'Pickup'], 'mode', S.mode === 'pickup' ? 'Pickup' : 'Delivery')}
     ${S.mode === 'pickup' ? `<div class="card row"><span class="ico rose">${ic('store')}</span><span style="flex:1;display:grid"><b>Pick up at ${salon().name}</b><span class="mut sm">${salon().addr} · ready in 2 hours</span></span>${tag('Free', 'ok')}</div>`
       : `<div class="card row"><span class="ico rose">${ic('pin')}</span><span style="flex:1;display:grid"><span class="eyebrow">Ship to</span><b>Sarah Johnson · Home</b><span class="mut sm">88 Pacific Blvd, Vancouver, BC V6B 5A3</span></span>${btn('Edit', { k: 'ghost', sm: true, go: 'c47' })}</div>
-      <div class="card flat col ship-grp" role="radiogroup" aria-label="Shipping"><span class="eyebrow">Shipping</span><div class="ship-opts">${opt(S.ship === 'std', 'Standard', '2–4 business days', 'ship:std', '<span class="ship-p">Free</span>')}${opt(S.ship === 'exp', 'Express', 'Next business day', 'ship:exp', '<span class="ship-p">$12.00</span>')}</div></div>`}
+      <div class="card flat col ship-grp" role="radiogroup" aria-label="Shipping"><span class="eyebrow">Shipping</span><div class="ship-opts">${[['std', 'Standard', '2–4 days', 'Free'], ['exp', 'Express', 'Next day', '$12.00']].map(([k, t, d, p]) => `<button class="ship-t${S.ship === k ? ' on' : ''}" role="radio" aria-checked="${S.ship === k}" data-act="ship:${k}"><span class="rd"></span><span class="ship-tt"><b>${t}</b><small>${d}</small></span><span class="ship-p">${p}</span></button>`).join('')}</div></div>`}
     <button class="card flat hov row" data-go="c40a" style="text-align:left"><span class="ico">${ic('card')}</span><span style="flex:1;display:grid"><span class="eyebrow">Payment</span><b>${S.card === 'gift' ? 'Gift card' : 'Credit or debit card'}</b><span class="mut sm">${cardLabel[S.card || 'visa']}</span></span><span class="link sm">Change</span></button>
     ${offersCard()}
-    ${check('terms', true, 'I agree to the terms of sale and return policy.').replace(/^<(\w+)/, '<$1 data-duo-right')}
+    ${check('terms', true, 'I agree to the terms of sale and return policy.')}
     ${note('Charged in CAD. Payment does not advance your order. It stays pending until the salon confirms.')}
-  </div>${bagAside('Place order & pay', 'place', { foot: 'Payment does not advance your order. It stays pending until the salon confirms.' })}</div>`,
+  </div>${bagAside('Place order & pay', 'place', { foot: 'Payment does not advance your order. It stays pending until the salon confirms.' }).replace('<aside class="side">', '<aside class="side" data-duo-right>')}</div>`,
   mount: () => document.getElementById('terms').addEventListener('change', e => document.getElementById('cta').disabled = !e.target.checked)
 });
 ACT.shopQ = c => { S.shopVoucher = c; rerender(); toast('Voucher applied', `${c} · 10% off`, 'tag'); };
