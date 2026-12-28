@@ -7550,3 +7550,12 @@ body.tport .auth>.pane .apx-body{max-width:calc(100% - min(420px,52%) - 56px)}
 body.tport .auth>.form{position:absolute!important;top:50%!important;bottom:auto!important;transform:translateY(-50%);max-height:calc(100% - 48px - var(--sat,0px));right:24px!important;left:auto!important;width:min(420px,52%)!important;min-height:0!important;margin:0!important;padding:28px 26px!important;border-radius:30px!important;background:light-dark(rgb(250 247 248/.97),rgb(28 22 26/.96))!important;box-shadow:0 24px 60px -20px rgb(20 8 16/.45),0 0 0 1px rgb(255 255 255/.5)!important;backdrop-filter:blur(18px);overflow:auto!important;align-content:start!important;z-index:2}
 body.tport .auth>.form>div{max-width:none!important;width:100%!important;margin:0!important}
 body.tport .auth>.form::before,body.tport .auth>.form::after{display:none!important}
+
+/* iPad landscape sign-in flow (C04–C08): same as portrait — full-screen photo, compact floating panel on the right */
+body.tland .auth{position:relative!important;display:block!important;height:100%!important;overflow:hidden!important;grid-template-rows:none!important;grid-template-columns:none!important}
+body.tland .auth>.auth-hero{display:none!important}
+body.tland .auth>.pane{display:flex!important;position:absolute!important;inset:0!important;width:auto!important;height:auto!important;border-radius:0!important;z-index:0;padding:calc(28px + var(--sat,0px)) 32px 36px!important}
+body.tland .auth>.pane .apx-body{max-width:calc(100% - 440px - 56px)}
+body.tland .auth>.form{position:absolute!important;top:50%!important;bottom:auto!important;transform:translateY(-50%);max-height:calc(100% - 48px - var(--sat,0px));right:32px!important;left:auto!important;width:440px!important;min-height:0!important;margin:0!important;padding:28px 26px!important;border-radius:30px!important;background:light-dark(rgb(250 247 248/.97),rgb(28 22 26/.96))!important;box-shadow:0 24px 60px -20px rgb(20 8 16/.45),0 0 0 1px rgb(255 255 255/.5)!important;backdrop-filter:blur(18px);overflow:auto!important;align-content:start!important;z-index:2}
+body.tland .auth>.form>div{max-width:none!important;width:100%!important;margin:0!important}
+body.tland .auth>.form::before,body.tland .auth>.form::after{display:none!important}
