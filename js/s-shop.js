@@ -182,8 +182,8 @@ const cardLabel = { visa: 'Visa ending 4242 · default', mc: 'Mastercard ending 
 const offersCard = () => {
   const mine = D.vouchers.filter(v => !vcErr(v.code, 'shop')).slice(0, 3), on = S.shopVoucher;
   return `<div class="card flat col of4"><div class="of4-h"><span class="eyebrow">Offers</span><small class="mut">One voucher per order</small></div>
-    <div class="of4-in"><input class="inp" id="bag-v" placeholder="Promo or voucher code" aria-label="Promo or voucher code" autocapitalize="characters">${btn('Apply', { k: 'ghost', act: 'shopV' })}</div>
-    ${mine.length ? `<div class="of4-l" role="radiogroup" aria-label="Your vouchers">${mine.map(v => `<button class="of4-v${on === v.code ? ' on' : ''}" role="radio" aria-checked="${on === v.code}" data-act="shopPick:${v.code}"><span class="of4-ic">${ic('tag', 18)}</span><span class="of4-t"><b>${v.val} · ${v.title}</b><small>${v.code} · ${v.exp.replace('Valid until', 'Expires')}</small></span><span class="rd"></span></button>`).join('')}</div>` : ''}
+    <div class="of4-in"><input class="inp" id="bag-v" placeholder="Promo or voucher" aria-label="Promo or voucher code" autocapitalize="characters">${btn('Apply', { k: 'ghost', act: 'shopV' })}</div>
+    ${mine.length ? `<div class="of4-c" role="radiogroup" aria-label="Your vouchers">${mine.map(v => `<button class="chip of4-chip${on === v.code ? ' on' : ''}" role="radio" aria-checked="${on === v.code}" data-act="shopPick:${v.code}" title="${v.title} · ${v.exp}">${ic(on === v.code ? 'check' : 'tag', 16)}${v.code} · ${v.val}</button>`).join('')}</div>` : ''}
     ${on && !mine.some(v => v.code === on) ? `<div class="of4-v on"><span class="of4-ic">${ic('check', 18)}</span><span class="of4-t"><b>${on} applied</b></span><button class="link" data-act="shopPick:${on}">Remove</button></div>` : ''}</div>`;
 };
 screen('c40', G4, 'Checkout', {
