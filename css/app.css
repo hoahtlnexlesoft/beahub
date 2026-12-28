@@ -7597,3 +7597,7 @@ html body .auth .soc-row:not(#_so) .soc{border-radius:999px}
 /* Duo folded sign-in: title and lead at the same quiet size as Duo open */
 body.duo.dfold .auth .form h1{font-size:22px!important;line-height:1.2!important;letter-spacing:-.01em}
 body.duo.dfold .auth .form .lead{font-size:13.5px!important}
+/* Sign in / Create account on every device: Apple and Google side by side on one row */
+html body .auth .soc-row:not(#_so):not(#_s2){display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+html body .auth .soc-row:not(#_so) .soc{width:100%!important;min-width:0;justify-content:center}
+html body .auth .soc-row .soc-pre{display:none!important}
