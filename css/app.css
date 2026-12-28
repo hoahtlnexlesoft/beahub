@@ -7072,5 +7072,5 @@ html body .cf .cf-acts .cf-2>.btn svg{color:var(--rose)}
 .rc-acts2>.btn:first-child{grid-column:1/-1;min-height:52px}
 .rc-acts2>.btn.ghost{background:#fff!important;border:0!important;box-shadow:0 1px 2px rgb(30 18 30/.06),0 6px 16px -10px rgb(30 18 30/.25)!important;color:var(--ink)!important}
 .rc-acts2>.btn.ghost svg{color:var(--rose)}
-.rc-links{padding:4px 16px!important}
+.rc-links{padding:12px 16px!important}
 .rc-side>*{margin:0!important}
