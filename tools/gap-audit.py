@@ -1,5 +1,5 @@
 """One gap. Blocks that follow each other on a page (cards, tiles, fields, buttons, notes) are all the same distance apart:
-12 on phone and Duo, 16 on iPad (--gap in css/app.css). Section titles add their own space (tools/title-gap-audit.py).
+12 on every device (iPad uses the Duo open layout since 28 Dec), 16 on the desktop website (--gap in css/app.css). Section titles add their own space (tools/title-gap-audit.py).
 Prints every place that differs, grouped by the container that sets the space. Exit code 1 if there are any.
 python3 tools/gap-audit.py [ids,comma]"""
 import sys, collections
@@ -32,7 +32,7 @@ J = r"""()=>{
    res.push({g:+g.toFixed(1),c:'across '+nm(c),k:'column-gap '+cs(c).columnGap,cx:nm(x),cy:nm(y)}); }
  return res}"""
 DEV = {'phone': (402, 874, '?sat=59'), 'duoF': (466, 678, '?duo=1'), 'duoO': (890, 626, '?duo=1'), 'ipadL': (1180, 820, ''), 'ipadP': (820, 1180, '')}
-G = {'phone': 12, 'duoF': 12, 'duoO': 12, 'ipadL': 16, 'ipadP': 16}
+G = {'phone': 12, 'duoF': 12, 'duoO': 12, 'ipadL': 12, 'ipadP': 12}
 DEV = {d: v for d, v in DEV.items() if f'--dev={d}' in sys.argv} or DEV
 only = [a for a in sys.argv[1:] if not a.startswith('--')]; bad = collections.defaultdict(list); n = tot = 0
 with sync_playwright() as p:

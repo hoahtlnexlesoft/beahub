@@ -7572,3 +7572,5 @@ html body.tland:not(.cmp) .auth .apx-top:not(#_tb){top:calc(14px + var(--sat,0px
 html body.tland:not(.cmp) .auth .form>div>button.row.link:first-child:not(#_tb){top:calc(20px + var(--sat,0px))!important}
 html body.tland:not(.cmp) .auth .form:has(>div>button.row.link:first-child):not(#_tb){padding-top:calc(60px + var(--sat,0px))!important}
 html body .pq-x:not(#_tb){top:calc(14px + var(--sat,0px))!important} /* C72: close button under the status bar */
+html body.cmp .pq:not(#_tb){padding-top:calc(66px + var(--sat,0px))!important}
+html body .soc-row:not(#_tb){gap:var(--gap)!important}html body.tland .auth .form>div:not(#_tb){gap:var(--gap)!important} /* sign-in screens keep the page gap */
