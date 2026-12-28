@@ -7137,3 +7137,8 @@ html body .dtwo .hm7.dcol>.hm7-sec~.hm7-sec:not(#_a):not(#_b),html body .dtwo .h
 html body .dtwo .hm7.hm7.dcol>:not(:first-child).hm7-sec:not(#_a):not(#_b):not(#_c){margin-top:var(--ts)!important}
 html body:not(.cmp):not(.duo) .view .pi-cols>*:not(#_a):not(#_b),html body:not(.cmp):not(.duo) .view .pi-cols>*>.pi-grp:first-child:not(#_a):not(#_b){margin-top:0!important}
 html body:not(.cmp):not(.duo) .view .lx-split:not(#_a):not(#_b):not(#_c){margin-top:0!important}
+html body .view .rc-acts2:not(#_a):not(#_b){gap:var(--gap)!important}
+html body .view .side:has(>.rv-post):not(#_a)>*{margin-top:0!important;margin-bottom:0!important}
+html body.cmp .view .rv2 .rv-post:not(#_a):not(#_b){padding:0!important}
+/* the logo keeps its own pink and green on photos (Triet 28 Dec): the top of the photo is a little darker so both colours read */
+.obx-welcome .obx-shade::before,.apx-shade::before{content:"";position:absolute;inset:0 0 auto;height:24%;background:linear-gradient(180deg,rgb(24 12 24/.72) 0%,rgb(24 12 24/.5) 45%,rgb(24 12 24/0) 100%);pointer-events:none}

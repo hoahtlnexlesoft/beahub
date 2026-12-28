@@ -211,3 +211,4 @@ and publish every file that differs (patch mode) — not just the ones you touch
 - Everything that follows or sits beside something else on a page (cards, tiles, options, fields, buttons, notes) is `var(--gap)` away: **12 on phone and Duo, 16 on iPad**. Never write a gap or margin number for a page container.
 - A section title: `--tt` (6) to its card, `--ts` (8) extra above it. Filter chips keep 8 between each other. The gutter over the Duo hinge is `--duo-g`.
 - Run `tools/check.sh <screen id>` while working (seconds) and `tools/check.sh` before every update. It measures every screen on all five devices and must end with OK. Turn on the pre-push hook once per clone: `git config core.hooksPath tools/hooks`.
+- The logo is always its own pink `#DC3B7F` and green `#7BB441`, on photos and dark cards too (Triet 28 Dec); darken the photo behind it instead of turning the word white. Only printed gift cards keep the one-colour word.

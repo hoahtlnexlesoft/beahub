@@ -3,7 +3,7 @@ const G1 = 'Getting started';
 // tablets: the left half shows the same photo as the phone header, with the Welcome screen's logo and serif headline over it
 function pane(o = {}) {
   return `<aside class="pane apx apx-${authId()}"><div class="apx-photo">${PH(AUTH_P[authId()] || AUTH_P.c04, 1400)}</div><div class="apx-shade"></div>
-    <header class="apx-top">${ART.logo(26, '', '#fff')}</header>
+    <header class="apx-top">${ART.logo(26)}</header>
     <div class="apx-body"><p class="obx-eb">${o.eb}</p><p class="apx-h">${o.t}</p><p class="apx-p">${o.d}</p></div></aside>`;
 }
 // phones: a photo header that fades into a sheet holding the form (same language as Onboarding); tablets show the same photo beside the form
@@ -153,7 +153,7 @@ ACT.slide = d => { const n = (S.cur.slide || 0) + +d; if (n > 2) { S.cur.slide =
 
 screen('c03', G1, 'Welcome', {
   layout: 'bare',
-  render: () => obx('welcome', `${ART.logo(26, '', '#fff')}<button class="obx-skip" data-go="c02">Intro</button>`,
+  render: () => obx('welcome', `${ART.logo(26)}<button class="obx-skip" data-go="c02">Intro</button>`,
     `<p class="obx-eb">Salon · Spa · Rewards</p><h1 class="obx-h">Your salon,<br><em>on your time.</em></h1><p class="obx-p">Book, shop and earn rewards at the salon you love.</p>
      <button class="obx-cta full" data-go="c04"><span>Continue with mobile or email</span><i>${ic('right', 18)}</i></button>
      <div class="obx-row"><button class="obx-glass" data-act="apple">${ic('apple')}Apple</button><button class="obx-glass" data-act="google">${G_LOGO}Google</button></div>

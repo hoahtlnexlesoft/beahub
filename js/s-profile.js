@@ -166,7 +166,7 @@ screen('c67', G6, 'About & legal', {
     const tiles = [['cal', 'Book', 'Any service, any specialist', 'c13'], ['bag', 'Shop', 'Salon-grade care at home', 'c36'], ['gift', 'Rewards', 'Points on every visit', 'c50']];
     return `${pfHead('BeaHub', 'About & legal')}${subNav('c67')}<div class="split"><div class="sec ab3">
       <div class="ab3-hero cc2-plum">${ccArt('plum', 'ab3')}${ART.globe({ cls: 'cc2-globe ab3-globe', r: 1.7, step: 6.5, tilt: -18 })}
-        <div class="ab3-top">${ART.logo(30, '', '#fff')}<span class="cc2-pill"><i></i>Up to date</span></div>
+        <div class="ab3-top">${ART.logo(30)}<span class="cc2-pill"><i></i>Up to date</span></div>
         <div class="ab3-b"><p class="serif ab3-t">Beauty, booked<br> beautifully.</p><p class="ab3-d">Your salon concierge for booking, shopping and rewards.</p>
           <div class="ab3-ver"><span>Version 1.0.0</span><i></i><span>Build 742</span><i></i><span>Dec 2026</span></div></div></div>
       <div class="ab3-tiles">${tiles.map(([i, t, d, g]) => `<button class="ab3-tile" data-go="${g}"><span class="ab3-ic">${ic(i, 22)}</span><b>${t}</b><span>${d}</span></button>`).join('')}</div>

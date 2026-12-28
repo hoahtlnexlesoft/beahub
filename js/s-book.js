@@ -292,7 +292,7 @@ screen('c32', G3, 'Check-in', {
     }[mode];
     const chip = { Ready: '<span class="ci2-chip ok"><i></i>Check-in open</span>', 'Checked in': '<span class="ci2-chip ok"><i></i>Checked in</span>', Expired: '<span class="ci2-chip warn"><i></i>Code expired</span>', 'Too early': '<span class="ci2-chip"><i></i>Opens 8:00 AM</span>' }[mode];
     return `<div class="split ci2-wrap"><section class="ci2 ci3" aria-label="Check-in pass">
-      <header class="ci2-hd">${ART.logo(22, '', '#fff')}${chip}</header>
+      <header class="ci2-hd">${ART.logo(22)}${chip}</header>
       
       <div class="ci2-view">${view}</div>
       <dl class="ci2-meta"><div><dt>Guest</dt><dd>${D.user.first} ${D.user.last || 'Johnson'}</dd></div><div><dt>Time</dt><dd>10:00 AM</dd></div><div><dt>With</dt><dd>${av(st, 24)}${st.name}</dd></div></dl></section>
