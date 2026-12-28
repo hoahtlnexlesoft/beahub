@@ -7287,3 +7287,7 @@ html body .pm2 .pmx-row.on .pmx-rd{background:#fff!important;border:6px solid va
 .of4-chip svg{color:var(--mut)}
 .of4-chip.on{border-color:var(--green,#7BB441)!important;background:#F3F9EC!important;color:#3F7A18!important}
 .of4-chip.on svg{color:#4E8A22}
+html body .view .op-card:not(#_vx2):not(#_g){row-gap:var(--tt)!important}
+html body .view .op-card>*+*+*:not(#_vx2):not(#_g){margin-top:calc(var(--gap) - var(--tt))!important}
+html body .view .op-list:not(#_vx2):not(#_g){row-gap:var(--gap)!important}
+html body .view :not(.op-card)+.op-card:not(#_vx2):not(#_g):not(#_h){margin-top:var(--ts)!important}
