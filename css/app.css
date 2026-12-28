@@ -6842,7 +6842,7 @@ html body.duo .dtwo .state-card.state-card>:is(.row,.lx-card){width:100%!importa
 html body .dtwo .dcol>.lx-bar2.dside:not(.on):not(#_dside){display:none!important}
 
 /* Bea, one modest size everywhere (Triet 25 Dec, "to quá, nhìn thô"): 96 on phone and Duo, 104 on iPad; the tick badge follows */
-html body{--bea:96px}html body:not(.cmp):not(.duo){--bea:104px}
+html body{--bea:120px}html body.duo:not(.tab){--bea:136px}html body.tport{--bea:140px}html body.tland{--bea:124px}html body:not(.cmp):not(.duo){--bea:128px}
 html body :is(.ok-bea,.empty,.srn-hero,.es-dlg,.dl2-art,.vf-l,.state-card .empty) .bea-medal.bea-medal.bea-medal,html body .vf-l .bea-medal.bea-medal.bea-medal,html body.duo .dtwo .state-card.state-card .bea-medal.bea-medal.bea-medal,html body .rt-dlg .bea-medal.rt-bea.rt-bea{width:var(--bea)!important;height:var(--bea)!important}
 html body .ok-bea{margin-bottom:10px}
 html body .ok-bea .ok-badge{width:26px;height:26px;right:-1px;bottom:2px;box-shadow:0 0 0 3px #fff,0 6px 12px -6px rgb(60 120 30/.5)}
@@ -7873,3 +7873,23 @@ html body.tport.tpc .gb-prev>*:not(#_p1){width:100%!important;max-width:none!imp
 html body.tport.tpc .gb-prev>.gbc:not(#_p1){aspect-ratio:auto!important;height:248px!important}
 html body.tport.tpc .pcd>.cc2:not(#_p1):not(#_p2){width:100%!important;max-width:none!important;aspect-ratio:auto!important;height:248px!important;padding:24px!important;margin:0!important}
 html body.tport.tpc .gb-prev>.gbc .gbc-art:not(#_p1){width:232px!important;height:232px!important;inset:auto 104px 4px auto!important}
+/* C50 on iPad portrait: long strips regrouped. Points + visits take two columns, the birthday gift stands in the third; activity and how-it-works share a row (Triet 28 Dec: "dài ngoằng") */
+html body.tport.tpw .view .lx:has(>.lx-rwtop):not(#_p1){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html body.tport.tpw .view .lx:has(>.lx-rwtop)>*:not(#_p1){grid-column:1/-1}
+html body.tport.tpw .view .lx>.lx-rwtop:not(#_p1):not(#_p2){grid-column:span 2!important;grid-template-columns:minmax(0,1fr)!important;display:grid!important}
+html body.tport.tpw .view .lx>.lx-rwtop+.bdy:not(#_p1):not(#_p2){grid-column:span 1!important;position:relative;display:flex!important;flex-direction:column;justify-content:flex-end;min-height:0!important;height:auto!important;padding:0!important;overflow:hidden}
+html body.tport.tpw .lx-rwtop+.bdy>.bdy-ph:not(#_p1){position:absolute!important;inset:0!important;width:auto!important;height:auto!important;-webkit-mask:none!important;mask:none!important}
+html body.tport.tpw .lx-rwtop+.bdy>.bdy-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgb(255 246 247/.92) 57%,#FFF6F7 74%)}
+html body.tport.tpw .lx-rwtop+.bdy>.bdy-ph img:not(#_p1){width:100%!important;height:100%!important;object-fit:cover!important;object-position:100% 30%!important;-webkit-mask:none!important;mask:none!important}
+html body.tport.tpw .lx-rwtop+.bdy>.bdy-b:not(#_p1){position:relative;z-index:1;width:auto!important;max-width:none!important;padding:20px!important;display:grid;gap:6px;justify-items:stretch}
+html body.tport.tpw .lx-rwtop+.bdy .bdy-b h3:not(#_p1){font-size:21px!important;line-height:1.2;color:#1E151C!important}
+html body.tport.tpw .lx-rwtop+.bdy .bdy-b p:not(#_p1){color:#5E4F5A!important;font-size:14px}
+html body.tport.tpw .lx-rwtop+.bdy .btn:not(#_p1){width:100%!important;margin-top:8px;height:44px!important}
+html body.tport.tpw .view .lx:has(>.lx-rwtop)>.lx-split:not(#_p1):not(#_p2){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important}
+html body.tport.tpw .lx:has(>.lx-rwtop)>.lx-split>.lx:not(#_p1):not(#_p2):not(#_p3){display:contents!important}
+html body.tport.tpw .lx:has(>.lx-rwtop)>.lx-split>.lx>.sec:not(#_p1){grid-column:1/-1}
+html body.tport.tpw .lx:has(>.lx-rwtop)>.lx-split>aside:not(#_p1){display:grid!important;margin:0!important}
+html body.tport.tpw .lx:has(>.lx-rwtop)>.lx-split>.lx>.lx-card:not(#_p1){display:flex!important;flex-direction:column}
+html body.tport.tpw .lx:has(>.lx-rwtop)>.lx-split>.lx>.lx-card>.lx-list:not(#_p1){flex:1;display:grid!important;grid-auto-rows:1fr;align-items:stretch}
+html body.tport.tpw .lx:has(>.lx-rwtop) .hpw-art:not(#_p1){width:92px!important;right:10px!important;bottom:10px!important}
+html body.tport.tpw .lx:has(>.lx-rwtop) .hpw .lx-steps li:last-child>div:not(#_p1){padding-right:104px!important}

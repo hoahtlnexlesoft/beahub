@@ -208,7 +208,7 @@ and publish every file that differs (patch mode) — not just the ones you touch
 - One-task pages: no card frame. C62 (has a form): stacked when folded, one part on each side of the hinge when open. C70 and C71 (message only): one stack, Bea above the text, in the middle of the screen on every device; on the open Duo the gap between the two buttons falls on the hinge.
 - Section titles sit on the card they name: 6 between title and card (`--tt`), and the gap above is the normal block gap plus 8 (`--ts`), on every page and device. Titles line up with the card's left edge. Check with `python3 tools/title-gap-audit.py`.
 - C59 on the open Duo is the iPad landscape layout: form left, card preview and payment right.
-- Bea is 96 on phone and Duo, 104 on iPad (`--bea`), tick badge 26. Above a page heading (C62, C70, C71): 28 between the medallion and the heading.
+- Bea is 120 on phone, 136 on Duo (drawn at .86), 124 on iPad landscape, 140 on iPad portrait (`--bea`; Triet 28 Dec: bigger on every device), tick badge 26. Above a page heading (C62, C70, C71): 28 between the medallion and the heading.
 - Lists with a detail page (C54, C57, C13, C16…) show both on open Duo and wide iPad through `mdWrap` in js/app.js: the right side is the real detail page, so nothing is shortened or written twice.
 - Type: Be Vietnam Pro for headings, card titles and names on every device; serif only for the header title, prices and big figures. Check with `python3 tools/font-audit.py`.
 
