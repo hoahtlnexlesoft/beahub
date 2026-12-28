@@ -137,15 +137,20 @@ function patchNode(x, y) {
     try { body = def.render(); if (def.layout === 'shell' && MD[def.id] && mdOn()) body = mdWrap(def.id, body); window.__lastBody = body; } catch (e) { console.error(e); body = '<p>Could not draw this screen.</p>'; }
     const two = isDuoOpen() && def.layout === 'shell'; if (DUO) { setCmp(); Duo.fit(two); }
     const html = def.layout === 'shell' ? shell(def, `<div class="wrap">${body}</div>`) : body;
+    // the frame of the page (header state, measured offsets) lives through a redraw; losing it for a moment made the header's edge flash on every tap
+    const hold = anim ? null : (() => { const m = app.querySelector('.main'), v = document.getElementById('view'), tp = m && m.querySelector(':scope>.top');
+      return m && v && app.dataset.sc === def.id ? { m: m.className, ms: m.getAttribute('style'), vs: v.getAttribute('style'), pt: v.dataset.pt, tp: tp && tp.className } : null; })();
+    const keepFrame = root => { const m = root.querySelector('.main'), v = root.querySelector('#view'), tp = m && m.querySelector(':scope>.top'); if (!m || !v || !tp) return; m.classList.add('gh'); if (!hold) return;
+      m.className = hold.m; if (hold.ms) m.setAttribute('style', hold.ms); if (hold.vs) v.setAttribute('style', hold.vs); if (hold.pt) v.dataset.pt = hold.pt; if (hold.tp && hold.tp.split(' ').includes('sc')) tp.classList.add('sc'); };
     // Same screen re-drawn after a tap (radio, chip, tab): patch the DOM in place so nothing jumps,
     // scroll, images and typed text stay put and entrance animations don't replay. Screens with a mount hook redraw fully.
-    if (!anim && !def.mount && app.firstElementChild && app.dataset.sc === def.id && (!two || Duo.known(def.id))) { const t = document.createElement('div'); t.innerHTML = html; if (two) Duo.pair(t, def.id); if (DUO) Duo.sheets(false); morph(app, t); if (DUO) Duo.sheets(two); }
-    else { app.innerHTML = html; if (two) Duo.pair(app, def.id, true); if (DUO) Duo.sheets(); }
+    if (!anim && !def.mount && app.firstElementChild && app.dataset.sc === def.id && (!two || Duo.known(def.id))) { const t = document.createElement('div'); t.innerHTML = html; keepFrame(t); if (two) Duo.pair(t, def.id); if (DUO) Duo.sheets(false); morph(app, t); if (DUO) Duo.sheets(two); }
+    else { const t = document.createElement('template'); t.innerHTML = html; keepFrame(t.content); app.replaceChildren(t.content); if (two) Duo.pair(app, def.id, true); if (DUO) Duo.sheets(); }
     app.dataset.sc = def.id;
     const v = document.getElementById('view') || app.firstElementChild;
     if (anim && v) { v.classList.add('enter'); if (v.id === 'view') v.scrollTop = 0; }
-    if (!anim && keepScroll) document.getElementById('view').scrollTop = keepScroll;
-    if (md0 && mdPane('l')) { mdPane('l').scrollTop = md0.l; mdPane('r').scrollTop = mdSel() === md0.k ? md0.r : 0; }
+    if (!anim && keepScroll) document.getElementById('view')?.scrollTo({ top: keepScroll, behavior: 'instant' }); // the page's smooth scrolling would replay the way down from the top
+    if (md0 && mdPane('l')) { mdPane('l').scrollTo({ top: md0.l, behavior: 'instant' }); mdPane('r').scrollTo({ top: mdSel() === md0.k ? md0.r : 0, behavior: 'instant' }); }
     { const on = document.querySelector('.mp-row.on'); if (on) on.scrollIntoView({ block: 'center' }); }
     document.title = `${def.n} · BeaHub`;
     document.querySelectorAll('.seg').forEach(g => { const on = g.querySelector('.on'); if (on && g.scrollWidth > g.clientWidth) g.scrollLeft = on.offsetLeft - g.offsetLeft - 16; }); // keep the current tab in view

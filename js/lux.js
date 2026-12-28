@@ -203,5 +203,5 @@ function glassHeader() {
     const low = Math.max(0, ...[...tp.querySelectorAll('*')].filter(e => e.matches('button,a,input') || (!e.closest('svg') && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))).map(e => e.getBoundingClientRect()).filter(r => r.width && r.height).map(r => r.bottom - t0)); m.style.setProperty('--hh', h + 'px'); v.style.paddingTop = (low ? low + gap() : h + +v.dataset.pt) + 'px'; v.style.scrollPaddingTop = h + 'px'; m.style.setProperty('--vt', v.style.paddingTop); };
   fit(); if (!tp._ro) { tp._ro = new ResizeObserver(fit); tp._ro.observe(tp); }
   const on = () => m.classList.toggle('scrolled', v.scrollTop > 4 || [...v.querySelectorAll('.md2>*')].some(e => e.scrollTop > 4)); // list + detail: each side scrolls on its own
-  on(); v.addEventListener('scroll', on, { passive: true, capture: true });
+  on(); if (!v._gh) { v._gh = 1; v.addEventListener('scroll', on, { passive: true, capture: true }); } // once per page, not once per redraw
 }
