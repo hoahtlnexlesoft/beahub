@@ -7242,3 +7242,7 @@ html body .view .vc-card .vcx.on:not(#_vx2),html body .view .op-list :is(.vcx.on
 .of4-t small{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .of4-v .rd{width:20px;height:20px;border-radius:50%;border:1.5px solid #CFC7CC;flex:none}
 .of4-v.on .rd{border:6px solid var(--green,#7BB441)}
+
+/* ===== Main button in a card or column: as wide as its content on every device (Triet 28 Dec); in very wide iPad columns it stops at 680 ===== */
+html body:is(.duo,:not(.cmp)) .view .btn.full:not(#_bf):not(.lx-bar2 *,.lx-hact *,.auth *){width:100%!important;min-width:0!important;max-width:680px!important;margin-inline:auto!important;justify-self:center!important;flex:1 1 100%!important}
+html body:is(.duo,:not(.cmp)) .view .lx-endcta:not(#_bf){display:grid!important;width:100%}
