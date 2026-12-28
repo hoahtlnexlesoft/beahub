@@ -7779,3 +7779,4 @@ html body.tport button.pih-go small:not(#_p1){width:auto;max-width:140px;font-si
 /* readable on the plum card */
 .lx-anysp .lx-ey{color:#B9E39A!important}
 html body .lx-g2:has(>.lx>.pf3-grp)>.lx:not(#_p1){margin-top:0!important}
+.mp-map{isolation:isolate}.mp-map iframe{border-radius:inherit;clip-path:inset(0 round 20px)}
