@@ -7087,3 +7087,53 @@ html body .cf .cf-acts .cf-2>.btn svg{color:var(--rose)}
 .ph-add .ph-slot img{width:100%;height:100%;object-fit:cover;display:block}
 .ph-add .ph-x{position:absolute;top:6px;right:6px;display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:50%;background:rgb(32 27 34/.72);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .ph-add .ph-x:hover{background:rgb(32 27 34/.88)}
+
+
+/* =====================================================================
+   ONE GAP (Triet 28 Dec: "gap không đều … làm consistent"). Everything that follows something else on a page is the same distance away:
+   cards, tiles, options, fields, buttons, notes. 12 on phone and Duo, 16 on iPad. No screen sets its own.
+   A section title adds --ts above and sits --tt over its card. Checked on every screen and device by tools/gap-audit.py
+   ===================================================================== */
+html body{--gap:12px}html body:not(.cmp):not(.duo){--gap:16px}
+html body .view :is(.wrap,.dcol,.lx,.sec,.split,.lx-split,.lx-g2,.g2,.g3,.g4,.lx-grid,.lxp-grid,.tm-all,.svc-g,.bk-pick,.bk-who2,.bk-staff,.cats,.lc2-list,.gb,.gb-form,.gb-prev,.gb-side,.gb-sec,.srn,.srn-l,.srn-r,.sr-l,.sr-r,.sr-res,.bd-acts,.pf3-stats,.pf3-grp,.pi-grp,.pi3,.of3,.fu-two,.vw-l,.vw-r,.gfl,.gfd-w,.lr,.lr-langs,.lr-sec,.ap-list,.ap-sec,.od-month,.ad3-list,.lx-rwtop,.hm7,.hm7-sec,.nt-sec,.ofl-sec,.tsp-sec,aside,.side,.md2-l,.md2-r,.col:has(>:is(.opt,.card,.lx-card,.addnew))):not(#_a):not(:is(.card,.lx-card,.lx-hero,.dlg,button,article) *){row-gap:var(--gap)!important}
+html body .view.view>.wrap:not(#_a){row-gap:var(--gap)!important}
+/* tiles: the same across as down */
+html body .view :is(.lx-grid,.lxp-grid,.tm-all,.svc-g,.cats,.bk-pick,.bd-acts,.pf3-stats,.pf-help,.of3,.g2:has(>:is(.opt,.lx-svc,.lxp)),.bk-who2):not(#_a):not(:is(.card,.lx-card,.lx-hero,.dlg,button,article) *){column-gap:var(--gap)!important}
+/* title on its card, then the same gap again */
+html body .view :is(.col,.sec,.tsp-sec,.gb-sec,.pi-grp,.pf3-grp,.ap-sec,.ofl-sec,.nt-sec,.lr-sec,.hm7-sec,.od-month,.srn-sec):not(#_a):not(#_b):has(>:is(h2,h3,.flabel,.eyebrow,.sech,.hm7-sh,.lr-h,.ofl-lbl,.srn-lb,.od-mh,.pf3-h,.ap-h,.between:has(>:is(h2,.eyebrow))):first-child):not(:is(.card,.lx-card,.lx-hero,.dlg,button,article) *){row-gap:var(--tt)!important}
+html body .view :is(.col,.sec,.tsp-sec,.gb-sec,.pi-grp,.pf3-grp,.ap-sec,.ofl-sec,.nt-sec,.lr-sec,.hm7-sec,.od-month,.srn-sec):has(>:is(h2,h3,.flabel,.eyebrow,.sech,.hm7-sh,.lr-h,.ofl-lbl,.srn-lb,.od-mh,.pf3-h,.ap-h,.between:has(>:is(h2,.eyebrow))):first-child):not(:is(.card,.lx-card,.lx-hero,.dlg,button,article) *)>*+*+*:not(#_a){margin-top:calc(var(--gap) - var(--tt))!important}
+html body .view .sec>.flabel:not(#_a):not(:first-child):has(+*){margin-bottom:calc(var(--tt) - var(--gap))!important}
+/* a card is a card even when it has a title inside: no extra space above it */
+html body .view :is(.card,.lx-card):not(#_a):not(:is(.card,.lx-card) *):not(:first-child){margin-top:0!important}
+html body .view :is(.addnew,.ab3-foot,.vf-a,.lx-endcta,.gfd-w>p,.note):not(#_a):not(:is(.card,.lx-card) *){margin-top:0!important}
+html body .view :is(.vf-r,.lxp-info,.acts,.wl-more,.cf-acts,.gfd,.rd2,.gfd-b,.rc-acts,.gfl-a,.state-card,.ap,.ofl,.cx-r):not(#_a){row-gap:var(--gap)!important}
+html body .view :is(.hm7-row.hm7-shop,.cx-r):not(#_a){column-gap:var(--gap)!important}
+html body .view :is(.hm7-row.hm7-shop):not(#_a){row-gap:var(--gap)!important}
+html body .view :is(.split,.dcol)>:is(aside,.lx-card):not(#_a),html body .view .acts>p:not(#_a),html body .view .hm7>.hm7-search:not(#_a){margin-top:0!important;margin-bottom:0!important}
+html body .view .rp-wrap:not(#_a){display:grid!important;row-gap:var(--gap)!important}
+html body .view .lx>.between+p.mut:not(#_a){margin-top:0!important}
+html body .view .lx>.between:has(+section.lx-card):not(#_a){margin-bottom:calc(var(--tt) - var(--gap))!important}
+html body .col:has(>.opt+.opt):not(#_a){row-gap:var(--gap)!important}
+html body .col:has(>.opt+.opt)>:is(h2,h3,.flabel,.eyebrow):first-child:not(#_a){margin-bottom:calc(var(--tt) - var(--gap))!important}
+html body .col:has(>.opt+.opt)>.opt:not(#_a){margin-top:0!important}
+html body .view :is(.lxp-info .row,.lxp-gal):not(#_a){row-gap:var(--gap)!important}
+/* on Duo the buttons have no card behind them, so no card padding either: they line up with the cards above */
+html body.duo .view .split>.acts:not(#_a),html body.duo .view .split>aside>.acts:not(#_a){padding:0!important}
+html body .view .srn:not(#_a){padding-top:0!important}
+html body .view .lxp-gal:not(#_a){align-content:start}
+html body .col:not(#_a):not(#_b):not(#_c):has(>.opt+.opt){row-gap:var(--gap)!important}
+html body .col:not(#_a):not(#_b):not(#_c):has(>.opt+.opt)>:is(h2,h3,.flabel,.eyebrow):first-child{margin-bottom:calc(var(--tt) - var(--gap))!important}
+html body .col:not(#_a):not(#_b):not(#_c):has(>.opt+.opt)>.opt{margin-top:0!important}
+html body .view .sec>.between:has(>.eyebrow):has(+*):not(#_a){margin-bottom:calc(var(--tt) - var(--gap))!important}
+html body .view .vf-h:not(#_a){margin-bottom:calc(var(--tt) - var(--gap))!important}
+html body .view .srn-hero:not(#_a){padding-top:0!important}
+/* cards side by side: the same gap across as down */
+html body .view :is(.ph-add,.ab3-tiles,.hm3-row,.hm7-row,.hm7-offers,.bk-staff,.gb-amts,.lx-g2,.lx-strip,.lxp-sizes,.ad3-list,.wl-more,.lc2-list,.pi3,.gfl-grid):not(#_a):not(#_b){column-gap:var(--gap)!important}
+html body .view :is(.g2:has(>.ofx),.pf3-head,.lr-langs):not(#_a):not(#_b){column-gap:var(--gap)!important}
+/* a page part that opens with a section title keeps the title's extra space, on every device */
+html body .view :is(.gb-prev+.gb-form,.pih+.pi-cols,.pf3-stats+.lx-g2,.sr-pg+:has(>.split),.lx-split:not(:first-child):has(>*>.sec:first-child>.sech:first-child)):not(#_a):not(#_b){margin-top:var(--ts)!important}
+html body .dtwo .gb-prev+.gb-form:not(#_a):not(#_b){margin-top:0!important}
+html body .dtwo .hm7.dcol>.hm7-sec~.hm7-sec:not(#_a):not(#_b),html body .dtwo .hm7.dcol>.hm7-pts~.hm7-sec:not(#_a):not(#_b){margin-top:var(--ts)!important}
+html body .dtwo .hm7.hm7.dcol>:not(:first-child).hm7-sec:not(#_a):not(#_b):not(#_c){margin-top:var(--ts)!important}
+html body:not(.cmp):not(.duo) .view .pi-cols>*:not(#_a):not(#_b),html body:not(.cmp):not(.duo) .view .pi-cols>*>.pi-grp:first-child:not(#_a):not(#_b){margin-top:0!important}
+html body:not(.cmp):not(.duo) .view .lx-split:not(#_a):not(#_b):not(#_c){margin-top:0!important}

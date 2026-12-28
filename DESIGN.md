@@ -205,3 +205,9 @@ and publish every file that differs (patch mode) — not just the ones you touch
 - Bea is 96 on phone and Duo, 104 on iPad (`--bea`), tick badge 26. Above a page heading (C62, C70, C71): 28 between the medallion and the heading.
 - Lists with a detail page (C54, C57, C13, C16…) show both on open Duo and wide iPad through `mdWrap` in js/app.js: the right side is the real detail page, so nothing is shortened or written twice.
 - Type: Be Vietnam Pro for headings, card titles and names on every device; serif only for the header title, prices and big figures. Check with `python3 tools/font-audit.py`.
+
+
+## One gap (28 Dec, binding for every chat)
+- Everything that follows or sits beside something else on a page (cards, tiles, options, fields, buttons, notes) is `var(--gap)` away: **12 on phone and Duo, 16 on iPad**. Never write a gap or margin number for a page container.
+- A section title: `--tt` (6) to its card, `--ts` (8) extra above it. Filter chips keep 8 between each other. The gutter over the Duo hinge is `--duo-g`.
+- Run `tools/check.sh <screen id>` while working (seconds) and `tools/check.sh` before every update. It measures every screen on all five devices and must end with OK. Turn on the pre-push hook once per clone: `git config core.hooksPath tools/hooks`.

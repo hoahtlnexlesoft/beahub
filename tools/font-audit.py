@@ -25,4 +25,4 @@ for (i, k), v in R.items():
         if '--size' in sys.argv: bad = [f'{ref[5]}→{x[5]}'] if d != 'phone' and 'phone' in v and x[5] > ref[5] * 1.06 else []
         if bad: n += 1; G.setdefault((k.split('|', 1)[1], ' '.join(bad)), []).append(f'{d}:{i}')
 for (sel, bad), L in sorted(G.items(), key=lambda x: -len(x[1])): print(f'{len(L):4} {sel}  {bad}  ' + ' '.join(L[:6]))
-print(n, 'differences')
+print(n, 'differences'); sys.exit(1 if n and '--size' not in sys.argv else 0)

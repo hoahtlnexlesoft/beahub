@@ -1,0 +1,3 @@
+#!/bin/bash
+# spacing and type must match on every screen before anything goes out
+exec "$(git rev-parse --show-toplevel)/tools/check.sh" --gaps

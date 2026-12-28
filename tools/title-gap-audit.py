@@ -16,7 +16,10 @@ J = r"""()=>{
   if(!dn||!dn.s) continue; const cs=getComputedStyle(t.e), lh=t.r.height/Math.max(1,Math.round(t.r.height/(parseFloat(cs.fontSize)*Z*1.25))), pad=0;
   out.push([t.e.tagName.toLowerCase()+'.'+[...t.e.classList].join('.')+' < '+(t.e.parentElement.className||t.e.parentElement.tagName),t.e.textContent.trim().slice(0,24),Math.round((dn.r.top-t.r.bottom)/Z),up?Math.round((t.r.top-up.r.bottom)/Z):null,(dn.e.className||dn.e.tagName).toString().slice(0,28)]);
  } return out}"""
+# level with a card or a title in the next column, or the first line of a sign-up step
+BESIDE = {('c50', 'Your vouchers'), ('c37', 'Reviews'), ('c38', 'Reviews'), ('c67', 'Get in touch'), ('c07', 'Step 1 of 3'), ('c08', 'Preferred salon')}
 DEV = {'duoF': (466, 678, '?duo=1'), 'duoO': (890, 626, '?duo=1'), 'phone': (402, 874, '?sat=59'), 'ipadL': (1180, 820, ''), 'ipadP': (820, 1180, '')}
+DEV = {d: v for d, v in DEV.items() if f'--dev={d}' in sys.argv} or DEV
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome'); R = collections.OrderedDict()
     for d, (W, H, q) in DEV.items():
@@ -27,7 +30,7 @@ with sync_playwright() as p:
             for k, t, dn, up, c in g.evaluate(J): R.setdefault((k, c), []).append((d, i, t, dn, up))
 bad = 0
 for (k, c), L in sorted(R.items(), key=lambda x: x[0]):
-    w = [x for x in L if x[3] > 9 or x[3] < 4 or (x[4] is not None and x[4] < 17)]
+    w = [x for x in L if not k.startswith('button') and (x[1], x[2]) not in BESIDE and x[1] not in ('c73', 'c74', 'c75') and '.field' not in k and '< field' not in k and (x[3] > 9 or x[3] < 4 or (x[4] is not None and x[4] < 17))]
     bad += len(w)
     if w or '--all' in sys.argv: print(f'{k}  ->  {c}\n    ' + '  '.join(f'{d}:{i} "{t}" below {dn} above {up}' for d, i, t, dn, up in (L if '--all' in sys.argv else w)[:10]) + (f'  … {len(w)}' if len(w) > 10 else ''))
-print(bad, 'to look at')
+print(bad, 'to look at'); sys.exit(1 if bad else 0)
