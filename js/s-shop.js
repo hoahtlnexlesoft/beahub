@@ -194,7 +194,7 @@ screen('c40', G4, 'Checkout', {
       <div class="card flat col ship-grp" role="radiogroup" aria-label="Shipping"><span class="eyebrow">Shipping</span><div class="ship-opts">${opt(S.ship === 'std', 'Standard', '2–4 business days', 'ship:std', '<span class="ship-p">Free</span>')}${opt(S.ship === 'exp', 'Express', 'Next business day', 'ship:exp', '<span class="ship-p">$12.00</span>')}</div></div>`}
     <button class="card flat hov row" data-go="c40a" style="text-align:left"><span class="ico">${ic('card')}</span><span style="flex:1;display:grid"><span class="eyebrow">Payment</span><b>${S.card === 'gift' ? 'Gift card' : 'Credit or debit card'}</b><span class="mut sm">${cardLabel[S.card || 'visa']}</span></span><span class="link sm">Change</span></button>
     ${offersCard()}
-    ${check('terms', true, 'I agree to the terms of sale and return policy.')}
+    ${check('terms', true, 'I agree to the terms of sale and return policy.').replace(/^<(\w+)/, '<$1 data-duo-right')}
     ${note('Charged in CAD. Payment does not advance your order. It stays pending until the salon confirms.')}
   </div>${bagAside('Place order & pay', 'place', { foot: 'Payment does not advance your order. It stays pending until the salon confirms.' })}</div>`,
   mount: () => document.getElementById('terms').addEventListener('change', e => document.getElementById('cta').disabled = !e.target.checked)
@@ -205,13 +205,24 @@ ACT.place = (_, el) => { el.innerHTML = '<span class="spin"></span>Placing order
 
 screen('c40a', G4, 'Choose payment method · shop', {
   nav: 'shop', title: 'Payment method',
-  render: () => { const cur = S.card || 'visa', T = bagTotals();
-    const rows = [['visa', 'Visa •••• 4242', 'Expires 08/28 · Default', `<span class="pmx-card plum"><i></i></span>`], ['mc', 'Mastercard •••• 1881', 'Expires 02/27', `<span class="pmx-card gold"><i></i></span>`], ['gift', 'Gift card', 'GC-8842-0192 · $75.00 balance', `<span class="pmx-ic">${ic('gift', 18)}</span>`]];
-    return `<div class="split pmx-pg"><div class="lx">
-    <section class="lx-card pmx-list" role="radiogroup" aria-label="Payment method">${rows.map(([k, t, d, art]) => `<button class="pmx-row${cur === k ? ' on' : ''}" role="radio" aria-checked="${cur === k}" data-act="card:${k}">${art}<span class="pmx-t"><b>${t}</b><small>${d}</small></span><span class="pmx-rd" aria-hidden="true">${ic('check', 12)}</span></button>`).join('')}
-      <button class="pmx-row pmx-add" data-go="c48"><span class="pmx-ic add">${ic('plus', 18)}</span><span class="pmx-t"><b>Add a new card</b><small>Visa, Mastercard, Amex or Apple Pay</small></span>${ic('right', 16)}</button></section>
-    ${note('Cards are charged in CAD when the salon confirms your order.')}</div>
-    <aside class="side"><div class="lx-card pmx-sum"><div class="ps-tot"><span>Total <small>CAD</small></span><b>${money(T.total)}</b></div>${btn('Use this method', { full: true, act: 'back' })}</div></aside></div>`; }
+  // Payment method v2 (Triet 28 Dec): choices on the left grouped as saved cards / other ways to pay; the right shows the
+  // chosen method as a real card with what will be charged and when, and one full-width confirm
+  render: () => { const cur = S.card || 'visa', T = bagTotals(), g = GIFTS[0];
+    const M = { visa: { t: 'Visa •••• 4242', d: 'Expires 08/28 · Default', art: '<span class="pmx-card plum"><i></i></span>', use: 'Use Visa •••• 4242' },
+      mc: { t: 'Mastercard •••• 1881', d: 'Expires 02/27', art: '<span class="pmx-card gold"><i></i></span>', use: 'Use Mastercard •••• 1881' },
+      apple: { t: 'Apple Pay', d: 'Pay with Face ID', art: `<span class="pmx-ic dark">${ic('lock', 18)}</span>`, use: 'Use Apple Pay' },
+      gift: { t: 'Gift card', d: `${g.code} · ${g.amt} balance`, art: `<span class="pmx-ic">${ic('gift', 18)}</span>`, use: 'Use gift card' } };
+    const row = k => `<button class="pmx-row${cur === k ? ' on' : ''}" role="radio" aria-checked="${cur === k}" data-act="card:${k}">${M[k].art}<span class="pmx-t"><b>${M[k].t}</b><small>${M[k].d}</small></span><span class="pmx-rd" aria-hidden="true">${ic('check', 12)}</span></button>`;
+    const vis = cur === 'gift' ? giftCard(g) : cur === 'apple' ? `<div class="pm2-apple"><span>${ic('lock', 22)}</span><b>Apple Pay</b><small>Confirm with Face ID at checkout</small></div>`
+      : cur === 'mc' ? cardVis('Mastercard', '1881', '02/27', 'gold', false) : cardVis('Visa', '4242', '08/28', 'plum', true);
+    return `<div class="split pmx-pg pm2"><div class="lx">
+    <section class="pm2-grp"><h2 class="pm2-h">Saved cards</h2><div class="lx-card pmx-list" role="radiogroup" aria-label="Saved cards">${row('visa')}${row('mc')}
+      <button class="pmx-row pmx-add" data-go="c48"><span class="pmx-ic add">${ic('plus', 18)}</span><span class="pmx-t"><b>Add a new card</b><small>Visa, Mastercard or Amex</small></span>${ic('right', 16)}</button></div></section>
+    <section class="pm2-grp"><h2 class="pm2-h">Other ways to pay</h2><div class="lx-card pmx-list" role="radiogroup" aria-label="Other ways to pay">${row('apple')}${row('gift')}</div></section></div>
+    <aside class="side"><div class="lx-card pm2-sum"><div class="pm2-vis">${vis}</div>
+      <div class="ps-tot"><span>You'll pay <small>CAD</small></span><b>${money(T.total)}</b></div>
+      <ul class="pm2-pts"><li>${ic('clock', 16)}<span>Charged only when the salon confirms your order</span></li><li>${ic('shield', 16)}<span>Secured payment. Your card number is never shared</span></li>${cur === 'gift' ? `<li>${ic('check', 16)}<span>Gift card balance covers this order</span></li>` : ''}</ul>
+      ${btn(M[cur].use, { full: true, act: 'back' })}</div></aside></div>`; }
 });
 ACT.card = v => { S.card = v; rerender(); };
 

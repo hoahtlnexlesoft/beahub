@@ -7246,3 +7246,38 @@ html body .view .vc-card .vcx.on:not(#_vx2),html body .view .op-list :is(.vcx.on
 /* ===== Main button in a card or column: as wide as its content on every device (Triet 28 Dec); in very wide iPad columns it stops at 680 ===== */
 html body:is(.duo,:not(.cmp)) .view .btn.full:not(#_bf):not(.lx-bar2 *,.lx-hact *,.auth *){width:100%!important;min-width:0!important;max-width:680px!important;margin-inline:auto!important;justify-self:center!important;flex:1 1 100%!important}
 html body:is(.duo,:not(.cmp)) .view .lx-endcta:not(#_bf){display:grid!important;width:100%}
+/* C40a Payment method v2 (Triet 28 Dec) */
+.pm2 .lx{display:grid;gap:18px;align-content:start}
+.pm2-grp{display:grid;gap:8px}
+.pm2-h{margin:0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.pm2 .pmx-ic.dark{background:#1F1A22;color:#fff}
+.pm2-sum{display:grid!important;gap:16px;padding:18px!important}
+.pm2-vis>.cc2{margin:0!important;width:100%}
+.pm2-apple{display:grid;justify-items:center;gap:4px;padding:28px 16px;border-radius:18px;background:linear-gradient(160deg,#2A2430,#141016);color:#fff;text-align:center}
+.pm2-apple>span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgb(255 255 255/.12);margin-bottom:6px}
+.pm2-apple b{font-size:20px}.pm2-apple small{font-size:13px;color:rgb(255 255 255/.7)}
+.pm2-sum .ps-tot{display:flex;align-items:baseline;justify-content:space-between;margin:0}
+.pm2-sum .ps-tot b{font-family:var(--serif,inherit);font-size:30px;font-weight:500}
+.pm2-pts{list-style:none;margin:0;padding:12px 0 0;border-top:1px solid var(--line,#EEE8EB);display:grid;gap:8px}
+.pm2-pts li{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.4;color:var(--mut)}
+.pm2-pts svg{flex:none;color:var(--green,#5E9A2E);margin-top:1px}
+.pm2-sum .btn{width:100%!important;max-width:none!important;min-height:52px;border-radius:16px!important}
+/* C40a rows in the same small-card style as the Checkout voucher choices (Triet 28 Dec) */
+.pm2 .pmx-list{display:grid!important;gap:8px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.pm2 .pmx-row{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;padding:12px 14px!important;margin:0!important;border:1px solid var(--line,#EEE8EB)!important;border-radius:16px!important;background:#fff!important;box-shadow:none!important}
+.pm2 .pmx-row:hover{border-color:color-mix(in srgb,var(--rose) 35%,transparent)!important}
+.pm2 .pmx-row.on{border-color:var(--green,#7BB441)!important;background:#F3F9EC!important}
+.pm2 .pmx-row+.pmx-row::before,.pm2 .pmx-row::after{display:none!important}
+.pm2 .pmx-row .pmx-card,.pm2 .pmx-row .pmx-ic{width:36px!important;height:36px!important;border-radius:11px!important}
+.pm2 .pmx-row .pmx-ic{display:grid;place-items:center;background:var(--rsoft);color:var(--rose)}
+.pm2 .pmx-row .pmx-ic.dark{background:#1F1A22;color:#fff}
+.pm2 .pmx-row .pmx-t b{font-size:14px}.pm2 .pmx-row .pmx-t small{font-size:12px}
+.pm2 .pmx-rd{width:20px!important;height:20px!important;border-radius:50%!important;border:1.5px solid #CFC7CC!important;background:transparent!important}
+.pm2 .pmx-rd svg{display:none!important}
+.pm2 .pmx-row.on .pmx-rd{border:6px solid var(--green,#7BB441)!important}
+.pm2 .pmx-add{border-style:dashed!important}
+.pm2 .pmx-add .pmx-t b{color:var(--rose)}
+html body .pm2 .pm2-grp>h2.pm2-h{font-size:12px!important;font-weight:700!important;letter-spacing:.08em!important;font-family:inherit!important;line-height:1.3!important;color:var(--mut)!important;margin:0 4px!important}
+html body .pm2 .pmx-row.on .pmx-rd{background:#fff!important;border:6px solid var(--green,#7BB441)!important;box-shadow:none!important}
+/* Bag / Checkout summary: the pay button spans the card like the other main actions (Triet 28 Dec) */
+.side .card #cta,.side .card .btn#cta{width:100%!important;max-width:none!important;min-height:52px;border-radius:16px!important;justify-content:center}
