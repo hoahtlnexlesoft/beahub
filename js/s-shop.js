@@ -226,18 +226,30 @@ screen('c41', G4, 'Order placed', {
   mount: () => confetti(document.querySelector('.view .cf-hero'))
 });
 
+// Order details follows the chosen order (S.cur.order); links that name no order open the latest one
+const ORD = {
+  'ORD-003': { d: '6 Apr 2026', it: [['sh', 2], ['hc', 1]] },
+  'ORD-001': { d: '14 Feb 2026', it: [['sh', 2]] }
+};
+const ordCur = () => D.orders.find(o => o.id === S.cur.order) || D.orders[0];
+document.addEventListener('click', e => { if (e.target.closest?.('[data-go="c42"]:not([data-set])')) S.cur.order = D.orders[0].id; }, true);
 screen('c42', G4, 'Order details', {
   nav: 'shop', title: 'ORD-003', crumb: 'Orders',
-  render: () => `<div class="lx">
-    <section class="lx-card od-head"><div class="od-top"><span class="lx-ey">Order · 6 Apr 2026</span>${tag('Pending', 'warn')}</div>
-      <h1 class="od-t">Waiting for the salon</h1><p class="od-s">The salon will confirm your order shortly. We'll keep you posted.</p>
-      <ol class="od-steps" aria-label="Order progress">${['Placed', 'Packed', 'On the way', 'Delivered'].map((t, k) => `<li class="${k === 0 ? 'cur' : ''}"><i></i><span>${t}</span></li>`).join('')}</ol>
-      <div class="od-acts">${btn('Contact salon', { k: 'ghost', ic: 'phone', act: 'toast:Calling Downtown|(604) 555-0101|phone' })}${btn('Cancel order', { k: 'quiet', go: 'c44' })}</div></section>
+  render: () => {
+    const o = ordCur(), x = ORD[o.id], done = o.st === 'Completed', off = o.st === 'Cancelled', total = money(o.total), pts = o.id === 'ORD-003' ? 8 : 6;
+    const h = done ? ['Delivered', 'Your order arrived. We hope you love it.'] : off ? ['Order cancelled', 'Your refund arrives in 3–5 days.'] : ['Waiting for the salon', "The salon will confirm your order shortly. We'll keep you posted."];
+    return `<div class="lx">
+    <section class="lx-card od-head"><div class="od-top"><span class="lx-ey">Order · ${x.d}</span>${tag(done ? 'Delivered' : o.st, done ? 'ok' : off ? 'bad' : 'warn')}</div>
+      <h1 class="od-t">${h[0]}</h1><p class="od-s">${h[1]}</p>
+      ${off ? '' : `<ol class="od-steps" aria-label="Order progress">${['Placed', 'Packed', 'On the way', 'Delivered'].map((t, k) => `<li class="${done ? 'done' : k === 0 ? 'cur' : ''}"><i></i><span>${t}</span></li>`).join('')}</ol>`}
+      <div class="od-acts">${btn('Contact salon', { k: 'ghost', ic: 'phone', act: 'toast:Calling Downtown|(604) 555-0101|phone' })}${done ? btn('Request refund', { k: 'quiet', go: 'c45' }) : off ? '' : btn('Cancel order', { k: 'quiet', go: 'c44' })}</div></section>
     <div class="split"><div class="lx">
-      ${lxCard('Items', `<div class="lx-list">${[['sh', 2], ['hc', 1]].map(([id, q]) => lxRow({ lead: lxTile(prd(id).kind), t: prd(id).name, d: `${q} × ${money(prd(id).price)} · ${prd(id).size}`, r: `<b class="lx-price">${money(prd(id).price * q)}</b>` })).join('')}</div>${pr('Total paid', '$92.66', 'tot')}`)}
-      <div class="lx-g2">${lxCard('Delivery', `<p class="od-p"><b>Sarah Johnson</b><br>88 Pacific Blvd<br>Vancouver, BC V6B 5A3</p>`)}${lxCard('Payment', `<p class="od-p"><b>Visa •••• 4242</b><br>$92.66 · charged on confirmation</p><p class="mut sm" style="margin:0">You'll earn 8 points after delivery.</p>`)}</div>
-    </div><aside>${lxCard('Need help?', `<div class="lx-list">${lxRow({ i: 'x', t: 'Cancel order', d: 'Before the salon ships it', go: 'c44' })}${lxRow({ i: 'refresh', t: 'Request refund', d: 'After delivery', go: 'c45' })}${lxRow({ i: 'star', t: 'Write a product review', d: 'Help others choose', go: 'c46' })}</div>`)}</aside></div></div>`
+      ${lxCard('Items', `<div class="lx-list">${x.it.map(([id, q]) => lxRow({ lead: lxTile(prd(id).kind), t: prd(id).name, d: `${q} × ${money(prd(id).price)} · ${prd(id).size}`, r: `<b class="lx-price">${money(prd(id).price * q)}</b>` })).join('')}</div>${pr('Total paid', total, 'tot')}`)}
+      <div class="lx-g2">${lxCard('Delivery', `<p class="od-p"><b>Sarah Johnson</b><br>88 Pacific Blvd<br>Vancouver, BC V6B 5A3</p>`)}${lxCard('Payment', `<p class="od-p"><b>Visa •••• 4242</b><br>${total} · ${off ? 'refund on its way' : done ? 'paid' : 'charged on confirmation'}</p>${off ? '' : `<p class="mut sm" style="margin:0">${done ? `You earned ${pts} points.` : `You'll earn ${pts} points after delivery.`}</p>`}`)}</div>
+    </div><aside>${lxCard('Need help?', `<div class="lx-list">${done || off ? '' : lxRow({ i: 'x', t: 'Cancel order', d: 'Before the salon ships it', go: 'c44' })}${off ? lxRow({ i: 'bag', t: 'Shop again', d: 'Browse all products', go: 'c37' }) : lxRow({ i: 'refresh', t: 'Request refund', d: 'After delivery', go: 'c45' }) + lxRow({ i: 'star', t: 'Write a product review', d: 'Help others choose', go: 'c46' })}</div>`)}</aside></div></div>`;
+  }
 });
+Object.defineProperty(SC.c42, 'title', { get: () => ordCur().id });
 
 screen('c43', G4, 'Orders', {
   nav: 'shop', title: 'Orders',
@@ -245,7 +257,7 @@ screen('c43', G4, 'Orders', {
     const t = curT('ord', 'All');
     const rows = D.orders.filter(o => t === 'All' || (t === 'Active' && o.st === 'Pending') || o.st === t);
     return `<div class="lx"><div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Shop</span><h1 style="font-size:34px">Your orders</h1></div>${seg(['All', 'Active', 'Completed', 'Cancelled'], 'ord', 'All')}</div>
-    ${rows.length ? [['APR', 'April 2026'], ['FEB', 'February 2026']].map(([m, ml]) => { const r2 = rows.filter(o => o.date[1] === m); return r2.length ? `<section class="od-month"><span class="lx-ey od-mh">${ml}</span>${r2.map(o => `<button class="od-row" data-go="c42"><span class="od-th">${ART.product(o.id === 'ORD-003' ? 'cream' : 'shampoo')}</span><span class="od-rt"><b>${o.id}</b><small>${o.n} items · ${o.date[0]} ${o.date[1][0] + o.date[1].slice(1).toLowerCase()}</small></span><span class="od-rr"><b class="lx-price">${money(o.total)}</b>${tag(o.st === 'Completed' ? 'Delivered' : o.st, o.st === 'Pending' ? 'warn' : o.st === 'Cancelled' ? 'bad' : 'ok')}</span>${ic('right', 16)}</button>`).join('')}</section>` : ''; }).join('')
+    ${rows.length ? [['APR', 'April 2026'], ['FEB', 'February 2026']].map(([m, ml]) => { const r2 = rows.filter(o => o.date[1] === m); return r2.length ? `<section class="od-month"><span class="lx-ey od-mh">${ml}</span>${r2.map(o => `<button class="od-row" data-go="c42" data-set="order=${o.id}"><span class="od-th">${ART.product(o.id === 'ORD-003' ? 'cream' : 'shampoo')}</span><span class="od-rt"><b>${o.id}</b><small>${o.n} items · ${o.date[0]} ${o.date[1][0] + o.date[1].slice(1).toLowerCase()}</small></span><span class="od-rr"><b class="lx-price">${money(o.total)}</b>${tag(o.st === 'Completed' ? 'Delivered' : o.st, o.st === 'Pending' ? 'warn' : o.st === 'Cancelled' ? 'bad' : 'ok')}</span>${ic('right', 16)}</button>`).join('')}</section>` : ''; }).join('')
       : lxCard('', empty('bag', 'No ' + t.toLowerCase() + ' orders', 'Orders you place in the shop will show here.', btn('Go to the shop', { k: 'soft', go: 'c36' })))}</div>`;
   }
 });

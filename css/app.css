@@ -7166,3 +7166,20 @@ html body .rvok>p{margin:0 0 24px;max-width:320px;font-size:15px;line-height:1.5
 html body .rvok-acts{display:grid;gap:10px;width:100%}
 html body .rvok-st span.on svg *{fill:currentColor!important;stroke:currentColor!important}
 html body .scrim .dlg .rvok h2{font-family:var(--serif)!important;font-size:26px!important;font-weight:500!important;letter-spacing:0!important}
+
+/* =====================================================================
+   LIST + DETAIL: two sides, each with its own scroll (Triet 28 Dec: "khi tôi click vào item bên dưới để chọn, thì bên phải nên scroll đến").
+   The list stays where it was; the detail opens at its top. Both run under the header like every other page.
+   ===================================================================== */
+html body .view.view:has(>.wrap>.md2):not(#_a){padding-top:0!important;padding-bottom:0!important;overflow:hidden!important}
+html body .view.view>.wrap:has(>.md2):not(#_a){height:100%;grid-template-rows:minmax(0,1fr);min-height:0}
+html body .view.view>.wrap>.md2:not(#_a):not(#_b){height:100%;min-height:0;grid-template-rows:minmax(0,1fr);align-items:stretch!important}
+html body .view.view>.wrap>.md2>:is(.md2-l,.md2-r):not(#_a):not(#_b){position:relative!important;top:0!important;align-self:stretch!important;height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:hidden auto!important;overscroll-behavior:contain;scrollbar-width:none;align-content:start;padding:var(--vt,76px) 12px 32px!important;margin:0 -12px!important}
+.md2>:is(.md2-l,.md2-r)::-webkit-scrollbar{display:none}
+html body:not(.cmp):not(.duo) .view.view>.wrap>.md2>:is(.md2-l,.md2-r):not(#_a):not(#_b):not(#_c){padding-bottom:80px!important} /* clear of the soft fade at the foot of the page */
+/* order progress: finished steps are logo green with a tick */
+.od-steps li.done{color:var(--ink)}
+.od-steps li.done i{background:var(--leaf,#7BB441)!important;border-color:var(--leaf,#7BB441)!important}
+.od-steps li.done::before{background:var(--leaf,#7BB441)!important}
+.od-steps li.done i::after{content:"";width:9px;height:5px;border:solid #fff;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}

@@ -185,8 +185,8 @@ function glassHeader() {
   // the page starts the same distance under the header's lowest button or title on every screen: 16px on phone and Duo, 20px on iPad
   const gap = () => document.body.matches('.cmp,.duo') ? 16 : 20;
   const fit = () => { const h = tp.offsetHeight, t0 = tp.getBoundingClientRect().top;
-    const low = Math.max(0, ...[...tp.querySelectorAll('*')].filter(e => e.matches('button,a,input') || (!e.closest('svg') && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))).map(e => e.getBoundingClientRect()).filter(r => r.width && r.height).map(r => r.bottom - t0)); m.style.setProperty('--hh', h + 'px'); v.style.paddingTop = (low ? low + gap() : h + +v.dataset.pt) + 'px'; v.style.scrollPaddingTop = h + 'px'; };
+    const low = Math.max(0, ...[...tp.querySelectorAll('*')].filter(e => e.matches('button,a,input') || (!e.closest('svg') && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))).map(e => e.getBoundingClientRect()).filter(r => r.width && r.height).map(r => r.bottom - t0)); m.style.setProperty('--hh', h + 'px'); v.style.paddingTop = (low ? low + gap() : h + +v.dataset.pt) + 'px'; v.style.scrollPaddingTop = h + 'px'; m.style.setProperty('--vt', v.style.paddingTop); };
   fit(); if (!tp._ro) { tp._ro = new ResizeObserver(fit); tp._ro.observe(tp); }
-  const on = () => m.classList.toggle('scrolled', v.scrollTop > 4);
-  on(); v.addEventListener('scroll', on, { passive: true });
+  const on = () => m.classList.toggle('scrolled', v.scrollTop > 4 || [...v.querySelectorAll('.md2>*')].some(e => e.scrollTop > 4)); // list + detail: each side scrolls on its own
+  on(); v.addEventListener('scroll', on, { passive: true, capture: true });
 }

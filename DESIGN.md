@@ -212,3 +212,4 @@ and publish every file that differs (patch mode) — not just the ones you touch
 - A section title: `--tt` (6) to its card, `--ts` (8) extra above it. Filter chips keep 8 between each other. The gutter over the Duo hinge is `--duo-g`.
 - Run `tools/check.sh <screen id>` while working (seconds) and `tools/check.sh` before every update. It measures every screen on all five devices and must end with OK. Turn on the pre-push hook once per clone: `git config core.hooksPath tools/hooks`.
 - The logo is always its own pink `#DC3B7F` and green `#7BB441`, on photos and dark cards too (Triet 28 Dec); darken the photo behind it instead of turning the word white. Only printed gift cards keep the one-colour word.
+- List + detail (`.md2`, open Duo and iPad landscape): each side scrolls on its own. Choosing an item keeps the list where it is and opens the detail at its top. Every list item needs its own `data-set`, or it cannot be told apart from its neighbours.

@@ -115,7 +115,17 @@ function patchNode(x, y) {
     try { det = d.render(); } catch (err) { console.error(err); }
     return `<div class="lx of-md md2" data-duo-grid><div class="of-md-l md2-l">${t.innerHTML}</div><div class="of-md-r md2-r" aria-live="polite" data-md-of="${d.id}">${det}</div></div>`;
   }
+  // each side scrolls on its own: the list stays where it was, and a newly chosen item always opens at the top of its detail
+  const mdPane = s => document.querySelector('.md2>.md2-' + s);
+  const mdSel = () => document.querySelector('.md2-l .md-on')?.dataset.md;
+  function mdShow(behavior = 'auto') { // bring the chosen item into view on the list side
+    const l = mdPane('l'), e = l && l.querySelector('.md-on'); if (!e) return;
+    const z = l.getBoundingClientRect().height / l.offsetHeight || 1, L = l.getBoundingClientRect(), E = e.getBoundingClientRect(), pt = parseFloat(getComputedStyle(l).paddingTop) || 0;
+    const up = (E.top - L.top) / z - pt, dn = (E.bottom - L.bottom) / z + 24;
+    if (up < 0) l.scrollBy({ top: up, behavior }); else if (dn > 0) l.scrollBy({ top: Math.min(dn, up), behavior });
+  }
   function render(id, anim = true) {
+    const md0 = !anim && current === id && mdPane('l') ? { k: mdSel(), l: mdPane('l').scrollTop, r: mdPane('r').scrollTop } : null;
     if (anim) closeOver();
     if (!['c31', 'c29', 'c30', 'c32', 'c33', 'c34'].includes(id) && !(MD[id] && mdOn())) S.apSel = null; // the appointment opened from C35 lasts only inside its detail flow
     const def = SC[id] || SC.c09;
@@ -133,12 +143,14 @@ function patchNode(x, y) {
     const v = document.getElementById('view') || app.firstElementChild;
     if (anim && v) { v.classList.add('enter'); if (v.id === 'view') v.scrollTop = 0; }
     if (!anim && keepScroll) document.getElementById('view').scrollTop = keepScroll;
+    if (md0 && mdPane('l')) { mdPane('l').scrollTop = md0.l; mdPane('r').scrollTop = mdSel() === md0.k ? md0.r : 0; }
     { const on = document.querySelector('.mp-row.on'); if (on) on.scrollIntoView({ block: 'center' }); }
     document.title = `${def.n} · BeaHub`;
     document.querySelectorAll('.seg').forEach(g => { const on = g.querySelector('.on'); if (on && g.scrollWidth > g.clientWidth) g.scrollLeft = on.offsetLeft - g.offsetLeft - 16; }); // keep the current tab in view
     try { def.mount && def.mount(app); } catch (e) { console.error(e); }
     try { typeof ctaDock === 'function' && ctaDock(); } catch (e) { console.error(e); }
     try { typeof glassHeader === 'function' && glassHeader(); } catch (e) { console.error(e); }
+    if (!md0) mdShow();
     // photo heroes share one height on phone (the Location page's, ~272px): the empty photo band above the text shrinks or grows to fit
     try { fitHeroes(app); } catch (e) {}
     // One title per screen (iOS/HIG): when the page's own h1 only repeats the header title, it is kept for screen readers but not shown
@@ -188,6 +200,8 @@ function patchNode(x, y) {
   document.addEventListener('click', e => {
     const el = e.target.closest('[data-act],[data-go]');
     if (!el) return;
+    { const tw = MD[current] && mdOn() && el.closest('.md2-r') && [...document.querySelectorAll('.md2-l [data-md]')].find(e => e.dataset.md === mdKey(el)); // "Pairs well with" picks an item that is also in the list: select it there
+      if (tw) { S.md[current] = tw.dataset.md; mdApply(tw); rerender(); mdShow('smooth'); return; } }
     if (el.dataset.md && MD[current] && mdOn()) { S.md[current] = el.dataset.md; mdApply(el); rerender(); return; }
     if (el.dataset.set) el.dataset.set.split(',').forEach(p => { const [k, v] = p.split('='); S.cur[k] = isNaN(v) ? v : +v; });
     if (el.dataset.act) { const [n, ...r] = el.dataset.act.split(':'); ACT[n] && ACT[n](r.join(':'), el, e); return; }
