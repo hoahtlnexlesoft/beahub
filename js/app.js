@@ -113,6 +113,8 @@ function patchNode(x, y) {
     items.forEach(e => { e.dataset.md = mdKey(e); e.classList.toggle('md-on', e === el); if (e === el) e.setAttribute('aria-current', 'true'); });
     const d = SC[el.dataset.go || 'c31']; let det = '';
     try { det = d.render(); } catch (err) { console.error(err); }
+    // a section in the detail whose "See all" opens this very list repeats what the left side already shows: drop it (Triet 28 Dec)
+    if (det.includes(`data-go="${id}"`)) { const k = document.createElement('div'); k.innerHTML = det; k.querySelectorAll(`.sech .see[data-go="${id}"]`).forEach(b => (b.closest('.sec') || b.closest('section'))?.remove()); det = k.innerHTML; }
     return `<div class="lx of-md md2" data-duo-grid><div class="of-md-l md2-l">${t.innerHTML}</div><div class="of-md-r md2-r" aria-live="polite" data-md-of="${d.id}">${det}</div></div>`;
   }
   // each side scrolls on its own: the list stays where it was, and a newly chosen item always opens at the top of its detail
