@@ -7587,3 +7587,7 @@ body.duo:not(.dfold):not(.tab) .auth>.form::before,body.duo:not(.dfold):not(.tab
 html body.duo:not(.dfold):not(.tab) .auth .soc-row:not(#_so):not(#_s2){display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
 html body.duo:not(.dfold):not(.tab) .auth .soc-row .soc{width:100%!important;min-width:0;justify-content:center}
 html body.duo:not(.dfold):not(.tab) .auth .soc-row .soc-pre{display:none}
+/* Sign-in panel type: quieter title; on Duo open the panel uses the Duo's compact scale like the rest of the app */
+:is(body.tport,body.tland,body.duo:not(.dfold)) .auth>.form h1{font-size:24px!important;line-height:1.2!important;letter-spacing:-.01em}
+:is(body.tport,body.tland,body.duo:not(.dfold)) .auth>.form .lead{font-size:14px!important}
+body.duo:not(.dfold):not(.tab) .auth>.form{zoom:.86}
