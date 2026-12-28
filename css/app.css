@@ -7613,3 +7613,7 @@ html body.tport .tshell>.tabs:not(#_tp){left:24px!important;right:24px!important
 html body.tport .dshell .main>.view:not(#_tp):not(:has(.md2)){padding-bottom:132px!important}
 html body.tport .view.view>.wrap>.md2>:is(.md2-l,.md2-r):not(#_a):not(#_b):not(#_c){padding-bottom:132px!important}
 html body.tport .dtop>.ibtn[data-go]:not(#_tp){width:44px!important;height:44px!important}html body.tport .dtop>.ibtn[data-go]:not(#_tp) svg.i{width:22px!important;height:22px!important}
+/* Welcome (C03): Apple and Google side by side under the main button, like Sign in */
+html body .obx .obx-row:not(#_so):not(#_s2){display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;flex-direction:unset}
+html body .obx .obx-row .obx-glass:not(#_so){width:100%!important;min-width:0;justify-content:center}
+html body .obx .obx-row .soc-pre{display:none!important}

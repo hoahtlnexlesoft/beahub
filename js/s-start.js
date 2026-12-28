@@ -157,7 +157,7 @@ screen('c03', G1, 'Welcome', {
   render: () => obx('welcome', `${ART.logo(26)}<button class="obx-skip" data-go="c02">Intro</button>`,
     `<p class="obx-eb">Salon · Spa · Rewards</p><h1 class="obx-h">Your salon,<br><em>on your time.</em></h1><p class="obx-p">Book, shop and earn rewards at the salon you love.</p>
      <button class="obx-cta full" data-go="c04"><span>Continue with mobile or email</span><i>${ic('right', 18)}</i></button>
-     <div class="obx-row"><button class="obx-glass" data-act="apple">${ic('apple')}Continue with Apple</button><button class="obx-glass" data-act="google">${G_LOGO}Continue with Google</button></div>
+     <div class="obx-row"><button class="obx-glass" data-act="apple">${ic('apple')}<span class="soc-l"><span class="soc-pre">Continue with </span>Apple</span></button><button class="obx-glass" data-act="google">${G_LOGO}<span class="soc-l"><span class="soc-pre">Continue with </span>Google</span></button></div>
      <p class="obx-foot"><button data-go="c09">Continue without an account</button></p>
      <p class="obx-legal" style="margin-top:-8px">Browsing only — points, vouchers and visit history need a customer account.</p>
      <p class="obx-legal">By continuing you agree to our <a href="#c67">Terms</a> and <a href="#c67">Privacy Policy</a>.</p>`)
