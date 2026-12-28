@@ -126,7 +126,9 @@ function vcRow(ctx) {
   const c = VC_CTX[ctx], code = c.get(), list = c.list(), v = D.vouchers.find(x => x.code === code), n = list.length;
   if (v) {
     const i = Math.max(0, list.findIndex(x => x.code === code));
-    return `<button class="vcx on" data-act="vcOpen:${ctx}" aria-haspopup="dialog"><span class="vcx-stub vt-${VC_THEMES[i % VC_THEMES.length]}"><b>${vcBig(v)}</b><small>off</small></span><span class="vcx-t"><b>${v.title}</b><small class="ok">${ic('check', 13)}You save ${money(c.save())}</small></span><span class="vcx-go">Change</span></button>`;
+    const off = c.save(); // applied: a green "Voucher applied" bar, then what it is and what it takes off (Triet 28 Dec)
+    return `<div class="vcx on" role="group" aria-label="Voucher ${v.code} applied"><div class="vcx-bar"><span class="vcx-ok"><i>${ic('check', 12)}</i><span><span class="vcx-w">Voucher </span>applied</span></span><button data-act="vcOpen:${ctx}" aria-haspopup="dialog" aria-label="Change voucher">Change</button><button data-act="vcDrop:${ctx}" aria-label="Remove voucher ${v.code}">Remove</button></div>
+      <div class="vcx-main"><span class="vcx-stub vt-${VC_THEMES[i % VC_THEMES.length]}"><b>${vcBig(v)}</b><small>off</small></span><span class="vcx-t"><b>${v.title}</b><span class="vt-code">${v.code}</span></span>${off > 0 ? `<span class="vcx-amt"><b>−${money(off)}</b><small>You save</small></span>` : ''}</div></div>`;
   }
   return `<button class="vcx" data-act="vcOpen:${ctx}" aria-haspopup="dialog"><span class="vcx-ic">${ic('ticket', 22)}</span><span class="vcx-t"><b>Add a voucher</b><small>${n} available for you</small></span><span class="vcx-go">Choose ${ic('right', 14)}</span></button>`;
 }
@@ -144,6 +146,7 @@ function vcSheet(ctx) {
   </div>`;
 }
 ACT.vcOpen = ctx => { S.vcSheet = ctx; rerender(); };
+ACT.vcDrop = ctx => { const code = VC_CTX[ctx].get(); VC_CTX[ctx].set(null); rerender(); toast('Voucher removed', `${code} is still in your wallet`, 'tag'); };
 ACT.vcClose = () => { S.vcSheet = null; rerender(); };
 // pick in place: no full re-render, so the sheet doesn't replay its slide-in or jump; the page behind refreshes on close
 ACT.vcPick = a => {

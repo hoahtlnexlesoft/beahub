@@ -7190,3 +7190,27 @@ html body .vc-sheet .vc-err[hidden]{display:none}
 html body .vc-sheet .vc-err svg{flex:none;margin-top:1px}
 html body .vc-sheet .vc-err span{min-width:0;overflow-wrap:anywhere}
 html body .vc-sheet .vc-in.bad{outline-color:var(--bad)!important}
+
+/* ===== Applied voucher (C25, C39): green bar says it is applied, with Change and Remove; below, the voucher and the money off (Triet 28 Dec) ===== */
+html body .view .vcx.on:not(#_vx){display:grid!important;gap:0;padding:0!important;min-height:0;overflow:hidden;cursor:default;border:1px solid color-mix(in srgb,var(--link) 38%,var(--hair))!important;background:var(--surf)!important}
+html body .view .vcx-bar{display:flex;align-items:center;gap:4px;min-height:44px;padding:0 4px 0 12px;background:var(--lsoft)}
+html body .view .vcx-ok{flex:1;min-width:0;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--link);white-space:nowrap}
+html body .view .vcx-ok i{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--link);color:var(--surf)}
+html body .view .vcx-bar button{appearance:none;border:0;background:none;min-height:44px;padding:0 8px;font:inherit;font-size:13px;font-weight:700;color:var(--rink);cursor:pointer;border-radius:10px}
+html body .view .vcx-bar button:last-child{color:var(--mut)}
+html body .view .vcx-bar button:hover{text-decoration:underline;text-underline-offset:3px}
+html body .view .vcx-bar button:focus-visible{outline:2px solid var(--rose);outline-offset:-4px}
+html body .view .vcx-main{display:flex;align-items:center;gap:12px;padding:12px}
+html body .view .vcx.on .vt-code{justify-self:start}
+html body .view .vcx-amt{flex:none;display:grid;justify-items:end;gap:2px;color:var(--link)}
+html body .view .vcx-amt b{font-size:17px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+html body .view .vcx-amt small{font-size:12px;color:var(--mut)}
+/* in the bag the applied voucher is its own card, not a card inside a card */
+html body .view .vc-card:has(.vcx.on):not(#_vx){padding:0!important;border:0!important;background:none!important}
+@media (max-width:359px){html body .view .vcx-w{display:none}html body .view .vcx-ok>span{text-transform:capitalize}html body .view .vcx-amt small{display:none}html body .view .vcx-amt b{font-size:15px}html body .view .vcx-main{gap:8px}}
+/* no card inside a card (Triet 28 Dec): the bag's voucher row and Review's "Offers and points" drop the outer card; each row is its own card */
+html body .view :is(.vc-card,.op-card):not(#_vx2){padding:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important}
+html body .view .op-card>h3:not(#_vx2){font-family:"Be Vietnam Pro",system-ui,sans-serif!important;font-size:12px!important;font-weight:700!important;line-height:1.3!important;letter-spacing:.12em!important;text-transform:uppercase!important;color:var(--mut)!important;margin:4px 0 0!important;padding:0!important;border:0!important}
+html body .view .op-card:not(#_vx2){gap:8px!important}
+html body .view .op-card>p:not(#_vx2){margin:0!important}
+html body .view .vc-card .vcx.on:not(#_vx2),html body .view .op-list :is(.vcx.on,.opt):not(#_vx2){box-shadow:var(--lift)!important}
