@@ -195,13 +195,8 @@ screen('c40', G4, 'Checkout', {
       <div class="card flat col ship-grp" role="radiogroup" aria-label="Shipping"><span class="eyebrow">Shipping</span><div class="ship-opts">${[['std', 'Standard', '2–4 days', 'Free'], ['exp', 'Express', 'Next day', '$12.00']].map(([k, t, d, p]) => `<button class="ship-t${S.ship === k ? ' on' : ''}" role="radio" aria-checked="${S.ship === k}" data-act="ship:${k}"><span class="rd"></span><span class="ship-tt"><b>${t}</b><small>${d}</small></span><span class="ship-p">${p}</span></button>`).join('')}</div></div>`}
     <button class="card flat hov row" data-go="c40a" style="text-align:left"><span class="ico">${ic('card')}</span><span style="flex:1;display:grid"><span class="eyebrow">Payment</span><b>${S.card === 'gift' ? 'Gift card' : 'Credit or debit card'}</b><span class="mut sm">${cardLabel[S.card || 'visa']}</span></span><span class="link sm">Change</span></button>
     ${offersCard()}
-    ${check('terms', true, 'I agree to the terms of sale and return policy.')}
-    ${note('Charged in CAD. Payment does not advance your order. It stays pending until the salon confirms.')}
-  </div>${bagAside('Place order & pay', 'place', { foot: 'Payment does not advance your order. It stays pending until the salon confirms.' }).replace('<aside class="side">', '<aside class="side" data-duo-right>')}</div>`,
-  mount: () => { const t = document.getElementById('terms'), c = document.getElementById('cta'); if (!t || !c) return;
-    // the pay button is on the other side from the terms box on wide layouts, so say why it is locked (Triet 28 Dec)
-    const h = document.createElement('button'); h.className = 'co-hint'; h.type = 'button'; h.dataset.act = 'toTerms'; h.innerHTML = `${ic('info', 14)}Agree to the terms to continue`; c.after(h);
-    const sync = () => { c.disabled = !t.checked; h.hidden = t.checked; }; t.addEventListener('change', sync); sync(); }
+  </div>${bagAside('Place order & pay', 'place', { mid: `<div class="co-terms">${check('terms', true, 'I agree to the <a href="#" data-act="toast:Terms of sale|Opens in your browser|doc">terms of sale</a> and return policy.')}</div>`, foot: 'Charged in CAD. Payment does not advance your order until the salon confirms.' }).replace('<aside class="side">', '<aside class="side" data-duo-right>')}</div>`,
+  mount: () => { const t = document.getElementById('terms'), c = document.getElementById('cta'); if (!t || !c) return; const sync = () => { c.disabled = !t.checked; }; t.addEventListener('change', sync); sync(); }
 });
 ACT.toTerms = () => { const t = document.getElementById('terms'); if (!t) return; const l = t.closest('label') || t; l.scrollIntoView({ behavior: 'smooth', block: 'center' }); l.classList.remove('co-flash'); void l.offsetWidth; l.classList.add('co-flash'); t.focus({ preventScroll: true }); };
 ACT.shopQ = c => { S.shopVoucher = c; rerender(); toast('Voucher applied', `${c} · 10% off`, 'tag'); };

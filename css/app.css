@@ -7330,3 +7330,7 @@ html body .view .pm2-grp+.pm2-grp:not(#_a):not(#_b){margin-top:var(--ts)!importa
 .ln-art .ln-gd{fill:#C9A46A;opacity:.85}
 .ln-art .ln-rs{fill:#E8A4B8}
 .ln-art .ln-a{stroke:light-dark(#fff,#241F23);stroke-width:3;paint-order:stroke}
+/* C40: terms sit in the summary, right above Place order & pay (Triet 28 Dec) */
+.co-terms{padding-top:4px}
+.co-terms .check{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.45;color:var(--ink)}
+.co-terms .check a{color:var(--rink,#B4235F);font-weight:600;text-decoration:underline;text-underline-offset:2px}
