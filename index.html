@@ -214,12 +214,12 @@ const DEV = {
   'duo-half': { label: 'iPhone Duo · Book pose · 890 × 626 pt', w: 890, h: 626, bz: 12, r: 40, ir: 30, duo: 'half' }
 };
 const FRESH = Math.floor(Date.now() / 6e4).toString(36); // new address each minute, so the frame never shows a page the browser kept from before an update
-const APPS = { customer: { src: (id, k) => { const d = DEV[k || st.dk]; return d.duo ? `/app?duo=1&f=${FRESH}#${id}` : `/app?sat=${d.sb}&f=${FRESH}#${id}`; }, live: '/app', first: 'c09' }, staff: { src: (id, k) => `/staff?frame=0&sat=${DEV[k || st.dk].sb || 0}&f=${FRESH}#${id}`, live: '/staff', first: 's02' } };
+const APPS = { customer: { src: (id, k) => { const d = DEV[k || st.dk]; return d.duo ? `/app?duo=1&f=${FRESH}#${id}` : `/app?sat=${d.sb}&f=${FRESH}#${id}`; }, live: '/app', first: 'c09' }, staff: { src: (id, k) => `/staff?frame=0&sat=${DEV[k || st.dk].sb || 0}&f=${FRESH}#${id}`, live: '/staff', first: 's02' } , help: { src: (id, k) => `/help?sat=${DEV[k || st.dk].sb || 0}&f=${FRESH}#${id}`, live: '/help', first: 'h01' } };
 let st = { app: 'customer', dk: 'tablet-land', view: 'single', id: null };
 const DLIST = [['tablet-land', 'iPad Pro 11″ · Landscape'], ['tablet-port', 'iPad Pro 11″ · Portrait'], ['i16', 'iPhone 16 Pro Max'], ['duo-closed', 'iPhone Duo · Folded'], ['duo-open', 'iPhone Duo · Open']];
 const isPhone = k => /^(i16|duo)/.test(k);
 try { Object.assign(st, JSON.parse(localStorage.getItem('bh-show2') || '{}')); } catch (e) {}
-if (!DEV[st.dk] || st.dk === 'web') st.dk = 'tablet-land';
+if (!DEV[st.dk] || (st.dk === 'web' && st.app !== 'help')) st.dk = 'tablet-land';
 if (st.dk === 'duo-half') st.dk = 'duo-open';
 const save = () => { try { localStorage.setItem('bh-show2', JSON.stringify(st)); } catch (e) {} };
 const devKey = () => st.dk;
@@ -232,7 +232,7 @@ let iframe = null, loadedApp = null;
 // ---------- frame ----------
 function frameHTML(k, src) {
   const d = DEV[k];
-  if (d.kind === 'browser') return `<div class="f-browser" style="width:${d.w}px;height:${d.h}px"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">beahub.vercel.app${st.app === 'staff' ? '/staff' : ''}</span><span style="width:52px"></span></div><iframe title="BeaHub screen" src="${src}"></iframe></div>`;
+  if (d.kind === 'browser') return `<div class="f-browser" style="width:${d.w}px;height:${d.h}px"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">${st.app === 'help' ? 'help.beahub.com' : 'beahub.vercel.app' + (st.app === 'staff' ? '/staff' : '')}</span><span style="width:52px"></span></div><iframe title="BeaHub screen" src="${src}"></iframe></div>`;
   const W = d.w + d.bz * 2, H = d.h + d.bz * 2;
   if (d.duo) return `<div class="d3"><div class="f-hw duo-hw"><div class="scr"><iframe title="BeaHub screen" src="${src}"></iframe></div></div></div>`; // shaped by morphDuo()
   const sbar = `<div class="sbar ovl" style="height:${d.sb}px;padding:${d.sb > 40 ? 0 : 5}px ${d.island ? 34 : 28}px 0;font-size:${d.sb > 40 ? 17 : 13}px;"><span>9:41</span><span class="ri"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/><rect x="23.5" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".5"/></svg></span>
@@ -400,11 +400,11 @@ setInterval(() => { try { const h = iframe && idOf(iframe.contentWindow.location
 
 // ---------- controls ----------
 // readable URLs: #c02-onboarding (the id alone still works)
-const idOf = h => { const m = String(h || '').match(/(?:^|[-/])([cs]\d+[a-z]?)(?=$|[-/])/i); return m ? m[1].toLowerCase() : ''; };
+const idOf = h => { const m = String(h || '').match(/(?:^|[-/])([csh]\d+[a-z]?)(?=$|[-/])/i); return m ? m[1].toLowerCase() : ''; };
 const slug = t => String(t).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const nameOf = id => ((LISTS[st.app] || []).find(r => r[0] === id) || [])[2];
 // the link names the device, then the screen: #iphone-16-pro-max-c09-home. Joined with a hyphen because claude.ai drops a hash that holds a slash; old slash links still work elsewhere
-const DSLUG = { 'tablet-land': 'ipad-landscape', 'tablet-port': 'ipad-portrait', i16: 'iphone-16-pro-max', 'duo-closed': 'duo-folded', 'duo-open': 'duo-open' };
+const DSLUG = { web: 'website', 'tablet-land': 'ipad-landscape', 'tablet-port': 'ipad-portrait', i16: 'iphone-16-pro-max', 'duo-closed': 'duo-folded', 'duo-open': 'duo-open' };
 const dkOf = h => { const t = String(h || '').toLowerCase(), v = Object.values(DSLUG).find(x => t === x || t.startsWith(x + '-') || t.startsWith(x + '/')); return v ? Object.keys(DSLUG).find(k => DSLUG[k] === v) : ''; };
 const hashFor = id => { const n = nameOf(id); return '#' + (DSLUG[st.dk] ? DSLUG[st.dk] + '-' : '') + id + (n ? '-' + slug(n) : ''); };
 // The status bar is transparent everywhere. Each side picks light or dark text from what is under it
@@ -431,8 +431,8 @@ setInterval(sbarTone, 150);
 function ui() {
   sbarTone();
   { const want = hashFor(st.id); if (location.hash !== want) history.replaceState(null, '', want); const n = nameOf(st.id); document.title = (n ? n + ' · ' : '') + 'BeaHub · Screens'; }
-  $('apps').innerHTML = [['customer', 'Customer app', '75'], ['staff', 'Staff app', '18']].map(([k, l, n]) => `<button class="opt${st.app === k ? ' on' : ''}" data-app="${k}" style="margin-bottom:8px"><span>${l}</span><small>${(LISTS[k] || []).length || n} screens</small></button>`).join('');
-  $('devs').innerHTML = DLIST.map(([k, l]) => { const off = st.app === 'staff' && isPhone(k); return `<button class="opt${st.dk === k ? ' on' : ''}" data-dk="${k}" style="margin-bottom:8px"${off ? ' disabled title="The staff app is built for the front-desk tablet"' : ''}>${l}</button>`; }).join('');
+  $('apps').innerHTML = [['customer', 'Customer app', '75'], ['staff', 'Staff app', '18'], ['help', 'Help Centre', '40']].map(([k, l, n]) => `<button class="opt${st.app === k ? ' on' : ''}" data-app="${k}" style="margin-bottom:8px"><span>${l}</span><small>${(LISTS[k] || []).length || n} screens</small></button>`).join('');
+  $('devs').innerHTML = (st.app === 'help' ? [['web', 'Website · Desktop'], ...DLIST] : DLIST).map(([k, l]) => { const off = st.app === 'staff' && isPhone(k); return `<button class="opt${st.dk === k ? ' on' : ''}" data-dk="${k}" style="margin-bottom:8px"${off ? ' disabled title="The staff app is built for the front-desk tablet"' : ''}>${l}</button>`; }).join('');
   document.querySelectorAll('#viewSeg button').forEach(b => b.classList.toggle('on', b.dataset.view === st.view));
   document.body.classList.toggle('grid', st.view === 'grid');
   const L = LISTS[st.app] || [], r = L.find(x => x[0] === st.id) || [st.id, '', ''];
@@ -441,7 +441,7 @@ function ui() {
 }
 document.querySelector('.panel').addEventListener('click', e => {
   const a = e.target.closest('[data-app]'), d = e.target.closest('[data-dk]');
-  if (a && st.app !== a.dataset.app) { st.app = a.dataset.app; st.id = APPS[st.app].first; $('q').value = ''; if (st.app === 'staff' && isPhone(st.dk)) st.dk = 'tablet-land'; save(); history.replaceState(null, '', hashFor(st.id)); mount(true); list(); if (st.view === 'grid') grid(); }
+  if (a && st.app !== a.dataset.app) { st.app = a.dataset.app; st.id = APPS[st.app].first; $('q').value = ''; if (st.app === 'staff' && isPhone(st.dk)) st.dk = 'tablet-land'; if (st.app === 'help') st.dk = 'web'; else if (st.dk === 'web') st.dk = 'tablet-land'; save(); history.replaceState(null, '', hashFor(st.id)); mount(true); list(); if (st.view === 'grid') grid(); }
   if (d && !d.disabled) { st.dk = d.dataset.dk; save(); go(); history.replaceState(null, '', hashFor(st.id)); }
 });
 function list() {
@@ -491,22 +491,23 @@ addEventListener('hashchange', () => { // URL edited by hand
   if (hdk && hdk !== st.dk) { st.dk = hdk; if (id) { st.id = id; linkTo = id; linkEnd = Date.now() + 6000; } save(); go(); list(); return; }
   if (id) { linkTo = id; linkEnd = Date.now() + 6000; }
   if (!id || id === st.id) { ui(); return; }
-  const app = id[0] === 's' ? 'staff' : 'customer';
-  if (app !== st.app) { st.app = app; if (app === 'staff' && isPhone(st.dk)) st.dk = 'tablet-land'; st.id = id; save(); mount(true); list(); } else pick(id);
+  const app = id[0] === 's' ? 'staff' : id[0] === 'h' ? 'help' : 'customer';
+  if (app !== st.app) { st.app = app; if (app === 'staff' && isPhone(st.dk)) st.dk = 'tablet-land'; if (app === 'help') st.dk = 'web'; else if (st.dk === 'web') st.dk = 'tablet-land'; st.id = id; save(); mount(true); list(); } else pick(id);
 });
 const h = idOf(location.hash.slice(1));
 { const hdk = dkOf(location.hash.slice(1)); if (hdk) st.dk = hdk; }
-if (/^s\d/.test(h)) st.app = 'staff'; else if (/^c\d/.test(h)) st.app = 'customer';
-st.id = /^[cs]\d/.test(h) ? h : (st.id && st.id[0] === (st.app === 'staff' ? 's' : 'c') ? st.id : APPS[st.app].first);
+if (/^s\d/.test(h)) st.app = 'staff'; else if (/^c\d/.test(h)) st.app = 'customer'; else if (/^h\d/.test(h)) st.app = 'help';
+st.id = /^[csh]\d/.test(h) ? h : (st.id && st.id[0] === ({ staff: 's', help: 'h' }[st.app] || 'c') ? st.id : APPS[st.app].first);
+if (st.app !== 'help' && st.dk === 'web') st.dk = 'tablet-land';
 if (st.app === 'staff' && isPhone(st.dk)) st.dk = 'tablet-land';
 // ---------- hooks for the comment layer (js/review/review.js) ----------
 window.bhScreen = () => st.id;
 window.bhName = id => { for (const k in LISTS) { const r = LISTS[k].find(x => x[0] === id); if (r) return r[2]; } return ''; };
-window.bhDevice = () => { const d = DEV[st.dk]; return { key: st.dk, name: (DLIST.find(r => r[0] === st.dk) || [0, ''])[1], size: `${d.w}×${d.h}` }; };
+window.bhDevice = () => { const d = DEV[st.dk]; return { key: st.dk, name: ([['web', 'Website · Desktop'], ...DLIST].find(r => r[0] === st.dk) || [0, ''])[1], size: `${d.w}×${d.h}` }; };
 window.bhReady = () => { try { return !animating && idOf(iframe.contentWindow.location.hash.slice(1)) === st.id; } catch (e) { return false; } };
 window.bhGo = (id, dk) => { // opens a comment's screen on the device it was written on
-  const app = id[0] === 's' ? 'staff' : 'customer', swap = app !== st.app;
-  if (dk && DEV[dk]) st.dk = dk; if (swap) { st.app = app; $('q').value = ''; }
+  const app = id[0] === 's' ? 'staff' : id[0] === 'h' ? 'help' : 'customer', swap = app !== st.app;
+  if (dk && DEV[dk]) st.dk = dk; if (swap) { st.app = app; $('q').value = ''; } if (app !== 'help' && st.dk === 'web') st.dk = 'tablet-land';
   st.id = id; st.view = 'single'; save(); mount(swap); list();
 };
 mount(true); ui();

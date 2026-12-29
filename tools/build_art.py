@@ -13,6 +13,7 @@ for f in sorted(os.listdir(SRC+'/js')):
         s=s.replace("const PH = (id, w = 800, extra = '') => id ? `<img class=\"ph\" src=\"/assets/ph/${id}",
           "const PH_BASE = (document.currentScript && document.currentScript.src) ? new URL('../assets/ph/', document.currentScript.src).href : 'assets/ph/';\nconst PH = (id, w = 800, extra = '') => id ? `<img class=\"ph\" src=\"${PH_BASE}${id}")
     s=re.sub(r'(["\'(`])/assets/', r'\1../assets/', s)
+    if f=='help.js': s=s.replace('href="/app"','href="../app/index.html"')
     put('js/'+f, s)
 for f in sorted(os.listdir(SRC+'/css')):
     if f.endswith('.css'): put('css/'+f, re.sub(r'url\((["\']?)/assets/', r'url(\1../assets/', open(f'{SRC}/css/{f}').read()))
@@ -27,10 +28,15 @@ for f in os.listdir(SRC+'/staff'):
 s=open(SRC+'/app/index.html').read(); s=FAV.sub('',s)
 s=re.sub(r'(href|src)="/(css|js|assets)/', r'\1="../\2/', s).replace('href="/"','href="../index.html"')
 put('app/index.html', s)
+if os.path.isdir(SRC+'/help'):
+    s=open(SRC+'/help/index.html').read(); s=FAV.sub('',s)
+    s=re.sub(r'(href|src)="/(css|js|assets)/', r'\1="../\2/', s)
+    put('help/index.html', s)
 s=open(SRC+'/index.html').read(); s=FAV.sub('',s)
 s=re.sub(r'(href|src)="/(css|js|assets)/', r'\1="\2/', s).replace('href="/app"','href="app/index.html"')
 s=re.sub(r"([`'\"])/app(?=[?#`'\"/])/?", r"\1app/index.html", s)
 s=re.sub(r"([`'\"])/staff(?=[?#`'\"/])/?", r"\1staff/index.html", s)
+s=re.sub(r"([`'\"])/help(?=[?#`'\"/])/?", r"\1help/index.html", s)
 META=open(os.path.join(SRC,'tools','artifact-meta.txt')).read() if os.path.exists(os.path.join(SRC,'tools','artifact-meta.txt')) else ''
 if META and 'claude:search' not in s: s=s.replace('</title>', '</title>\n'+META, 1)
 put('index.html', s)
