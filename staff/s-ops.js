@@ -31,32 +31,47 @@ screen('s08', GP, 'Payslip', {
   }
 });
 
+// The account area (S10, S11, S12, S13, S14) on iPad and Duo open: who I am and the menu stay on the left, only the right side changes
+// (like Settings on iPad). Phone and Duo folded: one page at a time, the menu shows on S10 only.
+const acct = (id, body) => { const s = stf(ME()), n = NOTES().filter(x => x[5]).length;
+  const it = ([k, i, t, d, a]) => `<li${k === 's14' ? ' class="ac-w"' : ''}><button ${a}${k === id ? ' class="on" aria-current="page"' : ''}><span class="ps-i">${ic(i, 20)}</span><span class="ps-t"><b>${t}</b><small>${d}</small></span>${k === 's11' && n ? `<i class="ac-b" aria-hidden="true">${n}</i>` : ''}${ic('right', 18)}</button></li>`;
+  return `<div class="ac${id === 's10' ? ' ac-0' : ''}"><aside class="ac-l" aria-label="Account"><button class="pay ac-me${id === 's10' ? ' on' : ''}" data-go="s10"${id === 's10' ? ' aria-current="page"' : ''}>${av(s, 60)}<span><b>${s.name}</b><small>${s.role}</small></span></button>
+    <div class="card ac-n"><h3>Account</h3><ul>${[['s11', 'bell', 'Notifications', 'Bookings, hours and pay', 'data-go="s11"'], ['s14', 'sliders', 'Notification settings', 'What you hear about', 'data-go="s14"'], ['s12', 'lock', 'Shift PIN', 'For clocking in', 'data-act="cpOpen"'], ['s13', 'shield', 'Security', 'Face ID and devices', 'data-go="s13"']].map(it).join('')}</ul></div>
+    <div class="ac-x">${btn('Lock app', { k: 'ghost', ic: 'lock', act: 'lockNow' })}${btn('Log out', { k: 'ghost', ic: 'out', act: 'logout' })}</div></aside>
+    <div class="ac-r">${body}</div></div>`; };
 screen('s10', GM, 'Profile', {
-  nav: 'me', title: 'Profile', crumb: 'Downtown',
-  render: () => { const s = stf(ME()), n = NOTES().filter(x => x[5]).length;
-    const it = (i, t, d, a) => `<li><button ${a}><span class="ps-i">${ic(i, 20)}</span><span class="ps-t"><b>${t}</b><small>${d}</small></span>${ic('right', 18)}</button></li>`;
-    return `<div class="me2"><section class="pay me-h">${av(s, 92)}<div><h2>${s.name}</h2><p>${s.role} · Downtown</p><small>With BeaHub since March 2023</small></div>
+  nav: 'me', title: 'Profile', wide: 'Overview', crumb: 'Downtown', split: true,
+  render: () => { const s = stf(ME()), h = SHEET(ME()).reduce((a, x) => a + x.m, 0) + worked() / 60, l = SLIPS()[0]; let k = TK + 1; while (!shiftOf(k)) k++;
+    const it = (i, t, d, v, a) => `<li><button ${a}><span class="ps-i">${ic(i, 20)}</span><span class="ps-t"><b>${t}</b><small>${d}</small></span><b>${v}</b>${ic('right', 18)}</button></li>`;
+    return acct('s10', `<section class="pay me-h">${av(s, 92)}<div><h2>${s.name}</h2><p>${s.role} · Downtown</p><small>With BeaHub since March 2023</small></div>
         <dl class="shc-n"><div><dt>Rating</dt><dd>${s.rate}</dd></div><div><dt>Reviews</dt><dd>${s.n}</dd></div><div><dt>Skills</dt><dd class="sm">${s.skills.join(', ')}</dd></div></dl></section>
-      <div class="card xvc"><h3>Work</h3><ul class="ps">${it('cal', 'Schedule', 'Shifts and bookings', 'data-act="week:0"')}${it('clock', 'Timesheet', 'Hours in this pay period', 'data-go="s06"')}${it('receipt', 'Payslips', `Latest: ${SLIPS()[0].p}`, 'data-go="s07"')}</ul></div>
-      <div class="card xvc"><h3>Account</h3><ul class="ps">${it('bell', 'Notifications', n ? `${n} new` : 'All read', 'data-go="s11"')}${it('lock', 'Shift PIN', 'Change the PIN you clock in with', 'data-act="cpOpen"')}${it('shield', 'Security', 'Face ID and signed-in devices', 'data-go="s13"')}${it('device', 'Lock the app', 'Open it again with your PIN', 'data-act="lockNow"')}</ul>${btn('Log out', { full: true, k: 'ghost', ic: 'out', act: 'logout' })}</div></div>`; }
+      <div class="k3 ac-w"><div><small>Rating</small><b>${s.rate}</b></div><div><small>Reviews</small><b>${s.n}</b></div><div><small>With BeaHub</small><b>3 years</b></div></div>
+      <div class="ac-2"><div class="card xvc"><h3>Work</h3><ul class="ps">${it('clock', 'Timesheet', 'This period', hrs(h), 'data-go="s06"')}${it('receipt', 'Payslips', l.p, mny(l.net), 'data-go="s07"')}</ul></div>
+      <div class="card xvc ac-w"><h3>About me</h3><ul class="xvp"><li><b>Role</b><span>${s.role}</span></li><li><b>Salon</b><span>Downtown</span></li><li><b>Skills</b><span>${s.skills.join(', ')}</span></li><li><b>Started</b><span>March 2023</span></li></ul></div></div>
+      <button class="card hov ac-sh ac-w" data-act="${k > 6 ? 'dayGo' : 'nextDay'}:${k}"><span><small>Next shift</small><b class="sd-t">${shT(shiftOf(k))}</b></span><span><b>${dL(k)}, ${dS(k)}</b><small>${dayAp(k).length} bookings</small></span>${ic('right', 18)}</button>`); }
 });
 
 ACT.nav = id => go(id);
 screen('s11', GM, 'Notifications', {
-  nav: 'me', title: 'Notifications', crumb: 'My account', back: true,
-  render: () => { const l = NOTES(), g = (t, a) => a.length ? `<div class="card xvc"><h3>${t}</h3><ul class="ps">${a.map(([i, b, d, at, ac, nw]) => `<li><button data-act="${ac}"><span class="ps-i${nw ? ' nw' : ''}">${ic(i, 20)}</span><span class="ps-t"><b>${b}</b><small>${d}</small></span><time>${at}</time></button></li>`).join('')}</ul></div>` : ''; return `<div class="xnt">${g('New', l.filter(x => x[5]))}${g('Earlier', l.filter(x => !x[5]))}</div><button class="card flat hov row" data-go="s14" style="text-align:left"><span class="ps-i">${ic('sliders', 20)}</span><span style="flex:1;display:grid"><b>Notification settings</b><span class="mut sm">Choose what you hear about</span></span>${ic('right', 18)}</button>`; }
+  nav: 'me', title: 'Notifications', crumb: 'My account', back: true, split: true,
+  render: () => { const l = NOTES(), g = (t, a) => a.length ? `<div class="card xvc"><h3>${t}</h3><ul class="ps">${a.map(([i, b, d, at, ac, nw]) => `<li><button data-act="${ac}"><span class="ps-i${nw ? ' nw' : ''}">${ic(i, 20)}</span><span class="ps-t"><b>${b}</b><small>${d}</small></span><time>${at}</time></button></li>`).join('')}</ul></div>` : ''; return acct('s11', `<div class="xnt">${g('New', l.filter(x => x[5]))}${g('Earlier', l.filter(x => !x[5]))}</div><button class="card flat hov row ac-p" data-go="s14" style="text-align:left"><span class="ps-i">${ic('sliders', 20)}</span><span style="flex:1;display:grid"><b>Notification settings</b><span class="mut sm">Choose what you hear about</span></span>${ic('right', 18)}</button>`); }
 });
 
 screen('s15', GS, 'Offline', {
   nav: 'today', title: 'Today', crumb: 'Saturday, 4 April · Downtown',
   render: () => `<div class="xoff">${ic('wifioff', 24)}<span><b>No connection</b>Showing your schedule from 9:38 AM. Your hours keep counting and sync when you are back online.</span>${btn('Try again', { sm: true, k: 'ghost', ic: 'refresh', act: 'retryS' })}</div>
-    <div class="card xvc"><h3>Waiting to sync</h3><ul class="ps"><li><div><span class="ps-i">${ic('check', 20)}</span><span class="ps-t"><b>Linh Tran, service finished</b><small>9:40 AM · saved on this device</small></span>${tag('Waiting', 'warn')}</div></li></ul></div>
-    <div class="dim" inert>${dayList()}</div>`
+    <div class="ofl2"><div class="ofl2-d">${dayList()}</div>
+      <div class="card xvc ofl2-w"><h3>Waiting to sync</h3><ul class="ps"><li><div><span class="ps-i">${ic('check', 20)}</span><span class="ps-t"><b>Linh Tran, service finished</b><small>9:40 AM · saved on this device</small></span>${tag('Waiting', 'warn')}</div></li></ul></div>
+      <div class="card xvc ofl2-k"><h3>While you are offline</h3><ul class="ofl2-l">${[['check', 'You can see today’s bookings and care notes'], ['check', 'You can clock in, take a break and clock out'], ['check', 'You can start and finish a visit'], ['x', 'New bookings and pay show when you are back']].map(([i, x]) => `<li class="${i}">${ic(i, 16)}<span>${x}</span></li>`).join('')}</ul></div></div>`
 });
 ACT.retryS = (_, el) => { el.innerHTML = '<span class="spin"></span>Checking…'; later(() => { go('s02'); toast('Back online', 'Your hours are up to date', 'wifi'); }, 1100); };
 
 screen('s16', GS, 'Day off', {
   nav: 'today', title: 'Sunday', crumb: '5 April',
-  render: () => { let k = TK + 2; while (!shiftOf(k)) k++; const l = dayAp(k); return `<div class="card">${empty('sun', 'Enjoy your day off', 'You have no shift and no bookings today.')}</div>
-    <div class="card xvc"><div class="vc-h"><h3>Your next shift</h3><b>${dL(k)}, ${dS(k)}</b></div><b class="sd-t">${shT(shiftOf(k))}</b><ul class="xvp">${l.slice(0, 3).map(a => `<li><b>${cl(a.client).name}</b><span>${hm(a.start)} · ${items(a)}</span></li>`).join('')}</ul><button class="link sm" data-act="week:1">See next week</button></div>`; }
+  render: () => { let k = TK + 2; while (!shiftOf(k)) k++; const l = dayAp(k), days = [7, 8, 9, 10, 11, 12, 13], tot = days.reduce((s, d) => { const x = shiftOf(d); return s + (x ? x[1] - x[0] : 0); }, 0), h = m => (m / 60 + 11) % 12 + 1;
+    return `<div class="do2"><div class="card do-e">${empty('sun', 'Enjoy your day off', 'You have no shift and no bookings today.')}</div>
+      <div class="card xvc"><div class="vc-h"><h3>Your next shift</h3><b>${dL(k)}, ${dS(k)}</b></div><b class="sd-t">${shT(shiftOf(k))}</b><ul class="do-l">${l.slice(0, 4).map(a => `<li><time>${hm(a.start)}</time><span><b>${cl(a.client).name}</b><small>${items(a)}</small></span></li>`).join('')}</ul></div></div>
+    <div class="wk do-w"><div class="vc-h"><h3>Next week</h3><span class="mut sm">${days.filter(d => shiftOf(d)).length} shifts · ${hrs(tot).replace(' 00m', '')}</span></div><div class="wk-d">${days.map(d => { const x = shiftOf(d); return `<button aria-label="${dL(d)} ${dS(d)}, ${x ? shT(x) : 'day off'}" class="${x ? '' : 'off'}" data-act="dayGo:${d}"><small>${dW(d)}</small><b>${dayD(d).getDate()}</b><span>${x ? `${h(x[0])}–${h(x[1])}` : 'Off'}</span></button>`; }).join('')}</div></div>`; }
 });
+ACT.dayGo = k => { ST.week = 1; ST.day = +k; go('s04'); };
+ACT.nextDay = k => { ST.week = 0; ST.day = +k; go('s04'); };

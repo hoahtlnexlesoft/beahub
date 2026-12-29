@@ -14,19 +14,19 @@
     const who = stf(ME()), sn = ([k, i, l, g]) => `<button class="sn${def.nav === k ? ' on' : ''}" data-go="${g}"${def.nav === k ? ' aria-current="page"' : ''}>${ic(i, 24)}<span>${l}</span>${k === 'clock' && ckSt() !== 'out' ? `<i class="lv ${ckSt()}"></i>` : ''}</button>`;
     return `<div class="ss"><nav class="srail" aria-label="Main"><span class="mk">${ART.mark(40)}</span>${NAV.slice(0, 4).map(sn).join('')}
       <div class="sfoot"><button class="me${def.nav === 'me' ? ' on' : ''}" data-go="s10" aria-label="Profile: ${who.name}">${av(who, 42)}${who.name.split(' ')[0]}</button><button class="sn" data-act="logout">${ic('out', 22)}<span>Log out</span></button></div></nav>
-      <div class="smain"><header class="stop">${def.back ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div class="ttl"><span class="crumb">${def.crumb || def.g}</span><h1>${def.title || def.n}</h1></div>${def.id === 's11' ? '' : ibtn('bell', { go: 's11', dot: true, aria: 'Notifications' })}</header>
+      <div class="smain"><header class="stop${def.split ? ' split' : ''}">${def.back ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div class="ttl">${def.split ? `<span class="crumb"><span class="t-p">${def.crumb}</span><span class="t-w">My account</span></span><h1>${def.wide ? `<span class="t-p">${def.title}</span><span class="t-w">${def.wide}</span>` : def.title}</h1>` : `<span class="crumb">${def.crumb || def.g}</span><h1>${def.title || def.n}</h1>`}</div>${def.split ? `<div class="ttl t-side" aria-hidden="true"><span class="crumb">Downtown</span><b>Profile</b></div>` : ''}${def.id === 's11' ? '' : ibtn('bell', { go: 's11', dot: true, aria: 'Notifications' })}</header>
         <div class="sview" id="view">${body}</div><nav class="stab" aria-label="Main">${NAV.map(sn).join('')}</nav></div></div>`;
   }
   // a sheet or dialog belongs to the screen that opened it: moving to another screen (or picking the same one again) always closes it
   const closeOver = () => document.querySelectorAll('.scrim').forEach(x => x.remove());
   function render(id, anim = true) {
     if (anim) closeOver();
-    const def = SC[id] || SC.s02; cur = def.id;
+    const def = SC[id] || SC.s02, was = SC[cur]; cur = def.id;
     const keep = !anim && document.getElementById('view')?.scrollTop;
     let body; try { body = def.render(); } catch (e) { console.error(e); body = '<p>Could not draw this screen.</p>'; }
     app.innerHTML = def.layout === 'bare' ? body : shell(def, `<div class="sw2">${body}</div>`);
     const v = document.getElementById('view');
-    if (v && anim) v.classList.add('enter');
+    if (v && anim) v.classList.add(def.split && was && was.split ? 'enter2' : 'enter'); // in the account area only the right side changes
     const hd = app.querySelector('.stop'), sm = app.querySelector('.smain');
     if (v && hd) { // content runs under the header and melts away, as in the customer app
       const fit = () => sm.style.setProperty('--hh', hd.offsetHeight + 'px'), on = () => headScroll(hd, v, sm);

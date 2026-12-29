@@ -51,13 +51,13 @@ ACT.mgrDo = a => { closeDlg(); ACT.toast(a); };
 
 // ---------- s12 shift PIN ----------
 screen('s12', GX, 'Shift PIN', {
-  nav: 'me', title: 'Shift PIN', crumb: 'Profile', back: true,
+  nav: 'me', title: 'Shift PIN', crumb: 'Profile', back: true, split: true,
   render: () => { const k = ST.cp || 0, L = ['Enter your current PIN', 'Choose a new PIN', 'Enter the new PIN again'];
-    return k === 3 ? `<div class="card">${empty('lock', 'PIN updated', 'Use your new PIN next time you clock in. The old one has stopped working.', btn('Back to profile', { go: 's10' }))}</div>`
-    : `<div class="card cp"><ol class="cp-s">${L.map((l, i) => `<li class="${i < k ? 'done' : i === k ? 'on' : ''}">${i < k ? ic('check', 14) : i + 1}</li>`).join('')}</ol><h2>${L[k]}</h2><p class="mut">${k === 1 ? 'Four digits. It cannot be 0000.' : 'You use this PIN to clock in and to end a break.'}</p>
+    return acct('s12', k === 3 ? `<div class="card"><div class="empty"><span class="sp-ic">${ic('check', 26)}</span><h3 class="es-t">PIN updated</h3><p class="es-d">Use your new PIN next time you clock in. The old one has stopped working.</p>${btn('Back to profile', { go: 's10' })}</div></div>`
+    : `<div class="card cp-c"><div class="cp-i ac-w"><h3>Change your PIN</h3><ol>${['Your current PIN', 'A new PIN', 'The new PIN again'].map((l, i) => `<li class="${i < k ? 'done' : i === k ? 'on' : ''}"><i>${i < k ? ic('check', 14) : i + 1}</i>${l}</li>`).join('')}</ol><p class="mut sm">You use this PIN to clock in and to end a break. Do not share it, your hours are recorded with it.</p></div><div class="cp"><ol class="cp-s">${L.map((l, i) => `<li class="${i < k ? 'done' : i === k ? 'on' : ''}">${i < k ? ic('check', 14) : i + 1}</li>`).join('')}</ol><h2>${L[k]}</h2><p class="mut${k === 1 ? '' : ' cp-h'}">${k === 1 ? 'Four digits. It cannot be 0000.' : 'You use this PIN to clock in and to end a break.'}</p>
       ${pinRow(ST.cpv || '')}<p class="sp-e" role="alert">${ST.cpe || ''}</p>
       <div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-act="cpk:${n}" aria-label="${n}">${n}</button>`).join('')}<span></span><button data-act="cpk:0" aria-label="0">0</button><button data-act="cpDel" aria-label="Delete" style="font-size:0">${ic('left', 26)}</button></div>
-      <button class="link sm" data-act="cpForgot">Forgot your PIN?</button></div>`; },
+      <button class="link sm" data-act="cpForgot">Forgot your PIN?</button></div></div>`); },
   mount: () => { if (ST.cp === 3) return; }
 });
 ACT.cpk = n => { ST.cpv = (ST.cpv || '') + n; ST.cpe = ''; if (ST.cpv.length < 4) return rerender();
@@ -73,23 +73,25 @@ ACT.cpReset = () => { const p = document.getElementById('cpw'); if (p.value.leng
 
 // ---------- s13 security and devices ----------
 screen('s13', GX, 'Security and devices', {
-  nav: 'me', title: 'Security', crumb: 'Profile', back: true,
-  render: () => `<div class="card xvc"><h3>Sign-in</h3><ul class="ps"><li><button data-act="toast:Check your inbox|A link to change your password is on its way|mail"><span class="ps-i">${ic('lock', 20)}</span><span class="ps-t"><b>Change password</b><small>We email you a secure link</small></span>${ic('right', 18)}</button></li>
+  nav: 'me', title: 'Security', crumb: 'Profile', back: true, split: true,
+  render: () => { const pad = document.body.classList.contains('native') ? Math.min(innerWidth, innerHeight) >= 740 : ST.orient !== 'phone', me = pad ? ['laptop', 'Salon iPad', 'Downtown'] : ['device', 'iPhone', 'Vancouver'], ot = pad ? ['device', 'iPhone', 'Vancouver'] : ['laptop', 'Salon iPad', 'Downtown'];
+    return acct('s13', `<div class="ac-2 sec1"><div class="card xvc"><h3>Sign-in</h3><ul class="ps"><li><button data-act="toast:Check your inbox|A link to change your password is on its way|mail"><span class="ps-i">${ic('lock', 20)}</span><span class="ps-t"><b>Change password</b><small>We email you a secure link</small></span>${ic('right', 18)}</button></li>
       <li><label class="tgl"><span class="ps-i">${ic('face', 20)}</span><span class="ps-t"><b>Unlock with Face ID</b><small>Your PIN still works</small></span>${sw('fid', true, 'Unlock with Face ID')}</label></li></ul></div>
-    <div class="card xvc"><h3>Signed in on</h3><ul class="ps"><li><div><span class="ps-i">${ic('device', 20)}</span><span class="ps-t"><b>iPhone 15</b><small>Vancouver · now</small></span>${tag('This phone', 'ok')}</div></li>
-      ${ST.dev2 ? '' : `<li><div><span class="ps-i">${ic('laptop', 20)}</span><span class="ps-t"><b>Salon iPad</b><small>Downtown · 2 days ago</small></span><button class="link sm" data-act="devOut">Sign out</button></div></li>`}</ul>
-      ${btn('Sign out everywhere', { full: true, k: 'ghost', ic: 'out', act: 'allOut' })}</div>`
+    <div class="card xvc"><h3>Signed in on</h3><ul class="ps"><li><div><span class="ps-i">${ic(me[0], 20)}</span><span class="ps-t"><b>${me[1]}</b><small>${me[2]} · now</small></span>${tag('This device', 'ok')}</div></li>
+      ${ST.dev2 ? '' : `<li><div><span class="ps-i">${ic(ot[0], 20)}</span><span class="ps-t"><b>${ot[1]}</b><small>${ot[2]} · 2 days ago</small></span><button class="link sm" data-act="devOut">Sign out</button></div></li>`}</ul></div></div>
+      <div class="card ac-lost"><span><b>Lost a phone or iPad?</b><small>Sign out everywhere, then tell your manager. Your hours keep counting.</small></span>${btn('Sign out everywhere', { k: 'ghost', ic: 'out', act: 'allOut' })}</div>`); }
 });
-ACT.devOut = () => { ST.dev2 = 1; rerender(); toast('Signed out', 'Salon iPad', 'out'); };
-ACT.allOut = () => dialog(`<h2>Sign out everywhere?</h2><p class="mut">You'll need your password on every device again, this phone too. Your hours keep counting.</p><div class="row">${keep('Cancel')}${btn('Sign out', { act: 'logoutDo' })}</div>`);
+ACT.devOut = () => { ST.dev2 = 1; rerender(); toast('Signed out', 'That device needs your password again', 'out'); };
+ACT.allOut = () => dialog(`<h2>Sign out everywhere?</h2><p class="mut">You'll need your password on every device again, this device too. Your hours keep counting.</p><div class="row">${keep('Cancel')}${btn('Sign out', { act: 'logoutDo' })}</div>`);
 
 // ---------- s14 notification settings ----------
 const NS = { push: 1, sound: 1, book: 1, change: 1, appr: 1, rem: 1, hours: 1, slip: 1, adj: 1, quiet: 0 };
 screen('s14', GX, 'Notification settings', {
-  nav: 'me', title: 'Notification settings', crumb: 'Notifications', back: true,
+  nav: 'me', title: 'Notification settings', crumb: 'Notifications', back: true, split: true,
   render: () => { const t = (k, b, s) => `<li><label class="tgl"><span class="ps-t"><b>${b}</b>${s ? `<small>${s}</small>` : ''}</span>${sw('ns-' + k, NS[k], b)}</label></li>`;
-    return `<div class="card xvc"><h3>How</h3><ul class="ps">${t('push', 'Push notifications')}${t('sound', 'Sound and vibration')}${t('quiet', 'Quiet hours', 'No sound from 9 PM to 8 AM, except urgent changes')}</ul></div>
-    <div class="card xvc"><h3>What</h3><ul class="ps">${t('book', 'New bookings with me')}${t('change', 'Moved or cancelled bookings')}${t('appr', 'Clock-in approvals')}${t('rem', 'Shift reminders')}${t('hours', 'Hours approved')}${t('slip', 'New payslip')}${t('adj', 'Pay adjustments')}</ul><p class="mut sm">Approvals and booking changes always show in Notifications.</p></div>`; },
+    const c = (h, l, x = '') => `<div class="card xvc"><h3>${h}</h3><ul class="ps">${l.join('')}</ul>${x}</div>`;
+    return acct('s14', `<div class="ac-2 ns"><div>${c('How', [t('push', 'Push notifications'), t('sound', 'Sound and vibration'), t('quiet', 'Quiet hours', '9 PM to 8 AM, except urgent changes')])}${c('Shifts', [t('appr', 'Clock-in approvals'), t('rem', 'Shift reminders')])}</div>
+      <div>${c('Bookings', [t('book', 'New bookings with me'), t('change', 'Moved or cancelled')])}${c('Pay', [t('hours', 'Hours approved'), t('slip', 'New payslip'), t('adj', 'Pay adjustments')])}</div></div><p class="mut sm ns-n">Approvals and booking changes always show in Notifications.</p>`); },
   mount: a => a.querySelectorAll('input[id^="ns-"]').forEach(i => i.onchange = () => { NS[i.id.slice(3)] = +i.checked; toast('Saved', `${i.getAttribute('aria-label')} ${i.checked ? 'on' : 'off'}`, 'check'); })
 });
 
