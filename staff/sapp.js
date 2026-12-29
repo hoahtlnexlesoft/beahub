@@ -4,7 +4,7 @@
 {
   const app = document.getElementById('app'), screenEl = document.querySelector('.screen');
   const H = []; let cur = null;
-  const NAV = [['today', 'home', 'Today', 's02'], ['schedule', 'cal', 'Schedule', 's05'], ['clock', 'clock', 'Clock', 's04'], ['pay', 'wallet', 'Pay', 's07'], ['me', 'user', 'Profile', 's09']];
+  const NAV = [['today', 'home', 'Today', 's02'], ['schedule', 'cal', 'Schedule', 's04'], ['clock', 'clock', 'Clock', 's05'], ['pay', 'wallet', 'Pay', 's07'], ['me', 'user', 'Profile', 's10']];
   window.current = () => cur;
   // dialogs + toasts live inside the iPad screen
   window.dialog = html => { const s = document.createElement('div'); s.className = 'scrim sheet'; s.innerHTML = `<div class="dlg" role="dialog" aria-modal="true"><div class="sh-grab"></div>${html}</div>`; s.addEventListener('click', e => { if (e.target === s || e.target.closest('[data-close]')) s.remove(); }); screenEl.appendChild(s); const d = s.firstElementChild; d.tabIndex = -1; (d.querySelector('input:not([type=checkbox])') || d).focus({ preventScroll: true }); return s; };
@@ -13,8 +13,8 @@
   function shell(def, body) {
     const who = stf(ME()), sn = ([k, i, l, g]) => `<button class="sn${def.nav === k ? ' on' : ''}" data-go="${g}"${def.nav === k ? ' aria-current="page"' : ''}>${ic(i, 24)}<span>${l}</span>${k === 'clock' && ckSt() !== 'out' ? `<i class="lv ${ckSt()}"></i>` : ''}</button>`;
     return `<div class="ss"><nav class="srail" aria-label="Main"><span class="mk">${ART.mark(40)}</span>${NAV.slice(0, 4).map(sn).join('')}
-      <div class="sfoot"><button class="me${def.nav === 'me' ? ' on' : ''}" data-go="s09" aria-label="Profile: ${who.name}">${av(who, 42)}${who.name.split(' ')[0]}</button><button class="sn" data-act="logout">${ic('out', 22)}<span>Log out</span></button></div></nav>
-      <div class="smain"><header class="stop">${def.back ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div class="ttl"><span class="crumb">${def.crumb || def.g}</span><h1>${def.title || def.n}</h1></div>${def.id === 's10' ? '' : ibtn('bell', { go: 's10', dot: true, aria: 'Notifications' })}</header>
+      <div class="sfoot"><button class="me${def.nav === 'me' ? ' on' : ''}" data-go="s10" aria-label="Profile: ${who.name}">${av(who, 42)}${who.name.split(' ')[0]}</button><button class="sn" data-act="logout">${ic('out', 22)}<span>Log out</span></button></div></nav>
+      <div class="smain"><header class="stop">${def.back ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div class="ttl"><span class="crumb">${def.crumb || def.g}</span><h1>${def.title || def.n}</h1></div>${def.id === 's11' ? '' : ibtn('bell', { go: 's11', dot: true, aria: 'Notifications' })}</header>
         <div class="sview" id="view">${body}</div><nav class="stab" aria-label="Main">${NAV.map(sn).join('')}</nav></div></div>`;
   }
   // a sheet or dialog belongs to the screen that opened it: moving to another screen (or picking the same one again) always closes it
@@ -42,7 +42,7 @@
   window.later = (f, ms) => timers.push(setTimeout(f, ms));
   window.go = (id, push = true) => { if (!SC[id]) return; timers.splice(0).forEach(t => { clearInterval(t); clearTimeout(t); }); closeDlg(); if (push) H.push(id); history.replaceState(null, '', '#' + id); render(id); };
   window.rerender = () => render(cur, false);
-  const UP = { s03: 's02', s06: 's04', s08: 's07', s10: 's09', s13: 's09', s14: 's09', s15: 's10', s16: 's07' };
+  const UP = { s03: 's02', s06: 's05', s08: 's07', s11: 's10', s12: 's10', s13: 's10', s14: 's11', s09: 's07' };
   ACT.back = () => { H.pop(); const p = H.pop(); go(p && p !== cur && p !== 's01' ? p : UP[cur] || 's02'); };
   ACT.filter = a => { const [k, ...v] = a.split(':'); S.filter[k] = v.join(':'); rerender(); };
   ACT.tab = a => { const [k, ...v] = a.split(':'); S.tab[k] = v.join(':'); rerender(); };

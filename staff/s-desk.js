@@ -54,7 +54,7 @@ ACT.clkOut = () => { const n = MY().filter(a => ['confirmed', 'checked', 'servic
 // ---------- s02 today ----------
 function shiftCard() {
   const live = MY().filter(a => !['cancelled', 'noshow'].includes(a.st)), done = live.filter(a => ['completed', 'paid'].includes(a.st)).length;
-  return `<section class="shc s-${ckSt()}"><button class="shc-m" data-go="s04" aria-label="Open the time clock"><span class="shc-s"><i></i>${SW[ckSt()]}</span><b class="shc-t" data-clk="day">${hms(worked())}</b><span class="shc-d">${clkSub()}</span></button>
+  return `<section class="shc s-${ckSt()}"><button class="shc-m" data-go="s05" aria-label="Open the time clock"><span class="shc-s"><i></i>${SW[ckSt()]}</span><b class="shc-t" data-clk="day">${hms(worked())}</b><span class="shc-d">${clkSub()}</span></button>
     <dl class="shc-n"><div><dt>Bookings</dt><dd>${live.length}</dd></div><div><dt>Done</dt><dd>${done}</dd></div><div><dt>Booked time</dt><dd>${hrs(live.reduce((s, a) => s + a.dur, 0)).replace(' 00m', '')}</dd></div></dl>
     <div class="shc-b">${clkBtns()}</div>${apprLine()}</section>`;
 }
@@ -119,7 +119,7 @@ screen('s03', GD, 'Visit', {
       <div class="va">${act(a)}</div></div>`; }
 });
 
-// ---------- s04 time clock ----------
+// ---------- s05 time clock ----------
 function dial() {
   const sh = shiftOf(TK), st = ckSt(), len = sh ? sh[1] - sh[0] : 480, p = Math.min(1, worked() / 60 / len), R = 120, C = 2 * Math.PI * R;
   return `<div class="dial"><svg viewBox="0 0 280 280" aria-hidden="true"><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3D9B4"/><stop offset="1" stop-color="#C08A4E"/></linearGradient></defs>
@@ -128,7 +128,7 @@ function dial() {
     <div><span>${{ in: 'Worked today', break: 'Break', out: ck().length ? 'Worked today' : 'Ready when you are' }[st]}</span><b data-clk="dial">0:00</b><small>${sh ? `of ${hrs(len).replace(' 00m', '')}` : 'No shift today'}</small></div></div>`;
 }
 const EV = { in: ['Clocked in', 'clock'], break: ['Break started', 'cup'], back: ['Back from break', 'check'], out: ['Clocked out', 'out'] };
-screen('s04', GT, 'Time clock', {
+screen('s05', GT, 'Time clock', {
   nav: 'clock', title: 'Time clock', crumb: 'Saturday, 4 April',
   render: () => {
     const sh = SHEET(ME()), wk = [0, 1, 2, 3, 4, 5, 6].map(k => k === TK ? worked() / 60 : (sh.find(x => x.k === k) || {}).m || 0), mx = 600, tot = wk.reduce((a, b) => a + b, 0);
@@ -139,10 +139,10 @@ screen('s04', GT, 'Time clock', {
   mount: () => { tick(); every(tick, 1000); }
 });
 
-// ---------- s05 my schedule ----------
-ACT.week = w => { ST.week = +w; ST.day = ST.week === 0 ? TK : ST.week * 7 + [0, 1, 2, 3, 4, 5, 6].find(i => shiftOf(i)); go('s05'); };
+// ---------- s04 my schedule ----------
+ACT.week = w => { ST.week = +w; ST.day = ST.week === 0 ? TK : ST.week * 7 + [0, 1, 2, 3, 4, 5, 6].find(i => shiftOf(i)); go('s04'); };
 ACT.day = k => { ST.day = +k; rerender(); };
-screen('s05', GD, 'Schedule', {
+screen('s04', GD, 'Schedule', {
   nav: 'schedule', title: 'Schedule', crumb: 'Set by your salon manager',
   render: () => {
     const w0 = ST.week * 7, k = ST.day, sh = shiftOf(k), l = dayAp(k), days = [0, 1, 2, 3, 4, 5, 6].map(i => w0 + i), tot = days.reduce((s, d) => { const x = shiftOf(d); return s + (x ? x[1] - x[0] : 0); }, 0);

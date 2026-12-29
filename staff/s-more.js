@@ -49,11 +49,11 @@ ACT.mgr = () => dialog(`<h2>Something looks wrong?</h2><p class="mut">Your hours
   ${keep('Close', { full: true, k: 'ghost' })}`);
 ACT.mgrDo = a => { closeDlg(); ACT.toast(a); };
 
-// ---------- s13 shift PIN ----------
-screen('s13', GX, 'Shift PIN', {
+// ---------- s12 shift PIN ----------
+screen('s12', GX, 'Shift PIN', {
   nav: 'me', title: 'Shift PIN', crumb: 'Profile', back: true,
   render: () => { const k = ST.cp || 0, L = ['Enter your current PIN', 'Choose a new PIN', 'Enter the new PIN again'];
-    return k === 3 ? `<div class="card">${empty('lock', 'PIN updated', 'Use your new PIN next time you clock in. The old one has stopped working.', btn('Back to profile', { go: 's09' }))}</div>`
+    return k === 3 ? `<div class="card">${empty('lock', 'PIN updated', 'Use your new PIN next time you clock in. The old one has stopped working.', btn('Back to profile', { go: 's10' }))}</div>`
     : `<div class="card cp"><ol class="cp-s">${L.map((l, i) => `<li class="${i < k ? 'done' : i === k ? 'on' : ''}">${i < k ? ic('check', 14) : i + 1}</li>`).join('')}</ol><h2>${L[k]}</h2><p class="mut">${k === 1 ? 'Four digits. It cannot be 0000.' : 'You use this PIN to clock in and to end a break.'}</p>
       ${pinRow(ST.cpv || '')}<p class="sp-e" role="alert">${ST.cpe || ''}</p>
       <div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-act="cpk:${n}" aria-label="${n}">${n}</button>`).join('')}<span></span><button data-act="cpk:0" aria-label="0">0</button><button data-act="cpDel" aria-label="Delete" style="font-size:0">${ic('left', 26)}</button></div>
@@ -71,8 +71,8 @@ ACT.cpDel = () => { ST.cpv = (ST.cpv || '').slice(0, -1); rerender(); };
 ACT.cpForgot = () => dialog(`<h2>Reset your PIN</h2><p class="mut">Confirm it's you with your account password, then choose a new PIN.</p><div class="field"><label for="cpw">Password</label><input class="inp" id="cpw" type="password" autocomplete="current-password"></div><div class="row">${keep('Cancel')}${btn('Continue', { act: 'cpReset' })}</div>`);
 ACT.cpReset = () => { const p = document.getElementById('cpw'); if (p.value.length < 4) return p.focus(); closeDlg(); ST.cp = 1; ST.cpv = ''; ST.cpe = ''; rerender(); toast('Verified', 'Choose a new PIN', 'check'); };
 
-// ---------- s14 security and devices ----------
-screen('s14', GX, 'Security and devices', {
+// ---------- s13 security and devices ----------
+screen('s13', GX, 'Security and devices', {
   nav: 'me', title: 'Security', crumb: 'Profile', back: true,
   render: () => `<div class="card xvc"><h3>Sign-in</h3><ul class="ps"><li><button data-act="toast:Check your inbox|A link to change your password is on its way|mail"><span class="ps-i">${ic('lock', 20)}</span><span class="ps-t"><b>Change password</b><small>We email you a secure link</small></span>${ic('right', 18)}</button></li>
       <li><label class="tgl"><span class="ps-i">${ic('face', 20)}</span><span class="ps-t"><b>Unlock with Face ID</b><small>Your PIN still works</small></span>${sw('fid', true, 'Unlock with Face ID')}</label></li></ul></div>
@@ -83,9 +83,9 @@ screen('s14', GX, 'Security and devices', {
 ACT.devOut = () => { ST.dev2 = 1; rerender(); toast('Signed out', 'Salon iPad', 'out'); };
 ACT.allOut = () => dialog(`<h2>Sign out everywhere?</h2><p class="mut">You'll need your password on every device again, this phone too. Your hours keep counting.</p><div class="row">${keep('Cancel')}${btn('Sign out', { act: 'logoutDo' })}</div>`);
 
-// ---------- s15 notification settings ----------
+// ---------- s14 notification settings ----------
 const NS = { push: 1, sound: 1, book: 1, change: 1, appr: 1, rem: 1, hours: 1, slip: 1, adj: 1, quiet: 0 };
-screen('s15', GX, 'Notification settings', {
+screen('s14', GX, 'Notification settings', {
   nav: 'me', title: 'Notification settings', crumb: 'Notifications', back: true,
   render: () => { const t = (k, b, s) => `<li><label class="tgl"><span class="ps-t"><b>${b}</b>${s ? `<small>${s}</small>` : ''}</span>${sw('ns-' + k, NS[k], b)}</label></li>`;
     return `<div class="card xvc"><h3>How</h3><ul class="ps">${t('push', 'Push notifications')}${t('sound', 'Sound and vibration')}${t('quiet', 'Quiet hours', 'No sound from 9 PM to 8 AM, except urgent changes')}</ul></div>
@@ -95,11 +95,11 @@ screen('s15', GX, 'Notification settings', {
 
 // ---------- pay: a correction after payday is its own line; a paid payslip never changes ----------
 const ADJ = { p: '9 – 22 Mar', on: 'Fri 3 Apr', t: 'Commission correction', amt: -4.52, why: 'A client refund on 18 March lowered the services your commission is based on.' };
-screen('s16', GP, 'Pay adjustment', {
+screen('s09', GP, 'Pay adjustment', {
   nav: 'pay', title: 'Pay adjustment', crumb: 'Pay', back: true,
   render: () => `<section class="pay sl-h"><div class="pay-m"><span>Adjustment · ${ADJ.p}</span><b>– ${mny(-ADJ.amt)}</b><small>${ADJ.t} · on your ${ADJ.on} pay</small></div>${tag('Adjusted', 'gold')}</section>
     <div class="card xvc"><h3>Why</h3><p>${ADJ.why}</p><p class="mut sm">Paid payslips are never edited. A correction shows here as its own line and is taken from your next pay.</p></div>
     <div class="fix"><span>Does this look wrong?</span>${btn('Contact manager', { k: 'ghost', sm: true, ic: 'chat', act: 'mgr' })}</div>`
 });
 
-ACT.cpOpen = () => { ST.cp = 0; ST.cpv = ''; ST.cpe = ''; go('s13'); };
+ACT.cpOpen = () => { ST.cp = 0; ST.cpv = ''; ST.cpe = ''; go('s12'); };

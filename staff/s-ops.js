@@ -1,4 +1,4 @@
-// PAY, PROFILE & STATES  s07–s12
+// PAY, PROFILE & STATES  s07–s16
 const GP = 'Pay', GM = 'My account', GS = 'States';
 const mny = n => ST.hide ? '••••' : '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 ACT.hide = () => { ST.hide = !ST.hide; rerender(); };
@@ -11,7 +11,7 @@ screen('s07', GP, 'Pay', {
     return `<section class="pay"><div class="pay-m"><span>This pay period · ${t.p}</span><b>${mny(t.gross)}</b><small>Estimate before deductions · paid ${t.on}</small></div>
       <button class="pay-e" data-act="hide" aria-pressed="${ST.hide}">${ic('eye', 18)}${ST.hide ? 'Show' : 'Hide'}</button>
       <dl class="shc-n"><div><dt>${hrs(t.m)}</dt><dd>${mny(t.base)}</dd></div><div><dt>Commission</dt><dd>${mny(t.com)}</dd></div><div><dt>Tips</dt><dd>${mny(t.tips)}</dd></div></dl></section>
-    <div class="pay2"><div class="card xvc"><h3>Payslips</h3><ul class="ps">${l.map(x => `<li><button data-act="slip:${x.i}"><span class="ps-i">${ic('receipt', 20)}</span><span class="ps-t"><b>${x.p}</b><small>Paid ${x.on}</small></span><b>${mny(x.net)}</b>${ic('right', 18)}</button></li>`).join('')}<li><button data-go="s16"><span class="ps-i adj">${ic('refresh', 20)}</span><span class="ps-t"><b>Adjustment · ${ADJ.p}</b><small>${ADJ.t}</small></span><b class="neg">– ${mny(-ADJ.amt)}</b>${ic('right', 18)}</button></li></ul><p class="mut xs">Paid payslips are never edited. Corrections show as their own line.</p></div>
+    <div class="pay2"><div class="card xvc"><h3>Payslips</h3><ul class="ps">${l.map(x => `<li><button data-act="slip:${x.i}"><span class="ps-i">${ic('receipt', 20)}</span><span class="ps-t"><b>${x.p}</b><small>Paid ${x.on}</small></span><b>${mny(x.net)}</b>${ic('right', 18)}</button></li>`).join('')}<li><button data-go="s09"><span class="ps-i adj">${ic('refresh', 20)}</span><span class="ps-t"><b>Adjustment · ${ADJ.p}</b><small>${ADJ.t}</small></span><b class="neg">– ${mny(-ADJ.amt)}</b>${ic('right', 18)}</button></li></ul><p class="mut xs">Paid payslips are never edited. Corrections show as their own line.</p></div>
       <div class="card xvc"><div class="vc-h"><h3>Paid in 2026</h3><b>${mny(ytd)}</b></div><div class="wb pb">${all.map((x, i) => `<div class="${i === all.length - 1 ? 'on' : ''}"><small>${ST.hide ? '' : '$' + (x.net / 1000).toFixed(1) + 'k'}</small><span><i style="height:${x.net / mx * 100}%"></i></span><em>${x.on.slice(4)}</em></div>`).join('')}</div><p class="mut sm">Take-home pay, by pay date</p></div></div>`;
   }
 });
@@ -31,23 +31,23 @@ screen('s08', GP, 'Payslip', {
   }
 });
 
-screen('s09', GM, 'Profile', {
+screen('s10', GM, 'Profile', {
   nav: 'me', title: 'Profile', crumb: 'Downtown',
   render: () => { const s = stf(ME()), n = NOTES().filter(x => x[5]).length;
     const it = (i, t, d, a) => `<li><button ${a}><span class="ps-i">${ic(i, 20)}</span><span class="ps-t"><b>${t}</b><small>${d}</small></span>${ic('right', 18)}</button></li>`;
     return `<div class="me2"><section class="pay me-h">${av(s, 92)}<div><h2>${s.name}</h2><p>${s.role} · Downtown</p><small>With BeaHub since March 2023</small></div>
         <dl class="shc-n"><div><dt>Rating</dt><dd>${s.rate}</dd></div><div><dt>Reviews</dt><dd>${s.n}</dd></div><div><dt>Skills</dt><dd class="sm">${s.skills.join(', ')}</dd></div></dl></section>
       <div class="card xvc"><h3>Work</h3><ul class="ps">${it('cal', 'Schedule', 'Shifts and bookings', 'data-act="week:0"')}${it('clock', 'Timesheet', 'Hours in this pay period', 'data-go="s06"')}${it('receipt', 'Payslips', `Latest: ${SLIPS()[0].p}`, 'data-go="s07"')}</ul></div>
-      <div class="card xvc"><h3>Account</h3><ul class="ps">${it('bell', 'Notifications', n ? `${n} new` : 'All read', 'data-go="s10"')}${it('lock', 'Shift PIN', 'Change the PIN you clock in with', 'data-act="cpOpen"')}${it('shield', 'Security', 'Face ID and signed-in devices', 'data-go="s14"')}${it('device', 'Lock the app', 'Open it again with your PIN', 'data-act="lockNow"')}</ul>${btn('Log out', { full: true, k: 'ghost', ic: 'out', act: 'logout' })}</div></div>`; }
+      <div class="card xvc"><h3>Account</h3><ul class="ps">${it('bell', 'Notifications', n ? `${n} new` : 'All read', 'data-go="s11"')}${it('lock', 'Shift PIN', 'Change the PIN you clock in with', 'data-act="cpOpen"')}${it('shield', 'Security', 'Face ID and signed-in devices', 'data-go="s13"')}${it('device', 'Lock the app', 'Open it again with your PIN', 'data-act="lockNow"')}</ul>${btn('Log out', { full: true, k: 'ghost', ic: 'out', act: 'logout' })}</div></div>`; }
 });
 
 ACT.nav = id => go(id);
-screen('s10', GM, 'Notifications', {
+screen('s11', GM, 'Notifications', {
   nav: 'me', title: 'Notifications', crumb: 'My account', back: true,
-  render: () => { const l = NOTES(), g = (t, a) => a.length ? `<div class="card xvc"><h3>${t}</h3><ul class="ps">${a.map(([i, b, d, at, ac, nw]) => `<li><button data-act="${ac}"><span class="ps-i${nw ? ' nw' : ''}">${ic(i, 20)}</span><span class="ps-t"><b>${b}</b><small>${d}</small></span><time>${at}</time></button></li>`).join('')}</ul></div>` : ''; return `<div class="xnt">${g('New', l.filter(x => x[5]))}${g('Earlier', l.filter(x => !x[5]))}</div><button class="card flat hov row" data-go="s15" style="text-align:left"><span class="ps-i">${ic('sliders', 20)}</span><span style="flex:1;display:grid"><b>Notification settings</b><span class="mut sm">Choose what you hear about</span></span>${ic('right', 18)}</button>`; }
+  render: () => { const l = NOTES(), g = (t, a) => a.length ? `<div class="card xvc"><h3>${t}</h3><ul class="ps">${a.map(([i, b, d, at, ac, nw]) => `<li><button data-act="${ac}"><span class="ps-i${nw ? ' nw' : ''}">${ic(i, 20)}</span><span class="ps-t"><b>${b}</b><small>${d}</small></span><time>${at}</time></button></li>`).join('')}</ul></div>` : ''; return `<div class="xnt">${g('New', l.filter(x => x[5]))}${g('Earlier', l.filter(x => !x[5]))}</div><button class="card flat hov row" data-go="s14" style="text-align:left"><span class="ps-i">${ic('sliders', 20)}</span><span style="flex:1;display:grid"><b>Notification settings</b><span class="mut sm">Choose what you hear about</span></span>${ic('right', 18)}</button>`; }
 });
 
-screen('s11', GS, 'Offline', {
+screen('s15', GS, 'Offline', {
   nav: 'today', title: 'Today', crumb: 'Saturday, 4 April · Downtown',
   render: () => `<div class="xoff">${ic('wifioff', 24)}<span><b>No connection</b>Showing your schedule from 9:38 AM. Your hours keep counting and sync when you are back online.</span>${btn('Try again', { sm: true, k: 'ghost', ic: 'refresh', act: 'retryS' })}</div>
     <div class="card xvc"><h3>Waiting to sync</h3><ul class="ps"><li><div><span class="ps-i">${ic('check', 20)}</span><span class="ps-t"><b>Linh Tran, service finished</b><small>9:40 AM · saved on this device</small></span>${tag('Waiting', 'warn')}</div></li></ul></div>
@@ -55,7 +55,7 @@ screen('s11', GS, 'Offline', {
 });
 ACT.retryS = (_, el) => { el.innerHTML = '<span class="spin"></span>Checking…'; later(() => { go('s02'); toast('Back online', 'Your hours are up to date', 'wifi'); }, 1100); };
 
-screen('s12', GS, 'Day off', {
+screen('s16', GS, 'Day off', {
   nav: 'today', title: 'Sunday', crumb: '5 April',
   render: () => { let k = TK + 2; while (!shiftOf(k)) k++; const l = dayAp(k); return `<div class="card">${empty('sun', 'Enjoy your day off', 'You have no shift and no bookings today.')}</div>
     <div class="card xvc"><div class="vc-h"><h3>Your next shift</h3><b>${dL(k)}, ${dS(k)}</b></div><b class="sd-t">${shT(shiftOf(k))}</b><ul class="xvp">${l.slice(0, 3).map(a => `<li><b>${cl(a.client).name}</b><span>${hm(a.start)} · ${items(a)}</span></li>`).join('')}</ul><button class="link sm" data-act="week:1">See next week</button></div>`; }
