@@ -3,6 +3,7 @@
 // a take-home / deductions split bar, a timeline for the adjustment, a protection summary with line art for security.
 const lxT = (i, t = 'rose', s = 20) => `<span class="lx-ti ${t}">${ic(i, s)}</span>`;
 const lxH = (i, t, right = '', tone = 'rose') => `<div class="lx-hd">${lxT(i, tone, 18)}<h3>${t}</h3>${right ? `<b>${right}</b>` : ''}</div>`;
+const lxDate = d => { const [w, n, m] = String(d).split(' '); return `<span class="lxh-d"><small>${w}</small><b>${n}</b><small>${m}</small></span>`; };
 const lxHelp = (txt, btnHtml) => `<div class="lx-help">${lxT('chat', 'plum')}<span><b>Something looks wrong?</b><small>${txt}</small></span>${btnHtml}</div>`;
 
 // ---------- S08 payslip ----------
@@ -12,11 +13,11 @@ SC.s08.render = () => {
   const row = (i, tone, a, b, sub, share) => `<li>${lxT(i, tone)}<span class="lx-rt"><b>${a}</b>${sub ? `<small>${sub}</small>` : ''}${share != null ? `<i class="lx-sh"><i style="width:${share}%"></i></i>` : ''}</span><b class="lx-amt">${b}</b></li>`;
   const pNet = pct(x.net);
   return `<div class="sl lx">
-    <section class="pay sl-h lx-hero"><div class="pay-m"><span>Take-home pay</span><b>${mny(x.net)}</b><small>${x.p} · paid ${x.on}</small></div>${tag('Paid', 'ok')}
+    <section class="pay lx-hero lxh"><div class="lxh-in"><p class="lxh-eb">Take-home pay · ${x.p}</p><h2 class="lxh-h">${mny(x.net)}</h2>
+      <div class="lxh-box">${lxDate(x.on)}<span class="lxh-t"><em>Paid · Bank •••• 2291</em><b>${x.no}</b><span>${s.name} · ${s.role}</span></span></div>
       <div class="lx-split"><div class="lx-bar" role="img" aria-label="Take-home ${pNet}%, deductions ${100 - pNet}% of earnings"><i class="n" style="width:${pNet}%"></i><i class="d" style="width:${100 - pNet}%"></i></div>
         <div class="lx-leg"><span><i class="n"></i>Take-home <b>${pNet}%</b></span><span><i class="d"></i>Deductions <b>${100 - pNet}%</b></span><span class="mut">of ${hide ? '••••' : mny(x.gross)} earned</span></div></div>
-      <dl class="sl-f"><div><dt>Employee</dt><dd>${s.name}</dd></div><div><dt>Payslip</dt><dd>${x.no}</dd></div><div><dt>Paid to</dt><dd>${ic('wallet', 14)} Bank •••• 2291</dd></div></dl>
-      <div class="shc-b">${btn('Download PDF', { k: 'ckb', ic: 'download', act: 'toast:Payslip saved|' + x.no + '.pdf|download' })}</div></section>
+      <div class="lxh-acts">${btn('Download PDF', { k: 'ckb', ic: 'download', act: 'toast:Payslip saved|' + x.no + '.pdf|download' })}<button class="lxh-l" data-act="toast:Share sheet|Choose where to send it|share">${ic('share', 18)}Share</button></div></div>${tag('Paid', 'ok')}</section>
     <div class="card xvc lx-c">${lxH('wallet', 'Earnings', mny(x.gross), 'leaf')}<ul class="lx-rows">
       ${row('clock', 'gold', 'Hours', mny(x.base), hide ? hrs(x.m) : `${hrs(x.m)} × $${RATE[ME()]}.00`, pct(x.base))}
       ${row('scissors', 'rose', 'Commission', mny(x.com), hide ? '12% of your services' : `12% of $${x.sales.toLocaleString('en-US')} in services`, pct(x.com))}
@@ -32,13 +33,15 @@ SC.s08.render = () => {
 SC.s09.render = () => {
   const amt = mny(-ADJ.amt), step = (n, i, tone, t, d, cur) => `<div class="aj-s${cur ? ' cur' : ''}"><span class="aj-i ${tone}">${ic(i, 22)}</span><div><small>Step ${n}</small><b>${t}</b><p>${d}</p></div></div>`;
   return `<div class="lx aj">
-  <section class="pay sl-h lx-hero aj-h"><div class="pay-m"><span>Adjustment · ${ADJ.p}</span><b>–${amt}</b><small>${ADJ.t} · taken from your ${ADJ.on} pay</small></div>${tag('Adjusted', 'gold')}</section>
+  <section class="pay lx-hero lxh"><div class="lxh-in"><p class="lxh-eb">Adjustment · ${ADJ.p}</p><h2 class="lxh-h">–${amt}</h2>
+    <div class="lxh-box">${lxDate(ADJ.on)}<span class="lxh-t"><em class="w">Taken from your next pay</em><b>${ADJ.t}</b><span>Refund on 18 Mar · 12% of $37.67</span></span></div>
+    <div class="lxh-acts">${btn('Contact manager', { k: 'ckb', ic: 'chat', act: 'mgr' })}<button class="lxh-l" data-go="s08">${ic('receipt', 18)}See payslip</button></div></div>${tag('Adjusted', 'gold')}</section>
   <section class="card aj-c"><h3>What happened</h3>
     <div class="aj-steps">${step(1, 'receipt', 'leaf', 'Payslip paid', 'Fri 27 Mar · PS-2026-06 stays as it was paid')}${step(2, 'refresh', 'gold', 'Client refund', '18 Mar · a Color Treatment of yours was refunded')}${step(3, 'wallet', 'rose', 'Correction', `${ADJ.on} pay · –${amt} comes off`, 1)}</div></section>
   <section class="card aj-c"><h3>How it was worked out</h3>
     <div class="aj-eq"><div><b>$37.67</b><small>Refunded service</small></div><span class="aj-op" aria-label="times">×</span><div><b>12%</b><small>Your commission</small></div><span class="aj-op" aria-label="equals">=</span><div class="r"><b>–${amt}</b><small>Commission to correct</small></div></div>
     <p class="aj-n">${ic('info', 16)}<span>${ADJ.why} Paid payslips are never edited; the correction is its own line on your next pay.</span></p></section>
-  ${lxHelp('Your manager can explain or correct this line.', btn('Contact manager', { k: 'ghost', sm: true, act: 'mgr' }))}</div>`;
+</div>`;
 };
 
 // ---------- S13 security and devices (inside the account area: menu left, this page right) ----------

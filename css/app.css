@@ -8174,3 +8174,19 @@ html body .ss .ckp:not(#_h)::before{right:50%;margin-right:-160px;top:-60px}
 html body .ss :is(.shc,.pay) .shc-n:not(#_h){background:rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.1)!important;border-radius:18px;padding:12px 16px!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 html body .ss :is(.shc,.pay,.ckp) .shc-s:not(#_h){color:#F4B8D2}
 html body .screen .ss :is(.shc,.pay,.ckp) .btn.ckb:not(#_st):not(#_s2):not(#_h){background:linear-gradient(135deg,#E25A93,#C42F6E)!important;color:#fff!important;border:0!important;box-shadow:0 12px 24px -12px rgb(220 59 127/.8)!important}
+
+/* S08 and S09 headers built like the customer "Your next glow" card: pink eyebrow, big figure, a glass box with a white date tile, pink action + quiet link */
+html body .ss .pay.lxh:not(#_x){display:block!important;padding:26px 22px 22px!important;border-radius:28px}
+.lxh-in{display:grid;gap:14px;max-width:640px}
+.lxh-eb{margin:0;font-size:13px;font-weight:600;letter-spacing:.02em;color:#F4B8D2}
+html body .ss .lxh-h:not(#_x){margin:0;font:800 34px/1.05 var(--hs,var(--sans))!important;letter-spacing:-.03em;color:#fff}
+.lxh-box{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px;padding:14px;border-radius:18px;border:1px solid rgb(255 255 255/.1);background:rgb(255 255 255/.06);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.lxh-d{display:grid;justify-items:center;align-content:center;width:56px;height:64px;border-radius:14px;background:#fff;color:#141015}
+.lxh-d small{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#6B646D}.lxh-d b{font:800 26px/1 var(--hs,var(--sans));letter-spacing:-.02em}
+.lxh-t{display:grid;gap:3px;min-width:0}.lxh-t em{font-style:normal;font-size:12.5px;font-weight:800;color:#A8D88A}.lxh-t em.w{color:#F2C48D}
+.lxh-t b{font-size:19px;font-weight:800;letter-spacing:-.02em;color:#fff}.lxh-t>span{font-size:13.5px;color:rgb(255 255 255/.72)}
+.lxh-acts{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.lxh-l{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:#fff;min-height:44px}
+html body .ss .lxh .lx-leg{color:rgb(255 255 255/.75)}
+html body .ss .lxh>.tag:not(#_t){position:absolute;top:24px;right:22px}
+html body .ss .sl.lx>:is(.lx-help,.lxh):not(#_x){grid-column:1/-1}
