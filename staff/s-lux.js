@@ -28,19 +28,18 @@ SC.s08.render = () => {
     ${lxHelp('This payslip is read-only. Your manager can correct it.', btn('Contact manager', { k: 'ghost', sm: true, act: 'mgr' }))}</div>`;
 };
 
-// ---------- S09 pay adjustment ----------
-SC.s09.render = () => `<div class="lx lx-adj">
-  <section class="pay sl-h lx-hero"><div class="pay-m"><span>${ic('refresh', 16)} Adjustment · ${ADJ.p}</span><b>– ${mny(-ADJ.amt)}</b><small>${ADJ.t} · taken from your ${ADJ.on} pay</small></div>${tag('Adjusted', 'gold')}</section>
-  <div class="lx-2">
-    <div class="card xvc lx-c">${lxH('history', 'What happened', '', 'rose')}<ol class="lx-tl">
-      <li class="ok">${lxT('receipt', 'leaf', 18)}<span><b>Payslip paid · Fri 27 Mar</b><small>PS-2026-06 stays exactly as it was paid.</small></span></li>
-      <li>${lxT('refresh', 'gold', 18)}<span><b>Client refund · 18 Mar</b><small>A Color Treatment you did was refunded ($37.67).</small></span></li>
-      <li class="now">${lxT('wallet', 'rose', 18)}<span><b>Correction · Fri 3 Apr pay</b><small>– ${mny(-ADJ.amt)} comes off your next payslip.</small></span></li></ol></div>
-    <div class="card xvc lx-c lx-why"><div class="lx-art" aria-hidden="true">${LINE_ART.card}</div>${lxH('info', 'How it was worked out', '', 'gold')}
-      <ul class="lx-math"><li><span>Refunded service</span><b>$37.67</b></li><li><span>Your commission rate</span><b>× 12%</b></li><li class="t"><span>Commission to correct</span><b>– ${mny(-ADJ.amt)}</b></li></ul>
-      <p class="mut sm">${ADJ.why}</p></div>
-  </div>
-  ${lxHelp('Paid payslips are never edited. Your manager can explain or correct this line.', btn('Contact manager', { k: 'ghost', sm: true, act: 'mgr' }))}</div>`;
+// ---------- S09 pay adjustment: the amount, three steps in a row, one plain sum ----------
+SC.s09.render = () => {
+  const amt = mny(-ADJ.amt), step = (n, i, tone, t, d, cur) => `<div class="aj-s${cur ? ' cur' : ''}"><span class="aj-i ${tone}">${ic(i, 22)}</span><div><small>Step ${n}</small><b>${t}</b><p>${d}</p></div></div>`;
+  return `<div class="lx aj">
+  <section class="pay sl-h lx-hero aj-h"><div class="pay-m"><span>Adjustment · ${ADJ.p}</span><b>–${amt}</b><small>${ADJ.t} · taken from your ${ADJ.on} pay</small></div>${tag('Adjusted', 'gold')}</section>
+  <section class="card aj-c"><h3>What happened</h3>
+    <div class="aj-steps">${step(1, 'receipt', 'leaf', 'Payslip paid', 'Fri 27 Mar · PS-2026-06 stays as it was paid')}${step(2, 'refresh', 'gold', 'Client refund', '18 Mar · a Color Treatment of yours was refunded')}${step(3, 'wallet', 'rose', 'Correction', `${ADJ.on} pay · –${amt} comes off`, 1)}</div></section>
+  <section class="card aj-c"><h3>How it was worked out</h3>
+    <div class="aj-eq"><div><b>$37.67</b><small>Refunded service</small></div><span class="aj-op" aria-label="times">×</span><div><b>12%</b><small>Your commission</small></div><span class="aj-op" aria-label="equals">=</span><div class="r"><b>–${amt}</b><small>Commission to correct</small></div></div>
+    <p class="aj-n">${ic('info', 16)}<span>${ADJ.why} Paid payslips are never edited; the correction is its own line on your next pay.</span></p></section>
+  ${lxHelp('Your manager can explain or correct this line.', btn('Contact manager', { k: 'ghost', sm: true, act: 'mgr' }))}</div>`;
+};
 
 // ---------- S13 security and devices (inside the account area: menu left, this page right) ----------
 SC.s13.render = () => {
