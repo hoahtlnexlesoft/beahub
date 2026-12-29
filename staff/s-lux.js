@@ -42,28 +42,31 @@ SC.s09.render = () => `<div class="lx lx-adj">
   </div>
   ${lxHelp('Paid payslips are never edited. Your manager can explain or correct this line.', btn('Contact manager', { k: 'ghost', sm: true, act: 'mgr' }))}</div>`;
 
-// ---------- S13 security and devices ----------
-SC.s13.render = () => `<div class="lx lx-sec">
+// ---------- S13 security and devices (inside the account area: menu left, this page right) ----------
+SC.s13.render = () => {
+  const pad = document.body.classList.contains('native') ? Math.min(innerWidth, innerHeight) >= 740 : ST.orient !== 'phone',
+    me = pad ? ['laptop', 'Salon iPad', 'Downtown'] : ['device', 'iPhone', 'Vancouver'], ot = pad ? ['device', 'iPhone', 'Vancouver'] : ['laptop', 'Salon iPad', 'Downtown'];
+  return acct('s13', `<div class="lx lx-sec">
   <section class="pay lx-hero lx-prot"><div class="pay-m"><span>${ic('shield', 16)} Account security</span><b class="lx-h2">You're protected</b><small>Your work account is locked to you and the devices below.</small>
     <div class="lx-chips">${[['Password set', 'lock'], [ST.fid === 0 ? 'Face ID off' : 'Face ID on', 'face'], ['Shift PIN set', 'hand']].map(([t, i]) => `<span>${ic(i, 15)}${t}</span>`).join('')}</div></div>
     <div class="lx-art" aria-hidden="true">${LINE_ART.secure}</div></section>
   <div class="lx-2">
     <div class="card xvc lx-c">${lxH('lock', 'Sign-in', '', 'rose')}<ul class="ps lx-ps">
       <li><button data-act="toast:Check your inbox|A link to change your password is on its way|mail">${lxT('mail', 'gold')}<span class="ps-t"><b>Change password</b><small>We email you a secure link</small></span>${ic('right', 18)}</button></li>
-      <li><label class="tgl">${lxT('face', 'leaf')}<span class="ps-t"><b>Unlock with Face ID</b><small>Your PIN still works</small></span>${sw('fid', ST.fid !== 0, 'Unlock with Face ID')}</label></li>
-      <li><button data-act="cpOpen">${lxT('hand', 'plum')}<span class="ps-t"><b>Shift PIN</b><small>Change the PIN you clock in with</small></span>${ic('right', 18)}</button></li></ul></div>
+      <li><label class="tgl">${lxT('face', 'leaf')}<span class="ps-t"><b>Unlock with Face ID</b><small>Your PIN still works</small></span>${sw('fid', ST.fid !== 0, 'Unlock with Face ID')}</label></li></ul></div>
     <div class="card xvc lx-c">${lxH('device', 'Signed in on', ST.dev2 ? '1 device' : '2 devices', 'plum')}<ul class="lx-dev">
-      <li><span class="lx-dv">${ic('device', 26)}<i class="on" aria-label="Active now"></i></span><span><b>iPhone 15</b><small>${ic('pin', 13)} Vancouver · active now</small></span>${tag('This phone', 'ok')}</li>
-      ${ST.dev2 ? '' : `<li><span class="lx-dv">${ic('laptop', 26)}</span><span><b>Salon iPad</b><small>${ic('pin', 13)} Downtown · 2 days ago</small></span><button class="link sm" data-act="devOut">Sign out</button></li>`}</ul>
-      ${btn('Sign out everywhere', { full: true, k: 'ghost', ic: 'out', act: 'allOut' })}</div>
-  </div></div>`;
+      <li><span class="lx-dv">${ic(me[0], 26)}<i class="on" aria-label="Active now"></i></span><span><b>${me[1]}</b><small>${ic('pin', 13)} ${me[2]} · active now</small></span>${tag('This device', 'ok')}</li>
+      ${ST.dev2 ? '' : `<li><span class="lx-dv">${ic(ot[0], 26)}</span><span><b>${ot[1]}</b><small>${ic('pin', 13)} ${ot[2]} · 2 days ago</small></span><button class="link sm" data-act="devOut">Sign out</button></li>`}</ul></div>
+  </div>
+  <div class="lx-help">${lxT('alert', 'gold')}<span><b>Lost a phone or iPad?</b><small>Sign out everywhere, then tell your manager. Your hours keep counting.</small></span>${btn('Sign out everywhere', { k: 'ghost', sm: true, ic: 'out', act: 'allOut' })}</div></div>`);
+};
 SC.s13.mount = a => { const f = a.querySelector('#fid'); if (f) f.onchange = () => { ST.fid = f.checked ? 1 : 0; rerender(); toast(f.checked ? 'Face ID on' : 'Face ID off', f.checked ? 'Unlock with a glance' : 'Use your PIN to unlock', 'face'); }; };
 
-// ---------- S14 notification settings: an icon for every switch ----------
+// ---------- S14 notification settings: an icon for every switch, inside the account area ----------
 SC.s14.render = () => {
-  const t = (k, i, tone, b, s) => `<li><label class="tgl">${lxT(i, tone)}<span class="ps-t"><b>${b}</b>${s ? `<small>${s}</small>` : ''}</span>${sw('ns-' + k, NS[k], b)}</label></li>`;
-  return `<div class="lx lx-2">
-    <div class="card xvc lx-c">${lxH('bell', 'How we reach you', '', 'rose')}<ul class="ps lx-ps">${t('push', 'bell', 'rose', 'Push notifications', 'On this phone')}${t('sound', 'spark', 'gold', 'Sound and vibration')}${t('quiet', 'moon', 'plum', 'Quiet hours', 'No sound 9 PM – 8 AM, except urgent changes')}</ul></div>
-    <div class="card xvc lx-c">${lxH('sliders', 'What you hear about', '', 'gold')}<ul class="ps lx-ps">${t('book', 'cal', 'rose', 'New bookings with me')}${t('change', 'refresh', 'gold', 'Moved or cancelled bookings')}${t('appr', 'check', 'leaf', 'Clock-in approvals')}${t('rem', 'clock', 'plum', 'Shift reminders')}${t('hours', 'history', 'plum', 'Hours approved')}${t('slip', 'receipt', 'leaf', 'New payslip')}${t('adj', 'wallet', 'gold', 'Pay adjustments')}</ul>
-      <p class="mut sm">Approvals and booking changes always show in Notifications.</p></div></div>`;
+  const t = (k, i, tone, b, sub) => `<li><label class="tgl">${lxT(i, tone)}<span class="ps-t"><b>${b}</b>${sub ? `<small>${sub}</small>` : ''}</span>${sw('ns-' + k, NS[k], b)}</label></li>`;
+  const c = (i, tone, h, l) => `<div class="card xvc lx-c">${lxH(i, h, '', tone)}<ul class="ps lx-ps">${l.join('')}</ul></div>`;
+  return acct('s14', `<div class="lx"><div class="lx-2"><div class="lx">${c('bell', 'rose', 'How we reach you', [t('push', 'bell', 'rose', 'Push notifications', 'On this device'), t('sound', 'spark', 'gold', 'Sound and vibration'), t('quiet', 'moon', 'plum', 'Quiet hours', '9 PM to 8 AM, except urgent changes')])}${c('clock', 'leaf', 'Shifts', [t('appr', 'check', 'leaf', 'Clock-in approvals'), t('rem', 'clock', 'plum', 'Shift reminders')])}</div>
+    <div class="lx">${c('cal', 'rose', 'Bookings', [t('book', 'cal', 'rose', 'New bookings with me'), t('change', 'refresh', 'gold', 'Moved or cancelled')])}${c('wallet', 'gold', 'Pay', [t('hours', 'history', 'plum', 'Hours approved'), t('slip', 'receipt', 'leaf', 'New payslip'), t('adj', 'wallet', 'gold', 'Pay adjustments')])}</div></div>
+    <p class="mut sm ns-n">Approvals and booking changes always show in Notifications.</p></div>`);
 };
