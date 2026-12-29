@@ -37,7 +37,7 @@
   window.later = (f, ms) => timers.push(setTimeout(f, ms));
   window.go = (id, push = true) => { if (!SC[id]) return; timers.splice(0).forEach(t => { clearInterval(t); clearTimeout(t); }); closeDlg(); if (push) H.push(id); history.replaceState(null, '', '#' + id); render(id); };
   window.rerender = () => render(cur, false);
-  const UP = { s03: 's02', s06: 's04', s08: 's07', s10: 's09' };
+  const UP = { s03: 's02', s06: 's04', s08: 's07', s10: 's09', s13: 's09', s14: 's09', s15: 's10', s16: 's07' };
   ACT.back = () => { H.pop(); const p = H.pop(); go(p && p !== cur && p !== 's01' ? p : UP[cur] || 's02'); };
   ACT.filter = a => { const [k, ...v] = a.split(':'); S.filter[k] = v.join(':'); rerender(); };
   ACT.tab = a => { const [k, ...v] = a.split(':'); S.tab[k] = v.join(':'); rerender(); };

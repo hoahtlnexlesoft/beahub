@@ -51,7 +51,7 @@ function shiftCard() {
   const live = MY().filter(a => !['cancelled', 'noshow'].includes(a.st)), done = live.filter(a => ['completed', 'paid'].includes(a.st)).length;
   return `<section class="shc s-${ckSt()}"><button class="shc-m" data-go="s04" aria-label="Open the time clock"><span class="shc-s"><i></i>${SW[ckSt()]}</span><b class="shc-t" data-clk="day">${hms(worked())}</b><span class="shc-d">${clkSub()}</span></button>
     <dl class="shc-n"><div><dt>Bookings</dt><dd>${live.length}</dd></div><div><dt>Done</dt><dd>${done}</dd></div><div><dt>Booked time</dt><dd>${hrs(live.reduce((s, a) => s + a.dur, 0)).replace(' 00m', '')}</dd></div></dl>
-    <div class="shc-b">${clkBtns()}</div></section>`;
+    <div class="shc-b">${clkBtns()}</div>${apprLine()}</section>`;
 }
 const row = (a, sel) => { const c = cl(a.client); return `<li><button class="dl-r${sel ? ' sel' : ''}" data-act="sel:${a.id}" aria-pressed="${!!sel}">
     <span class="dl-t"><b>${hm(a.start).replace(/ [AP]M/, '')}</b><small>${hm(a.start).slice(-2)}</small></span>${avc(c, 44)}
@@ -66,7 +66,7 @@ function dayList() {
 }
 const steps = a => { const i = FLOW.indexOf(a.st); return i < 0 ? '' : `<ol class="vs" aria-label="Visit progress">${FLOW.map((k, n) => `<li class="${n < i ? 'done' : n === i ? 'on' : ''}"${n === i ? ' aria-current="step"' : ''}><i>${n < i || a.st === 'paid' ? ic('check', 14) : ''}</i><span>${STATUS[k][0]}</span></li>`).join('')}</ol>`; };
 const nextAction = { confirmed: ['Check in', 'checked', 'check'], checked: ['Start service', 'service', 'scissors'], service: ['Finish service', 'completed', 'check'] };
-const care = c => c.note ? `<div class="cn${/llerg|ensitive/.test(c.note) ? ' al' : ''}">${ic(/llerg|ensitive/.test(c.note) ? 'alert' : 'doc', 20)}<span><b>Care note</b>${c.note}</span></div>` : '';
+const care = c => CARE[c.id] ? `<ul class="cs">${CARE[c.id].map(([i, l, v]) => `<li class="${i === 'alert' ? 'al' : ''}">${ic(i, 18)}<span><small>${l}</small><b>${v}</b></span></li>`).join('')}</ul>` : c.note ? `<div class="cn${/llerg|ensitive/.test(c.note) ? ' al' : ''}">${ic(/llerg|ensitive/.test(c.note) ? 'alert' : 'doc', 20)}<span><b>Care note</b>${c.note}</span></div>` : '';
 const act = a => { const n = nextAction[a.st], c = first(cl(a.client).name);
   return a.k !== TK ? `<p class="vm">${ic('cal', 18)}<span>${a.k < TK ? 'This visit is finished.' : `You can check ${c} in on ${dL(a.k)}.`}</span></p>`
     : n ? btn(n[0], { full: true, ic: n[2], act: `apst:${a.id}:${n[1]}` })
@@ -103,7 +103,7 @@ screen('s03', GD, 'Visit', {
     const past = [['28 Mar', 'Color Treatment', 'er'], ['12 Feb', 'Glow Facial', 'ps'], ['24 Jan', 'Haircut & Blowdry', 'er'], ['9 Jan', 'Gel Manicure', 'er']].filter(x => x[2] === ME()).slice(0, c.visits);
     return `<div class="v2"><section class="vh"><div class="vh-t">${avc(c, 72)}<span><h2>${c.name}</h2><p>${a.k === TK ? 'Today' : `${dW(a.k)} ${dS(a.k)}`} · ${range(a)}</p></span>${c.tag ? tag(c.tag, c.tag === 'VIP' ? 'gold' : 'ok') : ''}</div>${steps(a)}</section>
       <div class="card xvc"><h3>Services</h3>${svcs(a)}<p class="xvf"><span>${ic('clock', 18)}${a.dur} min</span><span>${ic('cal', 18)}${a.id.charCodeAt(a.id.length - 1) % 3 ? `Booked by ${first(c.name)} in the app` : 'Booked by the salon'}</span></p></div>
-      <div class="card xvc"><h3>Care note</h3>${c.note ? care(c).replace('<b>Care note</b>', '') : '<p class="mut">No notes for this client.</p>'}</div>
+      <div class="card xvc"><h3>Care note</h3>${CARE[c.id] || c.note ? care(c).replace('<b>Care note</b>', '') : '<p class="mut">No notes for this client.</p>'}<p class="mut xs">Read-only. Only for clients booked with you.</p></div>
       <div class="card xvc"><h3>Visits with you</h3>${past.length ? `<ul class="xvp">${past.map(([d, n]) => `<li><b>${n}</b><span>${d}</span></li>`).join('')}</ul>` : `<p class="mut">${c.visits ? 'First time with you.' : 'First visit to the salon. Give them a warm welcome.'}</p>`}</div>
       <div class="va">${act(a)}</div></div>`; }
 });
@@ -121,7 +121,7 @@ screen('s04', GT, 'Time clock', {
   nav: 'clock', title: 'Time clock', crumb: 'Saturday, 4 April',
   render: () => {
     const sh = SHEET(ME()), wk = [0, 1, 2, 3, 4, 5, 6].map(k => k === TK ? worked() / 60 : (sh.find(x => x.k === k) || {}).m || 0), mx = 600, tot = wk.reduce((a, b) => a + b, 0);
-    return `<div class="ck2"><section class="ckp s-${ckSt()}"><span class="shc-s"><i></i>${SW[ckSt()]}</span>${dial()}<p class="ckp-d">${clkSub()}</p><div class="shc-b">${clkBtns()}</div><p class="ckp-l">${ic('pin', 16)}Downtown · 1188 Robson St</p></section>
+    return `<div class="ck2"><section class="ckp s-${ckSt()}"><span class="shc-s"><i></i>${SW[ckSt()]}</span>${dial()}<p class="ckp-d">${clkSub()}</p><div class="shc-b">${clkBtns()}</div>${apprLine()}<p class="ckp-l">${ic('pin', 16)}Downtown · 1188 Robson St</p></section>
       <div class="ck-r"><div class="card xvc"><h3>Today</h3>${ck().length ? `<ul class="ev">${ck().map(([w, t]) => `<li><span>${ic(EV[w][1], 18)}</span><b>${EV[w][0]}</b><time>${hm(Math.floor(t / 60))}</time></li>`).join('')}</ul>` : '<p class="mut">Clock in when you arrive at the salon.</p>'}</div>
       <div class="card xvc"><div class="vc-h"><h3>This week</h3><b>${hrs(tot)}</b></div><div class="wb">${wk.map((m, k) => `<div class="${k === TK ? 'on' : ''}"><small>${m ? (m / 60).toFixed(1) : ''}</small><span><i style="height:${m ? Math.max(6, m / mx * 100) : 0}%"></i></span><em>${dW(k)}</em></div>`).join('')}</div><button class="link sm" data-go="s06">See timesheet</button></div></div></div>`;
   },

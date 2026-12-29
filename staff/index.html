@@ -194,6 +194,36 @@ html body .screen .shc-b .btn:not(#_st):not(#_s2){flex:1!important;padding:0 10p
 html body .screen .scrim.sheet>.dlg.dlg:not(#_shr):not(#_st){left:12px!important;right:12px!important;bottom:12px!important;width:auto!important;max-width:none!important}}
 @media (max-height:700px){.dial{width:210px}.dial b{font-size:40px}.ckp{gap:12px;padding:20px}.si2-r{gap:12px}.pad{grid-template-columns:repeat(3,56px);gap:8px 14px}.pad button{height:56px;font-size:23px}.si2-me>:first-child{width:44px!important;height:44px!important}.si2-r h2{font-size:20px}}
 @media (max-height:700px) and (max-width:640px){.si2{grid-template-rows:104px minmax(0,1fr)}.si2-l{padding:22px 24px 0;justify-content:flex-start}.si2-t{display:none}.si2-r{gap:10px;padding-top:18px}.pad{grid-template-columns:repeat(3,52px)}.pad button{height:52px}}
+
+/* ---- merged from the old staff design (s-more.js) ---- */
+.sp{display:grid;justify-items:center;text-align:center;gap:12px;position:relative;padding-top:4px}
+.sp h2{font-size:24px;padding:0 44px}.sp .mut{max-width:32ch}
+.sp-x{position:absolute;top:0;right:0;width:40px;height:40px;border-radius:50%;background:var(--surf2);display:grid;place-items:center}
+.sp-ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--rsoft);color:var(--rink)}
+.sp-e{min-height:20px;font-size:13px;font-weight:700;color:var(--bad)}
+.sp-pad,.cp .pad{grid-template-columns:repeat(3,68px);gap:10px 16px}.sp-pad button,.cp .pad button{height:60px;font-family:var(--sans);font-weight:600;font-size:24px}
+.sp-pad>span,.cp .pad>span{display:block}
+.pins.sp-pins{margin:6px 0 0}
+.ap{display:flex;align-items:center;gap:10px;text-align:left;margin-top:14px;padding:10px 12px;border-radius:14px;font-size:13px;line-height:1.35}
+.ap>svg{flex:none}.ap span{flex:1;display:grid}.ap b{font-size:14px}
+.ap button{flex:none;height:32px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:800}
+.ap-w{background:rgb(242 178 92/.16);color:#F7D49E}.ap-w button{background:rgb(255 255 255/.14);color:#fff}
+.ap-r{background:rgb(242 139 130/.16);color:#F6B6B0}.ap-r button{background:rgb(255 255 255/.14);color:#fff}
+.cs{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cs li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--surf2)}
+.cs li>svg{flex:none;margin-top:2px;color:var(--mut)}.cs li span{display:grid;gap:1px}.cs small{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.cs b{font-size:14px}
+.cs li.al{background:var(--bsoft)}.cs li.al>svg,.cs li.al b{color:var(--bad)}
+.ps-i.adj{background:var(--gsoft);color:var(--gold)}
+.neg{color:var(--bad)}
+.sp-o{display:grid;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.sp-o button{display:flex;align-items:center;gap:12px;min-height:54px;padding:0 16px;text-align:left;border-bottom:1px solid var(--line);font-weight:600}
+.sp-o button:last-child{border-bottom:0}.sp-o button span{flex:1}.sp-o button>svg:first-child{color:var(--rink)}.sp-o button:hover{background:var(--surf2)}
+.tgl{width:100%;display:flex;align-items:center;gap:14px;padding:12px 0;cursor:pointer}.tgl .ps-t{flex:1}
+.ps li:first-child>.tgl{padding-top:0}.ps li:last-child>.tgl{padding-bottom:0}
+.cp{display:grid;justify-items:center;text-align:center;gap:14px;max-width:460px;width:100%;margin:0 auto}
+.cp h2{font-size:26px}
+.cp-s{list-style:none;margin:0;padding:0;display:flex;gap:8px}.cp-s li{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:var(--surf2);color:var(--mut)}
+.cp-s li.on{background:var(--rose);color:#fff}.cp-s li.done{background:var(--lsoft);color:var(--link)}
 </style>
 </head>
 <body>
@@ -215,6 +245,7 @@ html body .screen .scrim.sheet>.dlg.dlg:not(#_shr):not(#_st){left:12px!important
 <script src="/staff/sdata.js"></script>
 <script src="/staff/s-desk.js"></script>
 <script src="/staff/s-ops.js"></script>
+<script src="/staff/s-more.js"></script>
 <script src="/staff/sapp.js"></script>
 </body>
 </html>
