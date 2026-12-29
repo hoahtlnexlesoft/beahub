@@ -8197,3 +8197,7 @@ html body .ss .cp-c .cp>.link:last-child{margin-top:2px;min-height:44px}
 /* S13: the device list gets more room; both cards the same height */
 @container (min-width:901px){html body .ss .lx-sec>.lx-2:not(#_s){grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:stretch}}
 html body .ss .lx-sec>.lx-2>.card:not(#_s){height:100%}
+
+/* PIN pads: every key a true circle (width = height), whatever the column size */
+html body :is(.pad,.sp-pad)>button:not(#_p){width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:1/1!important;border-radius:50%!important;padding:0!important}
+html body :is(.cp,.sp) .pad:not(#_p){grid-template-columns:repeat(3,64px)!important;gap:12px 18px!important;justify-content:center}
