@@ -8009,3 +8009,33 @@ html body.tport.tpw .lx:has(>.lx-person) .lx-strip:not(#_q){grid-auto-flow:row;g
 html body.tport.tpw .lx:has(>.lx-person) .lx-strip>span:not(#_q){aspect-ratio:4/3;max-height:none}
 html body.tport.tpw .lx:has(>.lx-person)>.lx-facts:not(#_q){grid-auto-rows:1fr;align-items:center}
 html body .obx .obx-row.one:not(#_so):not(#_s2){grid-template-columns:minmax(0,1fr)!important}
+/* C17 on iPad portrait (Triet 29 Dec: "khúc này cũng chưa thấy hợp lý"): three full rows instead of boxes of unequal height — facts in one strip, the next three days side by side, specialties on one line */
+html body.tport.tpw .lx:has(>.lx-person)>.lx-facts:not(#_q):not(#_r){grid-column:1/-1;grid-row:2;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+html body.tport.tpw .lx:has(>.lx-person)>.lx-split>aside:not(#_q):not(#_r){grid-column:1/-1;grid-row:3}
+html body.tport.tpw .lx:has(>.lx-person)>.lx-split>.lx>.lx-card:not(#_q):not(#_r){grid-column:1/-1;grid-row:4;display:flex!important;align-items:center;justify-content:space-between;gap:16px}
+html body.tport.tpw .lx:has(>.lx-person)>.lx-split>.lx>.lx-card>:first-child:not(#_q):not(#_r){border:0!important;padding:0!important;margin:0!important;flex:none}
+html body.tport.tpw .lx:has(>.lx-person)>.lx-split>.lx>.lx-card .row:not(#_q){justify-content:flex-end;flex-wrap:nowrap!important}
+html body.tport.tpw .lx:has(>.lx-person)>.lx-split>aside .lx-card:not(#_q){position:relative}
+html body.tport.tpw .lx:has(>.lx-person) .lx-live:not(#_q){display:none}
+html body.tport.tpw .lx:has(>.lx-person) .lx-days:not(#_q):not(#_r){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0!important}
+html body.tport.tpw .lx:has(>.lx-person) .lx-day:not(#_q):not(#_r){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px;align-content:start;align-items:center;border:0!important;padding:4px 16px!important}
+html body.tport.tpw .lx:has(>.lx-person) .lx-day:first-child:not(#_q):not(#_r){padding-left:0!important}
+html body.tport.tpw .lx:has(>.lx-person) .lx-day:last-child:not(#_q):not(#_r){padding-right:0!important}
+html body.tport.tpw .lx:has(>.lx-person) .lx-day+.lx-day:not(#_q):not(#_r){border-left:1px solid var(--line)!important}
+html body.tport.tpw .lx:has(>.lx-person) .lx-dl:not(#_q){grid-column:1/-1;grid-row:1}
+html body.tport.tpw .lx:has(>.lx-person) .lx-dt:not(#_q):not(#_r){display:contents!important}
+html body.tport.tpw .lx:has(>.lx-person) .lx-dt>button:not(#_q):not(#_r){width:100%;min-width:0;margin:0}
+html body.tport.tpw .lx:has(>.lx-person) .lx-dt>button:only-child:not(#_q):not(#_r){grid-column:1/-1}
+html body.tport.tpw .lx:has(>.lx-person) .lx-dt>.lx-plus:not(#_q):not(#_r){grid-column:2;grid-row:1;justify-self:end;width:auto;min-width:36px}
+html body.tport.tpw .lx:has(>.lx-person) .lx-more:not(#_q):not(#_r){position:absolute;top:2px;right:4px;width:auto;min-height:44px;margin:0;padding:0 8px;background:none!important;border:0;box-shadow:none}
+html body.tport.tpw .lx:has(>.lx-person)>.lx-person .lx-hin [class*=meta]>:first-child:not(#_q){display:none}
+/* C17 in two halves (iPad landscape, Duo open): times to book first on the right, and the face clear of the text (Triet 29 Dec) */
+html body.duo .dcol>.lx-split:has(>aside .lx-days)>aside:not(#_q){order:-1}
+html body.duo:not(.tport) .dcol>.lx-person:not(#_q){background:#120E12!important}
+html body.duo:not(.tport) .dcol>.lx-person>.lx-hph:not(#_q){left:auto!important;right:0;width:62%!important;-webkit-mask:linear-gradient(90deg,transparent,#000 42%);mask:linear-gradient(90deg,transparent,#000 42%)}
+html body.duo:not(.tport) .dcol>.lx-person>.lx-hph img:not(#_q){object-fit:cover;object-position:50% 20%!important;transform:none!important;filter:none!important}
+html body.duo:not(.tport) .dcol>.lx-person:not(#_q)::after,html body.duo:not(.tport) .dcol>.lx-person>.lx-hph:not(#_q)::after{background:linear-gradient(0deg,rgb(18 14 18/.82),rgb(18 14 18/.35) 34%,transparent 60%)!important}
+html body.duo:not(.tport) .dcol>.lx-person [class*=meta]>:first-child:not(#_q){display:none}
+html body.duo:not(.tport) .dcol>.lx-person .lx-hs:not(#_q):not(#_r){max-width:50%!important;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:3!important;white-space:normal!important}
+html body.duo:not(.tport) .dcol>.lx-person .lx-pill:not(#_q){display:none!important}
+html body.duo:not(.tport) .dcol>.lx-person>.lx-hin:not(#_q):not(#_r){padding-top:24px!important;align-content:end}
