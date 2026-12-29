@@ -13,7 +13,9 @@ const HC = (() => {
   const groups = [...new Set(HELP.map(p => p.g))].filter(g => g !== 'Home');
   let cur = null;
 
-  const nav = () => `<nav class="hn" aria-label="Guides">${groups.map(g => `<div class="hn-g"><h4>${icon(GI[g] || 'info')}<span>${g}</span></h4>${HELP.filter(p => p.g === g).map(p => `<a href="#${p.id}" data-h="${p.id}" class="${p.id === cur ? 'on' : ''}">${p.n}</a>`).join('')}</div>`).join('')}</nav>`;
+  const handH = (() => { const t = document.createElement('div'); t.innerHTML = byId.h01.html; const h = [...t.querySelectorAll('section.hb h2')].find(x => x.textContent === 'Need a hand?'); return h ? h.textContent : ''; })();
+  const nav = side => `<nav class="hn${side ? ' hn-side' : ''}" aria-label="Guides">${groups.map(g => { const ps = HELP.filter(p => p.g === g), open = !side || ps.some(p => p.id === cur);
+    return `<div class="hn-g${open ? ' op' : ''}"><button class="hn-gh" data-act="grp" aria-expanded="${open}">${icon(GI[g] || 'info')}<span>${g}</span><em>${ps.length}</em>${icon('down', 14)}</button><div class="hn-l"><div>${ps.map(p => `<a href="#${p.id}" data-h="${p.id}" class="${p.id === cur ? 'on' : ''}">${p.n}</a>`).join('')}</div></div></div>`; }).join('')}${side && handH ? `<div class="hn-help"><span class="hn-bea"><img src="/assets/bea/wave-bust.webp" alt=""></span><b>${handH}</b><a href="mailto:sales@beahub.com">${icon('mail', 16)}<span>sales@beahub.com</span></a><a href="tel:+19518889080">${icon('phone', 16)}<span>+1 951 888 9080</span></a></div>` : ''}</nav>`;
 
   const top = () => `<header class="htop"><div class="htop-in">
     <a class="hbrand" href="#h01" data-h="h01" aria-label="BeaHub Help Centre home">${ART.logo(24)}<i></i><span>Help Centre</span></a>
@@ -101,9 +103,9 @@ const HC = (() => {
   // ---------- guide ----------
   function guide(p) {
     const i = ORDER.indexOf(p.id), prev = byId[ORDER[i - 1]], next = byId[ORDER[i + 1]];
-    const toc = p.toc.length > 1 ? `<aside class="htoc"><h4>Table of contents</h4>${p.toc.map(([h, t]) => `<a href="#${p.id}" data-to="${h}">${t}</a>`).join('')}<a class="htoc-top" href="#${p.id}" data-to="">${icon('arrow', 14)}Back to top</a></aside>` : '<aside class="htoc"></aside>';
+    const toc = p.toc.length > 1 ? `<aside class="htoc"><h4>Table of contents</h4><div class="htoc-l"><i class="htoc-bar"></i>${p.toc.map(([h, t]) => `<a href="#${p.id}" data-to="${h}">${t}</a>`).join('')}</div><a class="htoc-top" href="#${p.id}" data-to="">${icon('arrow', 14)}Back to top</a></aside>` : '<aside class="htoc"></aside>';
     const pn = (q, lb) => q ? `<a class="hpn ${lb === 'Next' ? 'nx' : 'pv'}" href="#${q.id}" data-h="${q.id}"><span class="hpn-ar">${icon(lb === 'Next' ? 'right' : 'left', 18)}</span><span class="hpn-t"><small>${lb}</small><b>${q.n}</b></span></a>` : '<span class="hpn-x"></span>';
-    return `<div class="hgrid">${nav()}<main class="hart">
+    return `<div class="hgrid">${nav(true)}<main class="hart">
       ${p.id === 'h39' ? cxHero(p) : `<div class="hcrumb"><a href="#h01" data-h="h01">Help Centre</a>${icon('right', 12)}<span>${p.g}</span></div>
       <h1>${p.title}</h1>
       ${p.lead ? `<p class="hlead">${p.lead}</p>` : ''}`}
@@ -170,7 +172,9 @@ const HC = (() => {
   function spy() {
     const links = [...document.querySelectorAll('.htoc a[data-to]:not(.htoc-top)')]; if (!links.length) return;
     const hs = links.map(a => document.getElementById(a.dataset.to)).filter(Boolean);
-    const on = () => { let k = 0; hs.forEach((h, i) => { if (h.getBoundingClientRect().top < 140) k = i; }); links.forEach((a, i) => a.classList.toggle('on', i === k)); };
+    const bar = document.querySelector('.htoc-bar'), art = document.querySelector('.hart');
+    const on = () => { let k = 0; hs.forEach((h, i) => { if (h.getBoundingClientRect().top < 140) k = i; }); links.forEach((a, i) => a.classList.toggle('on', i === k));
+      if (bar && art) { const r = art.getBoundingClientRect(), f = Math.min(1, Math.max(0, (innerHeight * .35 - r.top) / Math.max(1, r.height - innerHeight * .5))); bar.style.transform = `scaleY(${f})`; } };
     removeEventListener('scroll', spyFn); spyFn = on; addEventListener('scroll', on, { passive: true }); on();
   }
   document.addEventListener('click', e => {
@@ -180,6 +184,7 @@ const HC = (() => {
     const a = t.dataset.act;
     if (a === 'search') search(true); else if (a === 'qclose') search(false);
     else if (a === 'menu') menu(true); else if (a === 'mclose') menu(false);
+    else if (a === 'grp') { const g = t.closest('.hn-g'), o = !g.classList.contains('op'); g.classList.toggle('op', o); t.setAttribute('aria-expanded', o); }
     else if (a === 'copy') { try { navigator.clipboard.writeText(t.dataset.v); } catch (err) {} toast(t.dataset.v); }
   });
   addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); search(true); } if (e.key === 'Escape') { search(false); menu(false); } });
