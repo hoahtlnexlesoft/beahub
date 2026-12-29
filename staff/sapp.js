@@ -1,33 +1,34 @@
 // theme, same rule as the customer app (js/app.js)
 { const thSet = () => { const q = new URLSearchParams(location.search).get('brand'); let v = q !== '0'; try { if (q === null) v = localStorage.getItem('bh-theme') !== 'wine'; } catch (e) {} document.documentElement.classList.toggle('th-brand', v); }; thSet(); addEventListener('storage', e => { if (e.key === 'bh-theme') thSet(); }); }
-// Staff app: shell, router, iPad frame
+// Staff app: shell (bottom tabs on phones, side rail on wide screens), router, device frame
+var H = [];
 {
   const app = document.getElementById('app'), screenEl = document.querySelector('.screen');
-  const H = []; let cur = null;
-  const NAV = [['today', 'cal', 'Today', 's02'], ['checkin', 'qr', 'Check-in', 's04'], ['clients', 'user', 'Clients', 's08'], ['orders', 'bag', 'Orders', 's10'], ['team', 'grid', 'Team', 's12'], ['reports', 'sliders', 'Reports', 's13'], ['inventory', 'tag', 'Stock', 's14'], ['settings', 'store', 'Salon', 's15']];
+  let cur = null;
+  const TABS = [['home', 'home', 'Home', 'home'], ['queue', 'grid', 'Queue', 's13'], ['sched', 'cal', 'Schedule', 's19'], ['me', 'user', 'Profile', 's21']];
   window.current = () => cur;
-  // dialogs + toasts live inside the iPad screen
-  window.dialog = html => { const s = document.createElement('div'); s.className = 'scrim sheet'; s.innerHTML = `<div class="dlg" role="dialog" aria-modal="true"><div class="sh-grab"></div>${html}</div>`; s.addEventListener('click', e => { if (e.target === s || e.target.closest('[data-close]')) s.remove(); }); screenEl.appendChild(s); const d = s.firstElementChild; d.tabIndex = -1; (d.querySelector('input:not([type=checkbox])') || d).focus({ preventScroll: true }); return s; };
-  window.closeDlg = () => screenEl.querySelector('.scrim')?.remove();
+  window.dialog = html => { const s = document.createElement('div'); s.className = 'scrim sheet'; s.innerHTML = `<div class="dlg" role="dialog" aria-modal="true"><div class="sh-grab"></div>${html}</div>`; s.addEventListener('click', e => { if (e.target === s || e.target.closest('[data-close]')) s.remove(); }); screenEl.appendChild(s); const d = s.firstElementChild; d.tabIndex = -1; (d.querySelector('input:not([type=checkbox]),textarea') || d).focus({ preventScroll: true }); return s; };
+  window.closeDlg = () => screenEl.querySelectorAll('.scrim').forEach(x => x.remove());
 
-  function shell(def, body) {
-    const pend = SO.filter(o => o.st === 'Pending').length + RF.filter(r => r.st === 'Open').length, toPay = MY().filter(a => a.st === 'completed').length;
-    const who = stf(ME());
-    return `<div class="ss"><nav class="srail" aria-label="Main"><span class="mk">${ART.mark(40)}</span>
-      ${NAV.map(([k, i, l, g]) => `<button class="sn${def.nav === k ? ' on' : ''}" data-go="${g}" aria-current="${def.nav === k ? 'page' : 'false'}">${ic(i, 22)}${l}${k === 'orders' && pend ? `<span class="bd">${pend}</span>` : k === 'today' && toPay ? `<span class="bd">${toPay}</span>` : ''}</button>`).join('')}
-      <div class="sfoot"><button class="me" data-act="account" aria-label="Account: ${who.name}">${av(who, 42)}${who.name.split(' ')[0]}</button><button class="sn" data-act="logout">${ic('out', 22)}Log out</button></div></nav>
-      <div class="smain"><header class="stop">${(def.back ?? !NAV.some(n => n[3] === def.id)) && H.length > 1 ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div class="ttl"><span class="crumb">${def.crumb || def.g}</span><h1>${def.title || def.n}</h1></div>
-        ${btn('Walk-in', { k: 'ghost', sm: true, ic: 'user', act: 'walkin' })}${btn('New booking', { sm: true, ic: 'plus', act: 'newB' })}${ibtn('bell', { go: 's16', dot: true, aria: 'Activity' })}</header>
-        <div class="sview" id="view">${body}</div></div></div>`;
+  const tabBtn = (def, [k, i, l, g], cls) => `<button class="${cls}${def.tab === k ? ' on' : ''}" ${g === 'home' ? 'data-act="home"' : `data-go="${g}"`} aria-current="${def.tab === k ? 'page' : 'false'}">${ic(i, 24)}<span>${l}</span></button>`;
+  function head(def) {
+    const n = unread(), bell = `<button class="ibtn sx-bell" data-go="s24" aria-label="Notifications, ${n} unread">${ic('bell')}${n ? '<i class="sx-bdot"></i>' : ''}</button>`;
+    if (def.head === 'home') return `<header class="sx-top"><span class="sx-loc">${ic('pin', 16)}${ME.loc}</span><span class="sp"></span>${bell}<button class="sx-me" data-go="s21" aria-label="Profile">${av(stf('er'), 40)}</button></header>`;
+    const back = def.back && H.length > 1;
+    return `<header class="sx-top${def.back ? ' push' : ''}">${def.back ? `<button class="ibtn" data-act="back" aria-label="Back">${ic('left')}</button>` : ''}<h1 class="sx-ttl">${def.title || def.n}</h1><span class="sp"></span>${def.right ? def.right() : ''}${def.tab ? bell : ''}</header>`;
   }
-  // a sheet or dialog belongs to the screen that opened it: moving to another screen (or picking the same one again) always closes it
-  const closeOver = () => document.querySelectorAll('.scrim').forEach(x => x.remove());
+  function shell(def, body) {
+    const pushed = !def.tab;
+    return `<div class="sx-shell${pushed ? ' pushed' : ''}"><nav class="sx-rail" aria-label="Main"><span class="sx-mk">${ART.mark(36)}</span>${TABS.map(t => tabBtn(def, t, 'sx-rb')).join('')}</nav>
+      <div class="sx-main">${head(def)}<div class="sx-view" id="view"><div class="sx-in${def.nar ? ' nar' : ''}">${body}</div></div></div>
+      ${pushed ? '' : `<nav class="sx-tabs" aria-label="Main">${TABS.map(t => tabBtn(def, t, 'sx-tb')).join('')}</nav>`}</div>`;
+  }
   function render(id, anim = true) {
-    if (anim) closeOver();
-    const def = SC[id] || SC.s02; cur = def.id;
+    if (anim) closeDlg();
+    const def = SC[id] || SC.s04; cur = def.id;
     const keep = !anim && document.getElementById('view')?.scrollTop;
     let body; try { body = def.render(); } catch (e) { console.error(e); body = '<p>Could not draw this screen.</p>'; }
-    app.innerHTML = def.layout === 'bare' ? body : shell(def, `<div class="sw2">${body}</div>`);
+    app.innerHTML = def.layout === 'bare' ? `<div class="sx-bare">${body}</div>` : shell(def, body);
     const v = document.getElementById('view');
     if (v && anim) v.classList.add('enter');
     if (v && keep) v.scrollTop = keep;
@@ -38,26 +39,20 @@
   const timers = [];
   window.every = (f, ms) => timers.push(setInterval(f, ms));
   window.later = (f, ms) => timers.push(setTimeout(f, ms));
-  window.go = (id, push = true) => { if (!SC[id]) return; timers.splice(0).forEach(t => { clearInterval(t); clearTimeout(t); }); closeDlg(); if (push) H.push(id); history.replaceState(null, '', '#' + id); render(id); };
+  // demo: opened from the screen list or a link, a screen sets up the state it shows (e.g. S11 puts the shift on break)
+  window.go = (id, push = true, demo = false) => { if (!SC[id]) return; timers.splice(0).forEach(t => { clearInterval(t); clearTimeout(t); }); closeDlg(); if (demo && SC[id].demo) SC[id].demo(); if (push) H.push(id); history.replaceState(null, '', '#' + id); render(id); };
   window.rerender = () => render(cur, false);
-  ACT.back = () => { H.pop(); go(H[H.length - 1] || 's02', false); };
-  ACT.filter = a => { const [k, ...v] = a.split(':'); S.filter[k] = v.join(':'); rerender(); };
-  ACT.tab = a => { const [k, ...v] = a.split(':'); S.tab[k] = v.join(':'); rerender(); };
-  ACT.toast = a => { const [t, d, i] = a.split('|'); toast(t, d, i || 'check'); };
-  ACT.newB = () => { ST.newb = { client: null, items: ['cut'], staff: 'er', time: null }; S.tab.nbk = 'Booking'; go('s05'); };
+  ACT.back = () => { H.pop(); const p = H[H.length - 1]; if (p) go(p, false); else ACT.home(); };
 
   document.addEventListener('click', e => {
-    const el = e.target.closest('[data-act],[data-go]'); if (!el) return;
-    if (el.dataset.set) el.dataset.set.split(',').forEach(p => { const [k, v] = p.split('='); S.cur[k] = v; });
+    const el = e.target.closest('[data-act],[data-go]'); if (!el || el.disabled) return;
     if (el.dataset.act) { const [n, ...r] = el.dataset.act.split(':'); ACT[n] && ACT[n](r.join(':'), el, e); return; }
-    if (el.closest('#drawer')) dr.classList.remove('open');
-    H.length = 0; H.push(cur); go(el.dataset.go);
+    const fromDr = !!el.closest('#drawer'); if (fromDr) dr.classList.remove('open');
+    const g = el.dataset.go, tabRoot = SC[g] && SC[g].tab && !el.closest('.sx-view');
+    if (tabRoot || fromDr) H.length = 0;
+    go(g, true, fromDr);
   });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { closeDlg(); dr.classList.remove('open'); }
-    if (cur === 's01' && /^\d$/.test(e.key)) ACT.pin(e.key);
-    if (cur === 's04' && /^\d$/.test(e.key) && !e.target.matches('input,textarea')) ACT.cd(e.key);
-  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDlg(); dr.classList.remove('open'); } });
 
   // screen directory
   const dr = document.getElementById('drawer');
@@ -69,26 +64,28 @@
   const allBtn = document.getElementById('all'); allBtn.textContent = ORDER.length + ' screens'; allBtn.addEventListener('click', () => dr.classList.toggle('open'));
   document.getElementById('lg').innerHTML = ART.logo(30);
 
-  // iPad frame: scale to fit, rotate, or go full-screen on a real tablet
+  // device frame: phone, iPhone Duo folded / open, iPad landscape / portrait; full screen on a real device or inside the review page (frame=0)
   const dev = document.getElementById('device'), holder = document.getElementById('holder'), wrap = document.getElementById('wrap');
-  const SZ = { land: [1194, 834], port: [834, 1194] }, B = 18;
-  const native = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) >= 700 && !/frame=1/.test(location.search) || /frame=0/.test(location.search);
+  const SZ = { phone: [440, 956, 12, 'iPhone 16 Pro Max'], fold: [466, 678, 12, 'iPhone Duo · folded'], open: [890, 626, 12, 'iPhone Duo · open'], land: [1194, 834, 18, 'iPad · landscape'], port: [834, 1194, 18, 'iPad · portrait'] };
+  const native = matchMedia('(pointer: coarse)').matches && !/frame=1/.test(location.search) || /frame=0/.test(location.search);
   if (native) document.body.classList.add('native');
   { const m = location.search.match(/[?&]sat=(\d+)/); if (m) document.body.style.setProperty('--sat', m[1] + 'px'); }
+  let D0 = 'phone'; try { D0 = localStorage.getItem('bh-staff-dev') || 'phone'; } catch (e) {}
+  if (!SZ[D0]) D0 = 'phone';
   function fit() {
     if (native) return;
-    const [w, h] = SZ[ST.orient], W = w + B * 2, Hh = h + B * 2;
+    const [w, h, B] = SZ[D0], W = w + B * 2, Hh = h + B * 2;
     const s = Math.min((wrap.clientWidth - 32) / W, (wrap.clientHeight - 24) / Hh, 1);
-    dev.style.width = W + 'px'; dev.style.height = Hh + 'px'; dev.style.transform = `scale(${s})`;
+    dev.style.width = W + 'px'; dev.style.height = Hh + 'px'; dev.style.padding = B + 'px'; dev.style.transform = `scale(${s})`;
     holder.style.width = W * s + 'px'; holder.style.height = Hh * s + 'px';
   }
-  function orient(o) { ST.orient = o; dev.className = o; document.getElementById('o-l').classList.toggle('on', o === 'land'); document.getElementById('o-p').classList.toggle('on', o === 'port'); fit(); }
-  document.getElementById('o-l').onclick = () => orient('land');
-  document.getElementById('o-p').onclick = () => orient('port');
+  function setDev(k) { D0 = k; try { localStorage.setItem('bh-staff-dev', k); } catch (e) {} dev.className = k; document.querySelectorAll('#devs button').forEach(b => b.classList.toggle('on', b.dataset.d === k)); document.getElementById('devn').textContent = SZ[k][3]; fit(); }
+  document.getElementById('devs').innerHTML = [['phone', 'Phone'], ['fold', 'Duo folded'], ['open', 'Duo open'], ['port', 'iPad portrait'], ['land', 'iPad landscape']].map(([k, l]) => `<button data-d="${k}" role="tab">${l}</button>`).join('');
+  document.getElementById('devs').addEventListener('click', e => { const b = e.target.closest('[data-d]'); b && setDev(b.dataset.d); });
   new ResizeObserver(fit).observe(wrap);
-  fit();
+  setDev(D0);
 
-  window.addEventListener('hashchange', () => { closeOver(); const id = location.hash.slice(1); if (id !== cur && SC[id]) { H.push(id); render(id); } });
+  window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (id !== cur && SC[id]) { H.length = 0; go(id, true, true); } });
   const start = location.hash.slice(1);
-  H.push(SC[start] ? start : 's01'); render(H[0]);
+  if (SC[start]) go(start, true, true); else { ST.boot = 1; go('s01'); }
 }

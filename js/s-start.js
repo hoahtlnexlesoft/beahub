@@ -193,7 +193,7 @@ ACT.staffIn = (_, el) => { const id = document.getElementById('st-id').value.tri
   if (!validate([['st-id', id, 'Enter your staff ID or work email.'], ['st-pw', pw, 'Enter your password.']])) return;
   const bad = pw.length < 4; document.getElementById('st-err').hidden = !bad; if (bad) return;
   el.innerHTML = '<span class="spin"></span>Opening…'; el.disabled = true;
-  later(() => { S.signAs = 'customer'; try { if (parent !== window && parent.bhGo) return parent.bhGo('s02', 'tablet-land'); } catch (e) {} location.href = '../staff/index.html#s02'; }, 900); }; // the review page switches app and device; on its own the app opens the staff app
+  later(() => { S.signAs = 'customer'; try { if (parent !== window && parent.bhGo) return parent.bhGo('s04'); } catch (e) {} location.href = '../staff/index.html#s04'; }, 900); }; // the review page switches app and device; on its own the app opens the staff app
 ACT.peek = id => { const i = document.getElementById(id); i.type = i.type === 'password' ? 'text' : 'password'; };
 ACT.signin = (_, el, e) => { e.preventDefault();
   const ph = document.getElementById('si-phone').value.trim(), pw = document.getElementById('si-pw').value;
