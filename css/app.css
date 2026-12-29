@@ -8205,3 +8205,19 @@ html body.duo:not(.tab) .drail .dtabs>.dtab:not(#_n1):not(#_n2):not(#_n3)>span{c
 /* Duo: page and menu side stand on one ground, no seam between them */
 html body.duo:not(.tab) .dshell:not(#_n1):not(#_n2){background:var(--wash)!important}html body.duo:not(.tab) #app .dshell>.main:not(#_n1):not(#_n2){background:none!important}html body.duo:not(.tab) .dshell>.drail:not(#_n1):not(#_n2){background:none!important}
 html body.duo:not(.tab) .drail .dpill:not(#_n1):not(#_n2){width:76px!important;min-width:76px!important;max-width:none!important;align-self:center;margin-inline:-5px!important}
+
+/* ===== The plum menu fills its whole edge, on every device (Triet 29 Dec: "tôi tưởng đổi menu dàn hết page như tablet ngang"): never a floating pill. iPhone, iPad portrait: a bar across the full bottom. Duo: a band down the full right side ===== */
+html body:not(.tland) .tabs.tabs:not(#_f1):not(#_f2):not(#_f3):not(#_f4),html body:not(.srl) .ss .stab:not(#_f1):not(#_f2):not(#_f3):not(#_f4){left:0!important;right:0!important;bottom:0!important;width:100%!important;max-width:none!important;height:auto!important;margin:0!important;transform:none!important;border-radius:0!important;border:0!important;padding:8px 10px 18px!important;display:flex!important;justify-content:space-evenly!important;gap:0!important;background:linear-gradient(100deg,#4A1C40 0%,#35132D 52%,#260E20 100%)!important;box-shadow:0 -14px 34px -18px rgb(38 14 32/.45),inset 0 1px 0 rgb(255 255 255/.08)!important}
+html body:not(.tland) .tabs.tabs>button:not(#_f1):not(#_f2):not(#_f3):not(#_f4),html body:not(.srl) .ss .stab>.sn:not(#_f1):not(#_f2):not(#_f3):not(#_f4){flex:0 1 112px!important;min-width:0!important;width:auto!important;border-radius:18px!important}
+html body.tport .tshell:not(#_f1)::before,html body .shell:not(.tshell) .main:has(>.tabs):not(#_f1):not(#_f2)::after{display:none!important}
+/* Duo */
+html body.duo:not(.tab) .dshell>.drail:not(#_f1):not(#_f2):not(#_f3){background:linear-gradient(180deg,#4A1C40 0%,#35132D 46%,#260E20 100%)!important;color:#fff!important;box-shadow:inset 1px 0 0 rgb(255 255 255/.06),-12px 0 30px -20px rgb(38 14 32/.4)!important}
+html body.duo:not(.tab) .drail .dstat:not(#_f1):not(#_f2){color:#fff!important}
+html body.duo:not(.tab) .drail .dpill:not(#_f1):not(#_f2):not(#_f3):not(#_f4){background:none!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body.duo:not(.tab) .drail .dbtn:not(#_f1):not(#_f2):not(#_f3){color:rgb(255 255 255/.86)!important;--t1:rgb(255 255 255/.22);--t2:rgb(255 255 255/.22);background:none!important;box-shadow:none!important}
+html body.duo:not(.tab) .dshell>.drail:not(#_f1):not(#_f2):not(#_f3){padding-left:0!important;padding-right:0!important;align-items:center!important}
+html body.duo:not(.tab) .drail>*:not(#_f1):not(#_f2):not(#_f3):not(#_f4){margin-left:auto!important;margin-right:auto!important}
+html body.duo:not(.tab) .drail .dbtn :is(.dot,.bcnt):not(#_f1):not(#_f2){border-color:#40183A!important;box-shadow:0 0 0 2px #40183A!important}
+html body .ss .stab .lv:not(#_f1):not(#_f2){left:calc(50% + 9px)!important;right:auto!important}
+html body.tport .tabs>.mid .tb-i:not(#_f1):not(#_f2):not(#_f3):not(#_f4){translate:0 -5px}
+html body.cmp:not(.duo) .tabs>.mid .tb-i:not(#_f1):not(#_f2):not(#_f3):not(#_f4){translate:0 -4px}html body.cmp:not(.duo) .main .lx-bar2.dock:not(#_f1):not(#_f2){translate:0 -18px}
