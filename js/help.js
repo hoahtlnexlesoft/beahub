@@ -184,7 +184,7 @@ const HC = (() => {
     const a = t.dataset.act;
     if (a === 'search') search(true); else if (a === 'qclose') search(false);
     else if (a === 'menu') menu(true); else if (a === 'mclose') menu(false);
-    else if (a === 'grp') { const g = t.closest('.hn-g'), o = !g.classList.contains('op'); g.classList.toggle('op', o); t.setAttribute('aria-expanded', o); }
+    else if (a === 'grp') { const g = t.closest('.hn-g'), o = !g.classList.contains('op'); if (o) g.parentNode.querySelectorAll('.hn-g.op').forEach(x => { x.classList.remove('op'); x.querySelector('.hn-gh').setAttribute('aria-expanded', 'false'); }); g.classList.toggle('op', o); t.setAttribute('aria-expanded', o); }
     else if (a === 'copy') { try { navigator.clipboard.writeText(t.dataset.v); } catch (err) {} toast(t.dataset.v); }
   });
   addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); search(true); } if (e.key === 'Escape') { search(false); menu(false); } });
