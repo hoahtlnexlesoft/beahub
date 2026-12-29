@@ -37,6 +37,7 @@
     if (v && keep) v.scrollTop = keep;
     document.title = `${def.n} · BeaHub Staff`;
     try { def.mount && def.mount(app); } catch (e) { console.error(e); }
+    try { window.sDuo && sDuo(app); } catch (e) { console.error(e); }
     drawer();
     if (anim) Motion.enter((v && v.classList.contains('enter2') && v.querySelector('.ac-r')) || v || app.firstElementChild);
   }

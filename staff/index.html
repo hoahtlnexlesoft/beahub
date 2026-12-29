@@ -277,7 +277,7 @@ html body .ss .smain>.sview:not(#_ss){padding-top:calc(var(--hh,66px) + 14px)!im
 /* care-note boxes keep their own padding (a shared card rule sets list items to padding-top:0) */
 html body .cs>li:not(#_cs){padding:12px 14px!important;align-items:flex-start}
 /* iPhone Duo open (about 890 x 626): drawn as an iPad landscape screen (1194 x 834) scaled to fit */
-html.sduo body.native .screen{zoom:.7454} /* 890 / 1194: the Duo open screen is the iPad landscape screen scaled down, same proportions, so it shows exactly the same layout */
+ /* 890 / 1194: the Duo open screen is the iPad landscape screen scaled down, same proportions, so it shows exactly the same layout */
 /* ---- account area S10–S14 (Triet 29 Dec: "nhìn giống responsive quá"): on iPad and Duo open a fixed left side
    (me, menu, lock and log out) and a right side that changes; on phone and Duo folded one page at a time ---- */
 .ac{--acw:340px;display:grid;grid-template-columns:var(--acw) minmax(0,1fr);gap:20px;align-items:start}
@@ -428,6 +428,6 @@ html body .ss .sview:not(#_ox){overflow-x:hidden!important} /* decoration never 
 <script src="/staff/s-ops.js"></script>
 <script src="/staff/s-more.js"></script>
 <script src="/staff/s-lux.js"></script>
-<script src="/staff/sapp.js"></script>
+<script src="/staff/s-duo.js"></script><script src="/staff/sapp.js"></script>
 </body>
 </html>
