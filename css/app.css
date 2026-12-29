@@ -7988,3 +7988,23 @@ html body .view .tm-all2.slots:not(#_w){grid-template-columns:repeat(auto-fill,m
 .dtwo .tm-plan,body.tland .tm-plan{display:none} /* the summary beside it already lists each service with its time */
 .rv-cell .rv-t>b,.bk-wr .bk-in>b{white-space:normal!important;overflow:visible!important}
 body.cmp .rv-when .rv-wt>b:not(#_w),body.dfold .rv-when .rv-wt>b:not(#_w){font-size:16px!important}
+/* two reviews in a row on iPad portrait, one elsewhere */
+.lxq2{display:grid}.lxq2>:nth-child(2){display:none!important}
+html body.tport.tpw .lxq2:not(#_q){grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:stretch}
+html body.tport.tpw .lxq2>:nth-child(2):not(#_q){display:grid!important}
+/* C17 on iPad portrait (Triet 29 Dec: "nhìn xấu quá"): times to book on the left, facts as a 2x2 and specialties on the right, then the work, then two reviews */
+html body.tport.tpw .view .lx:has(>.lx-person):not(#_q){grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:auto}
+html body.tport.tpw .view .lx:has(>.lx-person)>.lx-split:not(#_q):not(#_r),html body.tport.tpw .view .lx:has(>.lx-person)>.lx-split>.lx:not(#_q):not(#_r):not(#_s){display:contents!important}
+html body.tport.tpw .lx:has(>.lx-person)>.lx-hero:not(#_q){grid-column:1/-1;grid-row:1}
+html body.tport.tpw .lx:has(>.lx-person)>.lx-split>aside:not(#_q){grid-column:1;grid-row:2/4;display:grid!important;margin:0!important}
+html body.tport.tpw .lx:has(>.lx-person)>.lx-facts:not(#_q){grid-column:2;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html body.tport.tpw .lx:has(>.lx-person)>.lx-split>.lx>.lx-card:not(#_q){grid-column:2;grid-row:3;align-content:start}
+html body.tport.tpw .lx:has(>.lx-person)>.lx-split>.lx>.sec:not(#_q){grid-column:1/-1}
+html body.tport.tpw .lx-hero.lx-person:not(#_q){background:#120E12!important}
+html body.tport.tpw .lx-hero.lx-person>.lx-hph:not(#_q){left:auto!important;right:0;width:46%!important;-webkit-mask:linear-gradient(90deg,transparent,#000 46%);mask:linear-gradient(90deg,transparent,#000 46%)}
+html body.tport.tpw .lx-hero.lx-person>.lx-hph img:not(#_q){object-fit:cover;object-position:50% 22%!important;transform:none!important;filter:none!important}
+html body.tport.tpw .lx-hero.lx-person:not(#_q)::after,html body.tport.tpw .lx-hero.lx-person>.lx-hph:not(#_q)::after{background:linear-gradient(0deg,rgb(18 14 18/.35),transparent 45%)!important}
+html body.tport.tpw .lx-hero.lx-person>.lx-hin:not(#_q){max-width:58%;padding-block:28px!important;align-content:center}
+html body.tport.tpw .lx:has(>.lx-person) .lx-strip:not(#_q){grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-columns:auto}
+html body.tport.tpw .lx:has(>.lx-person) .lx-strip>span:not(#_q){aspect-ratio:4/3;max-height:none}
+html body.tport.tpw .lx:has(>.lx-person)>.lx-facts:not(#_q){grid-auto-rows:1fr;align-items:center}

@@ -228,7 +228,7 @@ screen('c14', G2, 'Service details', {
         <span class="lx-rt"><span class="lx-ey" style="color:#D8C4D2">Any available specialist</span><b>We'll match you with the right hands</b><span>Your ${s.cat.toLowerCase()} specialist is confirmed with your booking, based on who's free at your time.</span></span>
         <span class="lx-anygo">${ic('arrow', 18)}</span></button></section>`;
       return `<section class="sec">${sech(shown.length > 1 ? 'Your specialists' : 'Your specialist', all.length > shown.length ? 'c16' : null)}<div class="${shown.length <= 2 ? 'lx-sp2' : 'g4 hm3-row'}">${shown.map(x => staffCard(x)).join('')}</div></section>`; })()}
-    <section class="sec">${sech('Reviews', null)}${lxQuote(s.cat === 'Color' ? 'Always leave feeling amazing. Emily listened to what I wanted and the colour still looks good six weeks later.' : `Always leave feeling amazing. They listened to exactly what I wanted for my ${s.name.toLowerCase()} — calm, careful and on time.`, 'Sarah J. · verified visit')}</section>
+    <section class="sec">${sech('Reviews', null)}${quote2(lxQuote(s.cat === 'Color' ? 'Always leave feeling amazing. Emily listened to what I wanted and the colour still looks good six weeks later.' : `Always leave feeling amazing. They listened to exactly what I wanted for my ${s.name.toLowerCase()} — calm, careful and on time.`, 'Sarah J. · verified visit'), lxQuote('Easy to book, seated on time, and nobody rushed me. I left with a plan for my next visit.', 'Hannah K. · verified visit'))}</section>
     ${note('Pay at the salon. Free cancellation up to 24 hours before. You can add a guest in the next step.', 'shield')}${lxBar('Price', money(s.price), `${s.min} min · pay at the salon`, btn('Book now', { act: `bookSvc:${s.id}`, ar: true }))}</div>`;
   }
 });
@@ -266,20 +266,24 @@ screen('c16', G2, 'Our team', {
 });
 ACT.anyStaff = () => { S.book.staff = 'any'; S.book.by = {}; go('c21'); };
 
+// what each skill covers, so Specialties says more than one word
+const SK_MORE = { Hair: ['Precision cuts', 'Blowdry'], Color: ['Balayage', 'Gloss & toner'], Skin: ['Glow facial', 'Gentle peels'], Massage: ['Swedish', 'Warm oil'], Grooming: ['Beard shaping', 'Hot towel'], Nails: ['Gel', 'Nail care'] };
+// iPad portrait shows two reviews side by side; other sizes keep the first one
+const quote2 = (a, b) => `<div class="lxq2">${a}${b}</div>`;
 screen('c17', G2, 'Specialist details', {
   nav: 'home', title: 'Specialist',
   mount: () => lxBarMount(),
   render: () => {
     const s = stf(S.cur.staff) || stf('er'), first = s.name.split(' ')[0];
     return `<div class="lx">
-    ${lxHero({ img: ART.portrait(s.p), cls: 'lx-person', tall: true, eyebrow: s.role, pill: lxPill('Next ' + s.next, 'ok'), title: s.name, sub: `${first} has spent eleven years shaping easy, wearable looks — known for colour that grows out gracefully and for keeping appointments calm and unhurried.`,
+    ${lxHero({ img: ART.portrait(s.p), cls: 'lx-person', tall: true, eyebrow: s.role, pill: lxPill('Next: ' + s.next, 'ok'), title: s.name, sub: `${first} has spent eleven years shaping easy, wearable looks — known for colour that grows out gracefully and for keeping appointments calm and unhurried.`,
       meta: `${lxM('star', `${s.rate} · ${s.n} reviews`)}${lxM('pin', salon().name)}${lxM('phone', D.user.phone)}`,
       actions: `${btn('Book with ' + first, { act: `bookStaff:${s.id}`, ar: true })}${btn('Call salon', { k: 'lite', ic: 'phone', act: `toast:Calling Downtown|${D.user.phone}|phone` })}` })}
     ${lxFacts([['star', 'Rating', `${s.rate} / 5`], ['chat', 'Reviews', s.n], ['spark', 'Experience', '11 years'], ['globe', 'Languages', 'English, French']])}
     <div class="lx-split"><div class="lx">
-      ${lxCard('Specialties', `<div class="row" style="flex-wrap:wrap;gap:8px">${s.skills.map(k => `<span class="lx-glass lx-chip">${k}</span>`).join('')}</div><p class="mut sm" style="margin:0">Languages: English, French</p>`)}
-      <section class="sec">${sech('Recent work', null)}<div class="lx-strip">${[...s.skills, 'Combo', s.skills[0]].slice(0, 4).map(c => `<span>${ART.service(c)}</span>`).join('')}</div></section>
-      <section class="sec">${sech('Reviews', null)}${lxQuote(`${first} is calm, quick and genuinely good at what they do. I've been coming back for two years.`, 'Maya T. · verified visit')}</section>
+      ${lxCard('Specialties', `<div class="row" style="flex-wrap:wrap;gap:8px">${s.skills.flatMap(k => [k, ...(SK_MORE[k] || [])]).map(k => `<span class="lx-glass lx-chip">${k}</span>`).join('')}</div>`)}
+      <section class="sec">${sech('Recent work', null)}<div class="lx-strip">${[...new Set([...s.skills, 'Combo'])].slice(0, 3).map(c => `<span>${ART.service(c)}</span>`).join('')}</div></section>
+      <section class="sec">${sech('Reviews', null)}${quote2(lxQuote(`${first} is calm, quick and genuinely good at what they do. I've been coming back for two years.`, 'Maya T. · verified visit'), lxQuote(`Listened first, then suggested something I would never have tried. ${first} was right.`, 'Hannah K. · verified visit'))}</section>
     </div><aside>${lxCard('Next available', `<div class="lx-days">${[['Today', 'Thu 2 Apr', 4, ['2:30 PM', '4:00 PM', '4:30 PM', '5:15 PM', '6:00 PM']], ['Saturday', 'Sat 4 Apr', 4, ['10:00 AM', '1:30 PM', '3:00 PM']], ['Monday', 'Mon 6 Apr', 6, ['2:00 PM']]].map(([d, dt, n, ts]) => `<div class="lx-day"><span class="lx-dl"><b>${d}</b><small>${dt}</small></span><span class="lx-dt">${ts.slice(0, 2).map(tm => `<button data-act="pickSlot:${s.id}:${n}:${tm}">${tm}</button>`).join('')}${ts.length > 2 ? `<button class="lx-plus" data-act="bookStaff:${s.id}" aria-label="${ts.length - 2} more times on ${d}">+${ts.length - 2}</button>` : ''}</span></div>`).join('')}</div><button class="lx-more" data-act="bookStaff:${s.id}">See all times${ic('right', 16)}</button>`, { right: `<span class="lx-live"><i></i>Live</span>` })}</aside></div>${lxBar('With ' + first, 'Next ' + s.next, s.role + ' · ' + salon().name, btn('Book with ' + first, { act: `bookStaff:${s.id}`, ar: true }))}</div>`;
   }
 });
