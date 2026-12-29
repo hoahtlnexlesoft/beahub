@@ -363,8 +363,12 @@ html{scrollbar-color:rgb(43 26 43/.18) transparent}
 .cx-w>svg{color:var(--mut)}
 .cx-w:hover .cx-ic{background:var(--rsoft)}
 /* reveal */
-.rv{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease) var(--d,0ms),transform .6s var(--ease) var(--d,0ms),box-shadow .3s,border-color .3s}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease) var(--d,0ms),transform .8s var(--ease) var(--d,0ms),box-shadow .3s,border-color .3s,background .2s}
+.rv.rv-z{transform:translateY(28px) scale(.97)}
+.rv.rv-x{transform:translateX(-14px)}
 .rv.in{opacity:1;transform:none}
+.hsc.rv.in:hover{transform:translateY(-2px)}
+.hpn.rv.in:hover{transform:translateY(-1px)}
 .cx-c.rv.in:hover,.cx-o.rv.in:hover{transform:translateY(-3px)}
 .cx-w.rv.in:hover{transform:translateX(2px)}
 @keyframes cxZoom{to{transform:scale(1)}}

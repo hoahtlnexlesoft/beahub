@@ -155,11 +155,22 @@ const HC = (() => {
     search(false); menu(false); scrollTo(0, 0); spy(); reveal();
     const a = document.querySelector('.hgrid>.hn a.on'), nv = a && a.closest('.hn'); if (nv) nv.scrollTop = a.offsetTop - nv.clientHeight / 2;
   }
+  // Scroll reveal on every page: blocks fade and rise into place as they enter the screen, siblings one after another.
+  const RV = '.hhero-t>*,.hhero-v,.hsec-h,.hsc,.hw,.hband,.hbody .hb>h2,.hbody .hb>h3,.hbody .hb>p,.hbody .hb>.ht,.hbody .hb>.hc,.hbody .hb>.hchips,.hbody .hb>.hf,.hb-t>:not(ul):not(ol),.hb-f>.hf,.hl>li,.hs>li,.hfb,.hpn,.hfoot,.cx-hero,.cx-g>*,.cx-og>*,.cx-wg>*,.cx-mail';
   function reveal() {
-    const els = document.querySelectorAll('.rv'); if (!els.length) return;
+    document.querySelectorAll(RV).forEach(e => { if (!e.closest('.rv') || e.classList.contains('rv')) e.classList.add('rv'); });
+    document.querySelectorAll('.hf.rv').forEach(e => e.classList.add('rv-z'));
+    document.querySelectorAll('.hs>li.rv,.hl>li.rv').forEach(e => e.classList.add('rv-x'));
+    const els = [...document.querySelectorAll('.rv:not(.in)')]; if (!els.length) return;
     if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach(e => e.classList.add('in')); return; }
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -40px 0px' });
-    els.forEach((e, i) => { e.style.setProperty('--d', (i % 4) * 70 + 'ms'); io.observe(e); });
+    // one check per frame while scrolling: anything whose top has reached the lower 92% of the screen, or that was scrolled past, comes in
+    let pend = [...els], raf = 0;
+    const check = () => { raf = 0; const lim = innerHeight * .92; let k = 0;
+      pend = pend.filter(e => { const r = e.getBoundingClientRect(); if (r.top < lim) { e.style.setProperty('--d', (r.bottom > 0 ? Math.min(k++, 6) * 70 : 0) + 'ms'); e.classList.add('in'); return false; } return true; });
+      if (!pend.length) removeEventListener('scroll', onS); };
+    const onS = () => { if (!raf) raf = requestAnimationFrame(check); };
+    if (reveal.off) reveal.off(); reveal.off = () => removeEventListener('scroll', onS);
+    addEventListener('scroll', onS, { passive: true }); addEventListener('resize', onS, { passive: true }); requestAnimationFrame(check);
   }
   let spyFn = null;
   function spy() {
