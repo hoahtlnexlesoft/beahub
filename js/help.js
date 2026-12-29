@@ -102,7 +102,7 @@ const HC = (() => {
   function guide(p) {
     const i = ORDER.indexOf(p.id), prev = byId[ORDER[i - 1]], next = byId[ORDER[i + 1]];
     const toc = p.toc.length > 1 ? `<aside class="htoc"><h4>Table of contents</h4>${p.toc.map(([h, t]) => `<a href="#${p.id}" data-to="${h}">${t}</a>`).join('')}<a class="htoc-top" href="#${p.id}" data-to="">${icon('arrow', 14)}Back to top</a></aside>` : '<aside class="htoc"></aside>';
-    const pn = (q, lb) => q ? `<a class="hpn ${lb === 'Next' ? 'nx' : ''}" href="#${q.id}" data-h="${q.id}"><small>${lb}</small><b>${q.n}</b></a>` : '<span></span>';
+    const pn = (q, lb) => q ? `<a class="hpn ${lb === 'Next' ? 'nx' : 'pv'}" href="#${q.id}" data-h="${q.id}"><span class="hpn-ar">${icon(lb === 'Next' ? 'right' : 'left', 18)}</span><span class="hpn-t"><small>${lb}</small><b>${q.n}</b></span></a>` : '<span class="hpn-x"></span>';
     return `<div class="hgrid">${nav()}<main class="hart">
       ${p.id === 'h39' ? cxHero(p) : `<div class="hcrumb"><a href="#h01" data-h="h01">Help Centre</a>${icon('right', 12)}<span>${p.g}</span></div>
       <h1>${p.title}</h1>
