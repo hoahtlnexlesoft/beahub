@@ -8064,3 +8064,19 @@ html body.tport .ofn .hm7-hero .hm7-in>*:not(#_a):not(#_b){grid-column:1!importa
 html body.tport .dtwo .pih .pih-id:not(#_a):not(#_b){justify-self:start;text-align:left!important}
 /* C58: the wallet and terms sit under the card, the code on the right; elsewhere the code still comes first */
 body:not(:has(.dtwo)) .gfd>.gfd-w{order:3}
+/* ===== iPad inner space (Triet 29 Dec: "padding trái phải … sát sát hẹp hẹp"): iPads had the Duo's 12px. Page margin 32, cards 20, small tiles 16 — always wider than the phone's 16/16/12 ===== */
+body.tab{--ip:20px;--ip2:16px;--pm:32px}body.tport{--ip:22px;--ip2:18px;--pm:36px}
+html body.tab .dshell .main>:is(.dtop,.view):not(#_a):not(#_b):not(#_c){padding-left:var(--pm)!important;padding-right:var(--pm)!important}
+html body.tab .view :is(.lx-card:not(.vc-card):not(.ofn-s):not(.ofn-p),.card,.opt,.lx-anysp,.hm7-pts,.od-head,.od-row,.ap-next,.rd2-math,.gb-sum,.ab3-rate,.rv-post,.sr-trend,.lc3-i,.hold,.lr-card,.ci2-info,.hm5-pts,.lc2-note,.vx-code,.ps-meta,.vcx,.wl-add,.ad3-add,.gfd-t,.gfd-ch,.gfd-q,.cf-rows,.cf-foot,.rs2-ft,.lx-ticket,.tsp-rules,.ofl-paused,.ofn-pt,.ofn-sb,.ap-row,.cf-head):not([style*="padding:0"]):not(#_a):not(#_b){padding-left:var(--ip)!important;padding-right:var(--ip)!important}
+html body.tab .view .bk-sum .bk-sb:not(#_a):not(#_b){padding-left:var(--ip)!important;padding-right:var(--ip)!important}
+html body.tab .view :is(.lx-hin,.pf3-in,.rd2-in,.hm7-hero,.cc2,.gbc,.dl2-hero,.ab3-hero,.ci4-top):not(#_a):not(#_b){padding-left:24px!important;padding-right:24px!important}
+html body.tab .view :is(.ofx-b,.lxp-b,.lx-fact,.pf3-st,.ofn-c,.tsp-card,.ab3-tile,.hm7-appt):not(#_a):not(#_b){padding-left:var(--ip2)!important;padding-right:var(--ip2)!important}
+html body.tab .view .nt:not(#_a):not(#_b){padding:16px 44px 16px var(--ip)!important;gap:16px}
+html body.tab .view .bk-svc:not(#_a):not(#_b){padding:10px var(--ip2) 10px 12px!important}
+/* the same air above and below in the roomier cards */
+html body.tab .view :is(.lx-card:not(.vc-card):not(.ofn-s):not(.ofn-p),.card,.bk-sb,.gb-sum,.od-row,.ap-next,.rd2-math,.sr-trend,.rs2-sum,.gfd-ch,.vx-code):not([style*="padding:0"]):not(#_a):not(#_b){padding-top:16px!important;padding-bottom:16px!important}
+/* groups and button stacks are not cards: they line up with the cards around them */
+html body.tab .view :is(.op-card,.rv-post,.pmx-list,.lx-card.acts,.vx-act):not([style*="padding:0"]):not(#_a):not(#_b):not(#_c){padding:0!important}
+/* C53 on iPad portrait: the reward on the left, the points and the button on the right */
+html body.tport .dtwo .view .rd2.dpair>.dcol:last-child:not(#_a):not(#_b):not(#_c){grid-column:2!important;grid-row:1!important}
+html body.tab .cf-rows>.rv-in:not(#_a):not(#_b){margin-inline:-16px}
