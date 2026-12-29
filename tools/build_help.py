@@ -52,7 +52,7 @@ def figure(alt, src, seen):
     if not sid or sid in seen: return '', None
     seen.add(sid); kind = 'tb' if sid[0] == 'm' else 'ph'
     app = {'c': 'Customer app', 's': 'Staff app', 'm': 'Salon manager'}[sid[0]]; code = '' if sid[0] == 'm' else sid.upper() + ' '
-    cap = f'<figcaption><span>{H.escape(alt)}</span><small>{app} · {code}{H.escape(SCN.get(sid, ""))}</small></figcaption>'
+    cap = f'<figcaption><span>{H.escape(alt)}</span></figcaption>'
     return f'<figure class="hf {kind}" data-s="{sid}"><div class="hf-dev"><img src="/assets/help/{sid}.webp" alt="{H.escape(alt)}" loading="lazy"></div>{cap}</figure>', kind
 
 ICON = {'info': 'info', 'tip': 'spark', 'warning': 'alert', 'note': 'info'}
