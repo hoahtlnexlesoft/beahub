@@ -235,9 +235,9 @@ function validate(rules, summaryId) {
   }, { capture: true, passive: true });
 })();
 
-// ===== the title scrolls away with the page, as on iOS 26 (both apps). hd: the header, v: the scrolling page, m: the frame that carries .scrolled =====
+// ===== the logo scrolls away with the page; the title stays in its own glass pill (Triet 29 Dec; look in css/app.css) (both apps). hd: the header, v: the scrolling page, m: the frame that carries .scrolled =====
 function headScroll(hd, v, m) {
-  const kids = [...hd.querySelectorAll('.hd-m,.hd-logo')];
+  const kids = [...hd.querySelectorAll('.hd-logo')];
   kids.forEach(e => e.classList.add('hd-t'));
   // follow the column under the title: one that stands still (sticky, or a list beside its detail) keeps its title
   const col = v.querySelector('.dcol'), pane = v.querySelector('.md2>*');
