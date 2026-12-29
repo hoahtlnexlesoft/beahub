@@ -205,7 +205,7 @@ ACT.sortClose = () => { S.sortOpen = false; rerender(); };
 ACT.sortPick = a => { S.sortOpen = false; ACT.filter(a.includes(':') ? a : `svcsort:${a}`); };
 D.combo.desc = 'A haircut, full colour and a finishing gloss with one specialist for the full appointment.';
 
-ACT.bookSvc = id => { S.book.items = [id]; if (id === 'combo') S.book.staff = 'er'; go('c22'); };
+ACT.bookSvc = id => { S.book.items = [id]; if (id === 'combo') S.book.staff = 'er'; S.book.by = {}; go('c22'); };
 ACT.addSvc = id => { if (!S.book.items.includes(id)) S.book.items.push(id); toast('Added to your booking', svc(id).name, 'plus'); go('c21'); };
 const specialistsFor = s => D.staff.filter(x => x.skills.includes(s.cat) || s.cat === 'Combo').slice(0, 3);
 
@@ -264,7 +264,7 @@ screen('c16', G2, 'Our team', {
     ${list.length ? '' : empty('user', 'No one with that skill', 'Try another category, or choose Any staff.')}</div>`;
   }
 });
-ACT.anyStaff = () => { S.book.staff = 'any'; go('c21'); };
+ACT.anyStaff = () => { S.book.staff = 'any'; S.book.by = {}; go('c21'); };
 
 screen('c17', G2, 'Specialist details', {
   nav: 'home', title: 'Specialist',
@@ -283,8 +283,8 @@ screen('c17', G2, 'Specialist details', {
     </div><aside>${lxCard('Next available', `<div class="lx-days">${[['Today', 'Thu 2 Apr', 4, ['2:30 PM', '4:00 PM', '4:30 PM', '5:15 PM', '6:00 PM']], ['Saturday', 'Sat 4 Apr', 4, ['10:00 AM', '1:30 PM', '3:00 PM']], ['Monday', 'Mon 6 Apr', 6, ['2:00 PM']]].map(([d, dt, n, ts]) => `<div class="lx-day"><span class="lx-dl"><b>${d}</b><small>${dt}</small></span><span class="lx-dt">${ts.slice(0, 2).map(tm => `<button data-act="pickSlot:${s.id}:${n}:${tm}">${tm}</button>`).join('')}${ts.length > 2 ? `<button class="lx-plus" data-act="bookStaff:${s.id}" aria-label="${ts.length - 2} more times on ${d}">+${ts.length - 2}</button>` : ''}</span></div>`).join('')}</div><button class="lx-more" data-act="bookStaff:${s.id}">See all times${ic('right', 16)}</button>`, { right: `<span class="lx-live"><i></i>Live</span>` })}</aside></div>${lxBar('With ' + first, 'Next ' + s.next, s.role + ' · ' + salon().name, btn('Book with ' + first, { act: `bookStaff:${s.id}`, ar: true }))}</div>`;
   }
 });
-ACT.bookStaff = id => { S.book.staff = id; go('c21'); };
-ACT.pickSlot = a => { const [id, d, ...t] = a.split(':'); S.book.staff = id; S.book.day = +d; S.book.time = t.join(':'); go('c23'); };
+ACT.bookStaff = id => { S.book.staff = id; S.book.by = {}; go('c21'); };
+ACT.pickSlot = a => { const [id, d, ...t] = a.split(':'); S.book.staff = id; S.book.by = {}; S.book.day = +d; S.book.time = t.join(':'); S.book.pin = d + S.book.time; go('c23'); };
 
 screen('c18', G2, 'Location details', { keepH1: true,
   nav: 'home', title: salon().name,

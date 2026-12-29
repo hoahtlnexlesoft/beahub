@@ -168,8 +168,9 @@ ACT.google = () => { go('c09'); toast('Signed in with Google', 'Welcome back, Sa
 screen('c04', G1, 'Sign in', {
   layout: 'bare',
   render: () => auth(pane({ eb: 'Salon · Spa · Rewards', t: 'Good to see<br><em>you again.</em>', d: 'Your next visit, rewards and saved<br> services are waiting.' }),
-    `${authHead('Sign in', 'Sign in to see your next visit, rewards and saved services.', 'c03')}
-    <div class="banner bad" id="si-err" hidden>${ic('info')}<span>Mobile number or password doesn't match. Try again.</span></div>
+    `${authHead('Sign in', S.signAs === 'staff' ? 'Open the staff app with your work account.' : 'Sign in to see your next visit, rewards and saved services.', 'c03')}
+    <div class="seg si-as" role="tablist" aria-label="Sign in as">${[['customer', 'Customer'], ['staff', 'Staff']].map(([k, l]) => `<button type="button" role="tab" class="${(S.signAs || 'customer') === k ? 'on' : ''}" aria-selected="${(S.signAs || 'customer') === k}" data-act="signAs:${k}">${l}</button>`).join('')}</div>
+    ${S.signAs === 'staff' ? staffIn() : `    <div class="banner bad" id="si-err" hidden>${ic('info')}<span>Mobile number or password doesn't match. Try again.</span></div>
     <form class="col" style="gap:16px" id="f-signin">
       ${field('Mobile number', '(604) 555-0101', { id: 'si-phone', pre: '+1', type: 'tel', ac: 'tel', hint: 'Your mobile number is your BeaHub ID. Email also works.' })}
       <div class="field"><label for="si-pw">Password</label><div class="pre" style="padding-right:4px"><input class="inp" id="si-pw" type="password" autocomplete="current-password" placeholder="Your password"><button type="button" class="ibtn" style="border:0" data-act="peek:si-pw" aria-label="Show password">${ic('eye')}</button></div></div>
@@ -178,8 +179,21 @@ screen('c04', G1, 'Sign in', {
     </form>
     <div class="row mut xs" style="gap:12px"><hr class="hr" style="flex:1">OR<hr class="hr" style="flex:1"></div>
     <div class="soc-row"><button type="button" class="soc" data-act="apple">${ic('apple', 20)}<span class="soc-l"><span class="soc-pre">Continue with </span>Apple</span></button><button type="button" class="soc" data-act="google">${G_LOGO}<span class="soc-l"><span class="soc-pre">Continue with </span>Google</span></button></div>
-    <p class="sm mut">New to BeaHub? <button class="link" data-go="c05">Create an account</button></p>`)
+    <p class="sm mut">New to BeaHub? <button class="link" data-go="c05">Create an account</button></p>`}`)
 });
+const staffIn = () => `<div class="banner bad" id="st-err" hidden>${ic('info')}<span>Staff ID or password doesn't match. Try again.</span></div>
+    <form class="col" style="gap:16px" onsubmit="return false">
+      ${field('Staff ID or work email', '', { id: 'st-id', ac: 'username', ph: 'emily@beahub.com' })}
+      <div class="field"><label for="st-pw">Password</label><div class="pre" style="padding-right:4px"><input class="inp" id="st-pw" type="password" autocomplete="current-password" placeholder="Your password"><button type="button" class="ibtn" style="border:0" data-act="peek:st-pw" aria-label="Show password">${ic('eye')}</button></div></div>
+      ${btn('Open staff app', { full: true, act: 'staffIn', id: 'st-btn', ar: true })}
+    </form>
+    <p class="sm mut">Staff accounts are created by your salon manager.</p>`;
+ACT.signAs = k => { S.signAs = k; rerender(); };
+ACT.staffIn = (_, el) => { const id = document.getElementById('st-id').value.trim(), pw = document.getElementById('st-pw').value;
+  if (!validate([['st-id', id, 'Enter your staff ID or work email.'], ['st-pw', pw, 'Enter your password.']])) return;
+  const bad = pw.length < 4; document.getElementById('st-err').hidden = !bad; if (bad) return;
+  el.innerHTML = '<span class="spin"></span>Opening…'; el.disabled = true;
+  later(() => { S.signAs = 'customer'; try { if (parent !== window && parent.bhGo) return parent.bhGo('s02', 'tablet-land'); } catch (e) {} location.href = '../staff/index.html#s02'; }, 900); }; // the review page switches app and device; on its own the app opens the staff app
 ACT.peek = id => { const i = document.getElementById(id); i.type = i.type === 'password' ? 'text' : 'password'; };
 ACT.signin = (_, el, e) => { e.preventDefault();
   const ph = document.getElementById('si-phone').value.trim(), pw = document.getElementById('si-pw').value;

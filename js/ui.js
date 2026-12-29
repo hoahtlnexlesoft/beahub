@@ -198,7 +198,7 @@ function bagTotals() {
   return { rows, sub, ship, disc, tax, total: sub - disc + ship + tax, count, pts: Math.floor((sub - disc) / 10) };
 }
 const dayName = d => ['Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue'][(d - 1) % 7]; // 1 Apr 2026 is a Wednesday
-const when = () => `${dayName(S.book.day)}, ${S.book.day} Apr · ${S.book.time}`;
+const when = () => `${dayName(S.book.day)}, ${S.book.day} Apr · ${S.book.time || '10:00 AM'}`;
 
 // Success mark: soft rings, rose seal with a drawn check, sparkles
 const succ = () => `<span class="ok-bea" aria-hidden="true">${bea('celebrate')}<i class="ok-badge"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span>`;

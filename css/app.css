@@ -7955,3 +7955,36 @@ html body .view .stg-dz.lx-card:not(#_g){background:light-dark(#FDF1F1,#2C1719)!
 html body:not(.cmp):not(.duo) .hm7>.hm7-hero .hm7-in>.hm7-appt:not(#_p1){grid-column:2;grid-row:1/4;padding:20px!important}
 html body:not(.cmp):not(.duo) .hm7>.hm7-hero .hm7-in>:is(.hm7-h,.hm7-acts,.hm7-sub):not(#_p1){grid-column:1}}
 html body .view .lx>.between:has(+.lx-card>.py-l):not(#_a):not(#_b):not(#_c){margin-bottom:0!important}
+
+/* ===== Reviewer comments 29 Dec: names only (C22), one list of times (C23), two ways to sign in (C04) ===== */
+html body .view .crw.lx-card:not(#_w){padding:0!important;overflow:hidden}
+.crw-h{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 16px;text-align:left}
+.crw-h .bk-in{flex:1;min-width:0}
+.crw-h .crw-v{color:var(--mut);font-size:14px;font-weight:600;white-space:nowrap}
+.crw-h>svg{color:var(--mut);transition:transform .25s}
+.crw.open .crw-h>svg{transform:rotate(180deg)}
+.crw-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;padding:4px 16px 8px}
+.crw-h+.crw-l{border-top:1px solid var(--line)}
+.crw-n{display:flex;align-items:center;gap:12px;min-height:46px;text-align:left;font-size:15px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--line)}
+.crw-n.any{grid-column:1/-1}
+.crw-n.any small{margin-left:auto;color:var(--mut);font-size:12px;font-weight:500}
+.crw-n:nth-last-child(-n+2):not(.any):nth-child(even),.crw-n:last-child{border-bottom:0}
+.crw-n:nth-last-child(2):nth-child(even){border-bottom:0}
+.crw-n i{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:transparent;transition:background .2s,border-color .2s}
+.crw-n:hover i{border-color:var(--rose)}
+.crw-n.on{font-weight:800}
+.crw-n.on i{background:var(--rose);border-color:var(--rose);color:#fff}
+.tm-pick{display:grid;gap:14px}
+.tm-h{display:flex;flex-wrap:wrap;column-gap:12px;row-gap:0;align-items:baseline;justify-content:space-between;gap:12px}
+.tm-h b{font-size:15px;white-space:nowrap}.tm-h small{color:var(--mut);font-size:13px;text-align:right}
+html body .view .tm-all2.slots:not(#_w){grid-template-columns:repeat(auto-fill,minmax(92px,1fr))!important;gap:8px}
+.tm-all2 .slot{font-size:14px;white-space:nowrap;padding:0 4px}
+.tm-none{display:grid;gap:4px;padding:8px 0}.tm-none .row{margin-top:8px;flex-wrap:wrap}
+.tm-plan{list-style:none;margin:0;padding:12px 0 0;border-top:1px solid var(--line);display:grid;gap:10px}
+.tm-plan li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:baseline}
+.tm-plan time{font-weight:700;font-size:14px}
+.seg.si-as:not(#_w){display:grid!important;grid-template-columns:1fr 1fr;width:100%!important;max-width:none!important;justify-self:stretch!important}
+.seg.si-as button{justify-content:center;text-align:center}
+.dtwo .tm-plan,body.tland .tm-plan{display:none} /* the summary beside it already lists each service with its time */
+.rv-cell .rv-t>b,.bk-wr .bk-in>b{white-space:normal!important;overflow:visible!important}
+body.cmp .rv-when .rv-wt>b:not(#_w),body.dfold .rv-when .rv-wt>b:not(#_w){font-size:16px!important}

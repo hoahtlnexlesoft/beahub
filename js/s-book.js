@@ -3,16 +3,30 @@ const G3 = 'Booking';
 const STEPS = ['Services', 'Specialist', 'Time', 'Details', 'Review'];
 const bookHead = (n, t, d) => `<div class="bk-head"><ol class="bk-steps" aria-label="Step ${n} of 5">${STEPS.map((x, k) => `<li class="${k < n - 1 ? 'done' : k === n - 1 ? 'cur' : ''}"><span>${k < n - 1 ? ic('check', 13) : k + 1}</span><b>${x}</b></li>`).join('')}</ol>
   <div class="col" style="gap:8px"><span class="lx-ey">Step ${n} of 5</span><h1 class="bk-t">${t}</h1>${d ? `<p class="lead" style="margin:0">${d}</p>` : ''}</div></div>`;
-const staffLabel = () => S.book.staff === 'any' ? 'Any staff' : stf(S.book.staff)?.name || 'Any staff';
+// One booking can hold several services, each with its own specialist, done back to back.
+const canDo = id => { const c = svc(id).cat; return D.crew.filter(p => c === 'Combo' ? p.skills.includes('Color') && p.skills.includes('Hair') : p.skills.includes(c)); };
+const whoFor = id => { const w = (S.book.by || {})[id] || S.book.staff; return w !== 'any' && canDo(id).some(p => p.id === w) ? w : 'any'; };
+const crewName = w => w === 'any' ? 'Any available' : D.crew.find(p => p.id === w).name;
+const bkPlan = () => { let at = 0; return S.book.items.map(id => { const s = svc(id), w = whoFor(id), x = { s, w, name: crewName(w), at }; at += s.min; return x; }); };
+const staffLabel = () => { const n = [...new Set(bkPlan().map(x => x.name))]; return n.length > 1 ? n.map(x => x.replace(/ [A-Z]\.$/, '')).join(', ') : n[0] || 'Any available'; };
+const staffSub = () => { const n = new Set(bkPlan().map(x => x.w)).size; return n > 1 ? 'Back to back' : staffLabel() === 'Any available' ? 'Best match' : 'Your specialist'; };
+// Free times for the chosen people: a start counts only when each specialist is free for their part of the visit
+const minOf = t => { const [hm, ap] = t.split(' ').length > 1 ? t.split(' ') : [t, 'AM']; let [h, m] = hm.split(':').map(Number); if (ap === 'PM' && h !== 12) h += 12; return h * 60 + m; };
+const tOf = x => `${Math.floor(x / 60) % 12 || 12}:${String(x % 60).padStart(2, '0')} ${x < 720 ? 'AM' : 'PM'}`;
+const busy = (w, d, x) => { const n = [...w].reduce((a, c) => a + c.charCodeAt(0), 0), k = Math.floor((x - 540) / 60); return (n * 3 + d * 5 + k * 4) % 9 < 2; };
+const freeTimes = (d, plan = bkPlan().map(x => ({ w: x.w, at: x.at, min: x.s.min }))) => { if (d === 12 || !plan.length) return []; const len = plan.reduce((a, x) => a + x.min, 0), out = [];
+  for (let x = 540; x + len <= 1140; x += 30) if (plan.every(p => { if (p.w === 'any') return true; for (let y = x + p.at; y < x + p.at + p.min; y += 30) if (busy(p.w, d, y)) return false; return true; }) || S.book.pin === d + tOf(x)) out.push(tOf(x));
+  return out; };
+const timeOk = () => S.book.time && freeTimes(S.book.day).includes(S.book.time);
 function bookAside(cta, act, o = {}) {
-  const T = bookTotals(), st = S.book.staff === 'any' ? null : stf(S.book.staff), lead = T.items[0];
+  const T = bookTotals(), P = bkPlan(), lead = T.items[0];
   return `<aside class="side${o.review ? ' bk-rev' : ' bk-step'}"><div class="bk-sum">
     <div class="bk-sph">${ART.service(lead ? lead.cat : 'Hair')}<span class="bk-sov"><span class="lx-over">Your visit</span><span class="lx-pill">${ic('pin', 13)}${salon().name}</span></span></div>
     <div class="bk-sb">
     <div class="bk-sh"><span class="lx-ey">${T.items.length} service${T.items.length === 1 ? '' : 's'} · ${T.min} min</span>${T.items.length ? `<button class="bk-edit" data-go="c21">Edit</button>` : ''}</div>
-    ${T.items.length ? `<ul class="bk-items">${T.items.map(s => `<li><span class="bk-in"><b>${s.name}</b><small>${s.cat} · ${s.min} min</small></span><b class="bk-ip">${money(s.price)}</b></li>`).join('')}</ul>` : `<p class="mut sm" style="margin:0">No services yet.</p>`}
-    <div class="bk-who"><div class="bk-wr">${st ? av(st, 38) : `<span class="bk-wi dark">${ic('spark', 17)}</span>`}<span class="bk-in"><b>${staffLabel()}</b><small>${st ? st.role : 'Best available match'}</small></span></div>
-      <div class="bk-wr"><span class="bk-wi">${ic('cal', 17)}</span><span class="bk-in"><b class="${o.noTime ? 'bk-ph' : ''}">${o.noTime ? 'Time not chosen yet' : when()}</b><small>${o.noTime ? 'You’ll pick it in step 3' : salon().name}</small></span></div></div>
+    ${T.items.length ? `<ul class="bk-items">${P.map(({ s, name, at }) => `<li><span class="bk-in"><b>${s.name}</b><small>${o.noWho ? s.cat : P.length > 1 && !o.noTime ? `${tOf(minOf(S.book.time || '10:00 AM') + at)} · ${name}` : name} · ${s.min} min</small></span><b class="bk-ip">${money(s.price)}</b></li>`).join('')}</ul>` : `<p class="mut sm" style="margin:0">No services yet.</p>`}
+    <div class="bk-who">${o.noWho ? '' : `<div class="bk-wr"><span class="bk-wi">${ic('user', 17)}</span><span class="bk-in"><b>${staffLabel()}</b><small>${staffSub()}</small></span></div>`}
+      <div class="bk-wr"><span class="bk-wi">${ic('cal', 17)}</span><span class="bk-in"><b class="${o.noTime ? 'bk-ph' : ''}">${o.noTime ? 'Time not chosen yet' : when()}</b><small>${o.noTime ? o.timeSub || 'You’ll pick it in step 3' : salon().name}</small></span></div></div>
     <div class="bk-tot">${pr('Subtotal', money(T.sub))}${T.disc ? pr('Discounts', money(-T.disc)) : ''}${pr('Estimated tax (13%)', money(T.tax))}${pr('Estimated total', money(T.total), 'tot')}</div>
     <p class="xs mut" style="margin:0">${T.min} min · pay at the salon. Tip and surcharges are added at checkout.</p>
     ${cta ? btn(cta, { full: true, act, ar: true, dis: o.dis, id: 'cta' }) : ''}
@@ -23,12 +37,12 @@ screen('c21', G3, 'Your services', {
   nav: 'bookings', title: 'Book a visit', crumb: salonCrumb('Booking · '),
   render: () => {
     const has = S.book.items.length;
-    return `<div class="split"><div class="sec">${bookHead(1, has ? 'Your services' : 'Choose a service to get started', has ? 'Add or remove services. One specialist can do them back to back.' : 'Pick a service, add it here, then choose your specialist and time.')}
+    return `<div class="split"><div class="sec">${bookHead(1, has ? 'Your services' : 'Choose a service to get started', has ? 'Add or remove services. We book them back to back in one visit.' : 'Pick a service, add it here, then choose your specialist and time.')}
       ${has ? '' : `<div class="card tint">${empty('scissors', 'Nothing added yet', 'Browse services or tap + below to start your booking.', btn('Browse services', { k: 'soft', go: 'c13' }))}</div>`}
       ${chips(['All', ...D.cats], 'bk', 'All')}
       <div class="bk-pick">${D.services.filter(s => curF('bk', 'All') === 'All' || s.cat === curF('bk')).map(s => { const on = S.book.items.includes(s.id); return `<button class="bk-svc${on ? ' on' : ''}" data-act="toggleSvc:${s.id}" aria-pressed="${on}" aria-label="${on ? 'Remove' : 'Add'} ${esc(s.name)}"><span class="bk-svph">${ART.service(s.cat)}</span><span class="lx-rt"><b>${s.name}</b><span><i class="mx">${s.cat} · </i>${s.min} min · ★ ${s.rate}</span></span><b class="bk-pr">${money(s.price)}</b><span class="bk-tg">${ic(on ? 'check' : 'plus', 16)}</span></button>`; }).join('')}</div>
       ${lxHero({ img: ART.service('Combo'), go: 'c15', cls: 'bk-combo', eyebrow: 'Prefer a combo?', pill: lxPill('Save $10', 'gold'), title: 'Cut, colour & glow', sub: '135 min with one specialist · $145.00' })}
-    </div>${bookAside('Choose specialist', 'next:c22', { dis: !has, noTime: true })}</div>`;
+    </div>${bookAside('Choose specialist', 'next:c22', { dis: !has, noTime: true, noWho: true })}</div>`;
   }
 });
 ACT.toggleSvc = id => { const i = S.book.items.indexOf(id); i < 0 ? S.book.items.push(id) : S.book.items.splice(i, 1); rerender(); };
@@ -37,67 +51,50 @@ ACT.next = id => go(id);
 screen('c22', G3, 'Choose specialist', {
   nav: 'bookings', title: 'Book a visit', crumb: salonCrumb('Booking · '),
   render: () => {
-    const cats = S.book.items.map(i => svc(i).cat);
-    const list = D.staff.filter(s => cats.some(c => c === 'Combo' ? s.skills.includes('Color') && s.skills.includes('Hair') : s.skills.includes(c)));
-    if (S.book.staff !== 'any' && !list.some(x => x.id === S.book.staff)) S.book.staff = 'any'; // the chosen person can't do these services
-    const any = S.book.staff === 'any';
-    return `<div class="split"><div class="sec">${bookHead(2, 'Who would you like?', list.length ? "Pick someone you know, or let us match you with the best available specialist." : '')}
-      <button class="lx-anysp bk-any${any ? ' sel' : ''}" data-act="staff:any" aria-pressed="${any}">
-        <span class="lx-anyav">${D.staff.slice(0, 3).map(x => `<span>${ART.portrait(x.p)}</span>`).join('')}<i>${ic('spark', 16)}</i></span>
-        <span class="lx-rt"><span class="lx-ey" style="color:#D8C4D2">${list.length ? 'Easiest' : 'Recommended'}</span><b>Any available specialist</b><span>We'll match you with the best person free at your time.</span></span>
-        <span class="bk-radio">${any ? ic('check', 16) : ''}</span></button>
-      ${list.length ? `<span class="flabel">Or choose a specialist</span>
-      <div class="bk-staff">${list.map(s => `<button class="tm-card${S.book.staff === s.id ? ' sel' : ''}" data-act="staff:${s.id}" aria-pressed="${S.book.staff === s.id}" aria-label="${esc(s.name)}, ${esc(s.role)}"><span class="tm-ph" aria-hidden="true">${ART.portrait(s.p)}</span><span class="tm-rt">${ic('star', 13)}${s.rate} <span style="opacity:.75">(${s.n})</span></span><span class="bk-ck">${ic('check', 14)}</span><span class="tm-b"><b>${s.name}</b><span>${s.role}</span><span class="tm-nx"><i></i>Next ${s.next}</span></span></button>`).join('')}</div>`
-      : `<div class="bk-info">${lxIc('user')}<span class="lx-rt"><b>No named specialist for ${esc(S.book.items.map(i => svc(i).name).join(' + ') || 'this service')}</b><span>Our ${[...new Set(cats)].join(' & ').toLowerCase()} team rotates daily. Your specialist is confirmed with your booking.</span></span></div>`}
-      ${note('Only specialists with the right skills and availability for the full duration are shown.', 'user')}
-    </div>${bookAside('Pick a time', 'next:c23', { noTime: true })}</div>`;
+    const P = bkPlan(), many = P.length > 1, open = many ? (P.some(x => x.s.id === S.cur.who) ? S.cur.who : S.cur.who === '' ? '' : P[0].s.id) : P[0] && P[0].s.id;
+    const names = x => `<div class="crw-l" role="radiogroup" aria-label="Specialist for ${esc(x.s.name)}">${[{ id: 'any', name: 'Any available' }, ...canDo(x.s.id)].map(p => `<button class="crw-n${x.w === p.id ? ' on' : ''}${p.id === 'any' ? ' any' : ''}" role="radio" aria-checked="${x.w === p.id}" data-act="who:${x.s.id}:${p.id}"><i>${ic('check', 13)}</i><span>${p.name}</span>${p.id === 'any' ? '<small>Most times to choose from</small>' : ''}</button>`).join('')}</div>`;
+    return `<div class="split"><div class="sec">${bookHead(2, 'Who would you like?', many ? 'Choose a name for each service, or leave it to us.' : 'Choose a name, or leave it to us.')}
+      ${P.length ? P.map(x => many ? `<section class="lx-card crw${open === x.s.id ? ' open' : ''}"><button class="crw-h" data-act="whoOpen:${x.s.id}" aria-expanded="${open === x.s.id}"><span class="bk-in"><b>${x.s.name}</b><small>${x.s.min} min</small></span><span class="crw-v">${x.name}</span>${ic('down', 18)}</button>${open === x.s.id ? names(x) : ''}</section>` : `<section class="lx-card crw open">${names(x)}</section>`).join('')
+      : `<div class="card tint">${empty('scissors', 'Nothing added yet', 'Add a service first, then choose who does it.', btn('Choose services', { k: 'soft', go: 'c21' }))}</div>`}
+      ${note('Only people with the right skills are listed.', 'user')}
+    </div>${bookAside('Pick a time', 'next:c23', { noTime: true, dis: !P.length })}</div>`;
   }
 });
-ACT.staff = id => { S.book.staff = id; rerender(); };
+ACT.who = a => { const [id, w] = a.split(':'); S.book.by = { ...S.book.by, [id]: w }; S.book.pin = null; if (!timeOk()) S.book.time = null;
+  const n = S.book.items.slice(S.book.items.indexOf(id) + 1)[0]; if (S.book.items.length > 1) S.cur.who = n || ''; rerender(); };
+ACT.whoOpen = id => { S.cur.who = S.cur.who === id || (S.cur.who === undefined && S.book.items[0] === id) ? '' : id; rerender(); };
 
-const SLOTS = { Morning: ['9:00', '9:30', '10:00', '10:30', '11:00', '11:30'], Afternoon: ['12:00', '12:30', '1:00', '1:30', '2:00', '2:30', '3:00', '3:30'], Evening: ['5:00', '5:30', '6:00', '6:30'] };
-const ampm = (g, t) => `${t} ${g === 'Morning' ? 'AM' : 'PM'}`;
-function dateStrip(sel, act) {
+function dateStrip(sel, act, free = freeTimes) {
   return `<div class="cal-h"><b>April <span>2026</span></b><div class="cal-nav"><button data-act="toast:Earlier dates|Today is the earliest you can book|cal" aria-label="Previous">${ic('left', 16)}</button><button data-act="toast:More dates|Bookings open 6 weeks ahead|cal" aria-label="Next">${ic('right', 16)}</button></div></div>
-  <div class="dates cal-d" role="listbox" aria-label="Date">${Array.from({ length: 12 }, (_, k) => k + 3).map(d => { const free = Object.values(SLOTS).flat().filter(t => !taken(d, t)).length, lvl = d === 12 ? 0 : free > 14 ? 3 : free > 10 ? 2 : 1; return `<button class="date${d === sel ? ' on' : ''}${d === 12 ? ' off' : ''}${d === 3 ? ' today' : ''}" data-act="${act}:${d}" role="option" aria-selected="${d === sel}" aria-label="${dayName(d)} ${d} April${d === 12 ? ', closed' : ''}"><span>${d === 3 ? 'Today' : dayName(d)}</span><b>${d}</b><i class="av${lvl}" aria-hidden="true"></i></button>`; }).join('')}</div>`;
+  <div class="dates cal-d" role="listbox" aria-label="Date">${Array.from({ length: 14 }, (_, k) => k + 3).map(d => { const n = free(d).length, lvl = !n ? 0 : n > 10 ? 3 : n > 5 ? 2 : 1; return `<button class="date${d === sel ? ' on' : ''}${d === 12 ? ' off' : ''}${d === 3 ? ' today' : ''}" data-act="${act}:${d}" role="option" aria-selected="${d === sel}" aria-label="${dayName(d)} ${d} April${d === 12 ? ', closed' : n ? '' : ', no times left'}"><span>${d === 3 ? 'Today' : dayName(d)}</span><b>${d}</b><i class="av${lvl}" aria-hidden="true"></i></button>`; }).join('')}</div>`;
 }
-const taken = (d, t) => (d * 7 + t.length * 3 + parseInt(t)) % 5 === 0;
+const slotGrid = (list, cur, act) => `<div class="slots tm-all2" role="radiogroup" aria-label="Available times">${list.map(v => `<button class="slot${cur === v ? ' on' : ''}" role="radio" aria-checked="${cur === v}" data-act="${act}:${v}">${v}</button>`).join('')}</div>`;
 screen('c23', G3, 'Pick a time', {
   nav: 'bookings', title: 'Book a visit', crumb: 'Booking',
-  render: () => `<div class="split"><div class="sec">${bookHead(3, 'Pick a time', '')}
-    <div class="card" style="display:grid;gap:16px">${dateStrip(S.book.day, 'day')}
-      <div class="bk-next"><span class="bk-nic">${ic('bolt', 18)}</span><span class="bk-in"><small>Next available</small><b>Sat 4 Apr · 10:00 AM</b></span><button class="bk-take" data-act="slotq:4:10:00 AM">Take it</button></div>
-      ${Object.entries(SLOTS).map(([g, ts]) => `<div class="col bk-sg"><span class="bk-sgh">${ic(g === 'Evening' ? 'moon' : 'sun', 16)}<b>${g}</b><small>${ts.filter(t => !taken(S.book.day, t)).length} free</small></span><div class="slots">${ts.map(t => { const v = ampm(g, t); return `<button class="slot${S.book.time === v ? ' on' : ''}${taken(S.book.day, t) ? ' off' : ''}" data-act="time:${v}" aria-pressed="${S.book.time === v}">${t}</button>`; }).join('')}</div></div>`).join('')}
+  render: () => {
+    const P = bkPlan(), list = freeTimes(S.book.day), ok = timeOk(), nd = Array.from({ length: 14 }, (_, k) => k + 3).find(d => freeTimes(d).length && d >= (S.book.day || 3)) || Array.from({ length: 14 }, (_, k) => k + 3).find(d => freeTimes(d).length);
+    return `<div class="split"><div class="sec">${bookHead(3, 'Pick a time', '')}
+    <div class="card tm-pick">${dateStrip(S.book.day, 'day')}
+      <div class="tm-h"><b>Available times</b><small>${staffLabel() === 'Any available' ? 'With any specialist' : `With ${staffLabel()}`}</small></div>
+      ${list.length ? slotGrid(list, ok ? S.book.time : '', 'time') : `<div class="tm-none"><b>No times left on ${dayName(S.book.day)}, ${S.book.day} Apr</b><span class="mut sm">Try another day or another specialist.</span><div class="row">${nd ? btn(`See ${dayName(nd)}, ${nd} Apr`, { k: 'soft', act: `day:${nd}` }) : ''}${btn('Change specialist', { k: 'quiet', go: 'c22' })}</div></div>`}
+      ${ok && P.length > 1 ? `<ol class="tm-plan" aria-label="Your visit, step by step">${P.map(x => `<li><time>${tOf(minOf(S.book.time) + x.at)}</time><span class="bk-in"><b>${x.s.name}</b><small>${x.name} · ${x.s.min} min</small></span></li>`).join('')}</ol>` : ''}
     </div>
     ${note('Times shown in America/Vancouver (12-hour). A 5-minute hold starts at review, not when you pick.', 'clock')}
-  </div>${bookAside('Continue', 'next:c24')}</div>`
+  </div>${bookAside('Continue', 'next:c24', ok ? {} : { noTime: true, dis: true, timeSub: 'Choose one of the times' })}</div>`; }
 });
-ACT.day = d => { S.book.day = +d; rerender(); };
+ACT.day = d => { S.book.day = +d; if (!timeOk()) S.book.time = null; rerender(); };
 ACT.time = t => { S.book.time = t; rerender(); };
-ACT.slotq = a => { const [d, ...t] = a.split(':'); S.book.day = +d; S.book.time = t.join(':'); rerender(); };
 
 screen('c24', G3, 'A few details', {
   nav: 'bookings', title: 'Book a visit', crumb: 'Booking',
-  render: () => {
-    const me = S.book.forWho === 'me';
-    return `<div class="split"><div class="sec">${bookHead(4, 'Who is it for?', 'A few details so your specialist can prepare.')}
-      <div class="bk-who2" role="radiogroup" aria-label="Who is this for"><button class="${me ? 'on' : ''}" role="radio" aria-checked="${me}" data-act="forWho:me"><span class="bk-wav">SJ</span><span class="bk-in"><b>Me</b><small>${D.user.first} ${D.user.last} · earns points</small></span><i class="sh-rd">${ic('check', 13)}</i></button><button class="${!me ? 'on' : ''}" role="radio" aria-checked="${!me}" data-act="forWho:other"><span class="bk-wav g">${ic('user', 18)}</span><span class="bk-in"><b>Someone else</b><small>A guest · no account needed</small></span><i class="sh-rd">${ic('check', 13)}</i></button></div>
-      <div class="card flat col bk-card"><h3>${me ? 'Your contact' : 'Guest details'}</h3>${me ? `<div class="g2">${field('Mobile', D.user.phone, { id: 'd-ph', type: 'tel', pre: '+1', hint: 'Your mobile number is your BeaHub ID.' })}${field('Email', D.user.email, { id: 'd-em', type: 'email' })}</div>`
-        : `<div class="g2">${field('Guest name *', '', { id: 'd-gn', ph: 'Full name' })}${field('Guest mobile *', '', { id: 'd-gp', type: 'tel', pre: '+1', hint: 'We text reminders to this number.' })}</div><p class="xs mut">Booking stays under ${D.user.first}'s account · ${D.user.phone}</p>`}</div>
+  render: () => `<div class="split"><div class="sec">${bookHead(4, 'A few details', 'So your specialist can prepare.')}
+      <div class="card flat col bk-card"><h3>Your contact</h3><div class="g2">${field('Mobile', D.user.phone, { id: 'd-ph', type: 'tel', pre: '+1', hint: 'Your mobile number is your BeaHub ID.' })}${field('Email', D.user.email, { id: 'd-em', type: 'email' })}</div></div>
       <div class="card flat col bk-card"><h3>For your specialist</h3>
         <div class="field"><span class="flabel">Anything we should know?</span>${chips(['None', 'Sensitive scalp', 'Allergies', 'Prefer a quiet visit'], 'sens', 'None')}</div>
         ${field('Notes for your specialist', '', { id: 'd-note', area: true, ph: 'Allergies, preferences, accessibility needs…', hint: 'This is shared with your specialist. Up to 500 characters.' })}
-        <div class="between"><span><b>First visit for this service?</b><br><span class="mut sm">We'll add 10 minutes for a consultation.</span></span>${sw('d-first', false, 'First visit')}</div>
       </div>
-      <div class="card flat col bk-card"><h3>Reminders</h3>
-        <div class="between"><span><b>SMS</b> ${tag('Primary', 'ok')}<br><span class="mut sm">Sent 2 hours before your visit</span></span>${sw('d-sms', true, 'SMS reminder')}</div>
-        <div class="between"><span><b>Email</b> ${tag('Backup')}<br><span class="mut sm">Sent 24 hours before your visit</span></span>${sw('d-mail', true, 'Email reminder')}</div>
-        <p class="xs mut">If SMS is off, the email becomes your reminder.</p>
-      </div>
-    </div>${bookAside('Review booking', 'next:c25')}</div>`;
-  }
+    </div>${bookAside('Review booking', 'next:c25')}</div>`
 });
-ACT.forWho = v => { S.book.forWho = v; rerender(); };
 
 // The appointment at a glance (C25 review, C26 confirmed, C31 details): a calendar tile with the time range, then who and where.
 // o: { d, mon, dow, range, sub, when: {go|act, label}, st, staff, role, staffGo, sal, whereAct, whereLabel }
@@ -114,12 +111,10 @@ const apptParts = o => {
 };
 const timeRange = (t0, min) => { const t1 = addMin(t0, min); return `${t0.split(' ')[1] === t1.split(' ')[1] ? t0.split(' ')[0] : t0} – ${t1}`; };
 const rvAppt = T => {
-  const st = S.book.staff === 'any' ? null : stf(S.book.staff), sal = salon(), d = S.book.day || 4, min = T.min || 90;
-  const who = S.book.forWho === 'me' ? D.user.first + ' ' + D.user.last : 'Your guest';
+  const sal = salon(), d = S.book.day || 4, min = T.min || 90;
   return `<section class="rv-appt" aria-label="Your appointment">
     ${apptParts({ d, mon: 'Apr', dow: dayName(d), range: timeRange(S.book.time || '10:00 AM', min), sub: `${FULL_DAY[dayName(d)]}, ${d} April · ${min} min`, when: { go: 'c23', label: 'Change' },
-      st, staff: staffLabel(), role: st && st.role ? st.role : 'First available', staffTap: { go: 'c22', aria: 'Change specialist' }, sal, whereTap: { go: 'c18', aria: 'Change salon' } })}
-    <button class="rv-for" data-go="c24" aria-label="Change who this visit is for"><span class="rv-ic sm">${ic('heart', 16)}</span><span>For <b>${who}</b></span>${ic('right', 16)}</button>
+      staff: staffLabel(), role: staffSub(), staffTap: { go: 'c22', aria: 'Change specialist' }, sal, whereTap: { go: 'c18', aria: 'Change salon' } })}
   </section>`;
 };
 const payLabel = { card: 'Visa •••• 4242', salon: 'Pay at the salon', link: 'Payment link', gift: 'Gift card + salon' };
@@ -167,7 +162,7 @@ screen('c25a', G3, 'Choose payment method', {
       ${note('You are charged in CAD. Tip and surcharges are added at the salon.', 'info')}
     </div><aside class="side"><div class="card pay-sum">
       <span class="lx-ey">Order summary</span>
-      <ul class="ps-items">${T.items.map(s => `<li><span class="ps-ic">${ic('spark', 17)}</span><span class="ps-t"><b>${s.name}</b><small>${s.min} min · ${staffLabel()}</small></span><b class="ps-p">${money(s.price)}</b></li>`).join('')}</ul>
+      <ul class="ps-items">${bkPlan().map(({ s, name }) => `<li><span class="ps-ic">${ic('spark', 17)}</span><span class="ps-t"><b>${s.name}</b><small>${s.min} min · ${name}</small></span><b class="ps-p">${money(s.price)}</b></li>`).join('')}</ul>
       <div class="ps-meta"><span>${ic('cal', 15)}${when()}</span><span>${ic('pin', 15)}${salon().name}</span></div>
       <dl class="ps-lines"><div><dt>Subtotal</dt><dd>${money(T.sub)}</dd></div>${T.disc ? `<div class="ok"><dt>Savings</dt><dd>−${money(T.disc)}</dd></div>` : ''}<div><dt>Tax</dt><dd>${money(T.tax)}</dd></div></dl>
       <div class="ps-tot"><span>Total <small>CAD</small></span><b>${money(T.total)}</b></div>
@@ -182,7 +177,7 @@ const payDone = { card: 'Visa •••• 4242', salon: 'Pay at the salon', lin
 screen('c26', G3, 'Confirmed', {
   nav: 'bookings', title: 'Booking confirmed', back: false, quiet: true, close: 'c09',
   render: () => {
-    const T = bookTotals(), st = S.book.staff === 'any' ? stf('er') : stf(S.book.staff) || stf('er');
+    const T = bookTotals();
     const t0 = S.book.time || '10:00 AM', t1 = addMin(t0, T.min || 90), saved = Math.round(T.disc * (1 + TAX) * 100) / 100;
     const sal = salon(), ref = 'BH-20418';
     return `<div class="lx cf">
@@ -193,7 +188,7 @@ screen('c26', G3, 'Confirmed', {
       <button class="cf-head" data-go="c31" aria-label="Open booking ${ref}"><span class="cf-ph">${ART.service(T.items[0] ? T.items[0].cat : 'Color')}</span><span class="cf-ht"><span class="tk-ok"><i></i>Confirmed</span><b class="cf-n">${T.items.map(s => s.name).join(' + ') || 'Color Treatment'}</b><small>Booking #${ref}</small></span>${ic('right', 18)}</button>
       <div class="cf-rows">
         <div class="rv-in">${apptParts({ d: S.book.day, mon: 'Apr', dow: dayName(S.book.day), range: timeRange(t0, T.min || 90), sub: `${FULL_DAY[dayName(S.book.day)]}, ${S.book.day} April · ${T.min || 90} min`, when: { act: `toast:Added to calendar|${dayName(S.book.day)}, ${S.book.day} Apr · ${t0}|cal`, label: '', aria: 'Add to calendar' },
-          st, staff: staffLabel(), role: st && st.role ? st.role : 'First available', staffTap: { go: 'c17', set: `staff=${st.id}`, aria: `${st.name}'s profile` }, sal, whereSub: 'Directions', whereTap: { act: `maps:${sal.id}`, aria: `Directions to ${sal.addr}` } })}</div>
+          staff: staffLabel(), role: staffSub(), sal, whereSub: 'Directions', whereTap: { act: `maps:${sal.id}`, aria: `Directions to ${sal.addr}` } })}</div>
         <div class="cf-r"><span class="cf-ic">${ic('card', 20)}</span><span class="cf-t"><small>Payment</small><b>${payDone[S.book.pay] || 'Pay at the salon'}</b></span><span class="cf-amt"><b>${money(T.total)}</b>${saved > 0 ? `<small>You saved ${money(saved)}</small>` : ''}</span></div>
       </div>
       <div class="cf-foot"><span>${ic('shield', 16)}Free cancellation until ${dayName(S.book.day - 1)}, ${S.book.day - 1} Apr · ${t0}</span><span class="cf-fl"><button data-go="c29">Reschedule</button><button data-go="c30">Cancel</button></span></div>
@@ -207,20 +202,19 @@ ACT.another = () => { S.book.items = []; S.book.voucher = null; S.book.usePoints
 screen('c29', G3, 'Reschedule', {
   nav: 'bookings', title: 'Reschedule', crumb: 'Booking',
   render: () => {
-    const nd = S.cur.rd || 6, nt = S.cur.rt || '2:00 PM';
+    const er = d => freeTimes(d, [{ w: 'er', at: 0, min: 90 }]), nd = S.cur.rd || 6, list = er(nd), nt = list.includes(S.cur.rt) ? S.cur.rt : list.includes('2:00 PM') ? '2:00 PM' : list[0]; S.cur.rt = nt; // free times of the booked specialist
     // Reschedule v2 (Triet 28 Dec): the current booking as a compact row, one card to pick the new day and time,
     // the policy as a quiet footer; the summary shows from → to with full-width actions
-    const slots = ['1:00', '1:30', '2:00', '2:30', '3:00', '3:30'];
     return `<div class="split rs2"><div class="sec">
       <div class="lx-card rs2-cur"><span class="bk-svph">${ART.service('Color')}</span><div class="rs2-ct"><span class="lx-ey">Current booking</span><b>Sat, 4 Apr · 10:00 AM</b><small>Color Treatment · Emily R. · Downtown</small></div><span class="tk-ok"><i></i>Confirmed</span></div>
-      <section class="lx-card rs2-pick" aria-label="Choose a new time">${dateStrip(nd, 'rd')}
-        <div class="rs2-slots"><span class="flabel">Afternoon</span><div class="slots">${slots.map(t => `<button class="slot${nt === t + ' PM' ? ' on' : ''}${taken(nd, t) ? ' off' : ''}"${taken(nd, t) ? ' aria-disabled="true" title="Taken"' : ''} data-act="rt:${t} PM">${t}</button>`).join('')}</div></div>
+      <section class="lx-card rs2-pick" aria-label="Choose a new time">${dateStrip(nd, 'rd', er)}
+        <div class="rs2-slots"><span class="flabel">Available times with Emily R.</span>${list.length ? slotGrid(list, nt, 'rt') : `<p class="mut sm">No times left on ${dayName(nd)}, ${nd} Apr. Try another day.</p>`}</div>
         <p class="rs2-f">${ic('clock', 16)}<span>Same service and duration. Times subject to availability.</span></p></section>
       <p class="rs2-pol">${ic('info', 16)}<span>You can reschedule up to 24 hours before your appointment. Choosing a different specialist releases the original one.</span></p>
     </div><aside class="side"><div class="lx-card rs2-sum"><span class="lx-ey">Your new time</span>
-      <div class="rs2-ft"><div class="rs2-from"><small>From</small><s>Sat, 4 Apr · 10:00 AM</s></div><span class="rs2-arr">${ic('down', 16)}</span><div class="rs2-to"><small>To</small><b>${dayName(nd)}, ${nd} Apr · ${nt}</b></div></div>
+      <div class="rs2-ft"><div class="rs2-from"><small>From</small><s>Sat, 4 Apr · 10:00 AM</s></div><span class="rs2-arr">${ic('down', 16)}</span><div class="rs2-to"><small>To</small><b>${dayName(nd)}, ${nd} Apr${nt ? ` · ${nt}` : ''}</b></div></div>
       <p class="rs2-m">Color Treatment · Emily R. · 90 min</p>
-      <div class="rs2-acts">${btn('Confirm new time', { full: true, act: 'resched' })}${btn('Keep current time', { full: true, k: 'quiet', act: 'back' })}</div></div></aside></div>`;
+      <div class="rs2-acts">${btn('Confirm new time', { full: true, act: 'resched', dis: !nt })}${btn('Keep current time', { full: true, k: 'quiet', act: 'back' })}</div></div></aside></div>`;
   }
 });
 ACT.rd = d => { S.cur.rd = +d; rerender(); };

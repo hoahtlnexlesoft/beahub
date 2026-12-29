@@ -23,6 +23,11 @@ const D = {
     { id: 'ps', name: 'Priya S.', role: 'Skin Therapist', rate: 4.9, n: 74, next: 'Today, 4:00 PM', skills: ['Skin', 'Massage'], p: { img: 'photo-1580489944761-15a19d654956', bg: '#DCEBD6', hair: '#20141A', skin: '#A86F4F', top: '#B4245F', style: 'bun' } },
     { id: 'dk', name: 'Daniel K.', role: 'Barber', rate: 4.8, n: 57, next: 'Fri, 9:30 AM', skills: ['Grooming', 'Hair'], p: { img: 'photo-1506794778202-cad84cf45f1d', bg: '#EEE3D0', hair: '#5B3B24', skin: '#E2B08E', top: '#3D2540', style: 'short' } }
   ],
+  // who can be booked: names only, no photos (Thảo 29 Dec). The first four are also the team with a profile above
+  crew: [
+    ['er', 'Emily R.', 'Hair Color Nails Massage'], ['ml', 'Marcus L.', 'Color Hair Grooming Skin'], ['ps', 'Priya S.', 'Skin Massage Nails Color'], ['dk', 'Daniel K.', 'Grooming Hair Color Massage'], ['gl', 'Grace L.', 'Hair Color Skin Nails'],
+    ['ht', 'Hannah T.', 'Hair Color Skin Massage Nails'], ['om', 'Olivia M.', 'Hair Color Nails Skin Grooming'], ['kn', 'Kevin N.', 'Hair Color Grooming Massage'], ['sr', 'Sofia R.', 'Hair Color Skin Nails Massage Grooming'], ['lc', 'Lily C.', 'Hair Color Skin Nails Massage Grooming']
+  ].map(([id, name, k]) => ({ id, name, skills: k.split(' ') })),
   products: [
     { id: 'sh', name: 'Silk Repair Shampoo', price: 32, rate: 4.8, n: 42, size: '250 ml', kind: 'shampoo', cat: 'Hair', desc: 'A salon-favourite formula for hair that feels soft without weight. Sulfate-free, colour-safe and made for daily use.' },
     { id: 'oil', name: 'Botanical Body Oil', price: 46, rate: 4.9, n: 31, size: '100 ml', kind: 'oil', cat: 'Body', desc: 'A light, fast-absorbing oil with camellia and rosehip for skin that glows.' },
@@ -85,7 +90,7 @@ const D = {
 // Live app state
 const S = {
   salon: 'dt', signedIn: true,
-  book: { items: ['col'], staff: 'er', day: 4, time: '10:00 AM', forWho: 'me', voucher: null, usePoints: false, pay: 'salon', agree: true },
+  book: { items: ['col'], staff: 'er', by: {}, day: 4, time: '10:00 AM', voucher: null, usePoints: false, pay: 'salon', agree: true },
   bag: { sh: 1 }, ship: 'std', mode: 'delivery', shopVoucher: null,
   booked: true, filter: {}, tab: {}, rating: {}, theme: null
 };
