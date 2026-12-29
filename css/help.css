@@ -1023,4 +1023,4 @@ html{scrollbar-color:rgb(43 26 43/.18) transparent}
 @media (max-width:1100px){.tk-v2 .tk-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:820px){.tk-v2 .tk-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.tk-v2 .tk-g{grid-template-columns:1fr;gap:8px}.tk-v2 .tk{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:center;padding:14px}.tk-v2 .tk-ic{margin:0 12px 0 0}.tk-v2 .tk-q{margin:0;flex:1}.tk-v2 .tk-to{margin-top:10px;padding-top:10px}}
-.ls .tk-hd span{display:inline!important}
+.ls .tk-hd span{display:inline!important;padding:0!important}
