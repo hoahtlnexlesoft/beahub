@@ -8190,3 +8190,18 @@ html body .ss .lxh-h:not(#_x){margin:0;font:800 34px/1.05 var(--hs,var(--sans))!
 html body .ss .lxh .lx-leg{color:rgb(255 255 255/.75)}
 html body .ss .lxh>.tag:not(#_t){position:absolute;top:24px;right:22px}
 html body .ss .sl.lx>:is(.lx-help,.lxh):not(#_x){grid-column:1/-1}
+/* ===== The plum menu on every device (Triet 29 Dec: "sao chỉ có landscape đổi vậy?"). iPad landscape has it as a rail (above); iPhone and iPad portrait as the floating bar, Duo as the pill beside the page. Same colours, same current item, both apps ===== */
+html body:not(.tland) .tabs.tabs:not(#_n1):not(#_n2):not(#_n3),html body:not(.srl) .ss .stab:not(#_n1):not(#_n2):not(#_n3),html body.duo:not(.tab) .drail .dtabs:not(#_n1):not(#_n2):not(#_n3){background:linear-gradient(115deg,#4A1C40 0%,#35132D 52%,#260E20 100%)!important;border:1px solid rgb(255 255 255/.1)!important;box-shadow:0 18px 38px -14px rgb(38 14 32/.62),0 3px 10px -4px rgb(38 14 32/.35),inset 0 1px 0 rgb(255 255 255/.08)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body.duo:not(.tab) .drail .dtabs:not(#_n1):not(#_n2):not(#_n3){background:linear-gradient(180deg,#4A1C40 0%,#35132D 48%,#260E20 100%)!important}
+html body:not(.tland) .tabs.tabs>button:not(#_n1):not(#_n2):not(#_n3),html body:not(.srl) .ss .stab>.sn:not(#_n1):not(#_n2):not(#_n3),html body.duo:not(.tab) .drail .dtabs>.dtab:not(#_n1):not(#_n2):not(#_n3){color:rgb(255 255 255/.76)!important;--m1:rgb(255 255 255/.22);--m2:rgb(255 255 255/.22);--t1:rgb(255 255 255/.22)}
+html body:not(.tland) .tabs.tabs>button.on:not(.mid):not(#_n1):not(#_n2):not(#_n3),html body:not(.srl) .ss .stab>.sn.on:not(#_n1):not(#_n2):not(#_n3),html body.duo:not(.tab) .drail .dtabs>.dtab.on:not(#_n1):not(#_n2):not(#_n3){background:rgb(255 255 255/.14)!important;box-shadow:inset 0 0 0 1px rgb(255 255 255/.08)!important;color:#fff!important}
+html body:not(.tland) .tabs.tabs>button.mid.on:not(#_n1):not(#_n2):not(#_n3){color:#fff!important}
+html body:not(.tland) .tabs.tabs>button:not(.mid):not(#_n1):not(#_n2) svg:not(#_n3),html body:not(.srl) .ss .stab>.sn:not(#_n1):not(#_n2) svg:not(#_n3),html body.duo:not(.tab) .drail .dtabs>.dtab:not(#_n1):not(#_n2) svg:not(#_n3){color:inherit!important}
+html body:not(.tland) .tabs.tabs>button.on:not(.mid):not(#_n1):not(#_n2):not(#_n3) svg:not(#_n4),html body:not(.srl) .ss .stab>.sn.on:not(#_n1):not(#_n2):not(#_n3) svg:not(#_n4),html body.duo:not(.tab) .drail .dtabs>.dtab.on:not(#_n1):not(#_n2):not(#_n3) svg:not(#_n4){color:#FF9CC4!important;--m1:rgb(255 122 176/.42);--m2:rgb(255 122 176/.42);--t1:rgb(255 122 176/.42)}
+html body:not(.srl) .ss .stab .lv:not(#_n1){box-shadow:0 0 0 2px #3A1631!important}
+html body.duo:not(.tab) .drail .dtabs>.dtab.on:not(#_n1):not(#_n2):not(#_n3):not(#_n4){background:none!important;box-shadow:none!important}
+html body.duo:not(.tab) .drail .dtabs>.dtab:not(#_n1):not(#_n2):not(#_n3)::before{background:rgb(255 255 255/.14)!important;box-shadow:inset 0 0 0 1px rgb(255 255 255/.08)!important}
+html body.duo:not(.tab) .drail .dtabs>.dtab:not(#_n1):not(#_n2):not(#_n3)>span{color:rgb(255 255 255/.78)!important}html body.duo:not(.tab) .drail .dtabs>.dtab.on:not(#_n1):not(#_n2):not(#_n3)>span{color:#fff!important}
+/* Duo: page and menu side stand on one ground, no seam between them */
+html body.duo:not(.tab) .dshell:not(#_n1):not(#_n2){background:var(--wash)!important}html body.duo:not(.tab) #app .dshell>.main:not(#_n1):not(#_n2){background:none!important}html body.duo:not(.tab) .dshell>.drail:not(#_n1):not(#_n2){background:none!important}
+html body.duo:not(.tab) .drail .dpill:not(#_n1):not(#_n2){width:66px!important;max-width:none!important;align-self:center;margin-inline:-4px!important}
