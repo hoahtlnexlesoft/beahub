@@ -193,7 +193,7 @@ aside .lbl{font-size:11px;padding:8px 6px 0}
   <section class="panel" aria-label="Viewer settings">
     <h3>App</h3><div id="apps" class="col"></div>
     <a class="pbtn pri" id="open" href="/app" target="_blank" rel="noopener">Open live ↗</a>
-    <h3>Device</h3><div id="devs"></div>
+    <h3 id="devH">Device</h3><div id="devs"></div>
     <h3>View</h3><div class="seg" id="viewSeg"><button data-view="single" class="on">Single</button><button data-view="grid">Grid</button></div>
     <h3>Theme</h3><div class="seg" id="thSeg"><button data-th="brand"><i class="sw sw-d" aria-hidden="true"></i>Default</button><button data-th="wine"><i class="sw sw-p" aria-hidden="true"></i>Plum red</button></div>
     <button class="pbtn" id="reload" style="margin-top:16px">Reload screen</button>
@@ -436,6 +436,7 @@ function ui() {
   const openBtn = $('open');
   $('apps').innerHTML = [['customer', 'Customer app', '75'], ['staff', 'Staff app', '16'], ['help', 'Help Centre', '40']].map(([k, l, n]) => `<button class="opt${st.app === k ? ' on' : ''}" data-app="${k}" style="margin-bottom:8px"><span>${l}</span><small>${(LISTS[k] || []).length || n} screens</small></button>`).join('');
   { const on = $('apps').querySelector('.on'); if (on && openBtn) { on.after(openBtn); openBtn.style.display = st.app === 'help' ? '' : 'none'; } }  // Open live sits right under Help Centre only: that one is a website; Customer and Staff are phone and tablet apps, seen in the device frame (Triet 29 Dec)
+  { const hide = st.app === 'help'; $('devH').hidden = hide; $('devs').hidden = hide; if (hide && st.dk !== 'web') st.dk = 'web'; }  // Help Centre: website only for now
   $('devs').innerHTML = (st.app === 'help' ? [['web', 'Website · Desktop'], ...DLIST] : DLIST).map(([k, l]) => { return `<button class="opt${st.dk === k ? ' on' : ''}" data-dk="${k}" style="margin-bottom:8px">${l}</button>`; }).join('');
   document.querySelectorAll('#viewSeg button').forEach(b => b.classList.toggle('on', b.dataset.view === st.view));
   document.body.classList.toggle('grid', st.view === 'grid');
