@@ -242,6 +242,21 @@ html body .screen .scrim.sheet>.dlg.dlg:not(#_shr):not(#_st){left:12px!important
 @media (min-width:700px) and (max-width:900px){.si2-t{max-width:45%}.si2-t h1{font-size:32px}.si2-r{width:min(420px,52%)}}
 .ul .pad{grid-template-columns:repeat(3,66px);gap:10px 16px}.ul .pad button{height:60px;font-family:var(--sans);font-weight:600;font-size:24px}
 .ul-me b{font-size:24px}.ul .pins{margin:2px 0 4px}
+
+/* ---- one app (Thảo 29 Dec): the staff side wears the customer app's frame on every device ----
+   no plum side rail; the same floating pill tab bar at the bottom; the same header (small caps crumb, serif title, round glass buttons) */
+html body .ss:not(#_ss){grid-template-columns:minmax(0,1fr)!important}
+html body .ss .srail:not(#_ss){display:none!important}
+html body .smain:not(#_ss){position:relative}
+html body .ss .stab:not(#_ss){display:flex!important;position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:20;width:min(470px,calc(100% - 32px));gap:0;padding:8px!important;border-radius:34px;border:1px solid rgb(255 255 255/.95)!important;background:linear-gradient(100deg,rgb(255 255 255/.94),rgb(255 252 253/.9));box-shadow:0 0 0 1px rgb(43 26 43/.07),inset 0 1px 0 #fff,0 14px 34px -10px rgb(43 26 43/.3),0 2px 6px -2px rgb(43 26 43/.1);backdrop-filter:blur(18px)}
+html body .ss .stab .sn:not(#_ss){flex:1;width:auto;min-height:58px;padding:8px 4px;gap:4px;border-radius:27px;font-size:11px;font-weight:700;color:var(--mut);background:none;display:grid;justify-items:center;align-content:center}
+html body .ss .stab .sn.on:not(#_ss){background:var(--rsoft);color:var(--rink);box-shadow:0 0 0 1px color-mix(in srgb,var(--rose) 14%,transparent)}
+html body .ss .stab .sn svg{width:26px;height:26px}
+html body .ss .sview:not(#_ss){padding-bottom:120px!important}
+html body .ss .stop:not(#_ss){border-bottom:0!important;background:transparent!important;padding:calc(14px + var(--sat,0px)) 24px 8px!important}
+html body .ss .stop .crumb:not(#_ss){font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+html body .ss .stop h1:not(#_ss){font:400 22px/1.1 var(--serif);letter-spacing:-.015em}
+html body .ss .stop .ibtn:not(#_ss){width:44px;height:44px;border-radius:50%;border:0;background:rgb(255 255 255/.66);box-shadow:0 8px 18px -12px rgb(80 30 70/.4),0 0 0 1px rgb(43 26 43/.06)}
 </style>
 </head>
 <body>
