@@ -27,18 +27,12 @@ const HC = (() => {
     const find = h => secs.find(s => (s.querySelector('h2') || {}).textContent === h);
     const start = find('Start here'), what = find('What you can do in BeaHub'), hand = find('Need a hand?');
     const intro = secs[0].querySelector('p'), fig = secs[0].querySelector('figure');
-    const VIS = [
-      `<figure class="lv-tab"><img src="/assets/help/t-c09.webp" alt="" loading="lazy"></figure>`,
-      `<figure class="lv-tab"><img src="/assets/help/t-c23.webp" alt="" loading="lazy"></figure><figure class="lv-ph r"><img src="/assets/help/s02.webp" alt="" loading="lazy"></figure>`,
-      `<figure class="lv-ph p1"><img src="/assets/help/c09.webp" alt="" loading="lazy"></figure><figure class="lv-ph p2"><img src="/assets/help/s02.webp" alt="" loading="lazy"></figure><figure class="lv-ph p3"><img src="/assets/help/c50.webp" alt="" loading="lazy"></figure>`,
-      `<figure class="lv-tab"><img src="/assets/help/t-c57.webp" alt="" loading="lazy"></figure><figure class="lv-ph r"><img src="/assets/help/s07.webp" alt="" loading="lazy"></figure>`];
     const CI = ['spark', 'cal', 'device', 'wallet'];
     const rows = start ? [...start.querySelectorAll('li')].map((li, k) => {
       const b = li.querySelector('b'), links = [...li.querySelectorAll('a')];
       const desc = li.innerHTML.replace(/<b>.*?<\/b>/, '').replace(/<a[\s\S]*$/, '').trim();
-      return `<article class="lf${k % 2 ? ' flip' : ''}"><div class="lf-t"><span class="lf-n">${icon(CI[k] || 'info', 22)}</span><h3>${b ? b.textContent : ''}</h3><p>${desc}</p>
-        <div class="lf-l">${links.map((a, i) => `<a class="${i ? 'lf-s' : 'hbtn pri'}" href="${a.getAttribute('href')}" data-h="${a.dataset.h}"><span>${a.textContent}</span>${i ? `<i>${icon('arrow', 12)}</i>` : icon('arrow', 16)}</a>`).join('')}</div></div>
-        <div class="lf-v" aria-hidden="true">${VIS[k] || ''}</div></article>`;
+      return `<article class="st"><span class="st-ic">${icon(CI[k] || 'info', 28)}</span><h3>${b ? b.textContent : ''}</h3><p>${desc}</p>
+        <div class="st-l">${links.map(a => `<a href="${a.getAttribute('href')}" data-h="${a.dataset.h}"><span>${a.textContent}</span>${icon('right', 14)}</a>`).join('')}</div></article>`;
     }).join('') : '';
     const head = what ? [...what.querySelectorAll('thead th')].map(x => x.textContent) : ['', ''];
     const tasks = what ? [...what.querySelectorAll('tbody tr')].map(tr => {
@@ -52,13 +46,13 @@ const HC = (() => {
         <p class="lh-lead">${p.lead}</p>
         <p class="lh-sub">${intro ? intro.innerHTML : ''}</p>
         <button class="hbig" data-act="search" aria-label="Search">${icon('search', 22)}<span>Search</span><kbd>⌘K</kbd></button>
-      </div>
-      <div class="lh-v">
-        <figure class="lh-tab"><img src="${fig ? fig.querySelector('img').getAttribute('src') : '/assets/help/t-c09.webp'}" alt="${fig ? fig.querySelector('img').alt : ''}"></figure>
-        <figure class="lh-ph a" aria-hidden="true"><img src="/assets/help/s02.webp" alt=""></figure>
-        <figure class="lh-ph b" aria-hidden="true"><img src="/assets/help/c26.webp" alt=""></figure>
       </div></section>
-      <section class="ls"><div class="ls-h"><h2>${start ? start.querySelector('h2').textContent : ''}</h2></div>${rows}</section>
+      <section class="ls show"><figure class="show-p"><div class="lh-v">
+        <div class="lh-tab"><img src="${fig ? fig.querySelector('img').getAttribute('src') : '/assets/help/t-c09.webp'}" alt="${fig ? fig.querySelector('img').alt : ''}"></div>
+        <div class="lh-ph a" aria-hidden="true"><img src="/assets/help/s02.webp" alt=""></div>
+        <div class="lh-ph b" aria-hidden="true"><img src="/assets/help/c26.webp" alt=""></div>
+      </div></figure>${fig ? `<p class="show-cap">${fig.querySelector('img').alt}</p>` : ''}</section>
+      <section class="ls"><div class="ls-h"><h2>${start ? start.querySelector('h2').textContent : ''}</h2></div><div class="st-g">${rows}</div></section>
       <section class="ls"><div class="ls-h"><h2>${what ? what.querySelector('h2').textContent : ''}</h2></div><div class="tk-card"><div class="tk-hd"><span>${head[0]}</span><span>${head[1]}</span><span>${head[0]}</span><span>${head[1]}</span></div><div class="tk-g">${tasks}</div></div></section>
       ${hand ? `<section class="ls">${helpBand(hand)}</section>` : ''}
       ${foot()}
@@ -157,7 +151,7 @@ const HC = (() => {
     const a = document.querySelector('.hgrid>.hn a.on'), nv = a && a.closest('.hn'); if (nv) nv.scrollTop = a.offsetTop - nv.clientHeight / 2;
   }
   // Scroll reveal on every page: blocks fade and rise into place as they enter the screen, siblings one after another.
-  const RV = '.lh-in>*,.ls-h,.lf-t>*,.lf-v,.hband,.tk-card,.hbody .hb>h2,.hbody .hb>h3,.hbody .hb>p,.hbody .hb>.ht,.hbody .hb>.hc,.hbody .hb>.hchips,.hbody .hb>.hf,.hb-t>:not(ul):not(ol),.hb-f>.hf,.hl>li,.hs>li,.hpn,.hfoot,.cx-hero,.cx-g>*,.cx-og>*,.cx-wg>*,.cx-mail';
+  const RV = '.ls-h,.st,.show-p,.hband,.tk-card,.hbody .hb>h2,.hbody .hb>h3,.hbody .hb>p,.hbody .hb>.ht,.hbody .hb>.hc,.hbody .hb>.hchips,.hbody .hb>.hf,.hb-t>:not(ul):not(ol),.hb-f>.hf,.hl>li,.hs>li,.hpn,.hfoot,.cx-hero,.cx-g>*,.cx-og>*,.cx-wg>*,.cx-mail';
   function reveal() {
     document.querySelectorAll(RV).forEach(e => { if (!e.closest('.rv') || e.classList.contains('rv')) e.classList.add('rv'); });
     document.querySelectorAll('.hf.rv').forEach(e => e.classList.add('rv-z'));

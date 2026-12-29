@@ -907,3 +907,62 @@ html{scrollbar-color:rgb(43 26 43/.18) transparent}
   .tk-ic{grid-row:1/3}
   .tk-hd span:nth-child(2){display:none}
 }
+
+/* ---------- Home v3 (29 Dec), after Airbnb / Apple / Fresha / Shopify help centres ----------
+   Airbnb + Shopify: the hero is a white sheet with a round bottom edge and one wide search field as the focus.
+   Fresha: the product shown on a brand-colour stage. Apple: entry points as even tiles with one clear icon each. */
+.is-home{background:var(--bg)}
+.lnd .lh{max-width:none;margin:0;padding:72px 32px 64px;background:var(--surf);border-radius:0 0 40px 40px;box-shadow:0 1px 0 var(--line),0 30px 60px -50px rgb(43 26 43/.25)}
+.lnd .lh-in{max-width:760px}
+.lnd .lh h1{font-size:52px;margin-bottom:16px}
+.lnd .lh-lead{font-size:17px;max-width:620px;color:var(--ink)}
+.lnd .lh-sub{max-width:560px;margin-bottom:32px}
+.lnd .lh .hbig{max-width:640px;height:58px;font-size:15px;padding:0 12px 0 22px;background:var(--bg);border-color:var(--line);box-shadow:none}
+.lnd .lh .hbig:hover{background:var(--surf);box-shadow:0 16px 40px -24px rgb(43 26 43/.4)}
+/* product stage */
+.show{margin-top:48px!important}
+.show-p{margin:0;position:relative;border-radius:32px;overflow:hidden;background:linear-gradient(160deg,#3D2540 0%,var(--plum) 55%,#22141F 100%);padding:48px 0 0}
+.show-p .lh-v{height:430px;margin:0}
+.show-p .lh-v::after{display:none}
+.show-p .lh-tab{width:660px;margin-left:-330px;top:0;padding:8px;border-radius:26px 26px 0 0;box-shadow:0 -10px 60px -20px rgb(0 0 0/.6),0 0 0 1px #4a3346;background:#141316}
+.show-p .lh-tab img{display:block;width:100%;border-radius:18px 18px 0 0}
+.show-p .lh-ph{width:150px;padding:5px;border-radius:28px;background:#141316;box-shadow:0 30px 60px -20px rgb(0 0 0/.6),0 0 0 1px #4a3346}
+.show-p .lh-ph img{display:block;width:100%;border-radius:23px}
+.show-p .lh-ph.a{left:calc(50% - 420px);top:90px;rotate:-5deg}
+.show-p .lh-ph.b{right:calc(50% - 420px);top:110px;rotate:5deg}
+.show-cap{text-align:center;margin:14px 0 0;font:400 14px var(--serif);letter-spacing:.03em;color:var(--mut)}
+/* Start here tiles */
+.st-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.st{background:var(--surf);border:1px solid var(--line);border-radius:22px;padding:28px 22px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:var(--lift);transition:box-shadow .3s,border-color .3s}
+.st:hover{box-shadow:0 24px 48px -28px rgb(43 26 43/.4);border-color:#DCCFC7}
+.st.rv.in:hover{transform:translateY(-3px)}
+.st-ic{width:60px;height:60px;border-radius:18px;background:linear-gradient(145deg,#FDF1F6,#F2F8EA);display:grid;place-items:center;color:var(--rink);--t1:#C7E3A6;margin-bottom:16px;box-shadow:inset 0 0 0 1px rgb(206 58 122/.08)}
+.st h3{margin:0 0 6px;font:400 20px/1.25 var(--serif);color:var(--ink)}
+.st p{margin:0 0 16px;font-size:13.5px;line-height:1.55;color:var(--mut);flex:1}
+.st-l{width:100%;display:grid;border-top:1px solid var(--div)}
+.st-l a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 4px;border-bottom:1px solid var(--div);font-size:13.5px;font-weight:600;color:var(--ink);text-align:left;transition:color .2s}
+.st-l a:last-child{border-bottom:0}
+.st-l a svg{color:#B9AFB3;transition:transform .2s var(--ease),color .2s}
+.st-l a:hover{color:var(--rink)}.st-l a:hover svg{color:var(--leafl);transform:translateX(2px)}
+@media (max-width:1240px){.st-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1060px){
+  .lnd .lh h1{font-size:44px}
+  .show-p .lh-v{height:360px}.show-p .lh-tab{width:540px;margin-left:-270px}
+  .show-p .lh-ph{width:124px}.show-p .lh-ph.a{left:calc(50% - 350px)}.show-p .lh-ph.b{right:calc(50% - 350px)}
+}
+@media (max-width:700px){
+  .lnd .lh{padding:40px 16px 36px;border-radius:0 0 28px 28px}
+  .lnd .lh h1{font-size:34px}
+  .lnd .lh-lead{font-size:15px}
+  .lnd .lh .hbig{height:50px}
+  .show{margin-top:32px!important}
+  .show-p{border-radius:22px;padding-top:28px}
+  .show-p .lh-v{height:220px}
+  .show-p .lh-tab{width:340px;margin-left:-170px;padding:5px;border-radius:16px 16px 0 0}.show-p .lh-tab img{border-radius:11px 11px 0 0}
+  .show-p .lh-ph{width:88px;padding:3px;border-radius:18px}.show-p .lh-ph img{border-radius:15px}
+  .show-p .lh-ph.a{left:-6px;top:60px}.show-p .lh-ph.b{right:-6px;top:72px;display:block}
+  .st-g{grid-template-columns:1fr;gap:12px}
+  .st{padding:22px 18px 12px}
+}
+.is-home .htop{background:rgb(255 255 255/.9);border-bottom-color:transparent}
+.is-home .hsearch{visibility:hidden}
