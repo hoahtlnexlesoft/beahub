@@ -71,7 +71,7 @@ ACT.retryS = (_, el) => { el.innerHTML = '<span class="spin"></span>Checking…'
 screen('s16', GS, 'Day off', {
   nav: 'today', title: 'Sunday', crumb: '5 April',
   render: () => { let k = TK + 2; while (!shiftOf(k)) k++; const l = dayAp(k), days = [7, 8, 9, 10, 11, 12, 13], tot = days.reduce((s, d) => { const x = shiftOf(d); return s + (x ? x[1] - x[0] : 0); }, 0), h = m => (m / 60 + 11) % 12 + 1;
-    return `<div class="do2"><div class="card do-e">${empty('sun', 'Enjoy your day off', 'You have no shift and no bookings today.')}</div>
+    return `<div class="do2"><div class="card do-e">${empty('moon', 'Enjoy your day off', 'You have no shift and no bookings today.')}</div>
       <div class="card xvc"><div class="vc-h"><h3>Your next shift</h3><b>${dL(k)}, ${dS(k)}</b></div><b class="sd-t">${shT(shiftOf(k))}</b><ul class="do-l">${l.slice(0, 4).map(a => `<li><time>${hm(a.start)}</time><span><b>${cl(a.client).name}</b><small>${items(a)}</small></span></li>`).join('')}</ul></div></div>
     <div class="wk do-w"><div class="vc-h"><h3>Next week</h3><span class="mut sm">${days.filter(d => shiftOf(d)).length} shifts · ${hrs(tot).replace(' 00m', '')}</span></div><div class="wk-d">${days.map(d => { const x = shiftOf(d); return `<button aria-label="${dL(d)} ${dS(d)}, ${x ? shT(x) : 'day off'}" class="${x ? '' : 'off'}" data-act="dayGo:${d}"><small>${dW(d)}</small><b>${dayD(d).getDate()}</b><span>${x ? `${h(x[0])}–${h(x[1])}` : 'Off'}</span></button>`; }).join('')}</div></div>`; }
 });
