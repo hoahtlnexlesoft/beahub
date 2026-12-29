@@ -411,12 +411,15 @@ const hashFor = id => { const n = nameOf(id); return '#' + (DSLUG[st.dk] ? DSLUG
 // (the staff rail is plum on the left while the page on the right is ivory).
 const DARK_UNDER = '.srail,.obx,.auth .pane,.auth-hero,.sph,.spl2,.spl3,.spl5,.spv,.ihero,.scrim';
 function darkUnder(doc, x) {
-  const y = 10;
+  const w = doc.defaultView, lum = c => c[0] * .299 + c[1] * .587 + c[2] * .114;
+  const y = Math.max(10, (parseFloat(w.getComputedStyle(doc.body).getPropertyValue('--sat') || w.getComputedStyle(doc.documentElement).getPropertyValue('--sat')) || 20) / 2); // the middle of the status bar
+  const cols = s => (s.match(/(?:rgba?|color)\([^)]*\)/g) || []).map(t => { const c = (t.replace('srgb', '').match(/[\d.]+/g) || []).map(Number); if (t.startsWith('color(')) c.splice(0, 3, ...c.slice(0, 3).map(v => v * 255)); return c; }).filter(c => c.length === 3 || c[3] > .6);
   for (const e of doc.elementsFromPoint(x, y)) {
     if (e.matches(DARK_UNDER) || (e.tagName === 'IMG' && e.closest(DARK_UNDER))) return true;
-    const bg = doc.defaultView.getComputedStyle(e).backgroundColor, c = (bg.match(/[\d.]+/g) || []).map(Number);
-    if (bg.startsWith('color(')) { c.splice(0, 3, ...c.slice(0, 3).map(v => v * 255)); } // color(srgb r g b / a) uses 0–1 channels
-    if (c.length === 3 || c[3] > .6) return (c[0] * .299 + c[1] * .587 + c[2] * .114) < 120;
+    const cs = w.getComputedStyle(e);
+    if (e.tagName === 'IMG') { let p = e.parentElement; for (let n = 0; p && n < 4; n++, p = p.parentElement) if (lum(cols(w.getComputedStyle(p).color)[0] || [0, 0, 0]) > 200) return true; continue; } // a photo that carries white text is a dark one
+    const g = cols(cs.backgroundImage); if (g.length) return g.reduce((s, c) => s + lum(c), 0) / g.length < 120; // a gradient: the average of its solid colours
+    const bg = cols(cs.backgroundColor); if (bg.length) return lum(bg[0]) < 120;
   }
   return [...doc.querySelectorAll('.sph,.spl2,.spl3,.spl5,.spv')].some(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.top <= y && r.left <= x && r.right >= x; });
 }

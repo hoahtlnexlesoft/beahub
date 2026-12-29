@@ -202,6 +202,6 @@ function glassHeader() {
   const fit = () => { const h = tp.offsetHeight, t0 = tp.getBoundingClientRect().top;
     const low = Math.max(0, ...[...tp.querySelectorAll('*')].filter(e => e.matches('button,a,input') || (!e.closest('svg') && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))).map(e => e.getBoundingClientRect()).filter(r => r.width && r.height).map(r => r.bottom - t0)); m.style.setProperty('--hh', h + 'px'); v.style.paddingTop = (low ? low / (tp.currentCSSZoom || 1) + gap() : h + +v.dataset.pt) + 'px'; v.style.scrollPaddingTop = h + 'px'; m.style.setProperty('--vt', v.style.paddingTop); };
   fit(); if (!tp._ro) { tp._ro = new ResizeObserver(fit); tp._ro.observe(tp); }
-  const on = () => m.classList.toggle('scrolled', v.scrollTop > 4 || [...v.querySelectorAll('.md2>*')].some(e => e.scrollTop > 4)); // list + detail: each side scrolls on its own
+  const on = () => { const h = m.querySelector(':scope>.top'); if (h) headScroll(h, v, m); };
   on(); if (!v._gh) { v._gh = 1; v.addEventListener('scroll', on, { passive: true, capture: true }); } // once per page, not once per redraw
 }

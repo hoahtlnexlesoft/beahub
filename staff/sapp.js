@@ -29,7 +29,7 @@
     if (v && anim) v.classList.add('enter');
     const hd = app.querySelector('.stop'), sm = app.querySelector('.smain');
     if (v && hd) { // content runs under the header and melts away, as in the customer app
-      const fit = () => sm.style.setProperty('--hh', hd.offsetHeight + 'px'), on = () => sm.classList.toggle('scrolled', v.scrollTop > 4);
+      const fit = () => sm.style.setProperty('--hh', hd.offsetHeight + 'px'), on = () => headScroll(hd, v, sm);
       fit(); new ResizeObserver(fit).observe(hd); v.addEventListener('scroll', on, { passive: true }); requestAnimationFrame(on);
     }
     if (v && keep) v.scrollTop = keep;
