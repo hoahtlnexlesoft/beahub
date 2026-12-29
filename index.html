@@ -441,7 +441,9 @@ function ui() {
   document.body.classList.toggle('grid', st.view === 'grid');
   const L = LISTS[st.app] || [], r = L.find(x => x[0] === st.id) || [st.id, '', ''];
   $('cnt').textContent = `screen: ${L.length}`;
-  $('open').href = APPS[st.app].live + '#' + st.id;
+  // Open live always opens a new browser tab on the live site (inside the Claude preview a relative link would stay in the sandbox)
+  { const local = /(^|\.)vercel\.app$|^localhost$|^127\./.test(location.hostname), path = '/' + ({ customer: 'app', staff: 'staff', help: 'help' }[st.app] || 'app');
+    $('open').href = (local ? location.origin : 'https://beahub.vercel.app') + path + '#' + st.id; }
 }
 document.querySelector('.panel').addEventListener('click', e => {
   const a = e.target.closest('[data-app]'), d = e.target.closest('[data-dk]');
@@ -456,6 +458,7 @@ function list() {
   $('list').querySelector('.on')?.scrollIntoView({ block: 'nearest' });
 }
 $('list').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) pick(b.dataset.id); });
+$('open').addEventListener('click', e => { const w = window.open($('open').href, '_blank'); if (w) { e.preventDefault(); try { w.opener = null; } catch (err) {} } });
 $('q').addEventListener('input', list);
 function pick(id) { st.id = id; save(); history.replaceState(null, '', hashFor(id)); if (st.view === 'grid') { st.view = 'single'; } go(); list(); }
 function go() { mount(); if (st.view === 'grid') grid(); }
