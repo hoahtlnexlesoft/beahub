@@ -8179,3 +8179,12 @@ html body .ss .stab .lv:not(#_lv){box-shadow:0 0 0 2px #fff!important}
 /* S11: the settings link is a proper row card, with room around it */
 html body .ss .nt-set:not(#_n){display:flex;align-items:center;gap:14px;width:100%;margin-top:4px;padding:16px 18px!important;border-radius:20px;text-align:left;background:var(--surf);border:1px solid var(--line)}
 .nt-set .ps-i{flex:none}.nt-set-t{flex:1;display:grid;gap:2px;min-width:0}.nt-set-t b{font-size:15px}.nt-set-t span{font-size:13px;color:var(--mut)}.nt-set>svg:last-child{color:var(--mut);flex:none}
+
+/* ===== header shortcuts in one glass capsule (Triet 29 Dec: "cho 2 icon này giảm không gian"): 40 between icons instead of 60, still 44 tall to tap ===== */
+.hd-ac{flex:none;display:flex;height:44px;padding:0 2px;border-radius:22px;background:var(--surf);box-shadow:var(--sh);position:relative;z-index:1}
+html body .top .hd-ac .ibtn:not(#_hd):not(#_ss):not(#_a){width:40px!important;height:44px!important;border:0!important;border-radius:20px!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body .top .hd-ac .ibtn:not(#_hd):not(#_ss):not(#_a) svg.i{width:21px!important;height:21px!important}
+html body .top .hd-ac .ibtn:not(#_hd) .dot{top:11px;right:9px}html body .top .hd-ac .bcnt:not(#_hd){top:3px;right:0;min-width:17px;height:17px;font-size:11px}
+html body .top .hd-ac .ibtn:not(#_hd):hover svg.i{opacity:.7}
+html body .main.gh.scrolled>.top .hd-ac{background:rgb(255 255 255/.9);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);box-shadow:0 8px 20px -10px rgb(43 26 43/.45),inset 0 0 0 1px rgb(255 255 255/.7)}
+@media (min-width:901px){body:not(.duo) .shell .top>.hd-ac{display:none}}
