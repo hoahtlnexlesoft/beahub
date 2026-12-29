@@ -55,7 +55,7 @@ screen('s01', GD, 'Staff sign-in', {
 });
 // the review page switches app; on its own the staff app opens the customer app
 ACT.toCustomer = () => { closeDlg(); try { if (parent !== window && parent.bhGo) return parent.bhGo('c04'); } catch (e) {} location.href = '../app/index.html#c04'; };
-ACT.account = () => { const s = stf(ME()); dialog(`<div class="row">${av(s, 52)}<span style="display:grid"><b style="font-size:18px">${s.name}</b><span class="mut sm">${s.role} · Downtown</span></span></div>
+ACT.account = () => { const s = stf(ME()); dialog(`<div class="acc-h">${av(s, 52)}<span><b style="font-size:18px">${s.name}</b><span class="mut sm">${s.role} · Downtown</span></span></div>
   <div class="list">${li('lock', 'Lock screen', 'Stay signed in, unlock with your PIN', ic('right', 18), { act: 'lockNow' })}${li('user', 'Switch to customer app', 'Opens the customer sign-in', ic('right', 18), { act: 'toCustomer' })}</div>
   ${btn('Log out', { full: true, ic: 'out', act: 'logout' })}`); };
 ACT.lockNow = () => { closeDlg(); go('s01'); };
