@@ -1,5 +1,5 @@
 /* ===== Page motion (js/motion.js, Triet 29 Dec): skeleton of the coming page, then blocks rise into place ===== */
-.mo-sk{position:absolute;z-index:4;overflow:hidden;pointer-events:none;background:light-dark(#F7F5F6,#121014);--a:light-dark(#EAE5E8,#2A252C);--b:light-dark(#F5F2F4,#373139)}
+.mo-sk{position:absolute;z-index:4;overflow:hidden;pointer-events:none;}
 .mo-sk::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,light-dark(rgb(255 255 255/.7),rgb(255 255 255/.06)) 50%,transparent 65%);transform:translateX(-100%);animation:mo-w 1.25s ease-in-out infinite}
 .mo-sk i{position:absolute;display:block;background:light-dark(#EAE5E8,#2A252C)}
 .mo-sk .b{background:light-dark(#EFEAED,#2E2830)}
@@ -8,7 +8,7 @@
 .mo-sk .g{background:light-dark(rgb(255 255 255/.34),rgb(255 255 255/.06))}
 .mo-sk .l{background:light-dark(rgb(255 255 255/.6),rgb(255 255 255/.12))}
 @keyframes mo-w{to{transform:translateX(100%)}}
-.mo-wait{isolation:isolate}
+.mo-wait{isolation:isolate}.mo-wait>*{opacity:0!important} /* the page's own background stays, only its content waits */
 .mo-wait,.mo-wait *,.mo-wait *::before,.mo-wait *::after{animation-play-state:paused!important}
 .mo.enter>*{animation:none!important}
 /* before the first page is drawn: the BeaHub mark, breathing */

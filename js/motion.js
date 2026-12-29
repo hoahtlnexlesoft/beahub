@@ -18,7 +18,6 @@ const Motion = (() => {
     box.style.cssText = 'left:0;top:0;width:100px;height:1px'; host.parentElement.append(box);
     const o = box.getBoundingClientRect(), z = o.width / 100 || 1; // the Duo page is zoomed: measure the scale instead of guessing it
     const out = [], darks = []; let n = 0, clip = null;
-    { let e = host, c; while (e && clear(c = getComputedStyle(e).backgroundColor)) e = e.parentElement; if (e) box.dataset.bg = c; }
     const cut = r => { if (!clip) return r; const c = clip, q = { left: Math.max(r.left, c.left), top: Math.max(r.top, c.top), right: Math.min(r.right, c.right), bottom: Math.min(r.bottom, c.bottom) }; q.width = q.right - q.left; q.height = q.bottom - q.top; return q; };
     const put = (r, rad, k) => { r = cut(r);
       if (n > 340 || r.bottom < T || r.top > B || r.right < L || r.left > R || r.width < 3 || r.height < 3) return; n++;
@@ -53,7 +52,7 @@ const Motion = (() => {
       text(e); for (const c of e.children) walk(c); clip = was;
     };
     [...host.children].forEach(walk);
-    box.style.cssText = `left:${(L - o.left) / z}px;top:${(T - o.top) / z}px;width:${(R - L) / z}px;height:${(B - T) / z}px;background:${box.dataset.bg || ''}`;
+    box.style.cssText = `left:${(L - o.left) / z}px;top:${(T - o.top) / z}px;width:${(R - L) / z}px;height:${(B - T) / z}px`;
     box.innerHTML = out.join('');
     return n > 2 ? box : (box.remove(), null);
   }
