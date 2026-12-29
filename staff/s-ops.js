@@ -5,7 +5,7 @@ screen('s08', GC, 'Clients', {
   nav: 'clients', title: 'Clients', crumb: 'Downtown · ' + CL.length + ' clients',
   render: () => {
     const f = curF('cl', 'All'), q = (ST.clq || '').toLowerCase();
-    const rows = CL.filter(c => (f === 'All' || c.tag === f || (f === 'Today' && AP.some(a => a.client === c.id))) && (!q || (c.name + c.phone).toLowerCase().includes(q)));
+    const rows = CL.filter(c => (f === 'All' || c.tag === f || (f === 'Today' && MY().some(a => a.client === c.id))) && (!q || (c.name + c.phone).toLowerCase().includes(q)));
     return `<div class="between"><label class="sbox" style="display:flex;width:min(380px,100%)">${ic('search', 18)}<input id="clq" placeholder="Search name or phone" value="${esc(ST.clq || '')}" aria-label="Search clients"></label>${chips(['All', 'Today', 'VIP', 'New'], 'cl', 'All')}${btn('Add client', { ic: 'plus', act: 'nbNewC' })}</div>
     <div class="card" style="padding:4px 8px;overflow-x:auto"><table class="tbl"><thead><tr><th>Client</th><th class="hide-n">Phone</th><th>Last visit</th><th>Visits</th><th>Spent</th><th>Points</th></tr></thead><tbody>
       ${rows.map(c => `<tr class="click" data-act="openClient:${c.id}"><td><span class="row" style="gap:10px">${avc(c, 36)}<b>${c.name}</b>${c.tag ? tag(c.tag, c.tag === 'VIP' ? 'gold' : 'ok') : ''}</span></td><td class="hide-n mut">${c.phone}</td><td>${c.last}</td><td>${c.visits}</td><td>${money(c.spent).replace('.00', '')}</td><td>${c.pts.toLocaleString('en-US')}</td></tr>`).join('') || `<tr><td colspan="6">${empty('user', 'No clients found', 'Try another name or phone number.')}</td></tr>`}
@@ -13,12 +13,12 @@ screen('s08', GC, 'Clients', {
   },
   mount: () => { const i = document.getElementById('clq'); i && i.addEventListener('input', () => { ST.clq = i.value; rerender(); const n = document.getElementById('clq'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }); }
 });
-ACT.nbNewC = () => { ST.newb = { client: null, items: ['cut'], staff: 'er', time: null }; ACT.nbNew(); };
+ACT.nbNewC = () => { ST.newb = { client: null, items: ['cut'], staff: ME(), time: null }; ACT.nbNew(); };
 
 screen('s09', GC, 'Client profile', {
   nav: 'clients', title: 'Client', crumb: 'Clients',
   render: () => {
-    const c = cl(ST.client) || CL[0], up = AP.filter(a => a.client === c.id && !['paid', 'cancelled', 'noshow'].includes(a.st));
+    const c = cl(ST.client) || CL[0], up = MY().filter(a => a.client === c.id && !['paid', 'cancelled', 'noshow'].includes(a.st));
     const t = curT('cp', 'Visits');
     return `<section class="hero" style="grid-template-columns:auto 1fr auto;align-items:center;min-height:0">${avc(c, 96)}<div class="col" style="gap:8px"><div class="row">${c.tag ? tag(c.tag, c.tag === 'VIP' ? 'gold' : 'ok') : ''}<span style="color:#D9C6D3;font-size:13px">Client since 2024 · Downtown</span></div><h1>${c.name}</h1><p style="color:#D9C6D3">${c.phone}</p></div>
       <div class="col">${btn('Book', { ic: 'cal', act: `bookFor:${c.id}` })}${btn('Text', { k: 'lite', ic: 'chat', act: `msg:${c.id}` })}</div></section>
@@ -27,11 +27,11 @@ screen('s09', GC, 'Client profile', {
       ${t === 'Visits' ? `<div class="card" style="padding:6px 18px"><div class="list">${c.visits ? [['28 Mar', 'Color Treatment', 'Emily R.', 132.04], ['12 Feb', 'Glow Facial', 'Priya S.', 107.35], ['24 Jan', 'Haircut & Blowdry', 'Emily R.', 73.45]].slice(0, Math.min(3, c.visits)).map(([d, s, w, p]) => li('cal', s, `${d} · ${w} · ★★★★★`, `<b>${money(p)}</b>`)).join('') : empty('cal', 'No visits yet', 'Their first visit will show here.')}</div></div>`
         : t === 'Purchases' ? `<div class="card" style="padding:6px 18px"><div class="list">${SO.filter(o => o.client === c.id).map(o => li('bag', o.id, `${o.at} · ${o.items.map(([i, q]) => q + ' × ' + prd(i).name).join(', ')}`, `<b>${money(o.total)}</b>`, { act: `openOrder:${o.id}` })).join('') || empty('bag', 'No shop orders', 'Products they buy in the app or at the desk show here.')}</div></div>`
           : `<div class="card col"><textarea class="inp" placeholder="Preferences, formulas, allergies…">${esc(c.note)}</textarea>${btn('Save note', { sm: true, k: 'ghost', act: 'toast:Note saved|Visible to the whole team|doc' })}</div>`}
-    </div><aside class="side"><div class="card"><h3 style="margin-bottom:6px">Upcoming</h3>${up.map(a => `<button class="li" data-act="sel:${a.id}"><span class="ico rose">${ic('cal')}</span><span class="t"><b>Today · ${hm(a.start)}</b><span>${a.items.map(i => svc(i).name).join(' + ')} · ${stf(a.staff).name}</span></span>${stTag(a.st)}</button>`).join('') || '<p class="mut sm">Nothing booked.</p>'}</div>
+    </div><aside class="side"><div class="card"><h3 style="margin-bottom:6px">Upcoming</h3>${up.map(a => `<button class="li" data-act="sel:${a.id}"><span class="ico rose">${ic('cal')}</span><span class="t"><b>Today · ${hm(a.start)}</b><span>${a.items.map(i => svc(i).name).join(' + ')}</span></span>${stTag(a.st)}</button>`).join('') || '<p class="mut sm">Nothing booked.</p>'}</div>
       ${c.note ? `<div class="card col"><span class="eyebrow">Team note</span><p>${c.note}</p></div>` : ''}</aside></div>`;
   }
 });
-ACT.bookFor = id => { ST.newb = { client: id, items: ['cut'], staff: 'er', time: null }; S.tab.nbk = 'Booking'; go('s05'); };
+ACT.bookFor = id => { ST.newb = { client: id, items: ['cut'], staff: ME(), time: null }; S.tab.nbk = 'Booking'; go('s05'); };
 
 // orders
 ACT.openOrder = id => { ST.order = id; go('s10'); };
@@ -70,7 +70,7 @@ screen('s12', GM, 'Team & shifts', {
   render: () => {
     const days = ['Mon 30', 'Tue 31', 'Wed 1', 'Thu 2', 'Fri 3', 'Sat 4', 'Sun 5'];
     const sh = { er: ['9–5', '9–5', 'Off', '10–6', '10–6', '9–5', 'Off'], ml: ['Off', '10–6', '10–6', '10–6', '9–5', '9–5', 'Off'], ps: ['9–5', 'Off', '9–5', '9–5', '12–8', '8–4', '10–5'], dk: ['12–8', '12–8', '12–8', 'Off', 'Off', '9–6', '10–5'] };
-    const busy = id => { const a = AP.find(x => x.staff === id && ['service', 'checked'].includes(x.st)); return a ? ['In service', 'rose', cl(a.client).name] : BREAKS.some(([s, b, d]) => s === id && NOW >= b && NOW < b + d) ? ['On break', 'gold', ''] : ['Free now', 'ok', 'Next ' + hm((AP.filter(x => x.staff === id && x.start > NOW).sort((p, q) => p.start - q.start)[0] || {}).start || T(17))]; };
+    const busy = id => { const a = AP.find(x => x.staff === id && ['service', 'checked'].includes(x.st)); return a ? ['Serving', 'rose', 'With a client'] : BREAKS.some(([s, b, d]) => s === id && NOW >= b && NOW < b + d) ? ['On break', 'gold', ''] : ['Free now', 'ok', 'Next ' + hm((AP.filter(x => x.staff === id && x.start > NOW).sort((p, q) => p.start - q.start)[0] || {}).start || T(17))]; };
     return `<div class="g4">${D.staff.map(s => { const [l, k, d] = busy(s.id), n = AP.filter(a => a.staff === s.id && !['cancelled', 'noshow'].includes(a.st)), mins = n.reduce((x, a) => x + a.dur, 0); return `<article class="card col" style="gap:10px"><div class="row">${av(s, 48)}<span style="display:grid"><b>${s.name}</b><span class="mut sm">${s.role}</span></span></div>${tag(l, k)}<span class="mut sm">${d || '&nbsp;'}</span><div class="col" style="gap:4px"><div class="between xs mut"><span>Booked today</span><span>${Math.round(mins / 480 * 100)}%</span></div><div class="bar"><i style="width:${Math.min(100, mins / 480 * 100)}%;background:var(--rose)"></i></div></div></article>`; }).join('')}</div>
     <div class="card" style="overflow-x:auto"><table class="tbl"><thead><tr><th>Specialist</th>${days.map(d => `<th style="${d === 'Sat 4' ? 'color:var(--rink)' : ''}">${d}</th>`).join('')}</tr></thead><tbody>${D.staff.map(s => `<tr><td><span class="row" style="gap:8px">${av(s, 30)}<b class="sm">${s.name}</b></span></td>${sh[s.id].map((x, k) => `<td><span class="shift" style="background:${x === 'Off' ? 'var(--surf2)' : k === 5 ? 'var(--rose)' : 'var(--rsoft)'};color:${x === 'Off' ? 'var(--mut)' : k === 5 ? '#fff' : 'var(--rink)'}">${x}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>
     <div class="row">${btn('Request time off', { k: 'ghost', ic: 'cal', act: 'toast:Request sent|Your manager will review it|cal' })}${btn('Swap a shift', { k: 'ghost', ic: 'refresh', act: 'toast:Swap request posted|Visible to the team|refresh' })}</div>`;
@@ -111,7 +111,7 @@ screen('s15', GM, 'Salon settings', {
     <div class="card row"><span class="ico ${ST.open ? 'leaf' : 'rose'}">${ic('store')}</span><span style="flex:1;display:grid"><b>${ST.open ? 'Open for bookings' : 'Closed right now'}</b><span class="mut sm">${ST.open ? 'Clients can book and check in from the app.' : 'Clients see “This salon is closed right now” and can only book future dates.'}</span></span><label class="sw"><input type="checkbox" id="open" ${ST.open ? 'checked' : ''} aria-label="Salon open"><i></i></label></div>
     <div class="card"><h3 style="margin-bottom:6px">Opening hours</h3>${D.hours.map(([d, h]) => `<div class="li"><span class="t"><b>${d}</b></span><span>${h}</span>${btn('Edit', { k: 'ghost', sm: true, act: 'toast:Hours editor|Changes apply from next week|clock' })}</div>`).join('')}</div>
     <div class="card"><h3 style="margin-bottom:6px">Booking rules</h3><div class="list">${li('shield', 'Free cancellation window', '24 hours before the visit', tag('24 h'))}${li('clock', 'Slot hold at review', 'Time held while the client confirms', tag('5 min'))}${li('qr', 'Check-in opens', 'Before the appointment', tag('2 h'))}${li('crown', 'Points rate', '1 point per $10 after tax and discounts', tag('1 / $10'))}</div></div>
-  </div><aside class="side"><div class="card col"><span class="eyebrow">This device</span><b>Front desk iPad</b><span class="mut sm">Signed in as ${ST.user} · auto-lock after 5 min</span>${btn('Lock now', { full: true, k: 'ink', ic: 'lock', go: 's01' })}</div><div class="card col"><span class="eyebrow">Location</span>${D.salons.map(s => opt(s.id === 'dt', s.name, s.addr, 'toast:Switch location|Ask a manager to move this device|store')).join('')}</div></aside></div>`,
+  </div><aside class="side"><div class="card col"><span class="eyebrow">This device</span><b>Salon iPad</b><span class="mut sm">Signed in as ${ST.user} · auto-lock after 5 min</span>${btn('Lock now', { full: true, k: 'ghost', ic: 'lock', go: 's01' })}${btn('Switch to customer app', { full: true, k: 'ghost', ic: 'user', act: 'toCustomer' })}${btn('Log out', { full: true, ic: 'out', act: 'logout' })}</div><div class="card col"><span class="eyebrow">Location</span>${D.salons.map(s => opt(s.id === 'dt', s.name, s.addr, 'toast:Switch location|Ask a manager to move this device|store')).join('')}</div></aside></div>`,
   mount: () => document.getElementById('open').addEventListener('change', e => { ST.open = e.target.checked; rerender(); toast(ST.open ? 'Salon open' : 'Salon closed', ST.open ? 'Bookings and check-in are live' : 'The app shows the closed notice', 'store'); })
 });
 

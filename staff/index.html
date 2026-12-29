@@ -47,7 +47,9 @@ body.native .screen{border-radius:0}body.native .sbar{display:none}body.native .
 .sn:hover{background:rgb(255 255 255/.06);color:#fff}
 .sn.on{background:rgb(255 255 255/.12);color:#fff}
 .sn .bd{position:absolute;top:6px;right:12px;min-width:18px;height:18px;border-radius:9px;background:var(--rose);color:#fff;font-size:10px;display:grid;place-items:center;padding:0 5px}
-.srail .me{margin-top:auto;border:0;padding:0;display:grid;justify-items:center;gap:6px;color:#C9B8C4;font-size:11px;font-weight:700}
+.sfoot .me>:first-child{position:relative;flex:none}
+.sfoot{margin-top:auto;padding-top:12px;display:grid;justify-items:center;gap:8px}
+.srail .me{border:0;padding:0;display:grid;justify-items:center;gap:6px;color:#C9B8C4;font-size:11px;font-weight:700}
 .smain{display:flex;flex-direction:column;min-height:0;height:100%}
 .stop{display:flex;align-items:center;gap:12px;padding:calc(12px + var(--sat,0px)) 24px 14px;border-bottom:1px solid var(--line);background:var(--bg)}
 .stop h1{font-size:26px}
@@ -59,6 +61,17 @@ body.native .screen{border-radius:0}body.native .sbar{display:none}body.native .
 .sw2{display:grid;gap:20px}
 /* calendar */
 .cal{display:grid;grid-template-columns:56px repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:20px;background:var(--surf);overflow:hidden}
+/* one specialist's day */
+.cal.mine{grid-template-columns:64px minmax(0,1fr)}
+.mine .tcol,.mine .col{margin:12px 0}
+.mine .ap{flex-direction:row;align-items:center;gap:12px;left:10px;right:12px;padding:8px 14px;font-size:13px;border-radius:14px}
+.mine .ap b{font-size:15px}.ap-t{flex:1;min-width:0;display:grid;gap:2px}.ap-t>*{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ap-t span{opacity:.8}
+.mine .ap.tall{align-items:flex-start;padding-top:14px}.mine .tall .ap-s{line-height:22px}
+.ap-s{flex:none;font-size:12px;font-weight:700}
+.mine .st-break{align-items:center}.mine .st-break b{font-size:13px}
+.st-f{display:flex;flex-wrap:wrap;gap:8px}
+.st-f .chip{display:inline-flex;align-items:center;gap:8px}.st-f i{width:9px;height:9px;border-radius:50%}.st-f small{font-size:12px;font-weight:700;opacity:.7}
+.dot-confirmed{background:#D43D80}.dot-checked{background:#4F8A2B}.dot-service{background:#1E1418}.dot-completed{background:#C77B16}.dot-paid{background:#8A8086}
 .cal .hd{position:sticky;top:0;z-index:3;background:var(--surf);border-bottom:1px solid var(--line);padding:10px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px}
 .cal .hd small{display:block;font-weight:600;color:var(--mut);font-size:11px}
 .cal .hd .ut{margin-left:auto;font-size:11px;color:var(--mut)}
@@ -70,12 +83,11 @@ body.native .screen{border-radius:0}body.native .sbar{display:none}body.native .
 .ap:hover{transform:translateY(-1px);box-shadow:var(--sh)}
 .ap b{font-size:13px}
 .ap.sel{box-shadow:0 0 0 2px var(--ink);z-index:2}
-.st-booked{background:var(--surf2);border-color:var(--mut)!important}
 .st-confirmed{background:var(--rsoft);border-color:var(--rose)!important}
 .st-checked{background:var(--gsoft);border-color:var(--gold)!important}
-.st-service{background:var(--plum);color:#fff;border-color:var(--rose)!important}
+.st-service{background:#1E1418;color:#fff;border-color:#D43D80!important}
 .st-completed{background:var(--wsoft);border-color:var(--warn)!important}
-.st-paid{background:var(--lsoft);border-color:var(--leaf)!important;opacity:.85}
+.st-paid{background:var(--surf2);border-color:#8A8086!important}
 .st-noshow,.st-cancelled{background:var(--bsoft);border-color:var(--bad)!important;opacity:.7}
 .st-break{background:repeating-linear-gradient(45deg,var(--surf2) 0 6px,transparent 6px 12px);border-color:var(--line)!important;color:var(--mut)}
 .now{position:absolute;left:0;right:0;height:2px;background:var(--rose);z-index:2}
@@ -88,8 +100,20 @@ body.native .screen{border-radius:0}body.native .sbar{display:none}body.native .
 .kpi b{font-family:var(--serif);font-size:30px;font-weight:500;line-height:1.1}
 .kpi span{font-size:12px;color:var(--mut);font-weight:700}
 .kpi em{font-style:normal;font-size:12px;font-weight:700;color:var(--link)}
-.tw{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.tw{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.72fr);gap:20px;align-items:start}
 .pane2{position:sticky;top:0;display:grid;gap:14px}
+html body .screen :is(.card,.side,.dlg) .btn.full:not(#_st):not(#_s2){width:100%!important;max-width:none!important}
+@media (orientation:portrait){.st-f .chip{padding-inline:12px;font-size:13px}.st-f{gap:6px}}
+html body .screen .dlg .row>.av:not(#_st){flex:none!important}
+/* sign-in */
+.si2{height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--bg)}
+.si2-l{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:calc(32px + var(--sat,0px)) 40px 40px;color:#fff;background:#18141A;isolation:isolate}
+.si2-l>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.si2-sh{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(18 13 17/.86) 0%,rgb(18 13 17/.62) 14%,rgb(18 13 17/.12) 36%,rgb(18 13 17/.2) 50%,rgb(18 13 17/.88) 100%)}
+.si2-t p{font-size:14px;font-weight:600;color:rgb(255 255 255/.86);margin:0 0 8px}.si2-t h1{font:500 42px/1.08 var(--serif);color:#fff;margin:0}
+.si2-r{display:grid;align-content:center;justify-items:center;gap:20px;padding:calc(24px + var(--sat,0px)) 24px 24px;overflow:auto}
+.si2-seg{width:min(280px,100%);display:grid!important;grid-template-columns:1fr 1fr}.si2-seg button{justify-content:center;text-align:center}
+.si2-w{display:flex;gap:12px}.si2-w button{display:grid;justify-items:center;gap:6px;padding:4px;font-size:13px;font-weight:600;color:var(--mut);opacity:.62;transition:opacity .2s}.si2-w .on{opacity:1;color:var(--ink)}
 .pad{display:grid;grid-template-columns:repeat(3,72px);gap:12px;justify-content:center}
 .pad button{height:72px;border-radius:50%;background:var(--surf);border:1px solid var(--line);font-family:var(--serif);font-size:28px;transition:transform .1s,background .2s}
 .pad button:active{transform:scale(.92);background:var(--rsoft)}

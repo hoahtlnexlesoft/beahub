@@ -1,6 +1,8 @@
 // Staff app sample data — Downtown salon, Saturday 4 April 2026 (all names and numbers are examples)
+// the five steps of a visit, in order (Thảo 29 Dec); no-show and cancelled are the two exits
+const FLOW = ['confirmed', 'checked', 'service', 'completed', 'paid'];
 const STATUS = {
-  booked: ['Booked', ''], confirmed: ['Confirmed', 'rose'], checked: ['Checked in', 'gold'], service: ['In service', 'rose'],
+  confirmed: ['Confirmed', 'rose'], checked: ['Check-in', 'gold'], service: ['Serving', 'ink'],
   completed: ['To pay', 'warn'], paid: ['Paid', 'ok'], noshow: ['No-show', 'bad'], cancelled: ['Cancelled', 'bad']
 };
 const NOW = 9 * 60 + 41; // 9:41 AM
@@ -22,17 +24,18 @@ const CL = [
   ['jl', 'James Lee', '(604) 555-0147', '', 60, 2, 70, '6 Feb', '', '#3C7414'],
   ['et', 'Ethan Wong', '(604) 555-0170', '', 95, 3, 195, '12 Mar', '', '#8C6A3B'],
   ['ls', 'Lucas Silva', '(604) 555-0131', '', 40, 1, 35, '20 Mar', '', '#D6377A'],
-  ['oc2', 'Owen Clark', '(604) 555-0199', '', 120, 4, 140, '15 Mar', '', '#5A3A57']
+  ['oc2', 'Owen Clark', '(604) 555-0199', '', 120, 4, 140, '15 Mar', '', '#5A3A57'],
+  ['rg', 'Ruby Green', '(604) 555-0184', '', 180, 5, 385, 'Today', '', '#B4245F']
 ].map(([id, name, phone, tag, pts, visits, spent, last, note, col]) => ({ id, name, phone, tag, pts, visits, spent, last, note, col }));
 const cl = id => CL.find(c => c.id === id);
 const ini = n => n.split(' ').map(x => x[0]).join('').slice(0, 2);
 const avc = (c, s = 40) => `<span class="ini" style="width:${s}px;height:${s}px;background:${c.col}22;color:${c.col};font-size:${Math.round(s / 2.9)}px">${ini(c.name)}</span>`;
 
 let AP = [
-  ['a1', 'er', 'lt', ['cut'], T(9), 'paid'], ['a2', 'er', 'sj', ['col'], T(10), 'confirmed'], ['a3', 'er', 'oc', ['cut'], T(12), 'booked'], ['a4', 'er', 'hp', ['combo'], T(13, 30), 'confirmed'], ['a5', 'er', 'ml', ['cut'], T(16), 'booked'],
+  ['a17', 'er', 'rg', ['cut'], T(8), 'paid'], ['a1', 'er', 'lt', ['cut'], T(9), 'completed'], ['a2', 'er', 'sj', ['col'], T(10), 'confirmed'], ['a3', 'er', 'oc', ['cut'], T(12), 'confirmed'], ['a4', 'er', 'hp', ['combo'], T(13, 30), 'confirmed'], ['a5', 'er', 'ml', ['cut'], T(16), 'confirmed'],
   ['a6', 'ml', 'gk', ['col'], T(9, 30), 'service'], ['a7', 'ml', 'np', ['cut'], T(11, 30), 'confirmed'], ['a8', 'ml', 'an', ['col'], T(14), 'confirmed'],
-  ['a9', 'ps', 'cm', ['fac'], T(8, 30), 'completed'], ['a10', 'ps', 'ew', ['mas'], T(10, 30), 'checked'], ['a11', 'ps', 'za', ['fac'], T(12, 30), 'booked'], ['a12', 'ps', 'lb', ['mas'], T(15), 'confirmed'],
-  ['a13', 'dk', 'jl', ['brd'], T(9), 'noshow'], ['a14', 'dk', 'et', ['cut'], T(10, 30), 'confirmed'], ['a15', 'dk', 'ls', ['brd'], T(13), 'booked'], ['a16', 'dk', 'oc2', ['brd'], T(17), 'confirmed']
+  ['a9', 'ps', 'cm', ['fac'], T(8, 30), 'completed'], ['a10', 'ps', 'ew', ['mas'], T(10, 30), 'checked'], ['a11', 'ps', 'za', ['fac'], T(12, 30), 'confirmed'], ['a12', 'ps', 'lb', ['mas'], T(15), 'confirmed'],
+  ['a13', 'dk', 'jl', ['brd'], T(9), 'noshow'], ['a14', 'dk', 'et', ['cut'], T(10, 30), 'confirmed'], ['a15', 'dk', 'ls', ['brd'], T(13), 'confirmed'], ['a16', 'dk', 'oc2', ['brd'], T(17), 'confirmed']
 ].map(([id, staff, client, items, start, st]) => ({ id, staff, client, items, start, st, dur: items.reduce((a, i) => a + svc(i).min, 0) }));
 const BREAKS = [['er', T(11, 30), 30], ['ml', T(12, 30), 45], ['ps', T(11, 45), 30], ['dk', T(12), 45]];
 const ap = id => AP.find(a => a.id === id);
@@ -50,10 +53,14 @@ const RF = [
 ];
 const STOCK = { sh: 24, oil: 6, mask: 3, comb: 15, hc: 31, set: 2 };
 const ACTIVITY = [
-  ['cal', 'New booking', 'Zoe Adams · Glow Facial with Priya · 12:30 PM', '7:58 AM', 's03', 'a11'],
+  ['cal', 'New booking', 'Olivia Chen · Haircut & Blowdry · 12:00 PM', '7:58 AM', 's03', 'a3'],
   ['bag', 'New order ORD-004', 'Grace Kim · Botanical Body Oil · pickup', '7:55 AM', 's10', ''],
   ['refresh', 'Refund requested', 'Sarah Johnson · ORD-001 · $36.16', '8:30 AM', 's11', ''],
   ['star', '5-star review', '“Emily listened to exactly what I wanted.” — Linh T.', '9:52 AM yesterday', 's13', ''],
   ['alert', 'Low stock', 'Clay Reset Mask — 3 left', 'Yesterday', 's14', '']
 ];
-const ST = { user: 'Anna B.', role: 'Front desk', locked: false, sel: 'a2', open: true, filter: 'All', pay: 'card', tip: 15, voucher: null, points: false, checkout: 'a9', extra: {}, newb: { client: null, items: ['cut'], staff: 'er', time: null }, order: 'ORD-003', client: 'sj', orient: 'land' };
+const ST = { user: 'Emily R.', role: 'Specialist', locked: false, sel: 'a2', open: true, filter: 'All', pay: 'card', tip: 15, voucher: null, points: false, checkout: 'a1', extra: {}, newb: { client: null, items: ['cut'], staff: 'er', time: null }, order: 'ORD-003', client: 'sj', orient: 'land' };
+
+// every specialist sees only their own bookings (Thảo 29 Dec)
+const ME = () => (D.staff.find(s => s.name === ST.user) || D.staff[0]).id;
+const MY = () => AP.filter(a => a.staff === ME());

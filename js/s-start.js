@@ -157,13 +157,11 @@ screen('c03', G1, 'Welcome', {
   render: () => obx('welcome', `${ART.logo(26)}<button class="obx-skip" data-go="c02">Intro</button>`,
     `<p class="obx-eb">Salon · Spa · Rewards</p><h1 class="obx-h">Your salon,<br><em>on your time.</em></h1><p class="obx-p">Book, shop and earn rewards at the salon you love.</p>
      <button class="obx-cta full" data-go="c04"><span>Continue with mobile or email</span><i>${ic('right', 18)}</i></button>
-     <div class="obx-row"><button class="obx-glass" data-act="apple">${ic('apple')}<span class="soc-l"><span class="soc-pre">Continue with </span>Apple</span></button><button class="obx-glass" data-act="google">${G_LOGO}<span class="soc-l"><span class="soc-pre">Continue with </span>Google</span></button></div>
+     <div class="obx-row one"><button class="obx-glass" data-go="c05">Create an account</button></div>
      <p class="obx-foot"><button data-go="c09">Continue without an account</button></p>
      <p class="obx-legal" style="margin-top:-8px">Browsing only — points, vouchers and visit history need a customer account.</p>
      <p class="obx-legal">By continuing you agree to our <a href="#c67">Terms</a> and <a href="#c67">Privacy Policy</a>.</p>`)
 });
-ACT.apple = () => { go('c09'); toast('Signed in with Apple', 'Welcome back, Sarah', 'spark'); };
-ACT.google = () => { go('c09'); toast('Signed in with Google', 'Welcome back, Sarah', 'spark'); };
 
 screen('c04', G1, 'Sign in', {
   layout: 'bare',
@@ -177,8 +175,6 @@ screen('c04', G1, 'Sign in', {
       <div class="between">${check('si-rem', true, 'Remember me')}<button type="button" class="link sm" data-go="c07">Forgot password?</button></div>
       ${btn('Sign in', { full: true, act: 'signin', id: 'si-btn' })}
     </form>
-    <div class="row mut xs" style="gap:12px"><hr class="hr" style="flex:1">OR<hr class="hr" style="flex:1"></div>
-    <div class="soc-row"><button type="button" class="soc" data-act="apple">${ic('apple', 20)}<span class="soc-l"><span class="soc-pre">Continue with </span>Apple</span></button><button type="button" class="soc" data-act="google">${G_LOGO}<span class="soc-l"><span class="soc-pre">Continue with </span>Google</span></button></div>
     <p class="sm mut">New to BeaHub? <button class="link" data-go="c05">Create an account</button></p>`}`)
 });
 const staffIn = () => `<div class="banner bad" id="st-err" hidden>${ic('info')}<span>Staff ID or password doesn't match. Try again.</span></div>
@@ -217,8 +213,6 @@ screen('c05', G1, 'Create account', {
       ${check('ca-o', true, 'Send me offers and salon news. You can change this anytime.')}
       ${btn('Create account', { full: true, act: 'signup' })}
     </form>
-    <div class="row mut xs" style="gap:12px"><hr class="hr" style="flex:1">OR<hr class="hr" style="flex:1"></div>
-    <div class="soc-row"><button type="button" class="soc" data-act="apple">${ic('apple', 20)}<span class="soc-l"><span class="soc-pre">Continue with </span>Apple</span></button><button type="button" class="soc" data-act="google">${G_LOGO}<span class="soc-l"><span class="soc-pre">Continue with </span>Google</span></button></div>
     <p class="sm mut">Already have an account? <button class="link" data-go="c04">Sign in</button></p>`),
   mount: () => {
     const pw = document.getElementById('ca-pw');

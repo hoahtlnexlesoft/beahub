@@ -11,11 +11,11 @@
   window.closeDlg = () => screenEl.querySelector('.scrim')?.remove();
 
   function shell(def, body) {
-    const pend = SO.filter(o => o.st === 'Pending').length + RF.filter(r => r.st === 'Open').length, toPay = AP.filter(a => a.st === 'completed').length;
-    const who = ST.user || 'Anna B.';
+    const pend = SO.filter(o => o.st === 'Pending').length + RF.filter(r => r.st === 'Open').length, toPay = MY().filter(a => a.st === 'completed').length;
+    const who = stf(ME());
     return `<div class="ss"><nav class="srail" aria-label="Main"><span class="mk">${ART.mark(40)}</span>
       ${NAV.map(([k, i, l, g]) => `<button class="sn${def.nav === k ? ' on' : ''}" data-go="${g}" aria-current="${def.nav === k ? 'page' : 'false'}">${ic(i, 22)}${l}${k === 'orders' && pend ? `<span class="bd">${pend}</span>` : k === 'today' && toPay ? `<span class="bd">${toPay}</span>` : ''}</button>`).join('')}
-      <button class="me" data-go="s01" aria-label="Lock">${who === 'Anna B.' ? '<span class="ini" style="width:42px;height:42px;background:var(--rose);color:#fff">AB</span>' : av(D.staff.find(s => s.name === who), 42)}${ic('lock', 14)}</button></nav>
+      <div class="sfoot"><button class="me" data-act="account" aria-label="Account: ${who.name}">${av(who, 42)}${who.name.split(' ')[0]}</button><button class="sn" data-act="logout">${ic('out', 22)}Log out</button></div></nav>
       <div class="smain"><header class="stop">${(def.back ?? !NAV.some(n => n[3] === def.id)) && H.length > 1 ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div class="ttl"><span class="crumb">${def.crumb || def.g}</span><h1>${def.title || def.n}</h1></div>
         ${btn('Walk-in', { k: 'ghost', sm: true, ic: 'user', act: 'walkin' })}${btn('New booking', { sm: true, ic: 'plus', act: 'newB' })}${ibtn('bell', { go: 's16', dot: true, aria: 'Activity' })}</header>
         <div class="sview" id="view">${body}</div></div></div>`;
