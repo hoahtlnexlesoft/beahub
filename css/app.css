@@ -8164,3 +8164,5 @@ html body.native #device:not(#_bk):not(#_b2){background:var(--bg)!important}html
 html body :is(.main.gh.scrolled>.top,.smain.scrolled>.stop) .hd-logo:not(#_hd){height:44px;padding:0 14px;background:rgb(255 255 255/.9);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border-color:rgb(255 255 255/.7);box-shadow:0 8px 20px -10px rgb(43 26 43/.45)}
 html body :is(.main.gh.scrolled>.top,.smain.scrolled>.stop) .hd-logo:not(#_hd) svg{height:24px!important}
 @media (max-width:519px){html body :is(.main.gh.scrolled>.top,.smain.scrolled>.stop) .hd-logo:not(#_hd){padding:0 11px;margin-left:-4px}html body :is(.main.gh.scrolled>.top,.smain.scrolled>.stop) .hd-logo:not(#_hd) svg{height:20px!important}}
+/* iPad landscape: with overflow visible the page grew taller than the screen and could not scroll; hold it to the screen */
+html body.tland .dshell>.main:not(#_r1):not(#_r2){min-height:0!important;height:100%!important;max-height:100%!important}html body.tland .dshell .main>.view:not(#_r1):not(#_r2){min-height:0!important}
