@@ -8158,3 +8158,5 @@ html body.tland .dshell .main>.view:not(#_r1):not(#_r2):not(#_r3):not(:has(.md2)
 html body.tland .dshell .main .lx-bar2.dock:not(#_r1):not(#_r2):not(#_r3){bottom:20px!important}
 html body.tland .dshell .main>.view:not(#_r1):not(#_r2):not(#_r3):has(~.tshell .lx-bar2.dock){padding-bottom:116px!important}
 html body.tland .dshell>.main:not(#_r1):not(#_r2){overflow:visible!important;clip-path:none!important}html body.tland .dshell:not(#_r1){overflow:hidden!important}
+/* while a page changes the ground stays light: the black device frame behind the staff screen never shows through */
+html body.native #device:not(#_bk):not(#_b2){background:var(--bg)!important}html body .screen:not(#_bk):not(#_b2){background-color:var(--bg)!important}
