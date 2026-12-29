@@ -67,7 +67,7 @@ SC.s13.mount = a => { const f = a.querySelector('#fid'); if (f) f.onchange = () 
 // ---------- S14 notification settings: an icon for every switch, inside the account area ----------
 SC.s14.render = () => {
   const t = (k, i, tone, b, sub) => `<li><label class="tgl">${lxT(i, tone)}<span class="ps-t"><b>${b}</b>${sub ? `<small>${sub}</small>` : ''}</span>${sw('ns-' + k, NS[k], b)}</label></li>`;
-  const c = (i, tone, h, l) => `<div class="card xvc lx-c">${lxH(i, h, '', tone)}<ul class="ps lx-ps">${l.join('')}</ul></div>`;
+  const c = (i, tone, h, l) => `<div class="card xvc lx-c"><div class="lx-hd"><h3>${h}</h3></div><ul class="ps lx-ps">${l.join('')}</ul></div>`;
   return acct('s14', `<div class="lx"><div class="lx-2"><div class="lx">${c('bell', 'rose', 'How we reach you', [t('push', 'bell', 'rose', 'Push notifications', 'On this device'), t('sound', 'spark', 'gold', 'Sound and vibration'), t('quiet', 'moon', 'plum', 'Quiet hours', '9 PM to 8 AM, except urgent changes')])}${c('clock', 'leaf', 'Shifts', [t('appr', 'check', 'leaf', 'Clock-in approvals'), t('rem', 'clock', 'plum', 'Shift reminders')])}</div>
     <div class="lx">${c('cal', 'rose', 'Bookings', [t('book', 'cal', 'rose', 'New bookings with me'), t('change', 'refresh', 'gold', 'Moved or cancelled')])}${c('wallet', 'gold', 'Pay', [t('hours', 'history', 'plum', 'Hours approved'), t('slip', 'receipt', 'leaf', 'New payslip'), t('adj', 'wallet', 'gold', 'Pay adjustments')])}</div></div>
     <p class="mut sm ns-n">Approvals and booking changes always show in Notifications.</p></div>`);
