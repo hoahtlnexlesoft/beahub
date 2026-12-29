@@ -8217,3 +8217,26 @@ html body .ss .do-h .do-t>p:last-child{margin:5px 0 0;font-size:13px;line-height
 html body .ss .do-h .do-b:not(#_d){width:92px;height:92px}
 html body .ss .do-h h2:not(#_d){font-size:30px}
 html body .ss .do-h .do-t>p:last-child{font-size:14px;max-width:34ch}}
+
+/* S06 timesheet: one dark hero for the period, approved vs waiting as a split bar with coloured keys */
+html body .ss .ts-h:not(#_t){position:relative;overflow:hidden;display:grid;gap:16px;padding:20px 22px;border-radius:24px;color:#fff;background:radial-gradient(120% 90% at 50% 0%,#2A1E27,#161117 58%,#0C0A0D);box-shadow:0 14px 32px -18px rgb(40 12 28/.55)}
+html body .ss .ts-h::before{content:"";position:absolute;right:-60px;top:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(closest-side,rgb(226 88 143/.3),transparent);pointer-events:none}
+html body .ss .ts-h>*{position:relative}
+html body .ss .ts-top{display:flex;align-items:center;gap:14px}
+html body .ss .ts-ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,#E25A93,#B8285F);box-shadow:0 8px 18px -8px rgb(226 88 143/.7)}
+html body .ss .ts-ic svg{color:#fff}
+html body .ss .ts-eb{margin:0 0 2px;font-size:12px;font-weight:700;letter-spacing:.03em;color:#F4B8D2}
+html body .ss .ts-n{display:block;font-family:Fraunces,serif;font-weight:500;font-size:32px;line-height:1.05;color:#fff}
+html body .ss .ts-pc{margin-left:auto;align-self:flex-start;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:700;color:#CFEAB8;background:rgb(141 198 99/.16);border:1px solid rgb(141 198 99/.3);white-space:nowrap}
+html body .ss .ts-bar{height:10px;border-radius:99px;background:linear-gradient(90deg,#F2C48D,#E9A35B);overflow:hidden}
+html body .ss .ts-bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#A8D88A,#6FB34A);box-shadow:2px 0 0 #161117}
+html body .ss .ts-leg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html body .ss .ts-k{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.1);min-width:0}
+html body .ss .ts-k>i{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center}
+html body .ss .ts-k.ok>i{background:rgb(141 198 99/.2);color:#A8D88A}
+html body .ss .ts-k.wt>i{background:rgb(233 163 91/.2);color:#F2C48D}
+html body .ss .ts-k>i svg{color:inherit}
+html body .ss .ts-k>span{display:grid;min-width:0}
+html body .ss .ts-k small{font-size:12px;color:rgb(255 255 255/.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .ss .ts-k b{font-size:16px;font-weight:800;color:#fff}
+@container (max-width:380px){html body .ss .ts-pc{display:none}}
