@@ -304,6 +304,7 @@ Open the app and sign in.
 - Enter your **mobile number** (or your email address) and **password**.
 - Tick **Remember me** to stay signed in on this phone.
 - Tap **Sign in**. Use **Forgot password?** if you need a new one.
+- You can also tap **Apple** or **Google** to sign in.
 - New here? Tap **Create an account**.
 
 On the **Create account** screen:

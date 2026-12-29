@@ -37,3 +37,6 @@ Rule for Getting started (C01-C08): no recognisable faces.
 | `ph/noimg*.jpg` | Placeholder image Triet supplied | Confirm its source |
 | `bea/*` | Mascot poses made from Triet's Google Flow images | Check the plan's commercial-use terms |
 | `splash.mp4`, `splash-poster.jpg` | Triet's logo film; no longer used (Splash is drawn in code) | Can be deleted |
+
+## Apple and Google sign-in buttons
+Wording, size and colours follow the brand rules in the prototype. In the real app use the official Apple and Google buttons or their downloaded logo files; the Apple mark here is an icon-set glyph, not Apple's artwork.
