@@ -56,7 +56,7 @@ screen('s10', GM, 'Profile', {
 ACT.nav = id => go(id);
 screen('s11', GM, 'Notifications', {
   nav: 'me', title: 'Notifications', crumb: 'My account', back: true, split: true,
-  render: () => { const l = NOTES(), g = (t, a) => a.length ? `<div class="card xvc"><h3>${t}</h3><ul class="ps">${a.map(([i, b, d, at, ac, nw]) => `<li><button data-act="${ac}"><span class="ps-i${nw ? ' nw' : ''}">${ic(i, 20)}</span><span class="ps-t"><b>${b}</b><small>${d}</small></span><time>${at}</time></button></li>`).join('')}</ul></div>` : ''; return acct('s11', `<div class="xnt">${g('New', l.filter(x => x[5]))}${g('Earlier', l.filter(x => !x[5]))}</div><button class="card flat hov row ac-p" data-go="s14" style="text-align:left"><span class="ps-i">${ic('sliders', 20)}</span><span style="flex:1;display:grid"><b>Notification settings</b><span class="mut sm">Choose what you hear about</span></span>${ic('right', 18)}</button>`); }
+  render: () => { const l = NOTES(), g = (t, a) => a.length ? `<div class="card xvc"><h3>${t}</h3><ul class="ps">${a.map(([i, b, d, at, ac, nw]) => `<li><button data-act="${ac}"><span class="ps-i${nw ? ' nw' : ''}">${ic(i, 20)}</span><span class="ps-t"><b>${b}</b><small>${d}</small></span><time>${at}</time></button></li>`).join('')}</ul></div>` : ''; return acct('s11', `<div class="xnt">${g('New', l.filter(x => x[5]))}${g('Earlier', l.filter(x => !x[5]))}</div><button class="card hov ac-p nt-set" data-go="s14"><span class="ps-i">${ic('sliders', 20)}</span><span class="nt-set-t"><b>Notification settings</b><span>Choose what you hear about</span></span>${ic('right', 18)}</button>`); }
 });
 
 screen('s15', GS, 'Offline', {

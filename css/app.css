@@ -8170,3 +8170,7 @@ html body.duo:not(.tab) .dshell:not(#_n1):not(#_n2){background:var(--wash)!impor
 html body.duo:not(.tab) .drail .dpill:not(#_n1):not(#_n2){width:76px!important;min-width:76px!important;max-width:none!important;align-self:center;margin-inline:-5px!important}
 /* staff menu: the live dot sits on the white pill, so its ring is white */
 html body .ss .stab .lv:not(#_lv){box-shadow:0 0 0 2px #fff!important}
+
+/* S11: the settings link is a proper row card, with room around it */
+html body .ss .nt-set:not(#_n){display:flex;align-items:center;gap:14px;width:100%;margin-top:4px;padding:16px 18px!important;border-radius:20px;text-align:left;background:var(--surf);border:1px solid var(--line)}
+.nt-set .ps-i{flex:none}.nt-set-t{flex:1;display:grid;gap:2px;min-width:0}.nt-set-t b{font-size:15px}.nt-set-t span{font-size:13px;color:var(--mut)}.nt-set>svg:last-child{color:var(--mut);flex:none}
