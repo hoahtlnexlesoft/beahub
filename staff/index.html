@@ -269,6 +269,8 @@ html body .ss .stop .ibtn:not(#_ss){width:44px;height:44px;border-radius:50%;bor
 @container (max-width:640px){.v2{grid-template-columns:minmax(0,1fr)}.v2-l{display:contents}.v2-c{order:-1}.v2>.vh{order:-2}.vh p{font-size:14px}}
 /* care-note boxes keep their own padding (a shared card rule sets list items to padding-top:0) */
 html body .cs>li:not(#_cs){padding:12px 14px!important;align-items:flex-start}
+/* iPhone Duo open (about 890 x 626): same layout as iPad landscape, drawn at 86% like the customer app on Duo open */
+@media (min-width:860px) and (max-width:960px) and (max-height:700px){body.native .screen{zoom:.86}}
 </style>
 </head>
 <body>
