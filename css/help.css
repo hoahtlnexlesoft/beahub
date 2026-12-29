@@ -1187,3 +1187,12 @@ body{font-size:14px}
 .hn-bea{width:36px!important;height:36px!important;grid-row:1}
 .hn-help b{grid-row:1;font-size:16px!important;margin:0!important}
 .hn-help a{grid-column:1 / -1;font-size:12px!important;padding:2px 0!important}
+/* Side nav fills the screen height (29 Dec): roomier rows, Need-a-hand card sits at the bottom of the screen */
+.hgrid>.hn-side{display:flex!important;flex-direction:column;height:calc(100vh - 104px - var(--sat));max-height:none!important;padding:14px 10px 0!important}
+.hn-side>.hn-g{flex:none}
+.hn-gh{gap:10px!important;padding:9px 10px!important;font-size:13px!important}
+.hn-gh svg.hi:first-child{width:17px!important;height:17px!important}
+.hn-g.op>.hn-l{padding:2px 0 8px!important}
+.hn-l a{margin-left:18px!important;padding:6px 10px 6px 18px!important;font-size:13px!important}
+.hn-help{margin:auto -10px 0!important;padding:16px 18px 18px!important}
+.hn-side>.hn-g:last-of-type{margin-bottom:16px!important}
