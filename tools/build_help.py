@@ -50,6 +50,8 @@ def inline(s, base):
 def figure(alt, src, seen):
     name = re.sub(r'\.png$', '', src.split('/')[-1]); sid = M.get(name)
     if not sid or sid in seen: return '', None
+    # The salon-manager tablet screens (m..) are no longer in the app, so their pictures are not shown
+    if sid[0] == 'm': return '', None
     seen.add(sid); kind = 'tb' if sid[0] == 'm' else 'ph'
     app = {'c': 'Customer app', 's': 'Staff app', 'm': 'Salon manager'}[sid[0]]; code = '' if sid[0] == 'm' else sid.upper() + ' '
     cap = f'<figcaption><span>{H.escape(alt)}</span></figcaption>'
