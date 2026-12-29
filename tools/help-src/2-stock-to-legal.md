@@ -499,136 +499,96 @@ Under **Security** you can change your password and turn on **Biometric unlock**
 
 # Staff mobile app
 
-Your team gets their own side of the BeaHub app. Staff sign in on their phone to see their shift, set their personal PIN, check in, follow the service queue, look at their schedule and find their payslips.
+Each specialist gets their own side of the BeaHub app: their bookings, their shifts, clock in and out, and their pay. It works on a phone and on a tablet.
 
-> [info] Names in the pictures
-> The screens below are from a demo business and a demo staff member, Emily. Your app shows your own business name, logo and colours.
+> [info] Staff only see their own work
+> Bookings are made by customers in the customer app, or by the salon on its own system. Staff receive them here. They cannot create, move or cancel a booking, and they do not see other people's schedules.
 
 ## The bottom tabs
 
-Four tabs run along the bottom:
+Five tabs run along the bottom. On a tablet they are on the left side.
 
-**Home · Queue · Schedule · Profile**
+**Today · Schedule · Clock · Pay · Profile**
 
 ## Sign in
 
-1. Open the app and choose the staff option on the sign-in screen.
-2. Enter the **username** and **password** your manager set up for you in **Staff → Add Staff**.
-3. Tap **Login**.
+![Staff sign-in](staff-signin.png)
 
-## Home — your shift at a glance
+1. Open the app and choose **Staff** on the sign-in screen.
+2. Enter the **staff ID** or work email and the **password** your manager gave you.
+3. Tap **Open staff app**.
 
-![Staff home](staff-home.png)
+After that, the app only asks for your 4-digit **PIN** or Face ID.
 
-The Home tab greets you by name and shows your day:
+## Today — your bookings in time order
 
-- Your shop, your level and your experience points.
-- **Today's shift** — whether you are checked in, and your hours (for example _9:00 AM – 5:00 PM_, _Therapist · Downtown_).
-- Your turn, clients served and revenue for the day.
-- **Next shift** — your next working day and hours.
-- Buttons for **My shifts**, **Queue** and **Profile**.
+![Today](staff-today.png)
 
-The first time you use the app, it asks you to set up your personal PIN.
+At the top you see whether you are on shift and how long you have worked. Below is the list of your bookings for the day. Use the chips to show one status only:
 
-## Set up your shift PIN
+| Status | What it means |
+| **Confirmed** | The booking is set and the client has not arrived |
+| **Check-in** | The client is here |
+| **Serving** | You have started the service |
+| **To pay** | You have finished and the client pays at the front desk |
+| **Paid** | The visit is complete |
 
-![Create your shift PIN](staff-create-pin.png)
+## The visit
 
-Your PIN is a 4-digit code you use to check in and to come back from breaks.
+![Visit](staff-visit.png)
 
-1. Tap **Create PIN** on Home.
-2. Tap the keypad to choose 4 digits. Your PIN is never shown on screen.
-3. Tap **Continue**.
+Tap a booking to open it. You see the services, how long they take, the **care note** and the client's earlier visits with you.
 
-![Confirm your PIN](staff-confirm-pin.png)
+1. Tap **Check in** when the client arrives.
+2. Tap **Start service** when you begin.
+3. Tap **Finish service** when you are done. The client then pays at the front desk.
 
-1. Enter the same 4 digits again.
-2. Tap **Save PIN**.
+## Clock — start and end your shift
 
-![PIN saved](staff-pin-saved.png)
+![Time clock](staff-clock.png)
 
-You will see **PIN saved** — _Use your PIN to check in at the salon._ Tap **Go to shift**.
+1. Tap **Clock in** when you arrive.
+2. Tap **Take a break** and **End break** around your break.
+3. Tap **Clock out** when you leave. If you still have bookings, the app reminds you first.
 
-> [tip] Tip
-> Your PIN cannot be 0000. Choose something only you know.
+### Timesheet
 
-## Check in for your shift
+![Timesheet](staff-timesheet.png)
 
-![Home — check in to shift](staff-home-ready.png)
-
-On Home, tap **Check in to shift**.
-
-![Check in with your PIN](staff-checkin-pin.png)
-
-1. Enter your 4-digit shift PIN on the keypad.
-2. Tap **Check in**.
-
-![Waiting for approval](staff-checked-in.png)
-
-Your arrival is recorded and your manager is asked to approve it. While you wait, the screen shows **Pending Approval**, your arrival time and **Manager approval: Waiting**. You can tap **Cancel request** if you checked in by mistake. You will get a notification when your manager approves.
-
-## After your manager approves
-
-![Home when you are available](staff-home-checked-in.png)
-
-Your Home screen now shows **Available** and your place in the day's rotation — for example **Turn #2 of 4**, with the time it was approved. You can:
-
-- Tap **View queue** to see the waiting list.
-- Tap **On break** when you need a break.
-- See your **next client** under **Next up**: their name, service, length, time and room.
-
-## Queue — your place in the rotation
-
-![Queue](staff-queue.png)
-
-The **Queue** tab shows how the floor is running:
-
-- **Available**, **Serving** and **Waiting** counts at the top.
-- **Your place in today's rotation** — for example _Turn #2 of 4_.
-- **Waiting clients** — who is waiting next, the service they are having, the time, the room, and a **Care note** mark when there are notes for you to read.
-
-Tap a client to see their details or care notes. You can reorder your list by holding the grip handle and dragging.
+Tap **See timesheet** for every shift in the pay period. **Waiting** means your manager has not approved the hours yet. If a time is wrong, tap **Ask for a correction** and tell your manager the right time.
 
 ## Schedule — your shifts
 
 ![Schedule](staff-schedule.png)
 
-The **Schedule** tab lists your shifts by month:
+See this week, last week and next week. Tap a day for its hours and bookings. Your manager sets the shifts.
 
-- Switch between **All**, **Upcoming** and **Completed**.
-- Each shift shows the day, date, hours and shop — for example _Wed, 18 Nov · 9:00 AM – 5:00 PM · Downtown_ — with its status, such as **Upcoming** or **Approved**.
+## Pay — your payslips
 
-## Profile — your account and payslips
+![Pay](staff-pay.png)
+
+The top card is an estimate for the current pay period: hours, commission and tips. Below are your payslips. Tap **Hide** to cover the amounts when someone is near you.
+
+![Payslip](staff-payslip.png)
+
+A payslip shows your earnings, your deductions, your take-home pay and the total for the year. Tap **Download PDF** to keep a copy.
+
+## Profile
 
 ![Profile](staff-profile.png)
 
-The **Profile** tab shows your name, job title, shop, **Member since** date and level. From here you can open:
-
-| Item | What it shows |
-| **Shift PIN** | Whether your 4-digit PIN is set |
-| **My shifts** | How many shifts you have this month |
-| **My payslips** | Your payslips for the year |
-| **Notifications** | Messages for you |
-| **Security** | Face ID, password and devices |
-| **Sign out** | Sign out of the app |
-
-### My payslips
-
-![My payslips](staff-payslips.png)
-
-**My payslips** lists your payslips for the year. Filter with **All**, **Confirmed** or **Paid**. Each payslip shows the period, the **gross** pay, the **net** pay and its status — for example **Paid**, **Pending payment** or **Adjusted**.
+Open your notifications, lock the app, switch to the customer app or **Log out**. Logging out does not clock you out.
 
 ## Setting up staff access
 
 - Add each staff member in **Staff → Add Staff**, with a username, an email and their roles.
 - Their **skills** decide which services they can be booked for.
-- Their **role** decides what they can see and do in the app.
+- Their **role** decides what they can see and do.
 
 See [Staff](../../team/staff/) and [Roles & permissions](../../setup/roles-permissions/).
 
 ## Related guides
 
-- [Service queue (web portal)](../../bookings/service-queue/)
 - [Planner & timesheets](../../team/planner-timesheets/)
 - [Running payroll](../../team/payroll/)
 - [Customer mobile app](../customer-app/) and [Tablet & Terminal app](../tablet-terminal/)

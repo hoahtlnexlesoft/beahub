@@ -4,21 +4,18 @@
 {
   const app = document.getElementById('app'), screenEl = document.querySelector('.screen');
   const H = []; let cur = null;
-  const NAV = [['today', 'cal', 'Today', 's02'], ['checkin', 'qr', 'Check-in', 's04'], ['clients', 'user', 'Clients', 's08'], ['orders', 'bag', 'Orders', 's10'], ['team', 'grid', 'Team', 's12'], ['reports', 'sliders', 'Reports', 's13'], ['inventory', 'tag', 'Stock', 's14'], ['settings', 'store', 'Salon', 's15']];
+  const NAV = [['today', 'home', 'Today', 's02'], ['schedule', 'cal', 'Schedule', 's05'], ['clock', 'clock', 'Clock', 's04'], ['pay', 'wallet', 'Pay', 's07'], ['me', 'user', 'Profile', 's09']];
   window.current = () => cur;
   // dialogs + toasts live inside the iPad screen
   window.dialog = html => { const s = document.createElement('div'); s.className = 'scrim sheet'; s.innerHTML = `<div class="dlg" role="dialog" aria-modal="true"><div class="sh-grab"></div>${html}</div>`; s.addEventListener('click', e => { if (e.target === s || e.target.closest('[data-close]')) s.remove(); }); screenEl.appendChild(s); const d = s.firstElementChild; d.tabIndex = -1; (d.querySelector('input:not([type=checkbox])') || d).focus({ preventScroll: true }); return s; };
   window.closeDlg = () => screenEl.querySelector('.scrim')?.remove();
 
   function shell(def, body) {
-    const pend = SO.filter(o => o.st === 'Pending').length + RF.filter(r => r.st === 'Open').length, toPay = MY().filter(a => a.st === 'completed').length;
-    const who = stf(ME());
-    return `<div class="ss"><nav class="srail" aria-label="Main"><span class="mk">${ART.mark(40)}</span>
-      ${NAV.map(([k, i, l, g]) => `<button class="sn${def.nav === k ? ' on' : ''}" data-go="${g}" aria-current="${def.nav === k ? 'page' : 'false'}">${ic(i, 22)}${l}${k === 'orders' && pend ? `<span class="bd">${pend}</span>` : k === 'today' && toPay ? `<span class="bd">${toPay}</span>` : ''}</button>`).join('')}
-      <div class="sfoot"><button class="me" data-act="account" aria-label="Account: ${who.name}">${av(who, 42)}${who.name.split(' ')[0]}</button><button class="sn" data-act="logout">${ic('out', 22)}Log out</button></div></nav>
-      <div class="smain"><header class="stop">${(def.back ?? !NAV.some(n => n[3] === def.id)) && H.length > 1 ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div class="ttl"><span class="crumb">${def.crumb || def.g}</span><h1>${def.title || def.n}</h1></div>
-        ${btn('Walk-in', { k: 'ghost', sm: true, ic: 'user', act: 'walkin' })}${btn('New booking', { sm: true, ic: 'plus', act: 'newB' })}${ibtn('bell', { go: 's16', dot: true, aria: 'Activity' })}</header>
-        <div class="sview" id="view">${body}</div></div></div>`;
+    const who = stf(ME()), sn = ([k, i, l, g]) => `<button class="sn${def.nav === k ? ' on' : ''}" data-go="${g}"${def.nav === k ? ' aria-current="page"' : ''}>${ic(i, 24)}<span>${l}</span>${k === 'clock' && ckSt() !== 'out' ? `<i class="lv ${ckSt()}"></i>` : ''}</button>`;
+    return `<div class="ss"><nav class="srail" aria-label="Main"><span class="mk">${ART.mark(40)}</span>${NAV.slice(0, 4).map(sn).join('')}
+      <div class="sfoot"><button class="me${def.nav === 'me' ? ' on' : ''}" data-go="s09" aria-label="Profile: ${who.name}">${av(who, 42)}${who.name.split(' ')[0]}</button><button class="sn" data-act="logout">${ic('out', 22)}<span>Log out</span></button></div></nav>
+      <div class="smain"><header class="stop">${def.back ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div class="ttl"><span class="crumb">${def.crumb || def.g}</span><h1>${def.title || def.n}</h1></div>${def.id === 's10' ? '' : ibtn('bell', { go: 's10', dot: true, aria: 'Notifications' })}</header>
+        <div class="sview" id="view">${body}</div><nav class="stab" aria-label="Main">${NAV.map(sn).join('')}</nav></div></div>`;
   }
   // a sheet or dialog belongs to the screen that opened it: moving to another screen (or picking the same one again) always closes it
   const closeOver = () => document.querySelectorAll('.scrim').forEach(x => x.remove());
@@ -40,23 +37,22 @@
   window.later = (f, ms) => timers.push(setTimeout(f, ms));
   window.go = (id, push = true) => { if (!SC[id]) return; timers.splice(0).forEach(t => { clearInterval(t); clearTimeout(t); }); closeDlg(); if (push) H.push(id); history.replaceState(null, '', '#' + id); render(id); };
   window.rerender = () => render(cur, false);
-  ACT.back = () => { H.pop(); go(H[H.length - 1] || 's02', false); };
+  const UP = { s03: 's02', s06: 's04', s08: 's07', s10: 's09' };
+  ACT.back = () => { H.pop(); const p = H.pop(); go(p && p !== cur && p !== 's01' ? p : UP[cur] || 's02'); };
   ACT.filter = a => { const [k, ...v] = a.split(':'); S.filter[k] = v.join(':'); rerender(); };
   ACT.tab = a => { const [k, ...v] = a.split(':'); S.tab[k] = v.join(':'); rerender(); };
   ACT.toast = a => { const [t, d, i] = a.split('|'); toast(t, d, i || 'check'); };
-  ACT.newB = () => { ST.newb = { client: null, items: ['cut'], staff: 'er', time: null }; S.tab.nbk = 'Booking'; go('s05'); };
 
   document.addEventListener('click', e => {
     const el = e.target.closest('[data-act],[data-go]'); if (!el) return;
     if (el.dataset.set) el.dataset.set.split(',').forEach(p => { const [k, v] = p.split('='); S.cur[k] = v; });
     if (el.dataset.act) { const [n, ...r] = el.dataset.act.split(':'); ACT[n] && ACT[n](r.join(':'), el, e); return; }
     if (el.closest('#drawer')) dr.classList.remove('open');
-    H.length = 0; H.push(cur); go(el.dataset.go);
+    go(el.dataset.go);
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') { closeDlg(); dr.classList.remove('open'); }
     if (cur === 's01' && /^\d$/.test(e.key)) ACT.pin(e.key);
-    if (cur === 's04' && /^\d$/.test(e.key) && !e.target.matches('input,textarea')) ACT.cd(e.key);
   });
 
   // screen directory
@@ -69,10 +65,10 @@
   const allBtn = document.getElementById('all'); allBtn.textContent = ORDER.length + ' screens'; allBtn.addEventListener('click', () => dr.classList.toggle('open'));
   document.getElementById('lg').innerHTML = ART.logo(30);
 
-  // iPad frame: scale to fit, rotate, or go full-screen on a real tablet
+  // device frame: iPad or phone, scaled to fit; full screen on a real tablet or phone
   const dev = document.getElementById('device'), holder = document.getElementById('holder'), wrap = document.getElementById('wrap');
-  const SZ = { land: [1194, 834], port: [834, 1194] }, B = 18;
-  const native = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) >= 700 && !/frame=1/.test(location.search) || /frame=0/.test(location.search);
+  const SZ = { land: [1194, 834], port: [834, 1194], phone: [440, 956] }, B = 18;
+  const native = matchMedia('(pointer: coarse)').matches && !/frame=1/.test(location.search) || /frame=0/.test(location.search);
   if (native) document.body.classList.add('native');
   { const m = location.search.match(/[?&]sat=(\d+)/); if (m) document.body.style.setProperty('--sat', m[1] + 'px'); }
   function fit() {
@@ -82,13 +78,15 @@
     dev.style.width = W + 'px'; dev.style.height = Hh + 'px'; dev.style.transform = `scale(${s})`;
     holder.style.width = W * s + 'px'; holder.style.height = Hh * s + 'px';
   }
-  function orient(o) { ST.orient = o; dev.className = o; document.getElementById('o-l').classList.toggle('on', o === 'land'); document.getElementById('o-p').classList.toggle('on', o === 'port'); fit(); }
+  function orient(o) { ST.orient = o; dev.className = o; document.getElementById('o-l').classList.toggle('on', o === 'land'); document.getElementById('o-p').classList.toggle('on', o === 'port'); document.getElementById('o-m').classList.toggle('on', o === 'phone'); fit(); if (cur) rerender(); }
   document.getElementById('o-l').onclick = () => orient('land');
   document.getElementById('o-p').onclick = () => orient('port');
+  document.getElementById('o-m').onclick = () => orient('phone');
   new ResizeObserver(fit).observe(wrap);
   fit();
 
   window.addEventListener('hashchange', () => { closeOver(); const id = location.hash.slice(1); if (id !== cur && SC[id]) { H.push(id); render(id); } });
   const start = location.hash.slice(1);
   H.push(SC[start] ? start : 's01'); render(H[0]);
+  { let w = innerWidth >= 820; addEventListener('resize', () => { const n = innerWidth >= 820; if (n !== w) { w = n; rerender(); } }); }
 }

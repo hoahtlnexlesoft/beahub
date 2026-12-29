@@ -431,8 +431,8 @@ setInterval(sbarTone, 150);
 function ui() {
   sbarTone();
   { const want = hashFor(st.id); if (location.hash !== want) history.replaceState(null, '', want); const n = nameOf(st.id); document.title = (n ? n + ' · ' : '') + 'BeaHub · Screens'; }
-  $('apps').innerHTML = [['customer', 'Customer app', '75'], ['staff', 'Staff app', '18'], ['help', 'Help Centre', '40']].map(([k, l, n]) => `<button class="opt${st.app === k ? ' on' : ''}" data-app="${k}" style="margin-bottom:8px"><span>${l}</span><small>${(LISTS[k] || []).length || n} screens</small></button>`).join('');
-  $('devs').innerHTML = (st.app === 'help' ? [['web', 'Website · Desktop'], ...DLIST] : DLIST).map(([k, l]) => { const off = st.app === 'staff' && isPhone(k); return `<button class="opt${st.dk === k ? ' on' : ''}" data-dk="${k}" style="margin-bottom:8px"${off ? ' disabled title="The staff app is built for the front-desk tablet"' : ''}>${l}</button>`; }).join('');
+  $('apps').innerHTML = [['customer', 'Customer app', '75'], ['staff', 'Staff app', '12'], ['help', 'Help Centre', '40']].map(([k, l, n]) => `<button class="opt${st.app === k ? ' on' : ''}" data-app="${k}" style="margin-bottom:8px"><span>${l}</span><small>${(LISTS[k] || []).length || n} screens</small></button>`).join('');
+  $('devs').innerHTML = (st.app === 'help' ? [['web', 'Website · Desktop'], ...DLIST] : DLIST).map(([k, l]) => { return `<button class="opt${st.dk === k ? ' on' : ''}" data-dk="${k}" style="margin-bottom:8px">${l}</button>`; }).join('');
   document.querySelectorAll('#viewSeg button').forEach(b => b.classList.toggle('on', b.dataset.view === st.view));
   document.body.classList.toggle('grid', st.view === 'grid');
   const L = LISTS[st.app] || [], r = L.find(x => x[0] === st.id) || [st.id, '', ''];
@@ -441,7 +441,7 @@ function ui() {
 }
 document.querySelector('.panel').addEventListener('click', e => {
   const a = e.target.closest('[data-app]'), d = e.target.closest('[data-dk]');
-  if (a && st.app !== a.dataset.app) { st.app = a.dataset.app; st.id = APPS[st.app].first; $('q').value = ''; if (st.app === 'staff' && isPhone(st.dk)) st.dk = 'tablet-land'; if (st.app === 'help') st.dk = 'web'; else if (st.dk === 'web') st.dk = 'tablet-land'; save(); history.replaceState(null, '', hashFor(st.id)); mount(true); list(); if (st.view === 'grid') grid(); }
+  if (a && st.app !== a.dataset.app) { st.app = a.dataset.app; st.id = APPS[st.app].first; $('q').value = ''; if (st.app === 'help') st.dk = 'web'; else if (st.dk === 'web') st.dk = 'tablet-land'; save(); history.replaceState(null, '', hashFor(st.id)); mount(true); list(); if (st.view === 'grid') grid(); }
   if (d && !d.disabled) { st.dk = d.dataset.dk; save(); go(); history.replaceState(null, '', hashFor(st.id)); }
 });
 function list() {
@@ -454,7 +454,7 @@ function list() {
 $('list').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) pick(b.dataset.id); });
 $('q').addEventListener('input', list);
 function pick(id) { st.id = id; save(); history.replaceState(null, '', hashFor(id)); if (st.view === 'grid') { st.view = 'single'; } go(); list(); }
-function go() { if (st.app === 'staff' && isPhone(st.dk)) st.dk = 'tablet-land'; mount(); if (st.view === 'grid') grid(); }
+function go() { mount(); if (st.view === 'grid') grid(); }
 function step(d) { const L = LISTS[st.app] || []; const i = L.findIndex(x => x[0] === st.id); if (L.length) pick(L[(i + d + L.length) % L.length][0]); }
 
 const thGet = () => { try { return localStorage.getItem('bh-theme') === 'wine' ? 'wine' : 'brand'; } catch (e) { return 'brand'; } };
@@ -492,14 +492,13 @@ addEventListener('hashchange', () => { // URL edited by hand
   if (id) { linkTo = id; linkEnd = Date.now() + 6000; }
   if (!id || id === st.id) { ui(); return; }
   const app = id[0] === 's' ? 'staff' : id[0] === 'h' ? 'help' : 'customer';
-  if (app !== st.app) { st.app = app; if (app === 'staff' && isPhone(st.dk)) st.dk = 'tablet-land'; if (app === 'help') st.dk = 'web'; else if (st.dk === 'web') st.dk = 'tablet-land'; st.id = id; save(); mount(true); list(); } else pick(id);
+  if (app !== st.app) { st.app = app; if (app === 'help') st.dk = 'web'; else if (st.dk === 'web') st.dk = 'tablet-land'; st.id = id; save(); mount(true); list(); } else pick(id);
 });
 const h = idOf(location.hash.slice(1));
 { const hdk = dkOf(location.hash.slice(1)); if (hdk) st.dk = hdk; }
 if (/^s\d/.test(h)) st.app = 'staff'; else if (/^c\d/.test(h)) st.app = 'customer'; else if (/^h\d/.test(h)) st.app = 'help';
 st.id = /^[csh]\d/.test(h) ? h : (st.id && st.id[0] === ({ staff: 's', help: 'h' }[st.app] || 'c') ? st.id : APPS[st.app].first);
 if (st.app !== 'help' && st.dk === 'web') st.dk = 'tablet-land';
-if (st.app === 'staff' && isPhone(st.dk)) st.dk = 'tablet-land';
 // ---------- hooks for the comment layer (js/review/review.js) ----------
 window.bhScreen = () => st.id;
 window.bhName = id => { for (const k in LISTS) { const r = LISTS[k].find(x => x[0] === id); if (r) return r[2]; } return ''; };

@@ -38,29 +38,54 @@ let AP = [
   ['a13', 'dk', 'jl', ['brd'], T(9), 'noshow'], ['a14', 'dk', 'et', ['cut'], T(10, 30), 'confirmed'], ['a15', 'dk', 'ls', ['brd'], T(13), 'confirmed'], ['a16', 'dk', 'oc2', ['brd'], T(17), 'confirmed']
 ].map(([id, staff, client, items, start, st]) => ({ id, staff, client, items, start, st, dur: items.reduce((a, i) => a + svc(i).min, 0) }));
 const BREAKS = [['er', T(11, 30), 30], ['ml', T(12, 30), 45], ['ps', T(11, 45), 30], ['dk', T(12), 45]];
-const ap = id => AP.find(a => a.id === id);
-const apTotal = a => a.items.reduce((s, i) => s + svc(i).price, 0);
+AP.forEach(a => { a.k = 5; });
+const ap = id => AP.find(a => a.id === id) || Object.values(GEN).flat().find(a => a.id === id);
 
-const SO = [
-  { id: 'ORD-003', client: 'sj', items: [['sh', 2], ['hc', 1]], total: 92.66, st: 'Pending', mode: 'Delivery', addr: '88 Pacific Blvd, Vancouver, BC V6B 5A3', at: 'Mon 6 Apr · 8:12 AM' },
-  { id: 'ORD-004', client: 'gk', items: [['oil', 1]], total: 51.98, st: 'Pending', mode: 'Pickup', addr: 'Pickup at Downtown', at: 'Today · 7:55 AM' },
-  { id: 'ORD-002', client: 'hp', items: [['set', 1]], total: 65.54, st: 'Processing', mode: 'Pickup', addr: 'Pickup at Downtown', at: 'Fri 3 Apr · 4:20 PM' },
-  { id: 'ORD-001', client: 'sj', items: [['sh', 2]], total: 72.32, st: 'Completed', mode: 'Delivery', addr: '88 Pacific Blvd, Vancouver, BC V6B 5A3', at: '14 Feb' }
-];
-const RF = [
-  { id: 'RF-12', order: 'ORD-001', client: 'sj', amount: 36.16, reason: 'Product damaged', text: 'The pump on one bottle arrived cracked and leaked in the box.', st: 'Open', at: 'Today · 8:30 AM' },
-  { id: 'RF-11', order: 'ORD-0098', client: 'lt', amount: 18.0, reason: 'Wrong item received', text: 'Got the hand cream instead of the mask.', st: 'Approved', at: '28 Mar' }
-];
-const STOCK = { sh: 24, oil: 6, mask: 3, comb: 15, hc: 31, set: 2 };
-const ACTIVITY = [
-  ['cal', 'New booking', 'Olivia Chen · Haircut & Blowdry · 12:00 PM', '7:58 AM', 's03', 'a3'],
-  ['bag', 'New order ORD-004', 'Grace Kim · Botanical Body Oil · pickup', '7:55 AM', 's10', ''],
-  ['refresh', 'Refund requested', 'Sarah Johnson · ORD-001 · $36.16', '8:30 AM', 's11', ''],
-  ['star', '5-star review', '“Emily listened to exactly what I wanted.” — Linh T.', '9:52 AM yesterday', 's13', ''],
-  ['alert', 'Low stock', 'Clay Reset Mask — 3 left', 'Yesterday', 's14', '']
-];
-const ST = { user: 'Emily R.', role: 'Specialist', locked: false, sel: 'a2', open: true, filter: 'All', pay: 'card', tip: 15, voucher: null, points: false, checkout: 'a1', extra: {}, newb: { client: null, items: ['cut'], staff: 'er', time: null }, order: 'ORD-003', client: 'sj', orient: 'land' };
+// ---------- the working week: Monday 30 March = day 0, today is Saturday 4 April = day 5 ----------
+const TK = 5, dayD = k => new Date(2026, 2, 30 + k);
+const WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], WDL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MO = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dS = k => { const d = dayD(k); return `${d.getDate()} ${MO[d.getMonth()]}`; }, dW = k => WD[dayD(k).getDay()], dL = k => WDL[dayD(k).getDay()];
+const PLAN = { // Monday to Sunday, null = day off. The manager sets it on the salon's own system
+  er: [[9, 17], [9, 17], null, [10, 18], [10, 18], [8, 17], null], ml: [null, [10, 18], [10, 18], [10, 18], [9, 17], [9, 17], null],
+  ps: [[9, 17], null, [9, 17], [9, 17], [12, 20], [8, 16], null], dk: [[12, 20], [12, 20], [12, 20], null, null, [9, 18], [10, 17]]
+};
+const shiftOf = (k, id = ME()) => { const s = PLAN[id][((k % 7) + 7) % 7]; return s && s.map(h => T(h)); };
+const shT = s => `${hm(s[0])} – ${hm(s[1])}`;
+const hrs = m => `${Math.floor(m / 60)}h ${String(Math.round(m % 60)).padStart(2, '0')}m`;
+// bookings on the other days (sample): clients and managers make them, the specialist only receives them
+const GEN = {};
+function dayAp(k, id = ME()) {
+  if (k === TK) return AP.filter(a => a.staff === id).sort((a, b) => a.start - b.start);
+  const key = id + k, sh = shiftOf(k, id); if (GEN[key]) return GEN[key]; if (!sh) return GEN[key] = [];
+  const sv = D.services.filter(x => stf(id).skills.includes(x.cat)), out = [], n = 3 + Math.abs(k + id.charCodeAt(0)) % 2; let t = sh[0] + (Math.abs(k) % 3) * 30;
+  for (let i = 0; i < n; i++) { const v = sv[(i + Math.abs(k)) % sv.length]; if (t + v.min > sh[1]) break; out.push({ id: `g${key}_${i}`, k, staff: id, client: CL[(Math.abs(k) * 5 + i * 3 + id.charCodeAt(1)) % CL.length].id, items: [v.id], start: t, dur: v.min, st: k < TK ? 'paid' : 'confirmed' }); t += v.min + (i === 1 ? 60 : 30); }
+  return GEN[key] = out;
+}
+// ---------- time clock ----------
+const T0 = Date.now(), nowS = () => NOW * 60 + Math.floor((Date.now() - T0) / 1000);
+const CK = {}; // per person: [what, second of the day]
+const ck = () => CK[ME()] || (CK[ME()] = shiftOf(TK) ? [['in', (shiftOf(TK)[0] - 6) * 60]] : []);
+const ckSt = () => { const e = ck(), l = e[e.length - 1]; return !l || l[0] === 'out' ? 'out' : l[0] === 'break' ? 'break' : 'in'; };
+const ckSum = (on, off) => { let s = 0, from = null; ck().forEach(([w, t]) => { if (on.includes(w)) from = t; else if (off.includes(w) && from != null) { s += t - from; from = null; } }); return from != null ? s + nowS() - from : s; };
+const worked = () => ckSum(['in', 'back'], ['break', 'out']), rested = () => ckSum(['break'], ['back', 'out']);
+// finished shifts in this pay period (23 March – 5 April)
+const SHEET = id => { const r = []; for (let k = -7; k < TK; k++) { const s = shiftOf(k, id); if (!s) continue; const i = s[0] - 3 - Math.abs(k * 3) % 6, o = s[1] + Math.abs(k * 5) % 8, b = 30; r.push({ k, i, o, b, m: o - i - b, ok: k < 2 }); } return r; };
+// ---------- pay: hourly pay + 12% of own services + tips, less Canadian deductions (sample figures) ----------
+const RATE = { er: 24, ml: 23, ps: 24, dk: 21 }, PF = { er: 1, ml: .94, ps: .9, dk: .82 };
+const r2 = n => Math.round(n * 100) / 100;
+const payCalc = (id, m, sales, tips) => { const h = m / 60, base = r2(h * RATE[id]), com = r2(sales * .12), gross = r2(base + com + tips), cpp = r2(Math.max(0, gross - 134.62) * .0595), ei = r2(gross * .0163), tax = r2(gross * .142); return { m, h, sales, tips, base, com, gross, cpp, ei, tax, ded: r2(cpp + ei + tax), net: r2(gross - cpp - ei - tax) }; };
+const PERIODS = [['9 – 22 Mar', 'Fri 27 Mar', 4530, 4280, 318.5], ['23 Feb – 8 Mar', 'Fri 13 Mar', 4485, 4015, 296], ['9 – 22 Feb', 'Fri 27 Feb', 4260, 3890, 284.25], ['26 Jan – 8 Feb', 'Fri 13 Feb', 4500, 3640, 251.5], ['12 – 25 Jan', 'Fri 30 Jan', 4410, 3425, 239]];
+const SLIPS = () => { const id = ME(); return PERIODS.map(([p, on, m, s, t], i) => ({ i, p, on, no: `PS-2026-${String(6 - i).padStart(2, '0')}`, ...payCalc(id, Math.round(m * PF[id] / 15) * 15, Math.round(s * PF[id]), r2(Math.round(t * PF[id] * 4) / 4)) })); };
+const THIS = () => { const id = ME(), m = SHEET(id).reduce((s, x) => s + x.m, 0) + worked() / 60; return { p: '23 Mar – 5 Apr', on: 'Fri 10 Apr', ...payCalc(id, m, Math.round(3180 * PF[id]), r2(Math.round(236.5 * PF[id] * 4) / 4)) }; };
+const NOTES = () => { const f = MY().filter(a => a.st === 'confirmed'), a = f[1] || f[0], g = f[0]; return [
+  a && ['cal', 'New booking', `${cl(a.client).name} · ${svc(a.items[0]).name} · today ${hm(a.start)}`, '7:58 AM', 'sel:' + a.id, 1],
+  g && ['doc', 'Care note added', `${cl(g.client).name} · read it before ${hm(g.start)}`, '7:40 AM', 'sel:' + g.id, 1],
+  ['clock', 'Hours approved', 'Monday 30 and Tuesday 31 March', 'Yesterday', 'nav:s06', 0],
+  ['cal', 'Next week is ready', 'Your shifts for 6 – 12 April', 'Thu 2 Apr', 'week:1', 0],
+  ['receipt', 'Payslip ready', '9 – 22 March · paid Friday 27 March', 'Fri 27 Mar', 'slip:0', 0]].filter(Boolean); };
+const ST = { user: 'Emily R.', sel: 'a2', filter: 'All', week: 0, day: TK, slip: 0, hide: false, orient: 'land' };
+try { const u = (localStorage.getItem('bh-staff') || '').toLowerCase(), f = u && D.staff.find(x => u.startsWith(x.name.split(' ')[0].toLowerCase())); if (f) ST.user = f.name; } catch (e) {}
 
 // every specialist sees only their own bookings (Thảo 29 Dec)
 const ME = () => (D.staff.find(s => s.name === ST.user) || D.staff[0]).id;
-const MY = () => AP.filter(a => a.staff === ME());
+const MY = () => AP.filter(a => a.staff === ME()).sort((a, b) => a.start - b.start);

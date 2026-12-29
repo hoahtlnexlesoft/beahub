@@ -84,7 +84,7 @@ At the top right you will see your name and the **Support** button. **Settings**
 
 - **Web portal** (this guide) — where you set everything up.
 - **Tablet & Terminal app** — for the shop floor and checkout.
-- **Staff mobile app** — schedule, timesheet, payroll and working history on a phone.
+- **Staff mobile app** — their own schedule, clock in and out, timesheet and payslips on a phone.
 - **Customer mobile app** — your branded app where clients book, shop and manage their account.
 
 Each has its own guide under **Apps**:
@@ -704,9 +704,9 @@ If the queue is switched off, opening **Staff → Service Queue** shows a messag
 
 Use **Swap** to change the order of turns, **View** to see a staff member's history, and **Care** to read client notes.
 
-## On the tablet and phone
+## On the tablet
 
-Staff can also use the service queue from the **Tablet & Terminal app** and the **Staff mobile app**. See [Tablet & Terminal app for staff](../../apps/tablet-terminal/).
+The front desk can also use the service queue from the **Tablet & Terminal app**. See [Tablet & Terminal app for staff](../../apps/tablet-terminal/).
 
 =====PAGE /catalog/services/
 
@@ -1076,7 +1076,7 @@ These hours come from the shifts you set in **Settings → Operating Hours → S
 
 The **Timesheet** view shows the hours staff have clocked for the same day or range.
 
-Staff clock in and out from the **Staff mobile app** using their PIN or location — see [Staff mobile app](../../apps/staff-app/).
+Staff clock in and out from the **Clock** tab of the **Staff mobile app** — see [Staff mobile app](../../apps/staff-app/).
 
 ## What happens if someone forgets to clock out
 

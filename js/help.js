@@ -49,7 +49,7 @@ const HC = (() => {
         <button class="hbig" data-act="search">${icon('search', 22)}<span>Search for a guide — bookings, payroll, stock…</span><kbd>⌘K</kbd></button>
         <div class="hpop"><span>Popular</span>${pop}</div>
       </div>
-      <div class="hhero-v" aria-hidden="true"><figure class="hv-tab"><img src="/assets/help/s02.webp" alt=""></figure><figure class="hv-ph"><img src="/assets/help/c09.webp" alt=""></figure>
+      <div class="hhero-v" aria-hidden="true"><figure class="hv-tab"><img src="/assets/help/m02.webp" alt=""></figure><figure class="hv-ph"><img src="/assets/help/c09.webp" alt=""></figure>
         <div class="hv-chip a"><i class="hv-ic">${icon('check', 16)}</i><span><b>Checked in</b><small>Sarah · Color Treatment</small></span></div>
         <div class="hv-chip b"><i class="hv-ic">${icon('star', 16)}</i><span><b>4.9 average</b><small>214 reviews this month</small></span></div></div>
       </section>

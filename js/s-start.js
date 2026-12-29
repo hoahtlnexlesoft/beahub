@@ -188,12 +188,14 @@ const staffIn = () => `<div class="banner bad" id="st-err" hidden>${ic('info')}<
       ${btn('Open staff app', { full: true, act: 'staffIn', id: 'st-btn', ar: true })}
     </form>
     <p class="sm mut">Staff accounts are created by your salon manager.</p>`;
+try { if (localStorage.getItem('bh-as') === 'staff') { S.signAs = 'staff'; localStorage.removeItem('bh-as'); } } catch (e) {} // "Use another staff account" in the staff app
 ACT.signAs = k => { S.signAs = k; rerender(); };
 ACT.staffIn = (_, el) => { const id = document.getElementById('st-id').value.trim(), pw = document.getElementById('st-pw').value;
   if (!validate([['st-id', id, 'Enter your staff ID or work email.'], ['st-pw', pw, 'Enter your password.']])) return;
   const bad = pw.length < 4; document.getElementById('st-err').hidden = !bad; if (bad) return;
   el.innerHTML = '<span class="spin"></span>Opening…'; el.disabled = true;
-  later(() => { S.signAs = 'customer'; try { if (parent !== window && parent.bhGo) return parent.bhGo('s02', 'tablet-land'); } catch (e) {} location.href = '../staff/index.html#s02'; }, 900); }; // the review page switches app and device; on its own the app opens the staff app
+  try { localStorage.setItem('bh-staff', id); } catch (e) {}
+  later(() => { S.signAs = 'customer'; try { if (parent !== window && parent.bhGo) return parent.bhGo('s02'); } catch (e) {} location.href = '../staff/index.html#s02'; }, 900); }; // the review page switches app and device; on its own the app opens the staff app
 ACT.peek = id => { const i = document.getElementById(id); i.type = i.type === 'password' ? 'text' : 'password'; };
 ACT.signin = (_, el, e) => { e.preventDefault();
   const ph = document.getElementById('si-phone').value.trim(), pw = document.getElementById('si-pw').value;

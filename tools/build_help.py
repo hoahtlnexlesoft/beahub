@@ -21,6 +21,8 @@ for f in ['js/s-start.js', 'js/s-home.js', 'js/s-book.js', 'js/s-shop.js', 'js/s
     if os.path.exists(p):
         for m in re.finditer(r"screen\('([cs]\d+[a-z]?)',\s*[^,]+,\s*'([^']+)'", open(p).read()): SCN[m.group(1)] = m.group(2)
 
+SCN.update({'m' + k: v for k, v in {'01': 'Sign in', '02': 'Today', '03': 'Appointment', '04': 'Check-in', '05': 'New booking', '06': 'Checkout', '07': 'Payment complete', '08': 'Clients', '09': 'Client profile', '10': 'Shop orders', '12': 'Team & shifts', '13': 'Reports', '14': 'Inventory', '15': 'Salon settings', '16': 'Activity'}.items()})
+
 def resolve(base, href):
     if re.match(r'^(https?:|mailto:)', href): return href, True
     href = href.split('#')[0]
@@ -48,9 +50,9 @@ def inline(s, base):
 def figure(alt, src, seen):
     name = re.sub(r'\.png$', '', src.split('/')[-1]); sid = M.get(name)
     if not sid or sid in seen: return '', None
-    seen.add(sid); kind = 'ph' if sid[0] == 'c' else 'tb'
-    app = 'Customer app' if sid[0] == 'c' else 'Front desk'
-    cap = f'<figcaption><span>{H.escape(alt)}</span><small>{app} · {sid.upper()} {H.escape(SCN.get(sid, ""))}</small></figcaption>'
+    seen.add(sid); kind = 'tb' if sid[0] == 'm' else 'ph'
+    app = {'c': 'Customer app', 's': 'Staff app', 'm': 'Salon manager'}[sid[0]]; code = '' if sid[0] == 'm' else sid.upper() + ' '
+    cap = f'<figcaption><span>{H.escape(alt)}</span><small>{app} · {code}{H.escape(SCN.get(sid, ""))}</small></figcaption>'
     return f'<figure class="hf {kind}" data-s="{sid}"><div class="hf-dev"><img src="/assets/help/{sid}.webp" alt="{H.escape(alt)}" loading="lazy"></div>{cap}</figure>', kind
 
 ICON = {'info': 'info', 'tip': 'spark', 'warning': 'alert', 'note': 'info'}
