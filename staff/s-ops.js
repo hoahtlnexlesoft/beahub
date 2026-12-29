@@ -48,7 +48,9 @@ screen('s10', GM, 'Profile', {
       <div class="k3 ac-w"><div><small>Rating</small><b>${s.rate}</b></div><div><small>Reviews</small><b>${s.n}</b></div><div><small>With BeaHub</small><b>3 years</b></div></div>
       <div class="ac-2"><div class="card xvc"><h3>Work</h3><ul class="ps">${it('clock', 'Timesheet', 'This period', hrs(h), 'data-go="s06"')}${it('receipt', 'Payslips', l.p, mny(l.net), 'data-go="s07"')}</ul></div>
       <div class="card xvc ac-w"><h3>About me</h3><ul class="xvp"><li><b>Role</b><span>${s.role}</span></li><li><b>Salon</b><span>Downtown</span></li><li><b>Skills</b><span>${s.skills.join(', ')}</span></li><li><b>Started</b><span>March 2023</span></li></ul></div></div>
-      <button class="card hov ac-sh ac-w" data-act="${k > 6 ? 'dayGo' : 'nextDay'}:${k}"><span><small>Next shift</small><b class="sd-t">${shT(shiftOf(k))}</b></span><span><b>${dL(k)}, ${dS(k)}</b><small>${dayAp(k).length} bookings</small></span>${ic('right', 18)}</button>`); }
+      <button class="card hov ac-sh ac-w" data-act="${k > 6 ? 'dayGo' : 'nextDay'}:${k}" aria-label="Next shift, ${dL(k)} ${dS(k)}, ${shT(shiftOf(k))}, ${dayAp(k).length} bookings. Open the schedule"><span class="ash-h"><b>Next shift</b><span>Open schedule${ic('right', 16)}</span></span>
+        <span class="ash-b"><span class="ash-w"><span class="ash-c"><small>${dW(k)}</small><b>${dayD(k).getDate()}</b><small>${dS(k).split(' ')[1]}</small></span><span class="ash-t"><b>${shT(shiftOf(k))}</b><small>${hrs(shiftOf(k)[1] - shiftOf(k)[0]).replace(' 00m', '')} · ${dayAp(k).length} bookings</small></span></span>
+          <span class="ash-l">${dayAp(k).slice(0, 3).map(a => `<span><time>${hm(a.start)}</time><b>${cl(a.client).name}</b><small>${items(a)}</small></span>`).join('')}</span></span></button>`); }
 });
 
 ACT.nav = id => go(id);
