@@ -146,7 +146,7 @@ const HC = (() => {
     document.title = (cur === 'h01' ? '' : p.title + ' · ') + 'BeaHub Help Centre';
     document.body.classList.toggle('is-home', cur === 'h01');
     $('#hc').innerHTML = top() + (cur === 'h01' ? home() : guide(p));
-    search(false); menu(false); scrollTo(0, 0); spy(); reveal();
+    search(false); menu(false); scrollTo(0, 0); spy(); Motion.enter($('.hart') || $('.lnd'), { top: $('.htop').getBoundingClientRect().bottom, then: reveal });
     const a = document.querySelector('.hgrid>.hn a.on'), nv = a && a.closest('.hn'); if (nv) nv.scrollTop = a.offsetTop - nv.clientHeight / 2;
   }
   // Scroll reveal on every page: blocks fade and rise into place as they enter the screen, siblings one after another.

@@ -36,6 +36,7 @@
     document.title = `${def.n} · BeaHub Staff`;
     try { def.mount && def.mount(app); } catch (e) { console.error(e); }
     drawer();
+    if (anim) Motion.enter((v && v.classList.contains('enter2') && v.querySelector('.ac-r')) || v || app.firstElementChild);
   }
   const timers = [];
   window.every = (f, ms) => timers.push(setInterval(f, ms));

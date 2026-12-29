@@ -180,6 +180,7 @@ function patchNode(x, y) {
         const tw = w(t.textContent), hw = w(h.textContent); h.classList.toggle('h1-dup', tw.length > 0 && hw.length <= tw.length + 1 && tw.every(z => hw.includes(z) || hw.includes(z.replace(/s$/, '')))); } } catch (e) {}
     try { const sh = document.querySelector('.shell.imx'), v = document.getElementById('view'), tp = sh && sh.querySelector('.top'); if (tp && v) { const f = () => tp.classList.toggle('sc', v.scrollTop > 40); v.addEventListener('scroll', f, { passive: true }); f(); } } catch (e) { console.error(e); }
     drawDrawer();
+    if (anim) Motion.enter(def.id === 'c01' || def.sheet ? null : v); // the splash is a loading screen itself; a sheet opens over its page
   }
   const idOf = h => { const m = String(h || '').match(/^([cs]\d+[a-z]?)/i); return m ? m[1].toLowerCase() : ''; };
   const hashFor = id => '#' + id + '-' + SC[id].n.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -231,9 +232,9 @@ function patchNode(x, y) {
     const el = e.target.closest('[data-act],[data-go]');
     if (!el) return;
     { const tw = MD[current] && mdOn() && el.closest('.md2-r') && [...document.querySelectorAll('.md2-l [data-md]')].find(e => e.dataset.md === mdKey(el)); // "Pairs well with" picks an item that is also in the list: select it there
-      if (tw) { S.md[current] = tw.dataset.md; mdApply(tw); rerender(); mdShow('smooth'); return; } }
+      if (tw) { S.md[current] = tw.dataset.md; mdApply(tw); rerender(); mdShow('smooth'); Motion.enter(mdPane('r')); return; } }
     if (el.dataset.go === 'c33' && !el.dataset.set) S.cur.rc = 'ct'; // a receipt opened from a booking or a notice, not from the payments list
-    if (el.dataset.md && MD[current] && mdOn()) { S.md[current] = el.dataset.md; mdApply(el); rerender(); return; }
+    if (el.dataset.md && MD[current] && mdOn()) { const nw = S.md[current] !== el.dataset.md; S.md[current] = el.dataset.md; mdApply(el); rerender(); if (nw) Motion.enter(mdPane('r')); return; }
     if (el.dataset.set) el.dataset.set.split(',').forEach(p => { const [k, v] = p.split('='); S.cur[k] = isNaN(v) ? v : +v; });
     if (el.dataset.act) { const [n, ...r] = el.dataset.act.split(':'); ACT[n] && ACT[n](r.join(':'), el, e); return; }
     if (el.dataset.go) { if (el.closest('#drawer')) document.getElementById('drawer').classList.remove('open'); H.length = 0; H.push(current); go(el.dataset.go); }
