@@ -8288,3 +8288,14 @@ html body .si2-r .ul>.xs:not(#_u){margin:2px 0 0!important}
 html body .si2-r .ul-o:not(#_u){margin:0!important;padding-top:0!important}
 }
 @media (max-height:760px){html body .si2-r .ul:has(.ul-pw) :is(.ul-h,.pins,.pad){display:none!important}} /* using the password instead: the PIN pad steps aside so the form fits */
+/* Duo rail, matched to the customer app: the selected tab is one soft rounded block behind icon and label */
+html.sduo body .ss .sdr:not(#_r){zoom:1;padding:14px 18px 22px 6px}
+html.sduo .sdr .sdr-st,html.sduo .sdr .sdr-p:not(#_r){width:76px}
+html.sduo .sdr .sdr-t:not(#_r){padding:6px!important;gap:2px!important}
+html.sduo .sdr .sdr-tab:not(#_r){width:64px;height:52px;padding:0;gap:3px;justify-content:center;border-radius:21px}
+html.sduo .sdr .sdr-tab::before{inset:0!important;top:0!important;left:0!important;width:auto!important;height:auto!important;border-radius:21px!important;transform:scale(.9)!important}
+html.sduo .sdr .sdr-tab.on::before{transform:none!important}
+html.sduo .sdr .sdr-tab svg{width:24px!important;height:24px!important}
+html.sduo .sdr .sdr-tab span{font-size:10px!important}
+html.sduo .sdr .sdr-tab .lv{top:6px!important;left:calc(50% + 7px)!important}
+html.sduo .sdr .sdr-b:not(#_r){height:52px}
