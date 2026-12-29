@@ -8204,4 +8204,4 @@ html body.duo:not(.tab) .drail .dtabs>.dtab:not(#_n1):not(#_n2):not(#_n3)::befor
 html body.duo:not(.tab) .drail .dtabs>.dtab:not(#_n1):not(#_n2):not(#_n3)>span{color:rgb(255 255 255/.78)!important}html body.duo:not(.tab) .drail .dtabs>.dtab.on:not(#_n1):not(#_n2):not(#_n3)>span{color:#fff!important}
 /* Duo: page and menu side stand on one ground, no seam between them */
 html body.duo:not(.tab) .dshell:not(#_n1):not(#_n2){background:var(--wash)!important}html body.duo:not(.tab) #app .dshell>.main:not(#_n1):not(#_n2){background:none!important}html body.duo:not(.tab) .dshell>.drail:not(#_n1):not(#_n2){background:none!important}
-html body.duo:not(.tab) .drail .dpill:not(#_n1):not(#_n2){width:66px!important;max-width:none!important;align-self:center;margin-inline:-4px!important}
+html body.duo:not(.tab) .drail .dpill:not(#_n1):not(#_n2){width:76px!important;min-width:76px!important;max-width:none!important;align-self:center;margin-inline:-5px!important}
