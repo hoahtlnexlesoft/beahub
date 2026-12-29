@@ -38,7 +38,7 @@ only = [a for a in sys.argv[1:] if not a.startswith('--')]; bad = collections.de
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome')
     for d, (W, Ht, q) in DEV.items():
-        g = b.new_page(viewport={'width': W, 'height': Ht}); g.route('**/*', lambda r: r.continue_() if 'localhost' in r.request.url else r.abort())
+        g = b.new_page(viewport={'width': W, 'height': Ht}, reduced_motion='reduce'); g.route('**/*', lambda r: r.continue_() if 'localhost' in r.request.url else r.abort())
         g.goto(f'http://localhost:8765/app/{q}#c09'); g.wait_for_timeout(500); ids = only[0].split(',') if only else g.evaluate('ORDER')
         for i in ids:
             g.goto('about:blank'); g.goto(f'http://localhost:8765/app/{q}#{i}'); g.wait_for_timeout(300)

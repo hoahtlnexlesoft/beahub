@@ -11,7 +11,7 @@ R = {}
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/google-chrome')
     for d, (W, H, q) in DEV.items():
-        g = b.new_page(viewport={'width': W, 'height': H}); g.route('**/*', lambda r: r.continue_() if 'localhost' in r.request.url else r.abort())
+        g = b.new_page(viewport={'width': W, 'height': H}, reduced_motion='reduce'); g.route('**/*', lambda r: r.continue_() if 'localhost' in r.request.url else r.abort())
         g.goto(f'http://localhost:8765/app/{q}#c09'); g.wait_for_timeout(500); ids = g.evaluate('ORDER')
         for i in ids:
             g.goto('about:blank'); g.goto(f'http://localhost:8765/app/{q}#{i}'); g.wait_for_timeout(260)
