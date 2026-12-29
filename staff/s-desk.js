@@ -10,25 +10,30 @@ const wide = () => document.querySelector('.screen').clientWidth >= 820;
 const keep = (l, o = {}) => btn(l, { k: 'quiet', ...o }).replace('<button', '<button data-close');
 
 // ---------- s01 sign-in: the phone belongs to one person, so it asks only for that person's PIN ----------
-screen('s01', GA, 'Staff sign-in', {
+screen('s01', GA, 'Unlock', {
+  // One app, two sign-ins by role (Thảo 29 Dec): staff sign in on the shared sign-in screen (C04, Staff tab).
+  // This screen only unlocks the app for the staff member already signed in on this phone: Face ID, or the account password.
+  // The shift PIN is kept for clocking in and ending a break, so opening the app never clocks anyone in.
   layout: 'bare',
   render: () => { const s = stf(ME()); return `<div class="si2"><div class="si2-l">${PH('photo-1626383137804-ff908d2753a2', 1400)}<span class="si2-sh" aria-hidden="true"></span>${ART.logo(30)}
       <div class="si2-t"><p>Downtown · 1188 Robson St</p><h1>Good morning, <br>${first(s.name)}.</h1></div></div>
-    <div class="si2-r">
-      <div class="seg si2-seg" role="tablist" aria-label="Sign in as"><button role="tab" aria-selected="false" data-act="toCustomer">Customer</button><button role="tab" class="on" aria-selected="true">Staff</button></div>
-      <div class="si2-me">${av(s, 60)}<span><b>${s.name}</b><small>${s.role}</small></span></div>
-      <h2>Enter your PIN</h2>
-      <div class="pins" id="pins">${[0, 1, 2, 3].map(() => '<i></i>').join('')}</div>
-      <div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-act="pin:${n}" aria-label="${n}">${n}</button>`).join('')}<button data-act="pinFace" aria-label="Face ID" style="font-size:0">${ic('face', 28)}</button><button data-act="pin:0">0</button><button data-act="pinDel" aria-label="Delete" style="font-size:0">${ic('left', 26)}</button></div>
-      <p class="xs mut">Demo PIN: 1234 · or tap Face ID</p><button class="link sm" data-act="other">Use another staff account</button></div></div>`; },
+    <div class="si2-r"><div class="ul">
+      <div class="ul-me">${av(s, 84)}<b>${s.name}</b><small>${s.role} · Staff</small></div>
+      <button class="ul-face" data-act="pinFace" aria-label="Unlock with Face ID">${ic('face', 40)}</button>
+      <p class="ul-h">Unlock with Face ID</p>
+      ${ST.pw ? `<form class="ul-pw" onsubmit="return false"><div class="field"><label for="ul-p">Password</label><input class="inp" id="ul-p" type="password" autocomplete="current-password" placeholder="Your BeaHub password"></div><p class="ul-e" id="ul-e" role="alert"></p>${btn('Unlock', { full: true, act: 'pwIn' })}</form>`
+        : `<button class="link sm" data-act="pwShow">Use your password instead</button>`}
+      <p class="ul-o">Not ${first(s.name)}? <button class="link sm" data-act="other">Sign in with another account</button></p></div></div></div>`; },
   mount: () => { ST.pin = ''; }
 });
+ACT.pwShow = () => { ST.pw = 1; rerender(); later(() => document.getElementById('ul-p')?.focus(), 50); };
+ACT.pwIn = () => { const p = document.getElementById('ul-p'); if (p.value.length < 4) { document.getElementById('ul-e').textContent = p.value ? 'That password is not right. Try again.' : 'Enter your password.'; p.focus(); return; } ST.pw = 0; unlock(); };
 // the review page switches app; on its own the staff app opens the customer app
 ACT.toCustomer = () => { closeDlg(); try { if (parent !== window && parent.bhGo) return parent.bhGo('c04'); } catch (e) {} location.href = '../app/index.html#c04'; };
 ACT.other = () => { try { localStorage.setItem('bh-as', 'staff'); } catch (e) {} ACT.toCustomer(); };
 ACT.lockNow = () => { closeDlg(); go('s01'); };
 ACT.logout = () => closeDlg() || dialog(`<h2>Log out of the staff app?</h2><p class="mut">${ckSt() === 'out' ? 'Your schedule and hours stay saved.' : 'You are still clocked in. Logging out does not stop your hours.'}</p><div class="row">${keep('Cancel')}${btn('Log out', { act: 'logoutDo' })}</div>`);
-ACT.logoutDo = () => { ST.sel = null; ST.filter = 'All'; go('s01'); toast('Logged out', 'See you soon', 'check'); };
+ACT.logoutDo = () => { ST.sel = null; ST.filter = 'All'; closeDlg(); ACT.other(); }; // back to the shared sign-in, Staff tab
 ACT.pin = n => {
   ST.pin = (ST.pin || '') + n; document.querySelectorAll('#pins i').forEach((el, k) => el.classList.toggle('on', k < ST.pin.length));
   if (ST.pin.length === 4) { if (ST.pin === '1234') later(unlock, 250); else { const p = document.getElementById('pins'); p.classList.add('shake'); later(() => { p.classList.remove('shake'); ST.pin = ''; p.querySelectorAll('i').forEach(i => i.classList.remove('on')); }, 450); } }

@@ -38,7 +38,7 @@ screen('s09', GM, 'Profile', {
     return `<div class="me2"><section class="pay me-h">${av(s, 92)}<div><h2>${s.name}</h2><p>${s.role} · Downtown</p><small>With BeaHub since March 2023</small></div>
         <dl class="shc-n"><div><dt>Rating</dt><dd>${s.rate}</dd></div><div><dt>Reviews</dt><dd>${s.n}</dd></div><div><dt>Skills</dt><dd class="sm">${s.skills.join(', ')}</dd></div></dl></section>
       <div class="card xvc"><h3>Work</h3><ul class="ps">${it('cal', 'Schedule', 'Shifts and bookings', 'data-act="week:0"')}${it('clock', 'Timesheet', 'Hours in this pay period', 'data-go="s06"')}${it('receipt', 'Payslips', `Latest: ${SLIPS()[0].p}`, 'data-go="s07"')}</ul></div>
-      <div class="card xvc"><h3>Account</h3><ul class="ps">${it('bell', 'Notifications', n ? `${n} new` : 'All read', 'data-go="s10"')}${it('lock', 'Shift PIN', 'Change the PIN you clock in with', 'data-act="cpOpen"')}${it('shield', 'Security', 'Face ID and signed-in devices', 'data-go="s14"')}${it('device', 'Lock the app', 'Open it again with your PIN', 'data-act="lockNow"')}${it('user', 'Switch to the customer app', 'Opens the customer sign-in', 'data-act="toCustomer"')}</ul>${btn('Log out', { full: true, k: 'ghost', ic: 'out', act: 'logout' })}</div></div>`; }
+      <div class="card xvc"><h3>Account</h3><ul class="ps">${it('bell', 'Notifications', n ? `${n} new` : 'All read', 'data-go="s10"')}${it('lock', 'Shift PIN', 'Change the PIN you clock in with', 'data-act="cpOpen"')}${it('shield', 'Security', 'Face ID and signed-in devices', 'data-go="s14"')}${it('device', 'Lock the app', 'Open it again with your PIN', 'data-act="lockNow"')}</ul>${btn('Log out', { full: true, k: 'ghost', ic: 'out', act: 'logout' })}</div></div>`; }
 });
 
 ACT.nav = id => go(id);
