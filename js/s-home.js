@@ -10,11 +10,11 @@ const offerCard = (o, i) => { const x = OFX[i % 3]; return `<article class="ofx 
   <span class="ofx-ph" aria-hidden="true"><img src="/assets/${x.img}.jpg" alt="" loading="lazy" decoding="async"></span>
   <div class="ofx-b"><span class="ofx-tag">${x.icon ? ic(x.icon, 14) : '<i class="ofx-dot"></i>'}${o.badge}</span><h3>${o.title}</h3><span class="ofx-cta">${x.cta}${ic('arrow', 14)}</span></div></article>`; };
 
-// C09 Home — final fb2 order: greeting > search > next appointment > promotions > gift cards > services > products > trendings
+// C09 Home — final fb2 order: greeting > search > next appointment > promotions > gift cards > services > products > trending
 const hmGreeting = () => { const h = 9; return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; };
 screen('c09', G2, 'Home', {
   // fb2 (Triet 29 Dec): no salon chip, no team, no quick actions; Home shows every salon.
-  // Order: next appointment > promotions > gift cards > services > products (only if the salon sells any) > trendings
+  // Order: next appointment > promotions > gift cards > services > products (only if the salon sells any) > trending
   nav: 'home', back: false,
   // iPad shows the greeting as the page title; every other size keeps "Home" with the greeting below
   get title() { return `<span class="ht-a">Home</span><span class="ht-b">${hmGreeting()}, ${D.user.first}</span>`; },
@@ -57,7 +57,7 @@ screen('c09', G2, 'Home', {
     ${shop.length ? `<section class="hm7-sec hm7-a-best"><div class="hm7-sh"><h2>Products</h2><button class="see" data-go="c36" aria-label="See all products">See all ${ic('right', 14)}</button></div>
       <div class="hm7-row hm7-shop">${shop.map(p => lxProd(p)).join('')}</div></section>` : ''}
 
-    <section class="hm7-sec hm7-a-best"><div class="hm7-sh"><h2>Trendings</h2><button class="see" data-go="c37" aria-label="See all trendings">See all ${ic('right', 14)}</button></div>
+    <section class="hm7-sec hm7-a-best"><div class="hm7-sh"><h2>Trending</h2><button class="see" data-go="c37" aria-label="See trending products">See all ${ic('right', 14)}</button></div>
       <div class="hm7-row hm7-shop">${trend.map(p => lxProd(p)).join('')}</div></section>
     </div>`;
   }
