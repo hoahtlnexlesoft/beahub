@@ -20,7 +20,7 @@ const HC = (() => {
   const top = () => `<header class="htop"><div class="htop-in">
     <a class="hbrand" href="#h01" data-h="h01" aria-label="BeaHub Help Centre home">${ART.logo(24)}<i></i><span>Help Centre</span></a>
     <button class="hsearch" data-act="search" aria-label="Search">${icon('search')}<span>Search</span><kbd>⌘K</kbd></button>
-    <div class="htop-r"><button class="hmenu" data-act="menu" aria-label="Browse all guides">${icon('grid')}</button></div></div></header>`;
+    <div class="htop-r"><a class="hcta" href="#h39" data-h="h39">${icon('mail', 16)}<span>${byId.h39.n}</span></a><button class="hmenu" data-act="menu" aria-label="Browse all guides">${icon('grid')}</button></div></div></header>`;
 
   // ---------- home: a landing page built only from the wireframe's home content ----------
   function home() {
@@ -146,7 +146,7 @@ const HC = (() => {
     const id = (location.hash.match(/h\d\d/) || ['h01'])[0];
     cur = byId[id] ? id : 'h01'; const p = byId[cur];
     document.title = (cur === 'h01' ? '' : p.title + ' · ') + 'BeaHub Help Centre';
-    document.body.classList.toggle('is-home', cur === 'h01');
+    document.body.classList.toggle('is-home', cur === 'h01'); document.body.classList.toggle('is-cx', cur === 'h39');
     $('#hc').innerHTML = top() + (cur === 'h01' ? home() : guide(p));
     search(false); menu(false); scrollTo(0, 0); spy(); Motion.enter($('.hart') || $('.lnd'), { top: $('.htop').getBoundingClientRect().bottom, then: reveal });
     const a = document.querySelector('.hgrid>.hn a.on'), nv = a && a.closest('.hn'); if (nv) nv.scrollTop = a.offsetTop - nv.clientHeight / 2;
@@ -188,6 +188,7 @@ const HC = (() => {
     else if (a === 'copy') { try { navigator.clipboard.writeText(t.dataset.v); } catch (err) {} toast(t.dataset.v); }
   });
   addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); search(true); } if (e.key === 'Escape') { search(false); menu(false); } });
+  { const sc = () => document.body.classList.toggle('hsc', scrollY > 8); addEventListener('scroll', sc, { passive: true }); sc(); }
   addEventListener('hashchange', render);
   render();
   return { render, toast };
