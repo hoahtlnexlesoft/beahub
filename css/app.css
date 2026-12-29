@@ -8039,3 +8039,7 @@ html body.duo:not(.tport) .dcol>.lx-person [class*=meta]>:first-child:not(#_q){d
 html body.duo:not(.tport) .dcol>.lx-person .lx-hs:not(#_q):not(#_r){max-width:50%!important;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:3!important;white-space:normal!important}
 html body.duo:not(.tport) .dcol>.lx-person .lx-pill:not(#_q){display:none!important}
 html body.duo:not(.tport) .dcol>.lx-person>.lx-hin:not(#_q):not(#_r){padding-top:24px!important;align-content:end}
+
+/* Duo open rail: the whole word "Appointment" shows, no dots (Thảo 29 Dec) */
+body.duo .drail .dtabs .dtab:not(#_dt){width:calc(100% + 8px)!important;max-width:none!important;margin-inline:-4px!important;padding-inline:0!important}
+body.duo .drail .dtabs .dtab:not(#_dt) span:not(.bcnt){max-width:none;overflow:visible;text-overflow:clip;white-space:nowrap;letter-spacing:-.025em}

@@ -127,7 +127,7 @@ screen('s17', GS, 'Offline', {
   nav: 'today', title: 'Today', crumb: 'Offline',
   render: () => `<div class="banner">${ic('wifioff')}<span style="flex:1"><b>No connection.</b> The schedule is from 9:38 AM. Check-ins are saved on this iPad and sync when you're back online.</span>${btn('Retry', { sm: true, k: 'ink', ic: 'refresh', act: 'retryS' })}</div>
     <div class="card"><h3 style="margin-bottom:6px">Waiting to sync</h3><div class="list">${li('check', 'Emma Wilson checked in', '10:24 AM · saved offline', tag('Queued', 'warn'))}${li('card', 'Card payments', 'Paused — take cash or retry when online', tag('Paused', 'bad'))}</div></div>
-    <div style="opacity:.6;pointer-events:none">${calendar()}</div>`
+    <div style="opacity:.6;pointer-events:none">${dayList()}</div>`
 });
 ACT.retryS = (_, el) => { el.innerHTML = '<span class="spin"></span>Checking…'; later(() => { go('s02'); toast('Back online', '1 check-in synced', 'wifi'); }, 1100); };
 screen('s18', GS, 'Quiet day', {

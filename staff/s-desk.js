@@ -1,6 +1,6 @@
 // FRONT DESK  s01–s07
 const GD = 'Front desk';
-const H0 = T(8), H1 = T(18), PX = 1.6;
+const H1 = T(18);
 const nextAction = {
   confirmed: [['Check in', 'checked', 'check']],
   checked: [['Start service', 'service', 'scissors']],
@@ -80,16 +80,14 @@ function kpis() {
     <div class="kpi"><span>My services today</span><b>$${live.reduce((s, a) => s + apTotal(a), 0).toLocaleString('en-US')}</b><em>${Math.round(live.reduce((s, a) => s + a.dur, 0) / 6) / 10} hours booked</em></div>
     <div class="kpi"><span>To pay</span><b>${n('completed').length}</b><em${n('completed').length ? ' style="color:var(--warn)"' : ''}>${names(n('completed')) || 'All settled'}</em></div></div>`;
 }
-// one column: the signed-in specialist's own day
-function calendar() {
-  const me = ME(), list = MY(), match = a => ST.filter === 'All' || ST.filter === a.st;
-  const hrs = []; for (let m = H0; m <= H1; m += 60) hrs.push(m);
-  return `<div class="cal mine" style="--hh:${60 * PX}px">
-    <div class="tcol" style="height:${(H1 - H0) * PX}px">${hrs.map((m, i) => `<span style="top:${(m - H0) * PX}px${i ? '' : ';transform:none'}">${hm(m).replace(':00', '')}</span>`).join('')}</div>
-    <div class="col" style="height:${(H1 - H0) * PX}px">
-      ${BREAKS.filter(b => b[0] === me).map(([, b, d]) => `<div class="ap st-break" style="top:${(b - H0) * PX + 2}px;height:${d * PX - 4}px"><b>Break</b></div>`).join('')}
-      ${list.map(a => { const c = cl(a.client), h = a.dur * PX - 4; return `<button class="ap st-${a.st}${h > 100 ? ' tall' : ''}${ST.sel === a.id ? ' sel' : ''}" style="top:${(a.start - H0) * PX + 2}px;height:${h}px;${match(a) ? '' : 'opacity:.25'}" data-act="sel:${a.id}" aria-label="${esc(c.name)}, ${range(a)}, ${STATUS[a.st][0]}">${avc(c, 36)}<span class="ap-t"><b>${c.name}</b><span>${hm(a.start)} · ${a.items.map(i => svc(i).name).join(' + ')}</span></span><span class="ap-s">${STATUS[a.st][0]}</span></button>`; }).join('')}
-      ${NOW > H0 ? `<div class="now" style="top:${(NOW - H0) * PX}px"></div>` : ''}</div></div>`;
+// the signed-in specialist's own appointments, as a list in time order (Thảo 29 Dec: a list, not a calendar)
+function dayList() {
+  const list = MY().filter(a => ST.filter === 'All' || ST.filter === a.st).sort((a, b) => a.start - b.start);
+  if (!list.length) return `<div class="card dl"><p class="dl-0">No ${STATUS[ST.filter] ? STATUS[ST.filter][0].toLowerCase() : ''} appointments right now.</p></div>`;
+  return `<div class="card dl"><ul>${list.map(a => { const c = cl(a.client); return `<li><button class="dl-r${ST.sel === a.id ? ' sel' : ''}" data-act="sel:${a.id}" aria-pressed="${ST.sel === a.id}">
+    <span class="dl-t"><b>${hm(a.start).replace(/ [AP]M/, '')}</b><small>${hm(a.start).slice(-2)}</small></span>${avc(c, 44)}
+    <span class="dl-n"><b>${c.name}</b><span>${a.items.map(i => svc(i).name).join(' + ')} · ${a.dur} min</span></span>
+    <span class="dl-s s-${a.st}"><i class="dot-${a.st}"></i>${STATUS[a.st][0]}</span></button></li>`; }).join('')}</ul></div>`;
 }
 function upNext() {
   const soon = MY().filter(a => a.st === 'confirmed' && a.start >= NOW).sort((a, b) => a.start - b.start).slice(0, 4);
@@ -102,13 +100,13 @@ screen('s02', GD, 'Today', {
     const sel = ST.sel && ap(ST.sel), a = sel && sel.staff === ME() ? sel : null;
     return `${kpis()}
     <div class="chips st-f" role="group" aria-label="Filter by status">${['All', ...FLOW].map(k => { const n = MY().filter(a => k === 'All' ? !['cancelled', 'noshow'].includes(a.st) : a.st === k).length; return `<button class="chip${ST.filter === k ? ' on' : ''}" aria-pressed="${ST.filter === k}" data-act="flt:${k}">${k === 'All' ? '' : `<i class="dot-${k}"></i>`}${k === 'All' ? 'All' : STATUS[k][0]}<small>${n}</small></button>`; }).join('')}</div>
-    <div class="tw"><div id="calw">${calendar()}</div><div class="pane2">${a ? apDetail(a) : upNext()}
+    <div class="tw"><div>${dayList()}</div><div class="pane2">${a ? apDetail(a) : upNext()}
       <button class="card flat hov row" data-go="s10" style="text-align:left"><span class="ico rose">${ic('bag')}</span><span style="flex:1;display:grid"><b>${SO.filter(o => o.st === 'Pending').length} shop orders to confirm</b><span class="mut sm">Oldest: ORD-003 · Sarah Johnson</span></span>${ic('right', 18)}</button>
       <button class="card flat hov row" data-go="s11" style="text-align:left"><span class="ico gold">${ic('refresh')}</span><span style="flex:1;display:grid"><b>${RF.filter(r => r.st === 'Open').length} refund request</b><span class="mut sm">ORD-001 · $36.16</span></span>${ic('right', 18)}</button></div></div>`;
   },
   mount: () => { const v = document.querySelector('.sview'); if (v && !ST.scrolled) { ST.scrolled = 1; v.scrollTop = 0; } }
 });
-ACT.flt = f => { ST.filter = f; rerender(); };
+ACT.flt = f => { ST.filter = f; const l = MY().filter(a => f === 'All' || a.st === f).sort((a, b) => a.start - b.start); if (l.length && !l.some(a => a.id === ST.sel)) ST.sel = l[0].id; rerender(); };
 
 screen('s03', GD, 'Appointment', {
   nav: 'today', title: 'Appointment', crumb: 'Today',
