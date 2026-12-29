@@ -36,14 +36,15 @@ const HC = (() => {
     const rows = start ? [...start.querySelectorAll('li')].map((li, k) => {
       const b = li.querySelector('b'), links = [...li.querySelectorAll('a')];
       const desc = li.innerHTML.replace(/<b>.*?<\/b>/, '').replace(/<a[\s\S]*$/, '').trim();
-      return `<article class="lf${k % 2 ? ' flip' : ''}"><div class="lf-t"><span class="lf-n"><i>${icon(CI[k] || 'info', 22)}</i>0${k + 1}</span><h3>${b ? b.textContent : ''}</h3><p>${desc}</p>
-        <div class="lf-l">${links.map((a, i) => `<a class="${i ? 'lf-s' : 'hbtn pri'}" href="${a.getAttribute('href')}" data-h="${a.dataset.h}">${a.textContent}${icon('arrow', i ? 14 : 18)}</a>`).join('')}</div></div>
+      return `<article class="lf${k % 2 ? ' flip' : ''}"><div class="lf-t"><span class="lf-n">${icon(CI[k] || 'info', 22)}</span><h3>${b ? b.textContent : ''}</h3><p>${desc}</p>
+        <div class="lf-l">${links.map((a, i) => `<a class="${i ? 'lf-s' : 'hbtn pri'}" href="${a.getAttribute('href')}" data-h="${a.dataset.h}"><span>${a.textContent}</span>${i ? `<i>${icon('arrow', 12)}</i>` : icon('arrow', 16)}</a>`).join('')}</div></div>
         <div class="lf-v" aria-hidden="true">${VIS[k] || ''}</div></article>`;
     }).join('') : '';
     const head = what ? [...what.querySelectorAll('thead th')].map(x => x.textContent) : ['', ''];
     const tasks = what ? [...what.querySelectorAll('tbody tr')].map(tr => {
       const [a, b] = tr.children; const links = [...b.querySelectorAll('a')];
-      return `<a class="hw" href="${links[0].getAttribute('href')}" data-h="${links[0].dataset.h}"><span class="hw-q">${a.textContent}</span><span class="hw-to">${links.map(l => `<em>${l.textContent}</em>`).join('')}</span>${icon('right', 16)}</a>`;
+      const pg = byId[links[0].dataset.h] || {};
+      return `<a class="tk" href="${links[0].getAttribute('href')}" data-h="${links[0].dataset.h}"><span class="tk-ic">${icon(GI[pg.g] || 'info', 18)}</span><span class="tk-q">${a.textContent}</span><span class="tk-to">${links.map(l => l.textContent).join(' · ')}</span>${icon('right', 14)}</a>`;
     }).join('') : '';
     return `<main class="lnd">
       <section class="lh"><div class="lh-in">
@@ -58,7 +59,7 @@ const HC = (() => {
         <figure class="lh-ph b" aria-hidden="true"><img src="/assets/help/c26.webp" alt=""></figure>
       </div></section>
       <section class="ls"><div class="ls-h"><h2>${start ? start.querySelector('h2').textContent : ''}</h2></div>${rows}</section>
-      <section class="ls"><div class="ls-h"><h2>${what ? what.querySelector('h2').textContent : ''}</h2><p class="ls-cols"><span>${head[0]}</span><span>${head[1]}</span></p></div><div class="hw-g">${tasks}</div></section>
+      <section class="ls"><div class="ls-h"><h2>${what ? what.querySelector('h2').textContent : ''}</h2></div><div class="tk-card"><div class="tk-hd"><span>${head[0]}</span><span>${head[1]}</span><span>${head[0]}</span><span>${head[1]}</span></div><div class="tk-g">${tasks}</div></div></section>
       ${hand ? `<section class="ls">${helpBand(hand)}</section>` : ''}
       ${foot()}
     </main>`;
@@ -156,7 +157,7 @@ const HC = (() => {
     const a = document.querySelector('.hgrid>.hn a.on'), nv = a && a.closest('.hn'); if (nv) nv.scrollTop = a.offsetTop - nv.clientHeight / 2;
   }
   // Scroll reveal on every page: blocks fade and rise into place as they enter the screen, siblings one after another.
-  const RV = '.lh-in>*,.ls-h,.lf-t>*,.lf-v,.hband,.hbody .hb>h2,.hbody .hb>h3,.hbody .hb>p,.hbody .hb>.ht,.hbody .hb>.hc,.hbody .hb>.hchips,.hbody .hb>.hf,.hb-t>:not(ul):not(ol),.hb-f>.hf,.hl>li,.hs>li,.hpn,.hfoot,.cx-hero,.cx-g>*,.cx-og>*,.cx-wg>*,.cx-mail';
+  const RV = '.lh-in>*,.ls-h,.lf-t>*,.lf-v,.hband,.tk-card,.hbody .hb>h2,.hbody .hb>h3,.hbody .hb>p,.hbody .hb>.ht,.hbody .hb>.hc,.hbody .hb>.hchips,.hbody .hb>.hf,.hb-t>:not(ul):not(ol),.hb-f>.hf,.hl>li,.hs>li,.hpn,.hfoot,.cx-hero,.cx-g>*,.cx-og>*,.cx-wg>*,.cx-mail';
   function reveal() {
     document.querySelectorAll(RV).forEach(e => { if (!e.closest('.rv') || e.classList.contains('rv')) e.classList.add('rv'); });
     document.querySelectorAll('.hf.rv').forEach(e => e.classList.add('rv-z'));
