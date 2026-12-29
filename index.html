@@ -172,6 +172,8 @@ aside .lbl{font-size:11px;padding:8px 6px 0}
 
 /* screen ID sits on the same line as the name, vertically centred */
 .it{align-items:center}.it small{padding-top:0;line-height:1}
+/* codes and names share one centre line, whatever the font: trim each to its capitals (Triet 29 Dec) */
+.it{min-height:28px;padding-block:7px}.opt{min-height:33px}.it small,.it span,.opt>span,.opt>small{line-height:1.2;text-box:trim-both cap alphabetic}.opt{align-items:center}
 /* theme switch: a dot of the theme's own colours beside each name */
 .panel #thSeg button{justify-content:center;padding:0 8px;min-width:0}
 .sw{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgb(0 0 0/.08)}
@@ -429,7 +431,7 @@ setInterval(sbarTone, 150);
 function ui() {
   sbarTone();
   { const want = hashFor(st.id); if (location.hash !== want) history.replaceState(null, '', want); const n = nameOf(st.id); document.title = (n ? n + ' · ' : '') + 'BeaHub · Screens'; }
-  $('apps').innerHTML = [['customer', 'Customer app', '75'], ['staff', 'Staff app', '18']].map(([k, l, n]) => `<button class="opt${st.app === k ? ' on' : ''}" data-app="${k}" style="margin-bottom:8px">${l}<small>${(LISTS[k] || []).length || n} screens</small></button>`).join('');
+  $('apps').innerHTML = [['customer', 'Customer app', '75'], ['staff', 'Staff app', '18']].map(([k, l, n]) => `<button class="opt${st.app === k ? ' on' : ''}" data-app="${k}" style="margin-bottom:8px"><span>${l}</span><small>${(LISTS[k] || []).length || n} screens</small></button>`).join('');
   $('devs').innerHTML = DLIST.map(([k, l]) => { const off = st.app === 'staff' && isPhone(k); return `<button class="opt${st.dk === k ? ' on' : ''}" data-dk="${k}" style="margin-bottom:8px"${off ? ' disabled title="The staff app is built for the front-desk tablet"' : ''}>${l}</button>`; }).join('');
   document.querySelectorAll('#viewSeg button').forEach(b => b.classList.toggle('on', b.dataset.view === st.view));
   document.body.classList.toggle('grid', st.view === 'grid');
@@ -446,7 +448,7 @@ function list() {
   const L = LISTS[st.app] || [], q = $('q').value.trim().toLowerCase();
   const rows = L.filter(r => !q || (r[0] + ' ' + r[2]).toLowerCase().includes(q));
   const groups = [...new Set(rows.map(r => r[1]))];
-  $('list').innerHTML = groups.map(g => { const gr = rows.filter(r => r[1] === g); return `<div class="grp"><h4><span>${g}</span><span>${gr.length}</span></h4>${gr.map(r => `<button class="it${r[0] === st.id ? ' on' : ''}" data-id="${r[0]}"><small>${r[0].toUpperCase()}</small>${r[2]}</button>`).join('')}</div>`; }).join('') || '<p style="color:var(--mut);padding:8px">No screens match.</p>';
+  $('list').innerHTML = groups.map(g => { const gr = rows.filter(r => r[1] === g); return `<div class="grp"><h4><span>${g}</span><span>${gr.length}</span></h4>${gr.map(r => `<button class="it${r[0] === st.id ? ' on' : ''}" data-id="${r[0]}"><small>${r[0].toUpperCase()}</small><span>${r[2]}</span></button>`).join('')}</div>`; }).join('') || '<p style="color:var(--mut);padding:8px">No screens match.</p>';
   $('list').querySelector('.on')?.scrollIntoView({ block: 'nearest' });
 }
 $('list').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) pick(b.dataset.id); });
