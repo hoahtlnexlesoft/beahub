@@ -29,33 +29,49 @@ const HC = (() => {
     const find = h => secs.find(s => (s.querySelector('h2') || {}).textContent === h);
     const start = find('Start here'), what = find('What you can do in BeaHub'), hand = find('Need a hand?');
     const intro = secs[0].querySelector('p');
+    // Start here: four story rows, each with the real screens it talks about
+    const VIS = [
+      `<figure class="lv-tab"><img src="/assets/help/t-c09.webp" alt="" loading="lazy"></figure><div class="lv-chip c1"><i>${icon('check', 16)}</i><span><b>Set up your business</b><small>Follow the checklist in order</small></span></div>`,
+      `<figure class="lv-tab"><img src="/assets/help/t-c23.webp" alt="" loading="lazy"></figure><figure class="lv-ph r"><img src="/assets/help/s02.webp" alt="" loading="lazy"></figure>`,
+      `<figure class="lv-ph p1"><img src="/assets/help/c09.webp" alt="" loading="lazy"></figure><figure class="lv-ph p2"><img src="/assets/help/s02.webp" alt="" loading="lazy"></figure><figure class="lv-ph p3"><img src="/assets/help/c50.webp" alt="" loading="lazy"></figure>`,
+      `<figure class="lv-tab"><img src="/assets/help/t-c57.webp" alt="" loading="lazy"></figure><figure class="lv-ph r"><img src="/assets/help/s07.webp" alt="" loading="lazy"></figure>`];
     const CI = ['spark', 'cal', 'device', 'wallet'];
-    const cards = start ? [...start.querySelectorAll('li')].map((li, k) => {
+    const rows = start ? [...start.querySelectorAll('li')].map((li, k) => {
       const b = li.querySelector('b'), links = [...li.querySelectorAll('a')];
       const desc = li.innerHTML.replace(/<b>.*?<\/b>/, '').replace(/<a[\s\S]*$/, '').trim();
-      return `<article class="hsc"><span class="hsc-ic">${icon(CI[k] || 'info', 26)}</span><h3>${b ? b.textContent : ''}</h3><p>${desc}</p><div class="hsc-l">${links.map(a => `<a href="${a.getAttribute('href')}" data-h="${a.dataset.h}">${a.textContent}${icon('right', 14)}</a>`).join('')}</div></article>`;
+      return `<article class="lf${k % 2 ? ' flip' : ''}"><div class="lf-t"><span class="lf-n"><i>${icon(CI[k] || 'info', 22)}</i>0${k + 1}</span><h3>${b ? b.textContent.replace(/\?$/, '?') : ''}</h3><p>${desc}</p>
+        <div class="lf-l">${links.map((a, i) => `<a class="${i ? 'lf-s' : 'hbtn pri'}" href="${a.getAttribute('href')}" data-h="${a.dataset.h}">${a.textContent}${icon('arrow', i ? 14 : 18)}</a>`).join('')}</div></div>
+        <div class="lf-v" aria-hidden="true">${VIS[k] || ''}</div></article>`;
     }).join('') : '';
-    const rows = what ? [...what.querySelectorAll('tbody tr')].map(tr => {
+    const tasks = what ? [...what.querySelectorAll('tbody tr')].map(tr => {
       const [a, b] = tr.children; const links = [...b.querySelectorAll('a')];
       return `<a class="hw" href="${links[0].getAttribute('href')}" data-h="${links[0].dataset.h}"><span class="hw-q">${a.textContent}</span><span class="hw-to">${links.map(l => `<em>${l.textContent}</em>`).join('')}</span>${icon('right', 16)}</a>`;
     }).join('') : '';
+    const topics = groups.map(g => { const ps = HELP.filter(x => x.g === g);
+      return `<a class="tp" href="#${ps[0].id}" data-h="${ps[0].id}"><span class="tp-ic">${icon(GI[g] || 'info', 22)}</span><b>${g}</b><small>${ps.length} guide${ps.length > 1 ? 's' : ''}</small><span class="tp-l">${ps.slice(0, 3).map(x => x.n).join(' · ')}</span></a>`; }).join('');
     const pop = ['h14', 'h15', 'h27', 'h29', 'h35', 'h17'].map(i => `<a href="#${i}" data-h="${i}">${byId[i].n}</a>`).join('');
-    return `<main class="hhome">
-      <section class="hhero"><div class="hhero-t">
-        <p class="hey">Guides for salon owners & teams</p>
-        <h1>BeaHub Help Centre</h1>
-        <p class="hlead">${p.lead}</p>
-        <p class="hsub">${intro ? intro.innerHTML : ''}</p>
+    return `<main class="lnd">
+      <section class="lh"><div class="lh-in">
+        <p class="hey lh-e">BeaHub Help Centre</p>
+        <h1>Run your salon on BeaHub,<br><em>step by step.</em></h1>
+        <p class="lh-lead">${p.lead}</p>
         <button class="hbig" data-act="search">${icon('search', 22)}<span>Search for a guide — bookings, payroll, stock…</span><kbd>⌘K</kbd></button>
         <div class="hpop"><span>Popular</span>${pop}</div>
       </div>
-      <div class="hhero-v" aria-hidden="true"><figure class="hv-tab"><img src="/assets/help/m02.webp" alt=""></figure><figure class="hv-ph"><img src="/assets/help/c09.webp" alt=""></figure>
+      <div class="lh-v" aria-hidden="true">
+        <figure class="lh-tab"><img src="/assets/help/t-c09.webp" alt=""></figure>
+        <figure class="lh-ph a"><img src="/assets/help/s02.webp" alt=""></figure>
+        <figure class="lh-ph b"><img src="/assets/help/c26.webp" alt=""></figure>
         <div class="hv-chip a"><i class="hv-ic">${icon('check', 16)}</i><span><b>Checked in</b><small>Sarah · Color Treatment</small></span></div>
-        <div class="hv-chip b"><i class="hv-ic">${icon('star', 16)}</i><span><b>4.9 average</b><small>214 reviews this month</small></span></div></div>
-      </section>
-      <section class="hsec"><div class="hsec-h"><h2>Start here</h2></div><div class="hsc-g">${cards}</div></section>
-      <section class="hsec"><div class="hsec-h"><h2>What you can do in BeaHub</h2><p>I want to…</p></div><div class="hw-g">${rows}</div></section>
-      <section class="hsec">${helpBand(hand)}</section>
+        <div class="hv-chip b"><i class="hv-ic">${icon('star', 16)}</i><span><b>1,240 points</b><small>Rewards · Sarah</small></span></div>
+      </div></section>
+      <section class="ls lstat"><div class="lstat-in">
+        <div><b>${HELP.length}</b><span>step-by-step guides</span></div><div><b>${groups.length}</b><span>topics, from setup to stock</span></div><div><b>3</b><span>apps: customer, staff and tablet</span></div><div><b>0</b><span>technical knowledge needed</span></div>
+      </div><p class="lstat-p">${intro ? intro.innerHTML : ''}</p></section>
+      <section class="ls"><div class="ls-h"><p class="hey">Start here</p><h2>Four ways into BeaHub</h2></div>${rows}</section>
+      <section class="ls"><div class="ls-h"><p class="hey">Browse by topic</p><h2>Every part of your business</h2></div><div class="tp-g">${topics}</div></section>
+      <section class="ls"><div class="ls-h"><p class="hey">What you can do in BeaHub</p><h2>I want to…</h2></div><div class="hw-g">${tasks}</div></section>
+      <section class="ls">${helpBand(hand)}</section>
       ${foot()}
     </main>`;
   }
@@ -156,7 +172,7 @@ const HC = (() => {
     const a = document.querySelector('.hgrid>.hn a.on'), nv = a && a.closest('.hn'); if (nv) nv.scrollTop = a.offsetTop - nv.clientHeight / 2;
   }
   // Scroll reveal on every page: blocks fade and rise into place as they enter the screen, siblings one after another.
-  const RV = '.hhero-t>*,.hhero-v,.hsec-h,.hsc,.hw,.hband,.hbody .hb>h2,.hbody .hb>h3,.hbody .hb>p,.hbody .hb>.ht,.hbody .hb>.hc,.hbody .hb>.hchips,.hbody .hb>.hf,.hb-t>:not(ul):not(ol),.hb-f>.hf,.hl>li,.hs>li,.hfb,.hpn,.hfoot,.cx-hero,.cx-g>*,.cx-og>*,.cx-wg>*,.cx-mail';
+  const RV = '.lh-in>*,.ls-h,.lstat-in>div,.lstat-p,.lf-t>*,.lf-v,.tp,.hhero-t>*,.hhero-v,.hsec-h,.hsc,.hw,.hband,.hbody .hb>h2,.hbody .hb>h3,.hbody .hb>p,.hbody .hb>.ht,.hbody .hb>.hc,.hbody .hb>.hchips,.hbody .hb>.hf,.hb-t>:not(ul):not(ol),.hb-f>.hf,.hl>li,.hs>li,.hfb,.hpn,.hfoot,.cx-hero,.cx-g>*,.cx-og>*,.cx-wg>*,.cx-mail';
   function reveal() {
     document.querySelectorAll(RV).forEach(e => { if (!e.closest('.rv') || e.classList.contains('rv')) e.classList.add('rv'); });
     document.querySelectorAll('.hf.rv').forEach(e => e.classList.add('rv-z'));
