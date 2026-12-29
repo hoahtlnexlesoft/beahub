@@ -5,7 +5,7 @@ ACT.hide = () => { ST.hide = !ST.hide; rerender(); };
 ACT.slip = i => { ST.slip = +i; go('s08'); };
 
 screen('s07', GP, 'Pay', {
-  nav: 'pay', title: 'Pay', crumb: 'Only you can see this',
+  nav: 'pay', title: 'Pay', crumb: 'Only you see this',
   render: () => {
     const t = THIS(), l = SLIPS(), all = [...l].reverse(), mx = Math.max(...l.map(x => x.net)), ytd = l.reduce((s, x) => s + x.net, 0);
     return `<section class="pay"><div class="pay-m"><span>This pay period · ${t.p}</span><b>${mny(t.gross)}</b><small>Estimate before deductions · paid ${t.on}</small></div>

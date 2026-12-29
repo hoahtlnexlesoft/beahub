@@ -235,17 +235,8 @@ function validate(rules, summaryId) {
   }, { capture: true, passive: true });
 })();
 
-// ===== the logo scrolls away with the page; the title stays in its own glass pill (Triet 29 Dec; look in css/app.css) (both apps). hd: the header, v: the scrolling page, m: the frame that carries .scrolled =====
+// ===== while the page moves the header stays: logo, title and buttons, each in its own glass (Triet 29 Dec; look in css/app.css), both apps. hd: the header, v: the scrolling page, m: the frame that carries .scrolled =====
 function headScroll(hd, v, m) {
-  const kids = [...hd.querySelectorAll('.hd-logo')];
-  kids.forEach(e => e.classList.add('hd-t'));
-  // follow the column under the title: one that stands still (sticky, or a list beside its detail) keeps its title
-  const col = v.querySelector('.dcol'), pane = v.querySelector('.md2>*');
-  if (col && !v.scrollTop) col._r0 = col.offsetTop;
-  const stay = col && col._r0 !== undefined && getComputedStyle(col).position === 'sticky' ? col.offsetTop - col._r0 : 0;
-  const y = Math.max(0, v.scrollTop - stay + (pane ? pane.scrollTop : 0));
-  hd.style.setProperty('--hy', Math.min(y, 90)); hd.style.setProperty('--ho', Math.max(0, 1 - y / 34).toFixed(2));
-  hd.classList.toggle('hd-gone', y > 34);
   m.classList.toggle('scrolled', v.scrollTop > 4 || [...v.querySelectorAll('.md2>*')].some(e => e.scrollTop > 4));
 }
 

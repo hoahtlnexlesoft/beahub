@@ -8084,8 +8084,6 @@ html body.tab .cf-rows>.rv-in:not(#_a):not(#_b){margin-inline:-16px}
    The title leaves with the content (headScroll in js/ui.js), the round glass buttons stay. Only what passes under the phone's status bar goes softly out of focus, with no tint. Shared by both apps ===== */
 html body .main.gh.scrolled>.top:not(#_hd){background:none!important;border-bottom-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .main.gh>.top,.smain>.stop{pointer-events:none}:is(.main.gh>.top,.smain>.stop) :is(button,a,input,label){pointer-events:auto}
-:is(.main.gh>.top,.smain>.stop) .hd-t{transform:translateY(calc(var(--hy,0)*-1px));opacity:var(--ho,1)}
-.hd-gone .hd-t{visibility:hidden}
 .main.gh>.top::before,.smain>.stop::before{content:"";position:absolute;inset:0 0 auto;height:calc(var(--sat,0px) + 6px);z-index:-1;pointer-events:none;opacity:0;transition:opacity .25s ease;
   -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
 .main.gh.scrolled>.top::before,.smain.scrolled>.stop::before{opacity:1}
@@ -8099,8 +8097,9 @@ html body :is(.top,.stop) .hd-m .crumb:not(#_hd):not(#_h2){display:block;margin:
 .hd-m .crumb-loc{pointer-events:auto}
 .hd-logo{flex:none;display:flex;align-items:center;min-height:44px}.hd-logo svg{display:block;height:28px!important;width:auto}
 .hd-m .crumb i{font-style:normal}html body.tab .top .hd-m>span:not(#_hd):not(#_h2){font-size:26px!important}
-/* phone: a longer title centres in the free space between the back button and the icons, as iOS does */
-@media (max-width:519px){html body :is(.top,.stop) .hd-m>span:not(#_hd):not(#_h2){font-size:22px!important}html body :is(.top,.stop) .hd-m.long:not(#_hd):not(#_h2){padding:0 116px 0 68px}html body .stop .hd-m.long:not(#_hd):not(#_h2){padding:0 68px}html body :is(.top,.stop) .hd-m.long>span:not(#_hd):not(#_h2){font-size:20px!important}html body .top:has(.hd-logo) .hd-m.long:not(#_hd):not(#_h2){padding:0 104px}html body :is(.top,.stop) .hd-m.xl>span:not(#_hd):not(#_h2){font-size:18px!important}.hd-logo svg{height:24px!important}.hd-m .crumb i{display:none}html body :is(.top,.stop) .hd-m .crumb:not(#_hd):not(#_h2){letter-spacing:.06em}}
+/* phone sub pages: back, title, one button (the bell lives on the tab pages), so every title stands in the exact middle (Triet 29 Dec: "không giữa") */
+@media (max-width:519px){.top:not(:has(.hd-logo)) .ibtn[data-go="c12"]{display:none!important}}
+@media (max-width:519px){html body :is(.top,.stop) .hd-m>span:not(#_hd):not(#_h2){font-size:22px!important}html body :is(.top,.stop):has([data-act="back"]) .hd-m:not(#_hd):not(#_h2){padding:0 64px}.hd-logo svg{height:24px!important}.hd-m .crumb i{display:none}html body :is(.top,.stop) .hd-m .crumb:not(#_hd):not(#_h2){letter-spacing:.06em}}
 html body.dfold .top .hd-m:not(#_hd):not(#_h2):not(#_h3){padding:0 60px}
 /* the title stays while the page moves (Triet 29 Dec: "khi kéo lên thì nên cho text đứng luôn"): a glass pill around the words, the same glass as the round buttons, never a bar */
 html body :is(.top,.stop) .hd-m>span:not(#_hd):not(#_h2){display:flex;align-items:center;box-sizing:border-box;border-radius:22px;border:1px solid transparent;overflow:hidden;transition:background-color .22s ease,box-shadow .22s ease,padding .22s ease}
@@ -8160,3 +8159,8 @@ html body.tland .dshell .main>.view:not(#_r1):not(#_r2):not(#_r3):has(~.tshell .
 html body.tland .dshell>.main:not(#_r1):not(#_r2){overflow:visible!important;clip-path:none!important}html body.tland .dshell:not(#_r1){overflow:hidden!important}
 /* while a page changes the ground stays light: the black device frame behind the staff screen never shows through */
 html body.native #device:not(#_bk):not(#_b2){background:var(--bg)!important}html body .screen:not(#_bk):not(#_b2){background-color:var(--bg)!important}
+/* the logo stays too, in the same glass (Triet 29 Dec: "scroll lên cũng giữ lại logo luôn") */
+.hd-logo{position:relative;z-index:1;box-sizing:border-box;border-radius:22px;border:1px solid transparent;transition:background-color .22s ease,box-shadow .22s ease,padding .22s ease}
+html body :is(.main.gh.scrolled>.top,.smain.scrolled>.stop) .hd-logo:not(#_hd){height:44px;padding:0 14px;background:rgb(255 255 255/.9);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border-color:rgb(255 255 255/.7);box-shadow:0 8px 20px -10px rgb(43 26 43/.45)}
+html body :is(.main.gh.scrolled>.top,.smain.scrolled>.stop) .hd-logo:not(#_hd) svg{height:24px!important}
+@media (max-width:519px){html body :is(.main.gh.scrolled>.top,.smain.scrolled>.stop) .hd-logo:not(#_hd){padding:0 11px;margin-left:-4px}html body :is(.main.gh.scrolled>.top,.smain.scrolled>.stop) .hd-logo:not(#_hd) svg{height:20px!important}}
