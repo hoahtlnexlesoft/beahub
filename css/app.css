@@ -8125,3 +8125,13 @@ html body .ss .pay.ac-me::after{width:150px;height:150px;right:-30px;bottom:-46p
 html body .ss .ckp:not(#_k){position:relative;background:radial-gradient(420px 320px at 50% 42%,rgb(226 88 143/.20),transparent 70%),radial-gradient(600px 220px at 50% -10%,rgb(246 223 189/.10),transparent 70%),linear-gradient(160deg,#2E1F2C,#1B1419 60%,#24171F)!important}
 html body .ss .ckp::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 rgb(255 255 255/.08);pointer-events:none;z-index:-1}
 html body .ss .ckp .shc-s{background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.12);padding:6px 12px;border-radius:999px}
+
+/* staff: a salon photo washed into the top of every page, one photo per section (Triet 29 Dec: "tổng thể vẫn đơn điệu") */
+html body .ss .smain{position:relative;isolation:isolate}
+.ss .s-band{position:absolute;left:0;right:0;top:0;height:300px;z-index:-1;pointer-events:none;background:center 40%/cover no-repeat var(--sp,url(/assets/ph/photo-1626383137804-ff908d2753a2.jpg));opacity:.30;filter:saturate(.9);-webkit-mask:linear-gradient(180deg,#000 0%,rgb(0 0 0/.55) 45%,transparent 100%);mask:linear-gradient(180deg,#000 0%,rgb(0 0 0/.55) 45%,transparent 100%)}
+.ss .s-band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(251 248 249/.45),rgb(251 248 249/.15) 40%,transparent)}
+.ss .smain[data-sub] .s-band{height:220px;opacity:.20}
+.ss .smain[data-nav="schedule"]{--sp:url(/assets/ph/photo-1633681926035-ec1ac984418a.jpg)}
+.ss .smain[data-nav="clock"]{--sp:url(/assets/ph/photo-1562322140-8baeececf3df.jpg)}
+.ss .smain[data-nav="pay"]{--sp:url(/assets/ph/photo-1785581778868-79100f7fe56c.jpg)}
+.ss .smain[data-nav="me"]{--sp:url(/assets/ph/photo-1633681117690-262b94a01378.jpg)}
