@@ -54,9 +54,9 @@ function patchNode(x, y) {
   const setCmp = () => (document.body.classList.toggle('dfold', DUO && innerWidth < 700), document.body.classList.toggle('cmp', DUO ? innerWidth < 700 || !!SC[current] && SC[current].layout === 'shell' : innerWidth <= 560)); setCmp(); addEventListener('resize', setCmp); // narrow list rows
   // iPhone Duo: status bar, toolbar and tab bar sit in a vertical column on the trailing edge (Apple HIG, Designing for iPhone Duo)
   // iPhone Duo inner display (open): the folded page's own blocks in two columns, one each side of the hinge (js/duo.js); controls stay on the trailing edge
-  // iPad portrait reads top to bottom like the folded Duo (Triet 28 Dec, after looking at Airbnb, Booking and Sephora on iPad): browsing pages use the full
-  // width with three or four cards a row (.tpw), forms and details sit in one centred column (.tpc). Only a list with its detail beside it stays in two halves.
-  const PORT2 = ['c35', 'c43', 'c47', 'c48', 'c49', 'c54', 'c57', 'c38'], PORTW = ['c09', 'c13', 'c14', 'c15', 'c16', 'c17', 'c18', 'c19', 'c20', 'c36', 'c37', 'c50', 'c51', 'c52', 'c60', 'c34a'];
+  // iPad portrait fills the screen edge to edge (Triet 29 Dec: "sao content lại nằm gọn bên trong"): browsing pages run full width with three or four cards
+  // a row (.tpw); forms, bookings, checkout and details stand in two halves like landscape (PORT2). .tpc (one centred column) is left for sign-in, one-message states and Search (Triet asked for that one, 28 Dec).
+  const PORT2 = ['c20', 'c10', 'c12', 'c21', 'c22', 'c23', 'c24', 'c25', 'c25a', 'c26', 'c29', 'c30', 'c31', 'c32', 'c33', 'c34', 'c39', 'c40', 'c40a', 'c41', 'c42', 'c44', 'c45', 'c46', 'c47b', 'c48b', 'c53', 'c55', 'c56', 'c58', 'c59', 'c61', 'c63', 'c64', 'c65', 'c66', 'c67', 'c69', 'c35', 'c43', 'c47', 'c48', 'c49', 'c54', 'c57', 'c38'], PORTW = ['c73', 'c74', 'c75', 'c09', 'c13', 'c14', 'c15', 'c16', 'c17', 'c18', 'c19', 'c36', 'c37', 'c50', 'c51', 'c52', 'c60', 'c34a'];
   const isDuoOpen = (id = current) => DUO && innerWidth >= 700 && (TAB !== 'port' || PORT2.includes(id));
   const setPort = id => { if (TAB !== 'port') return; const c = document.body.classList; c.toggle('tpw', PORTW.includes(id)); c.toggle('tpc', !PORTW.includes(id) && !PORT2.includes(id)); };
   let lastOpen = isDuoOpen();

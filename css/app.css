@@ -8051,3 +8051,16 @@ html body.duo:not(.tport) .dcol>.lx-person>.lx-hin:not(#_q):not(#_r){padding-top
 /* Duo open rail: the whole word "Appointment" shows, no dots (Thảo 29 Dec) */
 body.duo .drail .dtabs .dtab:not(#_dt){width:calc(100% + 8px)!important;max-width:none!important;margin-inline:-4px!important;padding-inline:0!important}
 body.duo .drail .dtabs .dtab:not(#_dt) span:not(.bcnt){max-width:none;overflow:visible;text-overflow:clip;white-space:nowrap;letter-spacing:-.025em}
+/* ===== iPad portrait fills the screen (Triet 29 Dec: "sao content lại nằm gọn bên trong", "dài ngoằng"): forms, bookings and details stand in two halves edge to edge, never a 640 column in the middle ===== */
+html body.tport .dtwo .dpair:not(#_a):not(#_b):not(#_c){grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:20px!important}
+/* C61: the photo and name keep their own row; the step left sits under them */
+html body.tport .dtwo .pih:not(#_a):not(#_b){grid-template-columns:auto minmax(0,1fr)!important;padding:0 16px!important}
+html body.tport .dtwo .pih .pih-go:not(#_a):not(#_b){grid-column:1/-1;width:calc(100% + 32px)!important;margin:14px -16px 0;padding:12px 16px!important;border-top:1px solid var(--line)!important}
+html body.tport .dtwo .pih .pih-go b:not(#_a){display:block!important}html body.tport .dtwo .pih .pih-go small:not(#_a):not(#_b){width:auto!important;max-width:none!important;text-align:left!important;color:var(--mut)!important}
+/* C69: equal halves, the saved visit under the greeting */
+html body.tport .dtwo .ofn:not(#_a):not(#_b){grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:20px!important}
+html body.tport .ofn .hm7-hero .hm7-in:not(#_a):not(#_b){grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important}
+html body.tport .ofn .hm7-hero .hm7-in>*:not(#_a):not(#_b){grid-column:1!important;grid-row:auto!important}
+html body.tport .dtwo .pih .pih-id:not(#_a):not(#_b){justify-self:start;text-align:left!important}
+/* C58: the wallet and terms sit under the card, the code on the right; elsewhere the code still comes first */
+body:not(:has(.dtwo)) .gfd>.gfd-w{order:3}

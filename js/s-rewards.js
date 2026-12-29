@@ -181,11 +181,11 @@ screen('c58', G5, 'Gift card details', {
   render: () => {
     const g = GIFTS[S.cur.gift || 0];
     return `<div class="gfd"><section class="gfd-a">${giftCard(g).replace('<div class="serif"', '<small class="gc-l">Balance</small><div class="serif"').replace(`<span>${g.code}</span>`, `<span>${g.left}</span>`)}</section>
-      <section class="gfd-b"><div class="gfd-c"><div class="gfd-ch"><div><small>Code</small><b>${g.code}</b></div><button class="gfd-cp" data-act="copy:${g.code}">${ic('copy', 18)}Copy</button></div>
-        <div class="gfd-q">${qrSvg(g.qr, 'QR code for gift card ' + g.code)}<p>Show this at the salon or use the code at checkout.</p></div></div>
-        ${lxCard('Transactions', `<div class="lx-list">${g.tx.map(([i, t, d, r, up]) => lxRow({ i, t, d, r: `<b class="lx-pt${up ? ' up' : ''}">${r}</b>` })).join('')}</div>`)}</section>
       <section class="gfd-w">${btn('Add to Apple Wallet', { full: true, k: 'ghost', ic: 'wallet', act: 'toast:Added to Wallet|' + g.code + '|wallet' })}<p>Treat this code like cash.</p>
-        <button class="gfd-t" data-act="giftTerms">${lxIc('doc')}<span><b>Gift card terms</b><small>Version 1.0 · Accepted ${g.got}</small></span>${ic('right', 16)}</button></section></div>`;
+        <button class="gfd-t" data-act="giftTerms">${lxIc('doc')}<span><b>Gift card terms</b><small>Version 1.0 · Accepted ${g.got}</small></span>${ic('right', 16)}</button></section>
+      <section class="gfd-b" data-duo-right><div class="gfd-c"><div class="gfd-ch"><div><small>Code</small><b>${g.code}</b></div><button class="gfd-cp" data-act="copy:${g.code}">${ic('copy', 18)}Copy</button></div>
+        <div class="gfd-q">${qrSvg(g.qr, 'QR code for gift card ' + g.code)}<p>Show this at the salon or use the code at checkout.</p></div></div>
+        ${lxCard('Transactions', `<div class="lx-list">${g.tx.map(([i, t, d, r, up]) => lxRow({ i, t, d, r: `<b class="lx-pt${up ? ' up' : ''}">${r}</b>` })).join('')}</div>`)}</section></div>`;
   }
 });
 ACT.giftTerms = () => {
