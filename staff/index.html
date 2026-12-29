@@ -232,6 +232,16 @@ html body .screen .scrim.sheet>.dlg.dlg:not(#_shr):not(#_st){left:12px!important
 .ul-h{font-weight:700}
 .ul-pw{width:100%;display:grid;gap:10px;text-align:left}html body .ul-pw .btn{width:100%!important;max-width:none!important}.ul-e{min-height:18px;font-size:13px;font-weight:700;color:var(--bad)}
 .ul-o{font-size:14px;color:var(--mut);margin-top:10px;padding-top:16px;border-top:1px solid var(--line);width:100%}
+/* S01 looks like the shared sign-in (C04): the salon photo full screen, a floating card on the right */
+@media (min-width:700px){
+  .si2{display:block!important;position:relative;height:100%}
+  .si2-l{position:absolute!important;inset:0;height:100%!important}
+  .si2-r{position:absolute!important;top:50%;right:32px;transform:translateY(-50%);width:min(420px,calc(100% - 64px));max-height:calc(100% - 48px - var(--sat,0px));padding:30px 26px!important;border-radius:30px;background:light-dark(rgb(250 247 248/.97),rgb(28 22 26/.96));box-shadow:0 24px 60px -20px rgb(20 8 16/.45),0 0 0 1px rgb(255 255 255/.5);backdrop-filter:blur(18px);z-index:2}
+  .si2-t{max-width:calc(100% - 500px)}
+}
+@media (min-width:700px) and (max-width:900px){.si2-t{max-width:45%}.si2-t h1{font-size:32px}.si2-r{width:min(420px,52%)}}
+.ul .pad{grid-template-columns:repeat(3,66px);gap:10px 16px}.ul .pad button{height:60px;font-family:var(--sans);font-weight:600;font-size:24px}
+.ul-me b{font-size:24px}.ul .pins{margin:2px 0 4px}
 </style>
 </head>
 <body>

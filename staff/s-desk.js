@@ -12,17 +12,17 @@ const keep = (l, o = {}) => btn(l, { k: 'quiet', ...o }).replace('<button', '<bu
 // ---------- s01 sign-in: the phone belongs to one person, so it asks only for that person's PIN ----------
 screen('s01', GA, 'Unlock', {
   // One app, two sign-ins by role (Thảo 29 Dec): staff sign in on the shared sign-in screen (C04, Staff tab).
-  // This screen only unlocks the app for the staff member already signed in on this phone: Face ID, or the account password.
-  // The shift PIN is kept for clocking in and ending a break, so opening the app never clocks anyone in.
+  // This screen only unlocks the app for the staff member already signed in on this phone: PIN (Triet 29 Dec), Face ID, or the account password.
   layout: 'bare',
   render: () => { const s = stf(ME()); return `<div class="si2"><div class="si2-l">${PH('photo-1626383137804-ff908d2753a2', 1400)}<span class="si2-sh" aria-hidden="true"></span>${ART.logo(30)}
       <div class="si2-t"><p>Downtown · 1188 Robson St</p><h1>Good morning, <br>${first(s.name)}.</h1></div></div>
     <div class="si2-r"><div class="ul">
       <div class="ul-me">${av(s, 84)}<b>${s.name}</b><small>${s.role} · Staff</small></div>
-      <button class="ul-face" data-act="pinFace" aria-label="Unlock with Face ID">${ic('face', 40)}</button>
-      <p class="ul-h">Unlock with Face ID</p>
+      <p class="ul-h">Enter your PIN</p>
+      <div class="pins" id="pins">${[0, 1, 2, 3].map(() => '<i></i>').join('')}</div>
+      <div class="pad">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-act="pin:${n}" aria-label="${n}">${n}</button>`).join('')}<button data-act="pinFace" aria-label="Face ID" style="font-size:0">${ic('face', 26)}</button><button data-act="pin:0" aria-label="0">0</button><button data-act="pinDel" aria-label="Delete" style="font-size:0">${ic('left', 24)}</button></div>
       ${ST.pw ? `<form class="ul-pw" onsubmit="return false"><div class="field"><label for="ul-p">Password</label><input class="inp" id="ul-p" type="password" autocomplete="current-password" placeholder="Your BeaHub password"></div><p class="ul-e" id="ul-e" role="alert"></p>${btn('Unlock', { full: true, act: 'pwIn' })}</form>`
-        : `<button class="link sm" data-act="pwShow">Use your password instead</button>`}
+        : `<p class="xs mut">Demo PIN: 1234 · or tap Face ID</p><button class="link sm" data-act="pwShow">Forgot your PIN? Use your password</button>`}
       <p class="ul-o">Not ${first(s.name)}? <button class="link sm" data-act="other">Sign in with another account</button></p></div></div></div>`; },
   mount: () => { ST.pin = ''; }
 });

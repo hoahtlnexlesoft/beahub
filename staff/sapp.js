@@ -52,6 +52,7 @@
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') { closeDlg(); dr.classList.remove('open'); }
+    if (cur === 's01' && /^\d$/.test(e.key) && !e.target.matches('input,textarea')) ACT.pin(e.key);
   });
 
   // screen directory

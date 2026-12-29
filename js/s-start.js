@@ -167,7 +167,7 @@ ACT.google = () => { go('c09'); toast('Signed in with Google', 'Welcome back, Sa
 
 screen('c04', G1, 'Sign in', {
   layout: 'bare',
-  render: () => auth(pane({ eb: 'Salon · Spa · Rewards', t: 'Good to see<br><em>you again.</em>', d: 'Your next visit, rewards and saved<br> services are waiting.' }),
+  render: () => auth(pane(S.signAs === 'staff' ? { eb: 'BeaHub for staff', t: 'Your day,<br><em>in one place.</em>', d: 'Today\'s bookings, your hours<br> and your pay.' } : { eb: 'Salon · Spa · Rewards', t: 'Good to see<br><em>you again.</em>', d: 'Your next visit, rewards and saved<br> services are waiting.' }),
     `${authHead('Sign in', S.signAs === 'staff' ? 'Open the staff app with your work account.' : 'Sign in to see your next visit, rewards and saved services.', 'c03')}
     <div class="seg si-as" role="tablist" aria-label="Sign in as">${[['customer', 'Customer'], ['staff', 'Staff']].map(([k, l]) => `<button type="button" role="tab" class="${(S.signAs || 'customer') === k ? 'on' : ''}" aria-selected="${(S.signAs || 'customer') === k}" data-act="signAs:${k}">${l}</button>`).join('')}</div>
     ${S.signAs === 'staff' ? staffIn() : `    <div class="banner bad" id="si-err" hidden>${ic('info')}<span>Mobile number or password doesn't match. Try again.</span></div>
