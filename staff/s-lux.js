@@ -1,0 +1,69 @@
+// Richer staff pages (Triet 29 Dec: "đơn điệu quá — cao cấp hơn, có điểm nhấn, thêm icon, hình ảnh").
+// Same data and actions as before; only the drawing changes: tinted icon tiles, section headers with icons,
+// a take-home / deductions split bar, a timeline for the adjustment, a protection summary with line art for security.
+const lxT = (i, t = 'rose', s = 20) => `<span class="lx-ti ${t}">${ic(i, s)}</span>`;
+const lxH = (i, t, right = '', tone = 'rose') => `<div class="lx-hd">${lxT(i, tone, 18)}<h3>${t}</h3>${right ? `<b>${right}</b>` : ''}</div>`;
+const lxHelp = (txt, btnHtml) => `<div class="lx-help">${lxT('chat', 'plum')}<span><b>Something looks wrong?</b><small>${txt}</small></span>${btnHtml}</div>`;
+
+// ---------- S08 payslip ----------
+SC.s08.render = () => {
+  const l = SLIPS(), x = l[ST.slip] || l[0], ytd = l.filter(y => y.i >= x.i), sum = k => ytd.reduce((s, y) => s + y[k], 0), s = stf(ME());
+  const hide = ST.hide, pct = n => Math.round(n / x.gross * 100), neg = n => hide ? '••••' : '– ' + mny(n);
+  const row = (i, tone, a, b, sub, share) => `<li>${lxT(i, tone)}<span class="lx-rt"><b>${a}</b>${sub ? `<small>${sub}</small>` : ''}${share != null ? `<i class="lx-sh"><i style="width:${share}%"></i></i>` : ''}</span><b class="lx-amt">${b}</b></li>`;
+  const pNet = pct(x.net);
+  return `<div class="sl lx">
+    <section class="pay sl-h lx-hero"><div class="pay-m"><span>Take-home pay</span><b>${mny(x.net)}</b><small>${x.p} · paid ${x.on}</small></div>${tag('Paid', 'ok')}
+      <div class="lx-split"><div class="lx-bar" role="img" aria-label="Take-home ${pNet}%, deductions ${100 - pNet}% of earnings"><i class="n" style="width:${pNet}%"></i><i class="d" style="width:${100 - pNet}%"></i></div>
+        <div class="lx-leg"><span><i class="n"></i>Take-home <b>${pNet}%</b></span><span><i class="d"></i>Deductions <b>${100 - pNet}%</b></span><span class="mut">of ${hide ? '••••' : mny(x.gross)} earned</span></div></div>
+      <dl class="sl-f"><div><dt>Employee</dt><dd>${s.name}</dd></div><div><dt>Payslip</dt><dd>${x.no}</dd></div><div><dt>Paid to</dt><dd>${ic('wallet', 14)} Bank •••• 2291</dd></div></dl>
+      <div class="shc-b">${btn('Download PDF', { k: 'ckb', ic: 'download', act: 'toast:Payslip saved|' + x.no + '.pdf|download' })}</div></section>
+    <div class="card xvc lx-c">${lxH('wallet', 'Earnings', mny(x.gross), 'leaf')}<ul class="lx-rows">
+      ${row('clock', 'gold', 'Hours', mny(x.base), hide ? hrs(x.m) : `${hrs(x.m)} × $${RATE[ME()]}.00`, pct(x.base))}
+      ${row('scissors', 'rose', 'Commission', mny(x.com), hide ? '12% of your services' : `12% of $${x.sales.toLocaleString('en-US')} in services`, pct(x.com))}
+      ${row('heart', 'leaf', 'Tips', mny(x.tips), 'From your clients', pct(x.tips))}</ul></div>
+    <div class="card xvc lx-c">${lxH('receipt', 'Deductions', neg(x.ded), 'gold')}<ul class="lx-rows">
+      ${row('doc', 'plum', 'Income tax', neg(x.tax), 'Federal and BC')}${row('shield', 'plum', 'Canada Pension Plan', neg(x.cpp), 'CPP')}${row('hand', 'plum', 'Employment Insurance', neg(x.ei), 'EI')}</ul></div>
+    <div class="card xvc sl-y lx-c">${lxH('cal', '2026 so far', `${ytd.length} payslip${ytd.length === 1 ? '' : 's'}`, 'rose')}
+      <div class="lx-k3">${[['wallet', 'leaf', 'Earnings', sum('gross')], ['receipt', 'gold', 'Deductions', sum('ded')], ['spark', 'rose', 'Take-home', sum('net')]].map(([i, t, k, v]) => `<div>${lxT(i, t, 18)}<small>${k}</small><b>${mny(v)}</b></div>`).join('')}</div></div>
+    ${lxHelp('This payslip is read-only. Your manager can correct it.', btn('Contact manager', { k: 'ghost', sm: true, act: 'mgr' }))}</div>`;
+};
+
+// ---------- S09 pay adjustment ----------
+SC.s09.render = () => `<div class="lx lx-adj">
+  <section class="pay sl-h lx-hero"><div class="pay-m"><span>${ic('refresh', 16)} Adjustment · ${ADJ.p}</span><b>– ${mny(-ADJ.amt)}</b><small>${ADJ.t} · taken from your ${ADJ.on} pay</small></div>${tag('Adjusted', 'gold')}</section>
+  <div class="lx-2">
+    <div class="card xvc lx-c">${lxH('history', 'What happened', '', 'rose')}<ol class="lx-tl">
+      <li class="ok">${lxT('receipt', 'leaf', 18)}<span><b>Payslip paid · Fri 27 Mar</b><small>PS-2026-06 stays exactly as it was paid.</small></span></li>
+      <li>${lxT('refresh', 'gold', 18)}<span><b>Client refund · 18 Mar</b><small>A Color Treatment you did was refunded ($37.67).</small></span></li>
+      <li class="now">${lxT('wallet', 'rose', 18)}<span><b>Correction · Fri 3 Apr pay</b><small>– ${mny(-ADJ.amt)} comes off your next payslip.</small></span></li></ol></div>
+    <div class="card xvc lx-c lx-why"><div class="lx-art" aria-hidden="true">${LINE_ART.card}</div>${lxH('info', 'How it was worked out', '', 'gold')}
+      <ul class="lx-math"><li><span>Refunded service</span><b>$37.67</b></li><li><span>Your commission rate</span><b>× 12%</b></li><li class="t"><span>Commission to correct</span><b>– ${mny(-ADJ.amt)}</b></li></ul>
+      <p class="mut sm">${ADJ.why}</p></div>
+  </div>
+  ${lxHelp('Paid payslips are never edited. Your manager can explain or correct this line.', btn('Contact manager', { k: 'ghost', sm: true, act: 'mgr' }))}</div>`;
+
+// ---------- S13 security and devices ----------
+SC.s13.render = () => `<div class="lx lx-sec">
+  <section class="pay lx-hero lx-prot"><div class="pay-m"><span>${ic('shield', 16)} Account security</span><b class="lx-h2">You're protected</b><small>Your work account is locked to you and the devices below.</small>
+    <div class="lx-chips">${[['Password set', 'lock'], [ST.fid === 0 ? 'Face ID off' : 'Face ID on', 'face'], ['Shift PIN set', 'hand']].map(([t, i]) => `<span>${ic(i, 15)}${t}</span>`).join('')}</div></div>
+    <div class="lx-art" aria-hidden="true">${LINE_ART.secure}</div></section>
+  <div class="lx-2">
+    <div class="card xvc lx-c">${lxH('lock', 'Sign-in', '', 'rose')}<ul class="ps lx-ps">
+      <li><button data-act="toast:Check your inbox|A link to change your password is on its way|mail">${lxT('mail', 'gold')}<span class="ps-t"><b>Change password</b><small>We email you a secure link</small></span>${ic('right', 18)}</button></li>
+      <li><label class="tgl">${lxT('face', 'leaf')}<span class="ps-t"><b>Unlock with Face ID</b><small>Your PIN still works</small></span>${sw('fid', ST.fid !== 0, 'Unlock with Face ID')}</label></li>
+      <li><button data-act="cpOpen">${lxT('hand', 'plum')}<span class="ps-t"><b>Shift PIN</b><small>Change the PIN you clock in with</small></span>${ic('right', 18)}</button></li></ul></div>
+    <div class="card xvc lx-c">${lxH('device', 'Signed in on', ST.dev2 ? '1 device' : '2 devices', 'plum')}<ul class="lx-dev">
+      <li><span class="lx-dv">${ic('device', 26)}<i class="on" aria-label="Active now"></i></span><span><b>iPhone 15</b><small>${ic('pin', 13)} Vancouver · active now</small></span>${tag('This phone', 'ok')}</li>
+      ${ST.dev2 ? '' : `<li><span class="lx-dv">${ic('laptop', 26)}</span><span><b>Salon iPad</b><small>${ic('pin', 13)} Downtown · 2 days ago</small></span><button class="link sm" data-act="devOut">Sign out</button></li>`}</ul>
+      ${btn('Sign out everywhere', { full: true, k: 'ghost', ic: 'out', act: 'allOut' })}</div>
+  </div></div>`;
+SC.s13.mount = a => { const f = a.querySelector('#fid'); if (f) f.onchange = () => { ST.fid = f.checked ? 1 : 0; rerender(); toast(f.checked ? 'Face ID on' : 'Face ID off', f.checked ? 'Unlock with a glance' : 'Use your PIN to unlock', 'face'); }; };
+
+// ---------- S14 notification settings: an icon for every switch ----------
+SC.s14.render = () => {
+  const t = (k, i, tone, b, s) => `<li><label class="tgl">${lxT(i, tone)}<span class="ps-t"><b>${b}</b>${s ? `<small>${s}</small>` : ''}</span>${sw('ns-' + k, NS[k], b)}</label></li>`;
+  return `<div class="lx lx-2">
+    <div class="card xvc lx-c">${lxH('bell', 'How we reach you', '', 'rose')}<ul class="ps lx-ps">${t('push', 'bell', 'rose', 'Push notifications', 'On this phone')}${t('sound', 'spark', 'gold', 'Sound and vibration')}${t('quiet', 'moon', 'plum', 'Quiet hours', 'No sound 9 PM – 8 AM, except urgent changes')}</ul></div>
+    <div class="card xvc lx-c">${lxH('sliders', 'What you hear about', '', 'gold')}<ul class="ps lx-ps">${t('book', 'cal', 'rose', 'New bookings with me')}${t('change', 'refresh', 'gold', 'Moved or cancelled bookings')}${t('appr', 'check', 'leaf', 'Clock-in approvals')}${t('rem', 'clock', 'plum', 'Shift reminders')}${t('hours', 'history', 'plum', 'Hours approved')}${t('slip', 'receipt', 'leaf', 'New payslip')}${t('adj', 'wallet', 'gold', 'Pay adjustments')}</ul>
+      <p class="mut sm">Approvals and booking changes always show in Notifications.</p></div></div>`;
+};
