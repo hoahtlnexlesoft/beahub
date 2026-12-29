@@ -8307,3 +8307,15 @@ html.sduo body .ss .sd-ac>.ac-n:not(#_a){display:block!important}
 /* Duo rail: the selected tab is a full capsule, kept clear of the rail's rounded ends so it is never clipped */
 html.sduo .sdr .sdr-t:not(#_r2){padding:12px 6px!important;overflow:visible}
 html.sduo .sdr .sdr-tab::before{border-radius:999px!important}
+/* Duo open: the title sits beside the logo (or back button), left-aligned behind a hairline, instead of floating between logo and fold */
+html.sduo body .ss .stop:not(#_h){justify-content:flex-start;gap:0}
+html.sduo body .ss .stop>.ttl:not(#_h){flex:0 1 auto;margin:0 0 0 16px;padding:2px 0 2px 16px;border-left:1px solid rgb(43 26 43/.14);text-align:left;align-items:flex-start;justify-content:center;position:static!important;transform:none!important;left:auto!important}
+html.sduo body .ss .stop>.ttl *:not(#_h){text-align:left;justify-content:flex-start;margin-left:0}
+html.sduo body .ss .stop>.ttl>.hd-m:not(#_h){position:static!important;inset:auto!important;width:auto!important;transform:none!important;justify-items:start;text-align:left}
+html.sduo body .ss .stop>.ttl>.hd-m>*:not(#_h){justify-self:start;text-align:left}
+html.sduo body .ss .stop>.ttl:not(#_h2){display:block}
+html.sduo body .ss .stop>.ttl>.hd-m:not(#_h2){display:flex!important;flex-direction:column;align-items:flex-start;margin:0!important;padding:0!important;max-width:none!important}
+html.sduo body .ss .stop>.ttl>.hd-m>*:not(#_h2){width:auto!important;margin:0!important;padding:0!important;transform:none!important;position:static!important;text-align:left!important;justify-content:flex-start!important}
+html.sduo body .ss .stop>.ttl>.hd-m>span:not(#_h2){white-space:nowrap}
+html.sduo body .ss .stop>.hd-logo:not(#_h2){margin:0!important;flex:none}
+html.sduo body .ss .stop:not(#_h3){gap:0!important}html.sduo body .ss .stop .hd-logo svg:not(#_h3){height:26px!important}
