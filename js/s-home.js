@@ -9,24 +9,21 @@ const OFX = [
 const offerCard = (o, i) => { const x = OFX[i % 3]; return `<article class="ofx hov ofx-${o.tone || 'n'}" data-go="c20" data-set="offer=${o.id}" role="button" tabindex="0" aria-label="${o.title}, ${o.badge}">
   <span class="ofx-ph" aria-hidden="true"><img src="/assets/${x.img}.jpg" alt="" loading="lazy" decoding="async"></span>
   <div class="ofx-b"><span class="ofx-tag">${x.icon ? ic(x.icon, 14) : '<i class="ofx-dot"></i>'}${o.badge}</span><h3>${o.title}</h3><span class="ofx-cta">${x.cta}${ic('arrow', 14)}</span></div></article>`; };
-const quick = [['spark', 'Services', 'c13'], ['tag', 'Offers', 'c19'], ['user', 'Our team', 'c16'], ['pin', 'Location', 'c18'], ['gift', 'Gift cards', 'c57']];
 
 // C09 Home — final fb2 order: greeting > search > next appointment > promotions > gift cards > services > products > trendings
 const hmGreeting = () => { const h = 9; return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'; };
 screen('c09', G2, 'Home', {
-  // Follows the Nexle Studio prototype order: location + greeting > search > next appointment >
-  // quick actions > categories > picked from your visits > offers > our team > points > shop bestsellers
+  // fb2 (Triet 29 Dec): no salon chip, no team, no quick actions; Home shows every salon.
+  // Order: next appointment > promotions > gift cards > services > products (only if the salon sells any) > trendings
   nav: 'home', back: false,
   // iPad shows the greeting as the page title; every other size keeps "Home" with the greeting below
   get title() { return `<span class="ht-a">Home</span><span class="ht-b">${hmGreeting()}, ${D.user.first}</span>`; },
-  // the salon switcher lives in the header eyebrow, so it takes no row of its own
-  crumb: () => `<button class="crumb-loc" data-go="c10" aria-label="Change salon, current ${salon().name}">${ic('pin', 13)}${salon().name}<span class="hm3-chev">${ic('right', 12)}</span></button>`,
-  // iPhone Duo open: the same list in the same order, cut once at the team (data-duo-right): visit, search, points, picked, offers | team, bestsellers. The team shows as a list (.hm7-duo)
+  crumb: 'BeaHub',
+  // iPhone Duo open and iPad landscape: the same list in the same order, cut once at Services (data-duo-right)
   // Home v7 — "Splash DNA": one dark, glowing focal block, then a calm light page with fewer, larger pieces
   render: () => {
     const st = stf('er'), off = D.offers[0];
-    const best = ['shampoo', 'oil', 'mask'].map(k => D.products.find(p => p.id === k || p.kind === k)).filter(Boolean);
-    const sellers = best.length === 3 ? best : D.products.slice(0, 3);
+    const trend = ['sh', 'oil', 'hc'].map(prd).filter(Boolean), shop = D.products.filter(p => !trend.includes(p)).slice(0, 3);
     const hero = S.booked ? `
       <p class="hm7-hi">${hmGreeting()}, ${D.user.first}</p>
       <h1 class="hm7-h">Your next glow <br>is on Saturday.</h1>
@@ -47,21 +44,21 @@ screen('c09', G2, 'Home', {
 
     <label class="hm7-search">${ic('search', 20)}<input placeholder="Search services, specialists, products" data-go-focus="c11" aria-label="Search services, specialists, products"></label>
 
-    <button class="hm7-pts" data-go="c50"><span class="hm7-pi">${ic('crown', 20)}</span><span class="hm7-pt"><b>${D.user.points.toLocaleString('en-US')} points</b><span>Enough for a Free Glow Facial</span></span><span class="hm7-pgo">Redeem</span></button>
-
-    <section class="hm7-sec hm7-a-pick"><div class="hm7-sh"><h2>Picked for you</h2><button class="see" data-go="c13">All services ${ic('right', 14)}</button></div>
-      <div class="hm7-row">${['col', 'fac', 'cut'].map(svc).filter(Boolean).map(x => `<button class="hm7-svc" data-go="c14" data-set="svc=${x.id}"><span class="hm7-ph">${ART.service(x.cat)}</span><span class="hm7-st"><b>${x.name}</b><span>${x.min} min · from $${x.price}</span></span></button>`).join('')}</div></section>
-
-    <section class="hm7-sec hm7-a-off"><div class="hm7-sh"><h2>Offers for you</h2><button class="see" data-go="c19">See all ${ic('right', 14)}</button></div>
+    <section class="hm7-sec hm7-a-off"><div class="hm7-sh"><h2>Promotions</h2><button class="see" data-go="c19" aria-label="See all promotions">See all ${ic('right', 14)}</button></div>
       <div class="g3 hm3-row hm7-offers">${D.offers.slice(0, 3).map(offerCard).join('')}</div></section>
 
-    <section class="hm7-sec hm7-duo hm7-a-list" data-duo-right><div class="hm7-sh"><h2>Our team</h2><button class="see" data-go="c16">See all ${ic('right', 14)}</button></div>
-      <div class="hm7-list">${D.staff.slice(0, 4).map(x => `<button data-go="c17" data-set="staff=${x.id}">${av(x, 48)}<span><b>${x.name}</b><small>${x.role}</small></span><em>${x.next}</em></button>`).join('')}</div></section>
-    <section class="hm7-sec hm7-a-team"><div class="hm7-sh"><h2>Our team</h2><button class="see" data-go="c16">See all ${ic('right', 14)}</button></div>
-      <div class="hm7-row hm7-team">${D.staff.slice(0, 4).map(x => staffCard(x)).join('')}</div></section>
+    <section class="hm7-sec hm7-a-gift"><div class="hm7-sh"><h2>Gift cards</h2><button class="see" data-go="c57" aria-label="See all gift cards">See all ${ic('right', 14)}</button></div>
+      <article class="hgc" data-go="c59" role="button" tabindex="0" aria-label="Buy a gift card"><div class="hgc-b"><h3>Give a little glow.</h3><p>From $25, sent by email or text.</p><span class="btn hgc-go">${ic('gift', 18)}Buy gift card</span></div>
+        <span class="hgc-v" aria-hidden="true">${giftCard({ amt: '$50', code: '', st: '', exp: '' }).replace(/<div class="cc2-foot">.*?<\/div>/, '<small class="hgc-s">Gift card</small>')}</span></article></section>
 
-<section class="hm7-sec hm7-a-best"><div class="hm7-sh"><h2>Bestsellers</h2><button class="see" data-go="c36">Shop ${ic('right', 14)}</button></div>
-      <div class="hm7-row hm7-shop">${sellers.map(p => lxProd(p)).join('')}${D.products.filter(p => !sellers.includes(p)).slice(0, 1).map(p => `<div class="hm7-duo hm7-p4">${lxProd(p)}</div>`).join('')}</div></section>
+    <section class="hm7-sec hm7-a-pick" data-duo-right><div class="hm7-sh"><h2>Services</h2><button class="see" data-go="c13" aria-label="See all services">See all ${ic('right', 14)}</button></div>
+      <div class="hm7-row">${['col', 'fac', 'cut'].map(svc).filter(Boolean).map(x => `<button class="hm7-svc" data-go="c14" data-set="svc=${x.id}"><span class="hm7-ph">${ART.service(x.cat)}</span><span class="hm7-st"><b>${x.name}</b><span>${x.min} min · from $${x.price}</span></span></button>`).join('')}</div></section>
+
+    ${shop.length ? `<section class="hm7-sec hm7-a-best"><div class="hm7-sh"><h2>Products</h2><button class="see" data-go="c36" aria-label="See all products">See all ${ic('right', 14)}</button></div>
+      <div class="hm7-row hm7-shop">${shop.map(p => lxProd(p)).join('')}</div></section>` : ''}
+
+    <section class="hm7-sec hm7-a-best"><div class="hm7-sh"><h2>Trendings</h2><button class="see" data-go="c37" aria-label="See all trendings">See all ${ic('right', 14)}</button></div>
+      <div class="hm7-row hm7-shop">${trend.map(p => lxProd(p)).join('')}</div></section>
     </div>`;
   }
 });
@@ -96,7 +93,7 @@ ACT.setSalon = () => { const id = S.pickSalon || S.salon; S.salon = id; S.pickSa
 
 
 // Search · no results: Bea with the magnifier, what to try instead, popular picks, and a human way out
-const srHelp = (t, d) => `<div class="srn-help"><span class="srn-hi">${ic('chat', 20)}</span><span class="srn-ht"><b>${t}</b><small>${d}</small></span><button class="srn-hb" data-go="c66">Ask</button></div>`;
+const srHelp = (t, d) => `<div class="srn-help"><span class="srn-hi">${ic('chat', 20)}</span><span class="srn-ht"><b>${t}</b><small>${d}</small></span><button class="srn-hb" data-act="toast:Calling the salon|(604) 555-0101|phone">Call</button></div>`;
 const srNone = v => `<section class="srn" aria-live="polite"><div class="srn-l">
   <div class="srn-hero">${bea('search')}<h2>No results for “${esc(v.trim())}”</h2><p>We couldn’t find a service, specialist or product with that name. Check the spelling, or try one of these.</p></div>
   <div class="srn-sec"><span class="srn-lb">Try instead</span><div class="srn-chips">${[['spark', 'Colour'], ['drop', 'Facial'], ['hand', 'Nails'], ['leaf', 'Massage'], ['user', 'Emily']].map(([i, t]) => `<button class="srn-chip" data-act="q:${t}">${ic(i, 16)}${t}</button>`).join('')}</div></div></div>

@@ -256,21 +256,24 @@ screen('c31', G3, 'Booking details', {
     const actions = upcoming
       ? `${s0 === 'Awaiting confirmation' ? mapA(sal.addr, btn('Directions', { ic: 'nav' })) : btn('Show check-in code', { ic: 'qr', go: 'c32' }) + mapA(sal.addr, btn('Directions', { k: 'lite', ic: 'nav' }))}${btn('Add to calendar', { k: 'lite', ic: 'cal', act: `toast:Added to calendar|${day} · ${time}|cal` })}`
       : `${btn('Book again', { ic: 'plus', act: svc ? `bookSvc:${svc.id}` : '', go: svc ? undefined : 'c21' })}${mapA(sal.addr, btn('Directions', { k: 'lite', ic: 'nav' }))}`;
-    const tiles = upcoming ? [['cal', 'Reschedule', 'Change time', 'c29'], ['x', 'Cancel', 'Free until 24 h', 'c30'], ['receipt', 'Receipt', 'After the visit', 'c33'], ['star', 'Review', 'Rate your visit', 'c34']]
-      : done ? [['receipt', 'Receipt', 'Paid ' + b.pz, 'c33'], ['star', 'Review', 'Rate your visit', 'c34'], ['plus', 'Book again', 'Same service', 'c21'], ['user', who.name, 'View profile', 'c17']]
+    // receipt and feedback live inside each finished visit, never on the list (fb2)
+    const rev = done && D.reviews.find(x => x.ap === b.id);
+    const tiles = upcoming ? [['cal', 'Reschedule', 'Change time', 'c29'], ['x', 'Cancel', 'Free until 24 h', 'c30']]
+      : done ? [['receipt', 'View receipt', 'Paid ' + b.pz, 'c33'], rev ? ['user', who.name, 'View profile', 'c17'] : ['star', 'Write review', 'Rate your visit', 'c34']]
       : [['plus', 'Book again', 'Same service', 'c21'], ['user', who.name, 'View profile', 'c17']];
     const steps = cancelled ? [['Booked', 'Request sent to the salon'], ['Cancelled', `Was scheduled for ${day} at ${time.split(' – ')[0]}`]]
       : noshow ? [['Booked', 'Confirmed by the salon'], ['Confirmed', `${day} at ${time.split(' – ')[0]}`], ['No-show', 'You didn’t check in for this visit']]
-      : [['Booked', s0 === 'Awaiting confirmation' ? 'Waiting for the salon to confirm' : 'Confirmed by the salon'], ['Confirmed', `${day} at ${time.split(' – ')[0]}`], ['Checked in', 'At reception on the day'], ['Completed', 'Receipt and review follow']];
+      : [['Booked', s0 === 'Awaiting confirmation' ? 'Waiting for the salon to confirm' : 'Confirmed by the salon'], ['Confirmed', `${day} at ${time.split(' – ')[0]}`], ['Checked in', 'At reception on the day'], ['Completed', 'Receipt and feedback open here']];
     const reached = cancelled || noshow ? steps.length - 1 : done ? 3 : s0 === 'Checked in' ? 2 : s0 === 'Confirmed' ? 1 : 0;
-    const pay = cancelled ? ['No charge', 'This visit was cancelled in time, so nothing was charged.'] : noshow ? [`No-show fee may apply`, 'The salon may charge a late-cancellation or no-show fee under its policy.'] : done ? [`Paid at the salon · ${b.pz}`, 'Visa ·· 4242 · your receipt is ready.'] : [`Pay at the salon · ${b.pz}`, 'No payment has been taken. Your receipt will be available after the visit.'];
+    const pay = cancelled ? ['No charge', 'This visit was cancelled in time, so nothing was charged.'] : noshow ? [`No-show fee may apply`, 'The salon may charge a late-cancellation or no-show fee under its policy.'] : done ? [`Paid at the salon · ${b.pz}`, 'Visa ·· 4242 · your receipt is ready.'] : [`Pay at the salon · ${b.pz}`, 'No payment has been taken. Your receipt opens here after the visit.'];
     return `${lxHero({ cls: 'bd-hero', img: ART.service(cat), tall: true, eyebrow: `Booking · ${sal.name}`, pill: lxPill(s0, toneMap[status[1]] ?? ''), title: day, sub: `${time} · ${b.sv} with ${who.name}`,
       meta: `${lxM('pin', sal.addr)}${lxM('clock', (b.dur || svc?.min || 60) + ' min')}`, actions })}
-    <div class="bd-acts">${tiles.map(([i, t, d, g]) => `<button data-go="${g}"${g === 'c17' ? ` data-set="staff=${who.id}"` : ''}><span class="pi-ic">${ic(ICONS[i] ? i : 'user', 18)}</span><span class="bk-in"><b>${t}</b><small>${d}</small></span></button>`).join('')}</div>
+    <div class="bd-acts">${tiles.map(([i, t, d, g]) => `<button data-go="${g}"${g === 'c17' ? ` data-set="staff=${who.id}"` : g === 'c33' ? ` data-set="rc=${b.rc || 'ct'}"` : ''}><span class="pi-ic">${ic(ICONS[i] ? i : 'user', 18)}</span><span class="bk-in"><b>${t}</b><small>${d}</small></span></button>`).join('')}</div>
     <div class="split bd-pg"><div class="sec">
       <section class="rv-appt" aria-label="Your appointment">${apptParts({ d: b.d, mon: b.m, dow, range: time, sub: `${FULL_DAY[dow]}, ${b.d} ${({ Jan: 'January', Feb: 'February', Mar: 'March', Apr: 'April', May: 'May', Jun: 'June', Jul: 'July', Aug: 'August', Sep: 'September', Oct: 'October', Nov: 'November', Dec: 'December' })[b.m] || b.m} · ${b.dur || svc?.min || 60} min`,
         when: upcoming ? { go: 'c29', label: 'Change', aria: 'Reschedule this visit' } : null, st: who, staff: who.name, role: who.role, staffTap: { go: 'c17', set: `staff=${who.id}`, aria: `${who.name}'s profile` }, sal, whereSub: 'Salon details', whereTap: { go: 'c18', aria: `${sal.name} salon details` } })}</section>
-      <div class="card"><h3>Services</h3>${pr(`${b.sv} · ${b.dur || svc?.min || 60} min`, money2(sub))}${pr(done || cancelled || noshow ? 'Tax' : 'Estimated tax', money2(tax))}${pr(done ? 'Total paid' : cancelled || noshow ? 'Total (not charged)' : 'Estimated total', b.pz, 'tot')}</div>
+      ${rev ? `<section class="card fbk" aria-label="Your feedback"><div class="fbk-h"><h3>Your feedback</h3>${rvStars(rev.n)}</div>${rev.x ? `<p class="fbk-x">“${esc(rev.x)}”</p>` : ''}${rev.tags && rev.tags.length ? `<div class="fbk-t">${rev.tags.map(t => `<span>${t}</span>`).join('')}</div>` : ''}<small>Posted ${rev.d}</small></section>` : ''}
+      <div class="card"><h3>Services</h3>${done && RCPT[b.rc] ? RCPT[b.rc].l.map(x => pr(x[0], x[1])).join('') : pr(`${b.sv} · ${b.dur || svc?.min || 60} min`, money2(sub)) + pr(done || cancelled || noshow ? 'Tax' : 'Estimated tax', money2(tax))}${pr(done ? 'Total paid' : cancelled || noshow ? 'Total (not charged)' : 'Estimated total', b.pz, 'tot')}</div>
       <div class="card flat row">${lxIc('wallet')}<span style="display:grid"><span class="eyebrow">Payment</span><b>${pay[0]}</b><span class="mut sm">${pay[1]}</span></span></div>
       <div class="card flat"><h3>Policy</h3><p class="mut">Free cancellation until 24 hours before your visit. Late cancellations may incur a fee set by the salon.</p></div>
     </div><aside class="side"><div class="card"><h3>Status</h3><div class="timeline">${steps.map(([t, d], k) => `<div class="tl ${k <= reached ? 'done' : k === reached + 1 ? 'cur' : ''}${(cancelled || noshow) && k === steps.length - 1 ? ' end' : ''}"><span class="d">${k <= reached ? ic((cancelled || noshow) && k === steps.length - 1 ? 'x' : 'check') : ''}</span><div><b>${t}</b><p class="mut sm">${d}</p></div></div>`).join('')}</div></div></aside></div>`;
@@ -327,32 +330,35 @@ ACT.ciNew = () => {
 };
 ACT.checkin = () => { S.checkedIn = true; S.tab.ci = 'Checked in'; rerender(); toast('Checked in', 'Emily knows you are here', 'check'); };
 
-// one receipt per payment (S.cur.rc): Payments & receipts (C49) shows the chosen one beside its list
+// one receipt per transaction (S.cur.rc), named by its Order ID: Transactions (C49) shows the chosen one beside its list
 const RCPT = {
-  ct: { no: 'RCP-2026-0481', d: 'Sat, 4 Apr', at: '11:34 AM', who: 'Emily R.', l: [['Color Treatment · 90 min', '$120.00'], ['Voucher WELCOME10', '–$12.00', 'neg'], ['Tax (13%)', '$14.04'], ['Tip', '$10.00']], tot: '$132.04', pts: '+132 points', by: 'earned on this visit', n: 'Color Treatment' },
-  gf: { no: 'RCP-2026-0212', d: 'Thu, 12 Feb', at: '3:10 PM', who: 'Priya S.', l: [['Glow Facial · 60 min', '$95.00'], ['Tax (13%)', '$12.35']], tot: '$107.35', pts: '+107 points', by: 'earned on this visit', n: 'Glow Facial' },
-  gc: { no: 'RCP-2026-0177', d: 'Sun, 1 Feb', at: '9:26 AM', l: [['Gift card', '$50.00']], tot: '$50.00', n: 'Gift card' }
+  ct: { id: 'BH-20377', no: 'RCP-2026-0481', d: 'Sat, 28 Mar', at: '11:34 AM', who: 'Emily R.', ap: 'h1', l: [['Color Treatment · 90 min', '$120.00'], ['Voucher WELCOME10', '–$12.00', 'neg'], ['Tax (13%)', '$14.04'], ['Tip', '$10.00']], tot: '$132.04', pts: '+7 points', by: 'earned on this visit', n: 'Color Treatment' },
+  gf: { id: 'BH-20316', no: 'RCP-2026-0212', d: 'Thu, 12 Feb', at: '4:10 PM', who: 'Priya S.', ap: 'h2', l: [['Glow Facial · 60 min', '$95.00'], ['Tax (13%)', '$12.35']], tot: '$107.35', pts: '+9 points', by: 'earned on this visit', n: 'Glow Facial' },
+  hb: { id: 'BH-20254', no: 'RCP-2026-0098', d: 'Sat, 24 Jan', at: '10:36 AM', who: 'Emily R.', ap: 'h4', l: [['Haircut & Blowdry · 60 min', '$65.00'], ['Tax (13%)', '$8.45']], tot: '$73.45', pts: '+6 points', by: 'earned on this visit', n: 'Haircut & Blowdry' },
+  o3: { id: 'ORD-003', no: 'RCP-2026-0502', d: 'Mon, 6 Apr', at: '9:02 AM', ord: 'ORD-003', wait: true, l: [['2 × Silk Repair Shampoo', '$64.00'], ['1 × Calm Hand Cream', '$18.00'], ['Tax (13%)', '$10.66']], tot: '$92.66', pts: '+8 points', by: 'after delivery', n: 'Shop order' },
+  o1: { id: 'ORD-001', no: 'RCP-2026-0225', d: 'Sat, 14 Feb', at: '1:18 PM', ord: 'ORD-001', l: [['2 × Silk Repair Shampoo', '$64.00']], tot: '$64.00', pts: '+6 points', by: 'earned on this order', n: 'Shop order' },
+  gc: { id: 'GC-8842-0192', no: 'RCP-2026-0177', d: 'Sun, 1 Feb', at: '9:26 AM', l: [['Gift card', '$75.00']], tot: '$75.00', n: 'Gift card' }
 };
 S.cur.rc = 'ct';
 screen('c33', G3, 'Receipt', {
-  nav: 'bookings', title: 'Receipt', crumb: 'Payments',
+  nav: 'profile', title: 'Receipt', crumb: 'Transactions',
   render: () => {
-    const r = RCPT[S.cur.rc] || RCPT.ct, L = (a, b, c = '') => `<div class="rc-l ${c}"><span>${a}</span><i></i><span>${b}</span></div>`;
+    const r = RCPT[S.cur.rc] || RCPT.ct, paid = `<span class="rc-paid${r.wait ? ' wait' : ''}">${ic(r.wait ? 'clock' : 'check', 13)}${r.wait ? 'Pending' : 'Paid'}</span>`, L = (a, b, c = '') => `<div class="rc-l ${c}"><span>${a}</span><i></i><span>${b}</span></div>`;
     return `<div class="split"><div class="rc-wrap"><article class="rc">
-    <header class="rc-hd">${ART.logo(30)}<p>${salon().name} · 1188 Robson St, Vancouver<br>(604) 555-0101</p><span class="rc-paid">${ic('check', 13)}Paid</span></header>
-    <div class="rc-no"><small>Receipt no.</small><b>${r.no}</b><small>${r.d} 2026 · ${r.at}</small></div>
-    <div class="rc-sec">${L('Customer', 'Sarah Johnson')}${L('Phone', D.user.phone)}${r.who ? L('Specialist', r.who) : ''}</div>
+    <header class="rc-hd">${ART.logo(30)}<p>${salon().name} · 1188 Robson St, Vancouver<br>(604) 555-0101</p>${paid}</header>
+    <div class="rc-no"><small>Order ID</small><b>${r.id}</b><small>${r.d} 2026 · ${r.at}</small></div>
+    <div class="rc-sec">${L('Receipt no.', r.no)}${L('Customer', 'Sarah Johnson')}${L('Phone', D.user.phone)}${r.who ? L('Specialist', r.who) : ''}</div>
     <div class="rc-sec">${r.l.map(x => L(...x)).join('')}</div>
-    <div class="rc-tot"><span>Total paid</span><b>${r.tot}</b><small>CAD · Visa •••• 4242</small></div>
+    <div class="rc-tot"><span>${r.wait ? 'Total · charged on confirmation' : 'Total paid'}</span><b>${r.tot}</b><small>CAD · Visa •••• 4242</small></div>
     <div class="rc-bc"><div class="lx-bar" aria-hidden="true"></div><small>${r.no}</small></div>
     <p class="rc-ty">Thank you for ${r.who ? 'visiting' : 'choosing'} BeaHub.</p>
     <p class="rc-fine">Stored snapshot · America/Vancouver · tax is never recalculated</p></article></div>
     <aside class="side rc-side">
-      <div class="lx-card rc-sum"><div class="rc-sh"><span class="lx-ey">Total paid</span><span class="rc-paid">${ic('check', 13)}Paid</span></div><b class="serif rc-amt">${r.tot}</b>
+      <div class="lx-card rc-sum"><div class="rc-sh"><span class="lx-ey">Order ${r.id}</span>${paid}</div><b class="serif rc-amt">${r.tot}</b>
         <span class="rc-meth">${ic('card', 16)}Visa •••• 4242 · ${r.d} · ${r.at}</span>
         ${r.pts ? `<span class="rc-pts">${ic('crown', 16)}<span><b>${r.pts}</b> ${r.by}</span></span>` : ''}</div>
       <div class="rc-acts2">${btn('Download PDF', { ic: 'download', full: true, act: `toast:Receipt downloaded|${r.no}.pdf|check` })}${btn('Email PDF', { k: 'ghost', ic: 'mail', act: 'toast:Receipt sent|sarah@email.com|mail' })}${btn('Share', { k: 'ghost', ic: 'share', act: `toast:Link copied|Receipt ${r.no}|share` })}</div>
-      <div class="lx-card rc-links"><div class="lx-list">${r.who ? lxRow({ i: 'star', t: 'Write a review', d: `Tell ${r.who.split(' ')[0]} how it went`, go: 'c34' }) : lxRow({ i: 'gift', t: 'My gift cards', d: 'Balances and codes', go: 'c57' })}${r === RCPT.ct ? lxRow({ i: 'cal', t: 'View booking', d: `${r.n} · ${r.d}`, go: 'c31' }) : ''}${lxRow({ i: 'receipt', t: 'All payments', d: 'Receipts and refunds', go: 'c49' })}${lxRow({ i: 'chat', t: 'Something not right?', d: 'Contact the Downtown salon', act: 'toast:Calling Downtown|(604) 555-0101|phone' })}</div></div>
+      <div class="lx-card rc-links"><div class="lx-list">${r.ap ? lxRow({ i: 'cal', t: 'View booking', d: `${r.n} · ${r.d}`, act: `apOpen:${r.ap}` }) : r.ord ? lxRow({ i: 'bag', t: 'View order', d: `${r.id} · ${r.d}`, go: 'c42', set: `order=${r.ord}` }) : lxRow({ i: 'gift', t: 'My gift cards', d: 'Balances and codes', go: 'c57' })}${lxRow({ i: 'chat', t: 'Something not right?', d: 'Contact the Downtown salon', act: 'toast:Calling Downtown|(604) 555-0101|phone' })}</div></div>
     </aside></div>`;
   }
 });
@@ -377,22 +383,43 @@ ACT.phDel = a => { const i = a.lastIndexOf('|'), l = a.slice(0, i), k = +a.slice
 screen('c34', G3, 'Write review', {
   nav: 'bookings', title: 'Write a review', crumb: 'Booking',
   // Balanced for wide layouts (Triet 28 Dec): left = the visit, rating and quick tags; right = words, photos and Post
-  render: () => `<div class="split rv2"><div class="sec">${lxHero({ img: ART.service('Color'), eyebrow: 'Your visit · 4 Apr 2026', title: 'How was your visit?', sub: 'Color Treatment with Emily R. · Downtown' })}
+  render: () => { const b = rvAp(), who = stf(b.sk) || stf('er'), c = D.services.find(x => x.name === b.sv);
+    return `<div class="split rv2"><div class="sec">${lxHero({ img: ART.service(c ? c.cat : 'Hair'), eyebrow: `Your visit · ${b.d} ${b.m} 2026`, title: 'How was your visit?', sub: `${b.sv} with ${b.who} · ${b.loc}` })}
     <div class="card col rv-card">${rateBlock('visit')}<div class="field"><span class="flabel">What stood out?</span>${multi(['Great service', 'On time', 'Friendly', 'Clean', 'Good value'], 'rv')}</div></div>
-    <div class="card rv-who2"><div class="rv-who">${av(stf('er'), 44)}<span><small>Your review for</small><b>Emily R. · Senior Stylist</b></span></div><p class="rv-pub">${ic('info', 15)}<span>Reviews show your first name and last initial. You can edit or delete within 24 hours.</span></p></div></div>
+    <div class="card rv-who2"><div class="rv-who">${av(who, 44)}<span><small>Your review for</small><b>${who.name} · ${who.role}</b></span></div><p class="rv-pub">${ic('info', 15)}<span>Reviews show your first name and last initial.</span></p></div></div>
     <aside class="side"><div class="card col rv-card">${field('Tell us more (optional)', '', { id: 'rv-t', area: true, ph: 'What did you love? What could be better?', hint: 'Up to 500 characters.' })}${photos()}</div>
-    <div class="card rv-post">${btn('Post review', { full: true, act: 'post', dis: !S.rating.visit })}${S.rating.visit ? '<p class="rv-hint">Posts as Sarah J.</p>' : `<p class="rv-hint">${ic('star', 13)}Tap a star rating to post</p>`}</div></aside></div>`
+    <div class="card rv-post">${btn('Post review', { full: true, act: 'post', dis: !S.rating.visit })}${S.rating.visit ? '<p class="rv-hint">Posts as Sarah J.</p>' : `<p class="rv-hint">${ic('star', 13)}Tap a star rating to post</p>`}</div></aside></div>`; }
+});
+// the finished visit being reviewed: the one opened from the Appointment list, else the latest one without feedback
+const rvAp = () => { const b = apSel(); return b.st[0] === 'Completed' ? b : AP.hist.find(x => x.st[0] === 'Completed' && !D.reviews.some(r => r.ap === x.id)) || AP.hist[1]; };
+const rvStars = n => `<span class="rvs" role="img" aria-label="${n} out of 5 stars">${[1, 2, 3, 4, 5].map(k => `<span class="${k <= n ? 'on' : ''}">${ic('starf', 16)}</span>`).join('')}</span>`;
+const addReview = r => { D.reviews = D.reviews.filter(x => x.ref !== r.ref); D.reviews.unshift({ d: 'Just now', ...r, x: (r.x || '').trim() }); };
+
+// C34A — every review this customer has posted, newest first, read only (fb2: Profile > Reviews)
+screen('c34a', G3, 'My reviews', {
+  nav: 'profile', title: 'My reviews', crumb: 'Profile',
+  render: () => {
+    const f = curT('mrv', 'All'), all = D.reviews, rows = all.filter(r => f === 'All' || r.k === f), avg = all.length ? (all.reduce((t, r) => t + r.n, 0) / all.length).toFixed(1) : '0';
+    const pic = r => r.k === 'Products' ? `<span class="mrv-ph prod">${ART.product(r.kind)}</span>` : `<span class="mrv-ph">${ART.service((D.services.find(x => x.name === r.t) || {}).cat || 'Hair')}</span>`;
+    return `<div class="lx mrv">
+      <section class="lx-card mrv-sum"><b class="serif">${avg}</b><span class="mrv-st">${rvStars(Math.round(avg))}<span>${all.length} past review${all.length === 1 ? '' : 's'}</span></span><p>All the reviews you’ve shared after your visits and orders.</p></section>
+      ${seg(['All', 'Services', 'Products'], 'mrv', 'All')}
+      ${rows.length ? `<div class="mrv-list">${rows.map(r => `<article class="lx-card mrv-c"><header>${pic(r)}<span class="mrv-t"><b>${r.t}</b><small>${r.by}</small></span><span class="mrv-pb"><i></i>Published</span></header>
+        <div class="mrv-r">${rvStars(r.n)}<small>${r.d}</small></div>${r.x ? `<p>${esc(r.x)}</p>` : ''}
+        <footer><span>${r.ap ? 'Booking' : 'Order'} ${r.ref}</span>${r.ap ? `<button class="link" data-act="apOpen:${r.ap}">View booking</button>` : `<button class="link" data-go="c42" data-set="order=${r.ord}">View order</button>`}</footer></article>`).join('')}</div>`
+        : `<div class="lx-card">${empty('star', 'No reviews yet', 'After a completed visit or order, your reviews will appear here.')}</div>`}</div>`;
+  }
 });
 // After posting a review: a success sheet with Bea, the stars given and one clear next step (Triet 28 Dec)
 const reviewDone = (n, what, home, again) => {
   const stars = Array.from({ length: 5 }, (_, k) => `<span class="${k < n ? 'on' : ''}">${ic('star', 22)}</span>`).join('');
   const s = dialog(`<div class="sh-grab"></div><div class="rvok">${succ()}<h2>Thanks, ${D.user.first}!</h2><div class="rvok-st" role="img" aria-label="${n} out of 5 stars">${stars}</div>
-    <p class="mut">Your review for ${what} is posted. You can edit or delete it within 24 hours.</p>
+    <p class="mut">Your review for ${what} is posted. Find it any time in Profile, under Reviews.</p>
     <div class="rvok-acts">${btn('Done', { full: true, go: home }).replace('<button', '<button data-close')}${again ? btn(again[0], { k: 'ghost', full: true, ...again[1] }).replace('<button', '<button data-close') : ''}</div></div>`);
   s.classList.add('sheet', 'rvok-sheet');
   S.ph = {}; // the photos went with the review
 };
-ACT.post = () => { const st = S.book.staff === 'any' ? stf('er') : stf(S.book.staff) || stf('er'); reviewDone(S.rating.visit || 5, st.name, 'c35', ['Book again', { act: 'another' }]); };
+ACT.post = () => { const b = rvAp(), st = stf(b.sk) || stf('er'); addReview({ k: 'Services', t: b.sv, by: `${b.who} · ${b.loc}`, n: S.rating.visit || 5, x: document.getElementById('rv-t')?.value || '', tags: S.filter.rv || [], ap: b.id, ref: b.ref || 'BH-20254' }); S.filter.rv = []; reviewDone(S.rating.visit || 5, st.name, 'c35', ['Book again', { act: 'another' }]); };
 document.addEventListener('change', e => { const f = e.target; if (f.type !== 'file' || !f.files[0]) return; const lab = f.closest('label'); if (!lab) return;
   const key = lab.dataset.ph, u = key ? '' : URL.createObjectURL(f.files[0]);
   if (key) { const i = key.lastIndexOf('|'), l = key.slice(0, i), max = +key.slice(i + 1) || PH_MAX; S.ph = S.ph || {}; const arr = S.ph[l] = S.ph[l] || [];

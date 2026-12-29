@@ -10,10 +10,10 @@ const AP = {
   ],
   hist: [
     { id: 'h0', sk: 'er', dur: 45, d: 18, m: 'Apr', mon: 'April 2026', sv: 'Haircut & Blowdry', t: 'Was scheduled for Sat, 18 Apr · 1:00 PM', who: 'Emily R.', loc: 'Midtown', pz: '$65.00', st: ['Cancelled', 'mute'], future: true },
-    { id: 'h1', sk: 'er', dur: 90, d: 28, m: 'Mar', mon: 'March 2026', sv: 'Color Treatment', t: '10:00 – 11:30 AM', who: 'Emily R.', loc: 'Downtown', pz: '$132.04', st: ['Completed', 'ok'] },
-    { id: 'h2', sk: 'ps', dur: 60, d: 12, m: 'Feb', mon: 'February 2026', sv: 'Glow Facial', t: '3:00 – 4:00 PM', who: 'Priya S.', loc: 'Downtown', pz: '$107.35', st: ['Completed', 'ok'] },
+    { id: 'h1', ref: 'BH-20377', rc: 'ct', sk: 'er', dur: 90, d: 28, m: 'Mar', mon: 'March 2026', sv: 'Color Treatment', t: '10:00 – 11:30 AM', who: 'Emily R.', loc: 'Downtown', pz: '$132.04', st: ['Completed', 'ok'] },
+    { id: 'h2', ref: 'BH-20316', rc: 'gf', sk: 'ps', dur: 60, d: 12, m: 'Feb', mon: 'February 2026', sv: 'Glow Facial', t: '3:00 – 4:00 PM', who: 'Priya S.', loc: 'Downtown', pz: '$107.35', st: ['Completed', 'ok'] },
     { id: 'h3', sk: 'ps', dur: 45, d: 2, m: 'Feb', mon: 'February 2026', sv: 'Gel Manicure', t: '11:00 – 11:45 AM', who: 'Priya S.', loc: 'Midtown', pz: '$42.00', st: ['No-show', 'bad'] },
-    { id: 'h4', sk: 'er', dur: 60, d: 24, m: 'Jan', mon: 'January 2026', sv: 'Haircut & Blowdry', t: '9:30 – 10:30 AM', who: 'Emily R.', loc: 'Downtown', pz: '$73.45', st: ['Completed', 'ok'] },
+    { id: 'h4', ref: 'BH-20254', rc: 'hb', sk: 'er', dur: 60, d: 24, m: 'Jan', mon: 'January 2026', sv: 'Haircut & Blowdry', t: '9:30 – 10:30 AM', who: 'Emily R.', loc: 'Downtown', pz: '$73.45', st: ['Completed', 'ok'] },
   ],
 };
 const apDate = (b, big) => `<span class="ap-dt${big ? ' big' : ''}"><b>${b.d}</b>${b.m}</span>`;
@@ -86,16 +86,16 @@ const cardVis = (brand, last, exp, theme, def, more = '') => { const id = 'cc' +
 const lxTile = kind => `<span class="bk-svph lxp-tile">${ART.product(kind)}</span>`;
 
 screen('c36', G4, 'Shop', {
-  nav: 'shop', back: false, title: 'Shop', crumb: salonCrumb('Ships from '),
+  nav: 'home', title: 'Shop', crumb: salonCrumb('Ships from '),
   render: () => {
     const cat = curF('shop', 'All');
     const list = D.products.filter(p => cat === 'All' || p.cat === cat);
     return `<div class="lx">
-    ${lxHero({ cls: 'sh-promo', img: ART.scene(), eyebrow: 'Members only', pill: lxPill('Birthday month', 'gold'), title: 'Your birthday, your glow.', sub: 'A free blowdry and 10% off the shop, all month.', actions: `${btn('Shop gifts', { act: 'filter:shop:Gifts', ar: true })}${btn('Orders', { k: 'lite', ic: 'truck', go: 'c43' })}`,
+    ${lxHero({ cls: 'sh-promo', img: ART.scene(), eyebrow: 'Members only', pill: lxPill('Birthday month', 'gold'), title: 'Your birthday, your glow.', sub: 'A free blowdry and 10% off the shop, all month.', actions: `${btn('Shop gifts', { act: 'filter:shop:Gifts', ar: true })}`,
       side: `<div class="lxp-float">${['shampoo', 'oil', 'cream'].map((k, i) => `<span class="art float" style="animation-delay:${i * .6}s">${ART.product(k)}</span>`).join('')}</div>` })}
     <label class="sbox" style="display:flex;width:100%">${ic('search', 18)}<input placeholder="Search products" data-go-focus="c37" aria-label="Search products"></label>
     <div class="between sh-bar">${chips(['All', 'Hair', 'Skin', 'Body', 'Tools', 'Gifts'], 'shop', 'All')}<button class="see" data-go="c37">All products${ic('right', 16)}</button></div>
-    <section class="sec${cat === 'All' ? ' shp-best' : ''}">${sech(cat === 'All' ? 'Bestsellers' : cat, 'c37')}<div class="lxp-grid">${list.slice(0, 4).map(p => lxProd(p)).join('') || '<p class="mut">Nothing in this category yet.</p>'}</div></section>
+    <section class="sec${cat === 'All' ? ' shp-best' : ''}">${sech(cat === 'All' ? 'Trendings' : cat, 'c37')}<div class="lxp-grid">${list.slice(0, 4).map(p => lxProd(p)).join('') || '<p class="mut">Nothing in this category yet.</p>'}</div></section>
     ${lxFacts([['truck', 'Delivery', '2–4 business days'], ['store', 'Pickup', 'Free at Downtown'], ['crown', 'Points', '1 per $10 spent'], ['refresh', 'Returns', 'Within 30 days']])}
     <section class="sec">${sech('New arrivals', 'c37')}<div class="lxp-grid">${D.products.slice(2, 6).map(p => lxProd(p)).join('')}</div></section>
     <section class="sec">${sech('Offers', 'c19')}<div class="g2">${D.offers.slice(0, 2).map(offerCard).join('')}</div></section>
@@ -111,7 +111,7 @@ const PROD_SORTS = [
   ['New', 'Newest', 'newest arrivals first', (a, b) => D.products.indexOf(b) - D.products.indexOf(a), 'spark']
 ];
 screen('c37', G4, 'All products', {
-  nav: 'shop', title: 'All products',
+  nav: 'home', title: 'All products',
   render: () => {
     const cat = curF('all', 'All'), sort = curF('psort', 'Popular');
     const so = PROD_SORTS.find(x => x[0] === sort) || PROD_SORTS[0];
@@ -129,7 +129,7 @@ screen('c37', G4, 'All products', {
 ACT.more = () => { const m = document.getElementById('more'); m.innerHTML = `<div class="g4" style="width:100%">${[0, 1, 2, 3].map(() => '<div class="col"><div class="sk" style="aspect-ratio:1"></div><div class="sk" style="height:14px;width:70%"></div><div class="sk" style="height:14px;width:40%"></div></div>').join('')}</div>`; later(() => { m.innerHTML = '<p class="mut sm">You have seen everything in the shop.</p>'; }, 1200); };
 
 screen('c38', G4, 'Product details', {
-  nav: 'shop', title: 'Product',
+  nav: 'home', title: 'Product',
   mount: () => lxBarMount(),
   render: () => {
     const p = prd(S.cur.prod) || D.products[0], q = S.cur.q || 1, refill = S.cur.refill, price = refill ? 26 : p.price;
@@ -272,13 +272,14 @@ screen('c42', G4, 'Order details', {
 Object.defineProperty(SC.c42, 'title', { get: () => ordCur().id });
 
 screen('c43', G4, 'Orders', {
-  nav: 'shop', title: 'Orders',
+  nav: 'shop', back: false, title: 'Orders', crumb: 'Your purchases',
   render: () => {
     const t = curT('ord', 'All');
     const rows = D.orders.filter(o => t === 'All' || (t === 'Active' && o.st === 'Pending') || o.st === t);
     return `<div class="lx"><div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">Shop</span><h1 style="font-size:34px">Your orders</h1></div>${seg(['All', 'Active', 'Completed', 'Cancelled'], 'ord', 'All')}</div>
     ${rows.length ? [['APR', 'April 2026'], ['FEB', 'February 2026']].map(([m, ml]) => { const r2 = rows.filter(o => o.date[1] === m); return r2.length ? `<section class="od-month"><span class="lx-ey od-mh">${ml}</span>${r2.map(o => `<button class="od-row" data-go="c42" data-set="order=${o.id}"><span class="od-th">${ART.product(o.id === 'ORD-003' ? 'cream' : 'shampoo')}</span><span class="od-rt"><b>${o.id}</b><small>${o.n} items · ${o.date[0]} ${o.date[1][0] + o.date[1].slice(1).toLowerCase()}</small></span><span class="od-rr"><b class="lx-price">${money(o.total)}</b>${tag(o.st === 'Completed' ? 'Delivered' : o.st, o.st === 'Pending' ? 'warn' : o.st === 'Cancelled' ? 'bad' : 'ok')}</span>${ic('right', 16)}</button>`).join('')}</section>` : ''; }).join('')
-      : lxCard('', empty('bag', 'No ' + t.toLowerCase() + ' orders', 'Orders you place in the shop will show here.', btn('Go to the shop', { k: 'soft', go: 'c36' })))}</div>`;
+      : lxCard('', empty('bag', 'No ' + t.toLowerCase() + ' orders', 'Orders you place in the shop will show here.', btn('Go to the shop', { k: 'soft', go: 'c36' })))}
+    ${btn('Shop products', { k: 'ghost', ic: 'bag', go: 'c36', cls: 'bk-another' })}</div>`;
   }
 });
 
@@ -307,20 +308,20 @@ screen('c46', G4, 'Review product', {
     <div class="card col" style="gap:24px">${rateBlock('prod')}<div class="field"><span class="flabel">What stood out?</span>${multi(['Great quality', 'As described', 'Fast delivery', 'Good value', 'Would buy again'], 'pr')}</div>${field('Tell us more (optional)', '', { id: 'pr-t', area: true, ph: 'How does it feel? Would you buy it again?' })}</div>
     <div class="rp-post">${btn('Post review', { full: true, act: 'postP', dis: !S.rating.prod })}</div></div></div>`
 });
-ACT.postP = () => reviewDone(S.rating.prod || 5, 'this product', 'c43', ['Shop again', { go: 'c36' }]);
+ACT.postP = () => { addReview({ k: 'Products', t: 'Silk Repair Shampoo', by: '250 ml', n: S.rating.prod || 5, x: document.getElementById('pr-t')?.value || '', tags: S.filter.pr || [], ord: 'ORD-001', kind: 'shampoo', ref: 'ORD-001' }); reviewDone(S.rating.prod || 5, 'this product', 'c43', ['Shop again', { go: 'c36' }]); };
 
 // Addresses are a list; each one opens its own page (C47b). Open Duo and iPad landscape show both side by side (MD in app.js, Triet 28 Dec).
 const adIc = n => n === 'Home' ? 'home' : n === 'Work' ? 'store' : 'pin';
 S.cur.addr = 0;
-screen('c47', G4, 'Addresses', {
-  nav: 'profile', title: 'Addresses', crumb: 'Profile',
+screen('c47', G4, 'Shipping addresses', {
+  nav: 'profile', title: 'Shipping addresses', crumb: 'Profile',
   render: () => `<div class="lx ad3-wrap">
     <div class="ad3-list">${S.addrs.map(([n, a, c, d], i) => `<button class="ad4" data-go="c47b" data-set="addr=${i}"><span class="ad3-map" aria-hidden="true">${lxMap(n)}<i class="ad3-pin">${ic(adIc(n), 15)}</i></span>
         <span class="ad4-b"><span class="ad3-t"><b>${n}</b>${d ? '<span class="ad3-def"><i></i>Default</span>' : ''}</span><span>${a}</span><small>${c}</small></span>${ic('right', 16)}</button>`).join('')}
     <button class="wl-gift wl-new" data-act="addAddr"><span class="wl-plus" aria-hidden="true">${ic('plus', 18)}</span><span class="bk-in"><b>Add a new address</b><small>Home, work or a gift recipient</small></span>${ic('right', 16)}</button></div></div>`
 });
 screen('c47b', G4, 'Address details', {
-  nav: 'profile', title: 'Address details', crumb: 'Addresses',
+  nav: 'profile', title: 'Address details', crumb: 'Shipping addresses',
   render: () => {
     const i = S.addrs[S.cur.addr] ? S.cur.addr : 0, [n, a, c, d] = S.addrs[i], row = (t, v) => `<div class="pcd-f"><span>${t}</span><b>${v}</b></div>`;
     return `<div class="lx pcd"><div class="ad4-map" role="img" aria-label="Map of ${esc(a)}">${lxMap(n)}<i class="ad3-pin lg">${ic(adIc(n), 20)}</i>${btn('Open in Maps', { k: 'ghost', ic: 'nav', act: `toast:Opening Maps|${a}|nav` })}</div>
@@ -359,7 +360,7 @@ screen('c48b', G4, 'Card details', {
   nav: 'profile', title: 'Card details', crumb: 'Payment methods',
   render: () => {
     const c = S.cards.find(x => x.l === S.cur.pcard) || S.cards[0], def = c.l === S.cardDef, a = S.addrs[0] || ['', 'Not added', ''];
-    const tx = D.payments.flatMap(g => g.rows).filter(r => r[1].includes('Visa ' + c.l)).slice(0, 4);
+    const tx = D.payments.flatMap(g => g.rows).filter(r => r[2].includes('Visa ' + c.l)).slice(0, 4);
     const row = (t, v) => `<div class="pcd-f"><span>${t}</span><b>${v}</b></div>`;
     return `<div class="lx pcd">${cardVis(c.k, c.l, c.e, c.bg, def)}
       <section class="lx-card pcd-i"><div class="lx-ch"><h3>${c.n} ending ${c.l}</h3></div>${row('Name on card', 'Sarah Johnson')}${row('Expires', c.e)}${row('Billing address', a[1])}
@@ -380,14 +381,13 @@ ACT.cardRemoveDo = l => {
 };
 ACT.addCard = () => sheet('card', 'Add a card', `<div class="es-dlg">${esArt('card')}</div><p class="mut">Cards are entered in our payment partner's secure form, so BeaHub never sees your full number. This prototype does not open that form.</p>${btn('Got it', { full: true }).replace('<button', '<button data-close')}`);
 
-// a payment: what and when on the left, how much and its status on the right, always on one line
-const payRow = ([t, d, st, v, go2, , set]) => { const [n, at] = t.split(' · '); return lxRow({ go: go2, set, i: t.includes('ORD') ? 'bag' : t.includes('Gift') ? 'gift' : 'receipt', t: n, d: at ? `${d.split(' · ')[0]} · ${at}` : d, r: `<span class="py-r"><span class="py-a"><b>${money(v)}</b><small class="${st === 'Paid' ? 'ok' : 'warn'}">${st}</small></span>${ic('right', 16)}</span>` }); };
-screen('c49', G4, 'Payments & receipts', {
-  nav: 'profile', title: 'Payments & receipts', crumb: 'Profile',
+// a transaction: its Order ID, what it was and when on the left; how much and its status on the right. It opens the receipt.
+const payRow = ([id, what, d, st, v, kind, rc]) => lxRow({ go: 'c33', set: `rc=${rc}`, i: kind === 'Orders' ? 'bag' : kind === 'Gift cards' ? 'gift' : 'cal', t: id, d: `${what} · ${d.split(' · ')[0].split(', ')[1]}`, r: `<span class="py-r"><span class="py-a"><b>${money(v)}</b><small class="${st === 'Paid' ? 'ok' : 'warn'}">${st}</small></span>${ic('right', 16)}</span>` });
+screen('c49', G4, 'Transactions', {
+  nav: 'profile', title: 'Transactions', crumb: 'Profile',
   render: () => {
     const t = curT('pay', 'All');
-    return `<div class="lx"><div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">All transactions</span><h1 style="font-size:34px">Payments & receipts</h1></div>${seg(['All', 'Appointments', 'Orders'], 'pay', 'All')}</div>
-    ${lxFacts([['wallet', 'Spent', '$392.00'], ['receipt', 'Receipts', '4 stored'], ['crown', 'Points', '+22']])}
+    return `<div class="lx"><div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">By order ID</span><h1 style="font-size:34px">Transactions</h1></div>${seg(['All', 'Visits', 'Orders', 'Gift cards'], 'pay', 'All')}</div>
     ${D.payments.map(g => { const rows = g.rows.filter(r => t === 'All' || r[5] === t); return rows.length ? lxCard(g.m, `<div class="lx-list py-l">${rows.map(r => payRow(r)).join('')}</div>`) : ''; }).join('')}</div>`;
   }
 });

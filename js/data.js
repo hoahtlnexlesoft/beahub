@@ -67,9 +67,18 @@ const D = {
     { id: 'ORD-003', date: [6, 'APR'], items: '2 × Silk Repair Shampoo, 1 × Calm Hand Cream', n: 3, total: 92.66, st: 'Pending' },
     { id: 'ORD-001', date: [14, 'FEB'], items: '2 × Silk Repair Shampoo', n: 2, total: 64.00, st: 'Completed' }
   ],
+  // one line per transaction, named by its Order ID: [Order ID, what, date · card, status, amount, kind, receipt]
   payments: [
-    { m: 'April 2026', rows: [['Color Treatment · Downtown', 'Sat, 4 Apr · Visa 4242', 'Paid', 132.04, 'c33', 'Appointments', 'rc=ct'], ['ORD-003 · Shop', 'Mon, 6 Apr · Visa 4242', 'Pending', 92.66, 'c42', 'Orders', 'order=ORD-003']] },
-    { m: 'February 2026', rows: [['Glow Facial · Downtown', 'Thu, 12 Feb · Visa 4242', 'Paid', 107.35, 'c33', 'Appointments', 'rc=gf'], ['Gift card purchase', 'Sun, 1 Feb · Visa 4242', 'Paid', 50.00, 'c33', 'Orders', 'rc=gc']] }
+    { m: 'April 2026', rows: [['ORD-003', 'Shop order · 3 items', 'Mon, 6 Apr · Visa 4242', 'Pending', 92.66, 'Orders', 'o3']] },
+    { m: 'March 2026', rows: [['BH-20377', 'Color Treatment', 'Sat, 28 Mar · Visa 4242', 'Paid', 132.04, 'Visits', 'ct']] },
+    { m: 'February 2026', rows: [['ORD-001', 'Shop order · 2 items', 'Sat, 14 Feb · Visa 4242', 'Paid', 64.00, 'Orders', 'o1'], ['BH-20316', 'Glow Facial', 'Thu, 12 Feb · Visa 4242', 'Paid', 107.35, 'Visits', 'gf'], ['GC-8842-0192', 'Gift card', 'Sun, 1 Feb · Visa 4242', 'Paid', 75.00, 'Gift cards', 'gc']] },
+    { m: 'January 2026', rows: [['BH-20254', 'Haircut & Blowdry', 'Sat, 24 Jan · Visa 4242', 'Paid', 73.45, 'Visits', 'hb']] }
+  ],
+  // reviews this customer has posted, newest first; ap / ord name the visit or order it belongs to
+  reviews: [
+    { k: 'Services', t: 'Color Treatment', by: 'Emily R. · Downtown', d: '29 Mar 2026', n: 5, x: 'The tone is exactly what I asked for and it still looks fresh. Emily took her time with the patch test and the gloss.', tags: ['Great service', 'On time'], ap: 'h1', ref: 'BH-20377' },
+    { k: 'Products', t: 'Silk Repair Shampoo', by: '250 ml', d: '20 Feb 2026', n: 4, x: 'Soft hair without the weight. I would love a bigger bottle.', tags: ['Great quality'], ord: 'ORD-001', kind: 'shampoo', ref: 'ORD-001' },
+    { k: 'Services', t: 'Glow Facial', by: 'Priya S. · Downtown', d: '13 Feb 2026', n: 5, x: 'So calm. My skin looked rested for days.', tags: ['Friendly', 'Clean'], ap: 'h2', ref: 'BH-20316' }
   ]
 };
 

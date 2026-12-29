@@ -23,7 +23,7 @@ function patchNode(x, y) {
   if (window.top !== window) document.body.classList.add('embed');
   const H = [];
   let current = null;
-  const NAV = [['home', 'Home', 'c09', 'home'], ['cal', 'Appointment', 'c35', 'bookings'], ['bag', 'Shop', 'c36', 'shop'], ['gift', 'Rewards', 'c50', 'rewards'], ['user', 'Profile', 'c60', 'profile']];
+  const NAV = [['home', 'Home', 'c09', 'home'], ['cal', 'Appointment', 'c35', 'bookings'], ['bag', 'Orders', 'c43', 'shop'], ['gift', 'Rewards', 'c50', 'rewards'], ['user', 'Profile', 'c60', 'profile']];
 
   // theme: Default = the logo's pink + green, Plum red = wine buttons (?brand=0, or the viewer's Theme switch, shared through localStorage)
   const thSet = () => { const q = new URLSearchParams(location.search).get('brand'); let v = q !== '0'; try { if (q === null) v = localStorage.getItem('bh-theme') !== 'wine'; } catch (e) {} document.documentElement.classList.toggle('th-brand', v); };
@@ -56,7 +56,7 @@ function patchNode(x, y) {
   // iPhone Duo inner display (open): the folded page's own blocks in two columns, one each side of the hinge (js/duo.js); controls stay on the trailing edge
   // iPad portrait reads top to bottom like the folded Duo (Triet 28 Dec, after looking at Airbnb, Booking and Sephora on iPad): browsing pages use the full
   // width with three or four cards a row (.tpw), forms and details sit in one centred column (.tpc). Only a list with its detail beside it stays in two halves.
-  const PORT2 = ['c35', 'c43', 'c47', 'c48', 'c49', 'c54', 'c57', 'c38'], PORTW = ['c09', 'c13', 'c14', 'c15', 'c16', 'c17', 'c18', 'c19', 'c20', 'c36', 'c37', 'c50', 'c51', 'c52', 'c60'];
+  const PORT2 = ['c35', 'c43', 'c47', 'c48', 'c49', 'c54', 'c57', 'c38'], PORTW = ['c09', 'c13', 'c14', 'c15', 'c16', 'c17', 'c18', 'c19', 'c20', 'c36', 'c37', 'c50', 'c51', 'c52', 'c60', 'c34a'];
   const isDuoOpen = (id = current) => DUO && innerWidth >= 700 && (TAB !== 'port' || PORT2.includes(id));
   const setPort = id => { if (TAB !== 'port') return; const c = document.body.classList; c.toggle('tpw', PORTW.includes(id)); c.toggle('tpc', !PORTW.includes(id) && !PORT2.includes(id)); };
   let lastOpen = isDuoOpen();
@@ -89,7 +89,7 @@ function patchNode(x, y) {
     const u = D.user, bag = bagTotals().count;
     const rail = `<nav class="rail" aria-label="Main">
       <div class="logo">${ART.logo(34)}</div>
-      ${NAV.map(([i, l, go, k]) => `<button class="nav${def.nav === k ? ' on' : ''}" data-go="${go}" aria-current="${def.nav === k ? 'page' : 'false'}">${tabIc(k)}${l}${k === 'shop' && bag ? `<span class="badge">${bag}</span>` : ''}</button>`).join('')}
+      ${NAV.map(([i, l, go, k]) => `<button class="nav${def.nav === k ? ' on' : ''}" data-go="${go}" aria-current="${def.nav === k ? 'page' : 'false'}">${tabIc(k)}${l}</button>`).join('')}
       ${btn('Book a visit', { ic: 'plus', go: 'c21', cls: 'cta', full: true })}
       ${S.booked ? `<button class="mini" data-go="c31" style="text-align:left"><span class="lbl">Next visit</span><b>Color Treatment</b><span>Sat, 4 Apr · 10:00 AM</span><span class="row" style="gap:8px">${av(stf('er'), 24)}Emily R. · ${salon().name}</span></button>` : `<div class="mini"><span class="lbl">No visit booked</span><b>Treat yourself</b><span>Find a time that suits you.</span></div>`}
       <button class="me" data-go="c60" style="text-align:left"><span class="av me-av" style="width:40px;height:40px;display:grid;place-items:center;font-weight:800;overflow:hidden;position:relative;${avToneStyle(u.first + u.last)}">${S.userImg ? (S.userImg.startsWith('photo-') ? PH(S.userImg, 120, '&h=120&crop=faces') : `<img class="ph" src="${S.userImg}" alt="">`) : 'SJ'}</span><span>${u.first} ${u.last}<small>${u.points.toLocaleString('en-US')} points</small></span></button>
@@ -103,12 +103,12 @@ function patchNode(x, y) {
     return `<div class="shell${body.includes('ihero') ? ' imm' : ''}">${rail}<div class="main">${top}<div class="view" id="view">${body}</div>${tabBar(def)}</div><nav class="drail prail" aria-label="Main">${navPills(def)}</nav></div>`;
   }
 
-  const TAB_ROOTS = ['c09', 'c35', 'c36', 'c50', 'c60'];
+  const TAB_ROOTS = ['c09', 'c35', 'c43', 'c50', 'c60'];
   // a sheet or dialog belongs to the screen that opened it: moving to another screen (or picking the same one again) always closes it
   const closeOver = () => document.querySelectorAll('.scrim').forEach(x => x.remove());
   // List + detail side by side on wide layouts (Duo open, iPad landscape): the list stays on the left, the chosen item's
   // detail page is drawn on the right; tapping another item swaps the right side instead of leaving the page (Triet 25 Dec)
-  const MD = { c57: ['c58'], c47: ['c47b'], c48: ['c48b'], c49: ['c33', 'c42'], c13: ['c14', 'c15'], c16: ['c17'], c37: ['c38'], c54: ['c55'], c51: ['c52'], c43: ['c42'], c35: ['c31'] };
+  const MD = { c57: ['c58'], c47: ['c47b'], c48: ['c48b'], c49: ['c33'], c13: ['c14', 'c15'], c16: ['c17'], c37: ['c38'], c54: ['c55'], c51: ['c52'], c43: ['c42'], c35: ['c31'] };
   const mdOn = (id = current) => DUO ? isDuoOpen(id) : innerWidth >= 1100 && innerWidth > innerHeight;
   window.mdOn = mdOn; S.md = S.md || {};
   const mdKey = e => (e.dataset.go || '') + '|' + (e.dataset.set || e.dataset.act || '');
@@ -198,7 +198,7 @@ function patchNode(x, y) {
   function clearTimers() { timers.splice(0).forEach(t => { clearInterval(t); clearTimeout(t); }); }
 
   // After a reload the history is empty: go up to the screen's tab root instead of leaving the user without a way back
-  ACT.back = () => { H.pop(); const p = H[H.length - 1] || ({ c14: 'c13', c15: 'c13', c17: 'c16', c20: 'c19', c38: 'c37', c42: 'c43', c44: 'c42', c45: 'c42', c46: 'c43', c52: 'c51', c53: 'c52', c55: 'c54', c58: 'c57', c47b: 'c47', c48b: 'c48', c31: 'c35', c32: 'c31', c33: 'c31', c34: 'c31', c29: 'c31', c30: 'c31' }[current]) || ({ home: 'c09', bookings: 'c35', shop: 'c36', rewards: 'c50', profile: 'c60' }[(SC[current] || {}).nav] || 'c09'); go(p === current ? 'c09' : p, false); };
+  ACT.back = () => { H.pop(); const p = H[H.length - 1] || ({ c14: 'c13', c15: 'c13', c17: 'c16', c20: 'c19', c36: 'c09', c37: 'c36', c38: 'c37', c34a: 'c60', c63: 'c60', c64: 'c63', c65: 'c63', c49: 'c60', c42: 'c43', c44: 'c42', c45: 'c42', c46: 'c43', c52: 'c51', c53: 'c52', c55: 'c54', c58: 'c57', c47b: 'c47', c48b: 'c48', c31: 'c35', c32: 'c31', c33: 'c31', c34: 'c31', c29: 'c31', c30: 'c31' }[current]) || ({ home: 'c09', bookings: 'c35', shop: 'c43', rewards: 'c50', profile: 'c60' }[(SC[current] || {}).nav] || 'c09'); go(p === current ? 'c09' : p, false); };
   // Chip / segment taps: when only the selected state changes (nothing else on the screen depends on it),
   // flip the classes in place — no redraw, so forms keep typed text, scroll and nothing jumps.
   const selOnly = (store, k, val, el, sel) => {
