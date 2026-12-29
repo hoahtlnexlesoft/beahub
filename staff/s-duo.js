@@ -10,8 +10,16 @@ window.sDuo = (app) => {
   const OPEN = '.sw2,.v2,.v2-l,.ck2,.ck-r,.pay2,.sl,.aj,.ac,.ac-l,.ac-r,.ac-2,.xnt,.ts2,.do2,.ofl2,.sd,.tw';
   const leaves = (el, out = []) => { for (const c of el.children) { if (c.matches(OPEN) && c.children.length) leaves(c, out); else out.push(c); } return out; };
   wrap.style.width = lw + 'px'; wrap.classList.add('sd-m');                 // measure the blocks at the left column's width, stacked
+  // account area: the left screen is always the same (who you are, the account menu, Lock / Log out); the right screen is the page
+  const ac = wrap.querySelector('.ac');
+  if (ac) {
+    const hero = ac.querySelector('.ac-r>.me-h'), lft = [...ac.querySelectorAll('.ac-l>*')].filter(e => !(hero && e.matches('.ac-me'))), rgt = [...ac.querySelectorAll('.ac-r>*')].filter(e => e !== hero);
+    const l = document.createElement('div'), r = document.createElement('div'); l.className = 'sd-c sd-l sd-ac'; r.className = 'sd-c sd-r';
+    if (hero) l.append(hero); l.append(...lft); r.append(...rgt.flatMap(e => e.matches('.ac-2,.xnt') ? [...e.children] : [e]));
+    wrap.replaceChildren(l, r); wrap.classList.add('sd-pair'); wrap.style.gridTemplateColumns = `${lw}px ${Math.max(rw, 200)}px`; wrap.style.columnGap = GAP + 'px';
+    return;
+  }
   let L = leaves(wrap);
-  const acL = wrap.querySelector('.ac.ac-0>.ac-l'); if (acL) { const own = leaves(acL); L = L.filter(e => !own.includes(e)).concat(own); } // profile: who you are first, the account menu and Lock / Log out on the right
   const tmp = document.createElement('div'); tmp.className = 'sd-c'; wrap.append(tmp); tmp.append(...L);
   [...wrap.children].forEach(c => { if (c !== tmp) c.remove(); });
   const R = L.map(e => e.getBoundingClientRect()), vis = R.map(r => r.height > 0), V = L.filter((e, i) => vis[i]);

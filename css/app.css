@@ -8299,3 +8299,11 @@ html.sduo .sdr .sdr-tab svg{width:24px!important;height:24px!important}
 html.sduo .sdr .sdr-tab span{font-size:10px!important}
 html.sduo .sdr .sdr-tab .lv{top:6px!important;left:calc(50% + 7px)!important}
 html.sduo .sdr .sdr-b:not(#_r){height:52px}
+
+/* Duo account area: the small "who you are" card stays on the left screen on every account page */
+html.sduo body .ss .sd-ac>.ac-me:not(#_a){display:grid!important;grid-template-columns:60px minmax(0,1fr);align-items:center;gap:14px;height:auto!important;opacity:1!important;visibility:visible!important}
+html.sduo body .ss .sd-ac>.ac-x:not(#_a){display:grid!important;grid-template-columns:1fr 1fr;gap:12px}
+html.sduo body .ss .sd-ac>.ac-n:not(#_a){display:block!important}
+/* Duo rail: the selected tab is a full capsule, kept clear of the rail's rounded ends so it is never clipped */
+html.sduo .sdr .sdr-t:not(#_r2){padding:12px 6px!important;overflow:visible}
+html.sduo .sdr .sdr-tab::before{border-radius:999px!important}
