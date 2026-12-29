@@ -435,7 +435,7 @@ function ui() {
   { const want = hashFor(st.id); if (location.hash !== want) history.replaceState(null, '', want); const n = nameOf(st.id); document.title = (n ? n + ' · ' : '') + 'BeaHub · Screens'; }
   const openBtn = $('open');
   $('apps').innerHTML = [['customer', 'Customer app', '75'], ['staff', 'Staff app', '16'], ['help', 'Help Centre', '40']].map(([k, l, n]) => `<button class="opt${st.app === k ? ' on' : ''}" data-app="${k}" style="margin-bottom:8px"><span>${l}</span><small>${(LISTS[k] || []).length || n} screens</small></button>`).join('');
-  { const on = $('apps').querySelector('.on'); if (on && openBtn) on.after(openBtn); }  // Open live sits right under the chosen app
+  { const on = $('apps').querySelector('.on'); if (on && openBtn) { on.after(openBtn); openBtn.style.display = st.app === 'help' ? '' : 'none'; } }  // Open live sits right under Help Centre only: that one is a website; Customer and Staff are phone and tablet apps, seen in the device frame (Triet 29 Dec)
   $('devs').innerHTML = (st.app === 'help' ? [['web', 'Website · Desktop'], ...DLIST] : DLIST).map(([k, l]) => { return `<button class="opt${st.dk === k ? ' on' : ''}" data-dk="${k}" style="margin-bottom:8px">${l}</button>`; }).join('');
   document.querySelectorAll('#viewSeg button').forEach(b => b.classList.toggle('on', b.dataset.view === st.view));
   document.body.classList.toggle('grid', st.view === 'grid');
