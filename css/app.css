@@ -8117,13 +8117,10 @@ html body.tab .main.gh.scrolled>.top .hd-m>span:not(#_hd):not(#_h2):not(#_h3){fo
 html body #app .main:not(#_w),html body.native .screen:not(#_w),html body #app .sx-bare~*{background:var(--wash)!important}
 html body .ss .smain:not(#_w),html body .ss .sview:not(#_w),html body #app .view:not(#_w){background:transparent!important}
 html body .ss .shc,html body .ss .pay,html body .ss .ckp{isolation:isolate;overflow:hidden}
-html body .ss .shc::after,html body .ss .pay::after,html body .ss .ckp::after{content:"";position:absolute;right:-46px;bottom:-70px;width:280px;height:280px;background:linear-gradient(135deg,#E8C9A4,#E58AB0);-webkit-mask:var(--bhm) center/contain no-repeat;mask:var(--bhm) center/contain no-repeat;opacity:.18;pointer-events:none;z-index:-1}
-html body .ss .pay.ac-me::after{width:150px;height:150px;right:-30px;bottom:-46px}
+/* (replaced below by the customer hero look) */
 
-/* staff time clock card: a warm glow behind the dial and a light sheen at the top */
-html body .ss .ckp:not(#_k){position:relative;background:radial-gradient(420px 320px at 50% 42%,rgb(226 88 143/.20),transparent 70%),radial-gradient(600px 220px at 50% -10%,rgb(246 223 189/.10),transparent 70%),linear-gradient(160deg,#2E1F2C,#1B1419 60%,#24171F)!important}
-html body .ss .ckp::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 rgb(255 255 255/.08);pointer-events:none;z-index:-1}
-html body .ss .ckp .shc-s{background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.12);padding:6px 12px;border-radius:999px}
+
+
 
 /* staff: a salon photo washed into the top of every page, one photo per section (Triet 29 Dec: "tổng thể vẫn đơn điệu") */
 html body .ss .smain{position:relative;isolation:isolate}
@@ -8166,3 +8163,14 @@ html body :is(.main.gh.scrolled>.top,.smain.scrolled>.stop) .hd-logo:not(#_hd) s
 @media (max-width:519px){html body :is(.main.gh.scrolled>.top,.smain.scrolled>.stop) .hd-logo:not(#_hd){padding:0 11px;margin-left:-4px}html body :is(.main.gh.scrolled>.top,.smain.scrolled>.stop) .hd-logo:not(#_hd) svg{height:20px!important}}
 /* iPad landscape: with overflow visible the page grew taller than the screen and could not scroll; hold it to the screen */
 html body.tland .dshell>.main:not(#_r1):not(#_r2){min-height:0!important;height:100%!important;max-height:100%!important}html body.tland .dshell .main>.view:not(#_r1):not(#_r2){min-height:0!important}
+
+/* staff dark cards wear the customer home card (Triet 29 Dec: "làm style giống vậy"): near-black plum, a rose glow top right,
+   the B-heart filled in rose and glowing behind, glass panels inside, the main action in the pink gradient */
+html body .ss :is(.shc,.pay,.ckp):not(#_h){position:relative;overflow:hidden;isolation:isolate;color:#fff;border:0!important;background:radial-gradient(120% 80% at 50% 0%,#241B22 0%,#141015 55%,#0C0A0D 100%)!important;box-shadow:0 30px 60px -34px rgb(12 10 13/.75)!important}
+html body .ss :is(.shc,.pay,.ckp):not(#_h)::before{content:"";position:absolute;right:-90px;top:-110px;width:320px;height:320px;border-radius:50%;z-index:-1;pointer-events:none;background:radial-gradient(circle,rgb(220 59 127/.42),rgb(220 59 127/.12) 42%,transparent 70%);filter:blur(6px)}
+html body .ss :is(.shc,.pay,.ckp):not(#_h)::after{content:"";position:absolute;right:-56px;top:-34px;width:260px;height:260px;z-index:-1;pointer-events:none;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjMwIDI1IDM2MCAzNjAiPjxwYXRoIGQ9Ik0zNTEuNzgsMTY3LjI5czAsMCwwLDBjLTE4LjktMTguOS00My42OC0zMC45OS02OS45NS0zNC4xNy0zLjE4LTI2LjI4LTE1LjI3LTUxLjA1LTM0LjE3LTY5Ljk1LTIyLjU5LTIyLjU5LTUyLjUyLTM1LjAzLTg0LjI3LTM1LjAzcy02MS42NywxMi40NC04NC4yNiwzNS4wM2MtMjIuNTksMjIuNTktMzUuMDMsNTIuNTEtMzUuMDMsODQuMjZ2MjIzLjQyaDIyMy40MmMzMS43NSwwLDYxLjY3LTEyLjQ0LDg0LjI2LTM1LjAzLDIyLjU5LTIyLjU5LDM1LjAzLTUyLjUxLDM1LjAzLTg0LjI2cy0xMi40NC02MS42OC0zNS4wMy04NC4yN1ptLTg0LjI3LDE3My4yMkg3NC40M1YxNDcuNDNjMC0yMy42NSw5LjI4LTQ1Ljk1LDI2LjE0LTYyLjgxLDE2Ljg2LTE2Ljg2LDM5LjE3LTI2LjE0LDYyLjgxLTI2LjE0czQ1Ljk1LDkuMjgsNjIuODEsMjYuMTRjMTIuOTYsMTIuOTYsMjEuNzEsMjkuNzksMjQuODQsNDcuNjRoLTcuNjJjLTM0Ljg2LDAtNjcuNywxMy42My05Mi40NiwzOC4zOS0yNC43NiwyNC43Ni0zOC4zOSw1Ny41OS0zOC4zOSw5Mi40NnYzOS4yN2gzOS4yN2MzNC44NywwLDY3LjctMTMuNjMsOTIuNDYtMzguMzksMjEuNTEtMjEuNSwzNC45My00OS45MSwzNy43OS03OS45MywuMDQtLjM2LC45Mi04LjI2LDEuMTEtMTkuNywxOS4wOCw0LjE5LDM1LjMzLDEyLjU5LDQ3LjEzLDI0LjM5LDE2Ljg2LDE2Ljg2LDI2LjE0LDM5LjE3LDI2LjE0LDYyLjgxcy05LjI4LDQ1Ljk1LTI2LjE0LDYyLjgxYy0xNi44NiwxNi44Ni0zOS4xNywyNi4xNC02Mi44MSwyNi4xNFptLTExNS42OC02OC40N2gtOC45M3YtOC45M2MwLTI2Ljc2LDEwLjQ4LTUxLjk4LDI5LjUtNzEsMTguNzktMTguNzksNDguNzYtMzAuMTcsODAuNTctMzAuNjksLjAzLDYuMzYtLjMxLDEwLjQtLjg3LDE3LjEzbC0uMjEsMi40OWMtMi4xOCwyMy4xMi0xMi41LDQ0Ljk2LTI5LjA1LDYxLjUxLTE5LjAyLDE5LjAyLTQ0LjI0LDI5LjUtNzEsMjkuNVoiIGZpbGw9IiNEQzNCN0YiLz48L3N2Zz4=") center/contain no-repeat;opacity:.13;filter:drop-shadow(0 0 30px rgb(220 59 127/.8))}
+html body .ss .pay.ac-me:not(#_h)::after{width:150px;height:150px;right:-34px;top:-20px}
+html body .ss .ckp:not(#_h)::before{right:50%;margin-right:-160px;top:-60px}
+html body .ss :is(.shc,.pay) .shc-n:not(#_h){background:rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.1)!important;border-radius:18px;padding:12px 16px!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html body .ss :is(.shc,.pay,.ckp) .shc-s:not(#_h){color:#F4B8D2}
+html body .screen .ss :is(.shc,.pay,.ckp) .btn.ckb:not(#_st):not(#_s2):not(#_h){background:linear-gradient(135deg,#E25A93,#C42F6E)!important;color:#fff!important;border:0!important;box-shadow:0 12px 24px -12px rgb(220 59 127/.8)!important}
