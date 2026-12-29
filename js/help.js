@@ -16,50 +16,58 @@ const HC = (() => {
   const nav = () => `<nav class="hn" aria-label="Guides">${groups.map(g => `<div class="hn-g"><h4>${icon(GI[g] || 'info')}<span>${g}</span></h4>${HELP.filter(p => p.g === g).map(p => `<a href="#${p.id}" data-h="${p.id}" class="${p.id === cur ? 'on' : ''}">${p.n}</a>`).join('')}</div>`).join('')}</nav>`;
 
   const top = () => `<header class="htop"><div class="htop-in">
-    <a class="hbrand" href="#h01" data-h="h01" aria-label="BeaHub Help Centre home">${cur === 'h01' ? ART.logo(24, '', '#fff') : ART.logo(24)}<i></i><span>Help Centre</span></a>
+    <a class="hbrand" href="#h01" data-h="h01" aria-label="BeaHub Help Centre home">${ART.logo(24)}<i></i><span>Help Centre</span></a>
     <button class="hsearch" data-act="search" aria-label="Search">${icon('search')}<span>Search</span><kbd>⌘K</kbd></button>
     <div class="htop-r"><button class="hmenu" data-act="menu" aria-label="Browse all guides">${icon('grid')}</button></div></div></header>`;
 
-  // ---------- home: the wireframe's content only, set as an atelier guidebook ----------
-  const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
-  const markLines = () => { const m = ART.markAnim(10).match(/class="bm-line"[^>]*? d="([^"]+)"/g) || []; return m.map(x => x.match(/ d="([^"]+)"/)[1]); };
-  const mark = cls => `<svg class="${cls}" viewBox="20 10 390 380" aria-hidden="true">${markLines().map((d, i) => `<path d="${d}" pathLength="1" style="--i:${i}"/>`).join('')}</svg>`;
-  const orn = () => `<span class="orn" aria-hidden="true"><i></i>${mark('orn-m')}<i></i></span>`;
+  // ---------- home: a landing page built only from the wireframe's home content ----------
   function home() {
     const p = byId.h01, t = document.createElement('div'); t.innerHTML = p.html;
     const secs = [...t.querySelectorAll('section.hb')];
     const find = h => secs.find(s => (s.querySelector('h2') || {}).textContent === h);
     const start = find('Start here'), what = find('What you can do in BeaHub'), hand = find('Need a hand?');
     const intro = secs[0].querySelector('p'), fig = secs[0].querySelector('figure');
-    const cols = start ? [...start.querySelectorAll('li')].map((li, k) => {
+    const VIS = [
+      `<figure class="lv-tab"><img src="/assets/help/t-c09.webp" alt="" loading="lazy"></figure>`,
+      `<figure class="lv-tab"><img src="/assets/help/t-c23.webp" alt="" loading="lazy"></figure><figure class="lv-ph r"><img src="/assets/help/s02.webp" alt="" loading="lazy"></figure>`,
+      `<figure class="lv-ph p1"><img src="/assets/help/c09.webp" alt="" loading="lazy"></figure><figure class="lv-ph p2"><img src="/assets/help/s02.webp" alt="" loading="lazy"></figure><figure class="lv-ph p3"><img src="/assets/help/c50.webp" alt="" loading="lazy"></figure>`,
+      `<figure class="lv-tab"><img src="/assets/help/t-c57.webp" alt="" loading="lazy"></figure><figure class="lv-ph r"><img src="/assets/help/s07.webp" alt="" loading="lazy"></figure>`];
+    const CI = ['spark', 'cal', 'device', 'wallet'];
+    const rows = start ? [...start.querySelectorAll('li')].map((li, k) => {
       const b = li.querySelector('b'), links = [...li.querySelectorAll('a')];
       const desc = li.innerHTML.replace(/<b>.*?<\/b>/, '').replace(/<a[\s\S]*$/, '').trim();
-      return `<article class="ix"><span class="ix-n">${ROMAN[k]}.</span><h3>${b ? b.textContent : ''}</h3><p>${desc}</p><div class="ix-l">${links.map(a => `<a href="${a.getAttribute('href')}" data-h="${a.dataset.h}"><span>${a.textContent}</span>${icon('arrow', 14)}</a>`).join('')}</div></article>`;
+      return `<article class="lf${k % 2 ? ' flip' : ''}"><div class="lf-t"><span class="lf-n"><i>${icon(CI[k] || 'info', 22)}</i>0${k + 1}</span><h3>${b ? b.textContent : ''}</h3><p>${desc}</p>
+        <div class="lf-l">${links.map((a, i) => `<a class="${i ? 'lf-s' : 'hbtn pri'}" href="${a.getAttribute('href')}" data-h="${a.dataset.h}">${a.textContent}${icon('arrow', i ? 14 : 18)}</a>`).join('')}</div></div>
+        <div class="lf-v" aria-hidden="true">${VIS[k] || ''}</div></article>`;
     }).join('') : '';
     const head = what ? [...what.querySelectorAll('thead th')].map(x => x.textContent) : ['', ''];
-    const rows = what ? [...what.querySelectorAll('tbody tr')].map(tr => {
+    const tasks = what ? [...what.querySelectorAll('tbody tr')].map(tr => {
       const [a, b] = tr.children; const links = [...b.querySelectorAll('a')];
-      return `<a class="mn" href="${links[0].getAttribute('href')}" data-h="${links[0].dataset.h}"><span class="mn-q">${a.textContent}</span><i class="mn-d"></i><span class="mn-to">${links.map(l => `<em>${l.textContent}</em>`).join('<span> · </span>')}</span></a>`;
+      return `<a class="hw" href="${links[0].getAttribute('href')}" data-h="${links[0].dataset.h}"><span class="hw-q">${a.textContent}</span><span class="hw-to">${links.map(l => `<em>${l.textContent}</em>`).join('')}</span>${icon('right', 16)}</a>`;
     }).join('') : '';
-    const handP = hand ? (hand.querySelector('p') || {}).innerHTML || '' : '';
-    return `<main class="at">
-      <section class="at-hero"><div class="at-frame" aria-hidden="true"></div>${mark('at-mark')}
-        <div class="at-in">
-          <h1><span>BeaHub</span><em>Help Centre</em></h1>
-          <p class="at-lead">${p.lead}</p>
-          <p class="at-sub">${intro ? intro.innerHTML : ''}</p>
-          <button class="at-search" data-act="search" aria-label="Search">${icon('search', 20)}<span>Search</span><kbd>⌘K</kbd></button>
-        </div>
-        ${fig ? `<div class="at-stage">${fig.outerHTML}</div>` : ''}
-      </section>
-      <section class="at-sec"><header class="at-h">${orn()}<h2>${start ? start.querySelector('h2').textContent : ''}</h2></header><div class="ix-g">${cols}</div></section>
-      <section class="at-sec"><header class="at-h">${orn()}<h2>${what ? what.querySelector('h2').textContent : ''}</h2></header>
-        <div class="mn-card"><div class="mn-hd"><span>${head[0]}</span><span>${head[1]}</span></div><div class="mn-g">${rows}</div></div></section>
-      ${hand ? `<section class="at-sec"><div class="at-hand"><div class="at-frame" aria-hidden="true"></div><span class="at-av"><img src="/assets/bea/wave-bust.webp" alt=""></span><div><h2>Need a hand?</h2><p>${handP}</p></div></div></section>` : ''}
+    return `<main class="lnd">
+      <section class="lh"><div class="lh-in">
+        <h1>BeaHub <em>Help Centre</em></h1>
+        <p class="lh-lead">${p.lead}</p>
+        <p class="lh-sub">${intro ? intro.innerHTML : ''}</p>
+        <button class="hbig" data-act="search" aria-label="Search">${icon('search', 22)}<span>Search</span><kbd>⌘K</kbd></button>
+      </div>
+      <div class="lh-v">
+        <figure class="lh-tab"><img src="${fig ? fig.querySelector('img').getAttribute('src') : '/assets/help/t-c09.webp'}" alt="${fig ? fig.querySelector('img').alt : ''}"></figure>
+        <figure class="lh-ph a" aria-hidden="true"><img src="/assets/help/s02.webp" alt=""></figure>
+        <figure class="lh-ph b" aria-hidden="true"><img src="/assets/help/c26.webp" alt=""></figure>
+      </div></section>
+      <section class="ls"><div class="ls-h"><h2>${start ? start.querySelector('h2').textContent : ''}</h2></div>${rows}</section>
+      <section class="ls"><div class="ls-h"><h2>${what ? what.querySelector('h2').textContent : ''}</h2><p class="ls-cols"><span>${head[0]}</span><span>${head[1]}</span></p></div><div class="hw-g">${tasks}</div></section>
+      ${hand ? `<section class="ls">${helpBand(hand)}</section>` : ''}
       ${foot()}
     </main>`;
   }
-  const foot = () => `<footer class="hfoot">${orn()}<span>${ART.logo(18)}</span></footer>`;
+  function helpBand(hand) {
+    return `<div class="hband"><span class="hband-bea"><img src="/assets/bea/wave-bust.webp" alt=""></span><div class="hband-t"><h2>${hand.querySelector('h2').textContent}</h2><p>${(hand.querySelector('p') || {}).innerHTML || ''}</p></div>
+      <div class="hband-a"><a class="hbtn lite" href="mailto:sales@beahub.com">${icon('mail')}<span>sales@beahub.com</span></a><a class="hbtn lite" href="tel:+19518889080">${icon('phone')}<span>+1 951 888 9080</span></a></div></div>`;
+  }
+  const foot = () => `<footer class="hfoot"><span>${ART.logo(18)}</span><span class="hfoot-l"><a href="#h40" data-h="h40">${byId.h40.n}</a><a href="#h39" data-h="h39">${byId.h39.n}</a></span></footer>`;
 
   // ---------- contact support (H39): the same content, laid out as contact cards ----------
   function contactBody(p) {
@@ -79,7 +87,7 @@ const HC = (() => {
       return `<button class="cx-w rv" ${act ? `data-act="${act}"` : `data-h="${h}"`}><span class="cx-ic sm">${icon(ic, 18)}</span><span>${txt}</span>${icon('right', 16)}</button>`; }).join('');
     const fig = t.querySelector('figure.tb'), phf = t.querySelector('figure.ph');
     return `<section class="hb lv2 cx"><h2 id="ways-to-reach-us">Ways to reach us</h2>
-      <div class="cx-mail rv"><div class="at-frame" aria-hidden="true"></div><span class="cx-av"><img src="/assets/bea/mail-bust.webp" alt=""></span><a class="cx-mt" href="mailto:${email}"><small>Email</small><b>${email}</b></a>
+      <div class="cx-mail rv"><span class="cx-av"><img src="/assets/bea/mail-bust.webp" alt=""></span><a class="cx-mt" href="mailto:${email}"><small>Email</small><b>${email}</b></a>
         <button class="cx-copy" data-act="copy" data-v="${email}" aria-label="Copy ${email}">${icon('copy', 20)}</button></div>
       <div class="cx-g">
         ${card('phone', 'Phone', ph, '', tel(ph))}
@@ -94,7 +102,7 @@ const HC = (() => {
 
   const cxHero = p => `<header class="cx-hero"><img class="cx-ph" src="/assets/ph/photo-1633681926035-ec1ac984418a.jpg" alt=""><div class="cx-hin">
       <div class="hcrumb"><a href="#h01" data-h="h01">Help Centre</a>${icon('right', 12)}<span>${p.g}</span></div>
-      <h1>${p.title}</h1><p>${p.lead}</p></div>${mark('cx-mark')}</header>`;
+      <h1>${p.title}</h1><p>${p.lead}</p></div></header>`;
 
   // ---------- guide ----------
   function guide(p) {
@@ -148,7 +156,7 @@ const HC = (() => {
     const a = document.querySelector('.hgrid>.hn a.on'), nv = a && a.closest('.hn'); if (nv) nv.scrollTop = a.offsetTop - nv.clientHeight / 2;
   }
   // Scroll reveal on every page: blocks fade and rise into place as they enter the screen, siblings one after another.
-  const RV = '.at-h,.ix,.mn,.mn-hd,.at-hand,.hbody .hb>h2,.hbody .hb>h3,.hbody .hb>p,.hbody .hb>.ht,.hbody .hb>.hc,.hbody .hb>.hchips,.hbody .hb>.hf,.hb-t>:not(ul):not(ol),.hb-f>.hf,.hl>li,.hs>li,.hpn,.hfoot,.cx-hero,.cx-g>*,.cx-og>*,.cx-wg>*,.cx-mail';
+  const RV = '.lh-in>*,.ls-h,.lf-t>*,.lf-v,.hband,.hbody .hb>h2,.hbody .hb>h3,.hbody .hb>p,.hbody .hb>.ht,.hbody .hb>.hc,.hbody .hb>.hchips,.hbody .hb>.hf,.hb-t>:not(ul):not(ol),.hb-f>.hf,.hl>li,.hs>li,.hpn,.hfoot,.cx-hero,.cx-g>*,.cx-og>*,.cx-wg>*,.cx-mail';
   function reveal() {
     document.querySelectorAll(RV).forEach(e => { if (!e.closest('.rv') || e.classList.contains('rv')) e.classList.add('rv'); });
     document.querySelectorAll('.hf.rv').forEach(e => e.classList.add('rv-z'));
