@@ -214,7 +214,7 @@ const DEV = {
   'duo-half': { label: 'iPhone Duo · Book pose · 890 × 626 pt', w: 890, h: 626, bz: 12, r: 40, ir: 30, duo: 'half' }
 };
 const FRESH = Math.floor(Date.now() / 6e4).toString(36); // new address each minute, so the frame never shows a page the browser kept from before an update
-const APPS = { customer: { src: (id, k) => { const d = DEV[k || st.dk]; return d.duo ? `/app?duo=1&f=${FRESH}#${id}` : `/app?sat=${d.sb}&f=${FRESH}#${id}`; }, live: '/app', first: 'c09' }, staff: { src: (id, k) => `/staff?frame=0&sat=${DEV[k || st.dk].sb || 0}&f=${FRESH}#${id}`, live: '/staff', first: 's02' } , help: { src: (id, k) => `/help?sat=${DEV[k || st.dk].sb || 0}&f=${FRESH}#${id}`, live: '/help', first: 'h01' } };
+const APPS = { customer: { src: (id, k) => { const d = DEV[k || st.dk]; return d.duo ? `/app?duo=1&f=${FRESH}#${id}` : `/app?sat=${d.sb}&f=${FRESH}#${id}`; }, live: '/app', first: 'c09' }, staff: { src: (id, k) => `/staff?frame=0&sat=${DEV[k || st.dk].sb || 0}${DEV[k || st.dk].duo && DEV[k || st.dk].duo !== 'closed' ? '&duo=1' : ''}&f=${FRESH}#${id}`, live: '/staff', first: 's02' } , help: { src: (id, k) => `/help?sat=${DEV[k || st.dk].sb || 0}&f=${FRESH}#${id}`, live: '/help', first: 'h01' } };
 let st = { app: 'customer', dk: 'tablet-land', view: 'single', id: null };
 const DLIST = [['tablet-land', 'iPad Pro 11″ · Landscape'], ['tablet-port', 'iPad Pro 11″ · Portrait'], ['i16', 'iPhone 16 Pro Max'], ['duo-closed', 'iPhone Duo · Folded'], ['duo-open', 'iPhone Duo · Open']];
 const isPhone = k => /^(i16|duo)/.test(k);

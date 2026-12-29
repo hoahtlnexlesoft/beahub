@@ -14,7 +14,10 @@
     const who = stf(ME()), sn = ([k, i, l, g]) => `<button class="sn${def.nav === k ? ' on' : ''}" data-go="${g}"${def.nav === k ? ' aria-current="page"' : ''}>${ic(i, 24)}<span>${l}</span>${k === 'clock' && ckSt() !== 'out' ? `<i class="lv ${ckSt()}"></i>` : ''}</button>`;
     return `<div class="ss">
       <div class="smain" data-nav="${def.nav || ""}"${def.back ? " data-sub" : ""}><span class="s-band" aria-hidden="true"></span><header class="stop${def.split ? ' split' : ''}">${def.back ? ibtn('left', { act: 'back', aria: 'Back' }) + (def.split ? hdLogo() : '') : hdLogo()}<div class="ttl">${hdTitle(def.title || def.n, def.crumb, /\d|your |Only/.test(def.crumb || ''))}</div>${def.id === 's11' ? '' : ibtn('bell', { go: 's11', dot: true, aria: 'Notifications' })}</header>
-        <div class="sview" id="view">${body}</div><nav class="stab" aria-label="Main">${NAV.map(sn).join('')}</nav></div></div>`;
+        <div class="sview" id="view">${body}</div><nav class="stab" aria-label="Main">${NAV.map(sn).join('')}</nav></div>
+      <nav class="sdr" aria-label="Main"><div class="sdr-st"><b>9:41</b><span><svg viewBox="0 0 18 12" width="15" height="10"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 26 12" width="22" height="10"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/></svg></span></div>
+        <div class="dpill sdr-p"><button class="sdr-b${def.id === 's11' ? ' on' : ''}" data-go="s11" aria-label="Notifications">${ic('bell', 23)}<i class="sdr-dot"></i></button></div>
+        <div class="dpill sdr-p sdr-t">${NAV.map(([k, i, l, g]) => `<button class="sdr-tab${def.nav === k ? ' on' : ''}" data-go="${g}"${def.nav === k ? ' aria-current="page"' : ''}>${ic(i, 23)}<span>${l}</span>${k === 'clock' && ckSt() !== 'out' ? `<i class="lv ${ckSt()}"></i>` : ''}</button>`).join('')}</div></nav></div>`;
   }
   // a sheet or dialog belongs to the screen that opened it: moving to another screen (or picking the same one again) always closes it
   const closeOver = () => document.querySelectorAll('.scrim').forEach(x => x.remove());
@@ -75,6 +78,8 @@
   const SZ = { land: [1194, 834], port: [834, 1194], phone: [440, 956] }, B = 18;
   const native = matchMedia('(pointer: coarse)').matches && !/frame=1/.test(location.search) || /frame=0/.test(location.search);
   if (native) document.body.classList.add('native');
+  // iPhone Duo open: the iPad landscape page, scaled down, with the menu down the right edge like the customer app (Triet 29 Dec)
+  { const dq = matchMedia('(min-width:860px) and (max-width:960px) and (max-height:700px)'), dset = () => document.documentElement.classList.toggle('sduo', native && (/[?&]duo=1/.test(location.search) || dq.matches)); dset(); dq.addEventListener?.('change', dset); }
   { const m = location.search.match(/[?&]sat=(\d+)/); if (m) document.body.style.setProperty('--sat', m[1] + 'px'); }
   function fit() {
     if (native) return;
