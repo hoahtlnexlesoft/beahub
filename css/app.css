@@ -8167,7 +8167,12 @@ html body .ss .lxh>.tag:not(#_t){position:absolute;top:24px;right:22px}
 html body .ss .sl.lx>:is(.lx-help,.lxh):not(#_x){grid-column:1/-1}
 /* Duo: page and menu side stand on one ground, no seam between them */
 html body.duo:not(.tab) .dshell:not(#_n1):not(#_n2){background:var(--wash)!important}html body.duo:not(.tab) #app .dshell>.main:not(#_n1):not(#_n2){background:none!important}html body.duo:not(.tab) .dshell>.drail:not(#_n1):not(#_n2){background:none!important}
-html body.duo:not(.tab) .drail .dpill:not(#_n1):not(#_n2){width:76px!important;min-width:76px!important;max-width:none!important;align-self:center;margin-inline:-5px!important}
+html body.duo:not(.tab) .drail .dpill:not(#_n1):not(#_n2){width:76px!important;min-width:76px!important;max-width:none!important;align-self:center;margin-inline:-5px!important;border-radius:27px!important}
+/* the current item keeps 5 clear of the pill on every side; its corners follow the pill (Triet 29 Dec: "menu bên trong nằm sát mép quá") */
+html body.duo:not(.tab) .drail .dtabs:not(#_n1):not(#_n2):not(#_n3){padding:5px!important;gap:2px!important}
+html body.duo:not(.tab) .drail .dtabs>.dtab:not(#_n1):not(#_n2):not(#_n3){width:100%!important;max-width:none!important;margin:0!important;padding:0!important;height:52px!important;min-height:52px!important;justify-content:center!important;align-content:center!important}
+html body.duo:not(.tab) .drail .dtabs>.dtab:not(#_n1):not(#_n2):not(#_n3)>span{font-size:9px!important;letter-spacing:-.015em!important;font-weight:600!important}
+html body.duo:not(.tab) .drail .dtabs>.dtab:not(#_n1):not(#_n2):not(#_n3)::before{top:0!important;left:0!important;width:100%!important;height:100%!important;border-radius:21px!important}
 /* staff menu: the live dot sits on the white pill, so its ring is white */
 html body .ss .stab .lv:not(#_lv){box-shadow:0 0 0 2px #fff!important}
 
