@@ -75,7 +75,7 @@ function patchNode(x, y) {
       <div class="dpill dtabs">${NAV.map(([i, l, go, k]) => `<button class="dtab${def.nav === k ? ' on' : ''}" data-go="${go}" aria-current="${def.nav === k ? 'page' : 'false'}">${tabIc(k)}<span>${l}</span></button>`).join('')}</div>`;
   const hdrIcons = bag => `${ibtn('bell', { go: 'c12', dot: true, aria: 'Notifications' })}<button class="ibtn" data-go="c39" aria-label="Your bag, ${bag} item${bag === 1 ? '' : 's'}">${ic('bag')}${bagBadge()}</button>`;
   // the phone's tab bar: iPhone and iPad portrait share it
-  const tabBar = def => `<nav class="tabs" aria-label="Main">${TLAND ? `<span class="rl-mk" aria-hidden="true">${ART.mark(38)}</span>` : ''}${NAV.map(([i, l, go, k]) => `<button class="${k === 'shop' ? 'mid' : ''}${def.nav === k ? ' on' : ''}" data-go="${go}"${def.nav === k ? ' aria-current="page"' : ''}><span class="tb-i">${tabIc(k)}</span>${l}</button>`).join('')}</nav>`;
+  const tabBar = def => `<nav class="tabs" aria-label="Main">${NAV.map(([i, l, go, k]) => `<button class="${k === 'shop' ? 'mid' : ''}${def.nav === k ? ' on' : ''}" data-go="${go}"${def.nav === k ? ' aria-current="page"' : ''}><span class="tb-i">${tabIc(k)}</span>${l}</button>`).join('')}</nav>`;
   function duoShell(def, body) {
     const bag = bagTotals().count, back = def.back !== false && (def.back || H.length > 1 || !TAB_ROOTS.includes(def.id));
     const open = isDuoOpen(def.id), port = TAB === 'port', land = TLAND; // iPad, both ways up: the menu of the iPhone, tabs along the bottom, bell and bag in the header; landscape adds search there (Triet 28 Dec)

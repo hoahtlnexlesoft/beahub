@@ -409,7 +409,7 @@ const dkOf = h => { const t = String(h || '').toLowerCase(), v = Object.values(D
 const hashFor = id => { const n = nameOf(id); return '#' + (DSLUG[st.dk] ? DSLUG[st.dk] + '-' : '') + id + (n ? '-' + slug(n) : ''); };
 // The status bar is transparent everywhere. Each side picks light or dark text from what is under it
 // (the staff rail is plum on the left while the page on the right is ivory).
-const DARK_UNDER = '.srl .srail,.tland .tshell>.tabs,.obx,.auth .pane,.auth-hero,.sph,.spl2,.spl3,.spl5,.spv,.ihero,.scrim';
+const DARK_UNDER = '.obx,.auth .pane,.auth-hero,.sph,.spl2,.spl3,.spl5,.spv,.ihero,.scrim';
 function darkUnder(doc, x) {
   const w = doc.defaultView, lum = c => c[0] * .299 + c[1] * .587 + c[2] * .114;
   const y = Math.max(10, (parseFloat(w.getComputedStyle(doc.body).getPropertyValue('--sat') || w.getComputedStyle(doc.documentElement).getPropertyValue('--sat')) || 20) / 2); // the middle of the status bar

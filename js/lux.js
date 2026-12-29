@@ -101,7 +101,7 @@ function ctaDock() {
   new MutationObserver(() => { bb.disabled = real.disabled; if (real.querySelector('.spin')) bb.innerHTML = real.innerHTML; }).observe(real, { attributes: true, childList: true }); // keep both buttons in step
   const show = on => { bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', !on); };
   if ('IntersectionObserver' in window) {
-    const io = window._ctaIO = new IntersectionObserver(([e]) => show(e.intersectionRatio < .98), { root: v, rootMargin: fold ? '0px 0px -20px 0px' : document.body.classList.contains('tland') ? '0px 0px -16px 0px' : '0px 0px -124px 0px', threshold: [0, .98, 1] });
+    const io = window._ctaIO = new IntersectionObserver(([e]) => show(e.intersectionRatio < .98), { root: v, rootMargin: fold ? '0px 0px -20px 0px' : document.body.classList.contains('tland') ? '0px 0px -100px 0px' : '0px 0px -124px 0px', threshold: [0, .98, 1] });
     io.observe(real);
   } else show(true);
 }

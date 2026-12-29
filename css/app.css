@@ -8131,29 +8131,6 @@ html body .ss .smain{position:relative;isolation:isolate}
 .ss .smain[data-nav="clock"]{--sp:url(/assets/ph/photo-1562322140-8baeececf3df.jpg)}
 .ss .smain[data-nav="pay"]{--sp:url(/assets/ph/photo-1785581778868-79100f7fe56c.jpg)}
 .ss .smain[data-nav="me"]{--sp:url(/assets/ph/photo-1633681117690-262b94a01378.jpg)}
-/* ===== iPad landscape: one plum menu on the left, the same in the customer and the staff app (Triet 29 Dec: "có điểm nhấn"; "đổi thì đổi chung"). iPad portrait, iPhone and Duo keep their bar ===== */
-:root{--rlw:92px}
-.rl-mk{display:grid;place-items:center;height:44px;margin-bottom:14px;flex:none}
-html body.tland .tshell>.tabs:not(#_r1):not(#_r2):not(#_r3):not(#_r4),html body.srl .ss .srail:not(#_r1):not(#_r2){position:fixed!important;left:0!important;right:auto!important;top:0!important;bottom:0!important;width:var(--rlw)!important;height:auto!important;max-width:none!important;transform:none!important;margin:0!important;padding:calc(18px + var(--sat,0px)) 6px 18px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;border:0!important;border-radius:0!important;overflow:auto;scrollbar-width:none;background:linear-gradient(180deg,#4A1C40 0%,#35132D 46%,#260E20 100%)!important;box-shadow:inset -1px 0 0 rgb(255 255 255/.06)!important;backdrop-filter:none!important}
-html body.srl .ss .srail:not(#_r1):not(#_r2){position:relative!important}
-html body.srl .ss:not(#_r1):not(#_r2){grid-template-columns:var(--rlw) minmax(0,1fr)!important}html body.srl .ss .stab:not(#_r1):not(#_r2){display:none!important}html body.srl .ss .sview:not(#_r1):not(#_r2){padding-bottom:32px!important}
-html body.tland .tshell>.tabs>button:not(#_r1):not(#_r2):not(#_r3):not(#_r4),html body.srl .ss .srail>.sn:not(#_r1):not(#_r2){position:relative!important;flex:none!important;width:80px!important;min-width:0!important;height:auto!important;min-height:62px!important;margin:0!important;padding:9px 0 8px!important;display:grid!important;grid-template-rows:auto auto!important;justify-items:center!important;align-content:center!important;gap:5px!important;border:0!important;border-radius:18px!important;background:none!important;box-shadow:none!important;transform:none!important;color:rgb(255 255 255/.74)!important;font-size:11px!important;font-weight:600!important;line-height:1.2!important;letter-spacing:0!important;text-align:center;transition:background .2s,color .2s}
-html body.tland .tshell>.tabs>button:last-child:not(#_r1):not(#_r2):not(#_r3):not(#_r4),html body.srl .ss .srail>.sn:last-child:not(#_r1):not(#_r2){margin-top:auto!important}
-html body.tland .tshell>.tabs>button:hover:not(#_r1):not(#_r2):not(#_r3):not(#_r4),html body.srl .ss .srail>.sn:hover:not(#_r1):not(#_r2){background:rgb(255 255 255/.07)!important;color:#fff!important}
-html body.tland .tshell>.tabs>button.on:not(#_r1):not(#_r2):not(#_r3):not(#_r4),html body.srl .ss .srail>.sn.on:not(#_r1):not(#_r2){background:rgb(255 255 255/.13)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgb(255 255 255/.08)!important}
-html body.tland .tshell>.tabs>button:not(#_r1):not(#_r2):not(#_r3):not(#_r4)>.tb-i{width:26px!important;height:26px!important;min-width:0!important;margin:0!important;padding:0!important;display:grid!important;place-items:center!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;transform:none!important;color:inherit!important;position:static!important;animation:none!important}
-html body.tland .tshell>.tabs>button:not(#_r1):not(#_r2):not(#_r3):not(#_r4)::before,html body.tland .tshell>.tabs>button:not(#_r1):not(#_r2):not(#_r3):not(#_r4)::after,html body.tland .tshell>.tabs>button>.tb-i:not(#_r1):not(#_r2):not(#_r3)::before,html body.tland .tshell>.tabs>button>.tb-i:not(#_r1):not(#_r2):not(#_r3)::after,html body.tland .tshell:not(#_r1)::before{display:none!important}
-html body.tland .tshell>.tabs svg:not(#_r1):not(#_r2):not(#_r3),html body.srl .ss .srail>.sn svg:not(#_r1):not(#_r2){width:25px!important;height:25px!important;color:inherit!important;--t1:rgb(255 255 255/.22);--m1:rgb(255 255 255/.22);--m2:rgb(255 255 255/.22)}
-html body.tland .tshell>.tabs .on svg:not(#_r1):not(#_r2):not(#_r3),html body.srl .ss .srail>.sn.on svg:not(#_r1):not(#_r2){color:#FF9CC4!important;--t1:rgb(255 122 176/.42);--m1:rgb(255 122 176/.42);--m2:rgb(255 122 176/.42)}
-html body:is(.tland,.srl) .rl-mk svg:not(#_r1):not(#_r2):not(#_r3):not(#_r4){width:38px!important;height:38px!important}
-html body.srl .ss .srail .lv{top:7px;right:21px;box-shadow:0 0 0 2px #35132D}
-/* the mark is in the menu, so the header does not repeat the logo; the page starts beside the menu and needs no room at the bottom */
-html body:is(.tland,.srl) :is(.dtop,.stop)>.hd-logo:not(#_r1){visibility:hidden}
-html body.tland .dshell.dshell:not(#_r1):not(#_r2){padding-left:var(--rlw)!important}html body.tland.cmp{--duo-l:calc((100vw - var(--rlw) - 72px)/2)}
-html body.tland .dshell .main>.view:not(#_r1):not(#_r2):not(#_r3):not(:has(.md2)),html body.tland .view.view>.wrap>.md2>:is(.md2-l,.md2-r):not(#_r1):not(#_r2):not(#_r3):not(#_r4):not(#_r5){padding-bottom:32px!important}
-html body.tland .dshell .main .lx-bar2.dock:not(#_r1):not(#_r2):not(#_r3){bottom:20px!important}
-html body.tland .dshell .main>.view:not(#_r1):not(#_r2):not(#_r3):has(~.tshell .lx-bar2.dock){padding-bottom:116px!important}
-html body.tland .dshell>.main:not(#_r1):not(#_r2){overflow:visible!important;clip-path:none!important}html body.tland .dshell:not(#_r1){overflow:hidden!important}
 /* while a page changes the ground stays light: the black device frame behind the staff screen never shows through */
 html body.native #device:not(#_bk):not(#_b2){background:var(--bg)!important}html body .screen:not(#_bk):not(#_b2){background-color:var(--bg)!important}
 /* the logo stays too, in the same glass (Triet 29 Dec: "scroll lên cũng giữ lại logo luôn") */
@@ -8161,8 +8138,6 @@ html body.native #device:not(#_bk):not(#_b2){background:var(--bg)!important}html
 html body :is(.main.gh.scrolled>.top,.smain.scrolled>.stop) .hd-logo:not(#_hd){height:44px;padding:0 14px;background:rgb(255 255 255/.9);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border-color:rgb(255 255 255/.7);box-shadow:0 8px 20px -10px rgb(43 26 43/.45)}
 html body :is(.main.gh.scrolled>.top,.smain.scrolled>.stop) .hd-logo:not(#_hd) svg{height:24px!important}
 @media (max-width:519px){html body :is(.main.gh.scrolled>.top,.smain.scrolled>.stop) .hd-logo:not(#_hd){padding:0 11px;margin-left:-4px}html body :is(.main.gh.scrolled>.top,.smain.scrolled>.stop) .hd-logo:not(#_hd) svg{height:20px!important}}
-/* iPad landscape: with overflow visible the page grew taller than the screen and could not scroll; hold it to the screen */
-html body.tland .dshell>.main:not(#_r1):not(#_r2){min-height:0!important;height:100%!important;max-height:100%!important}html body.tland .dshell .main>.view:not(#_r1):not(#_r2){min-height:0!important}
 
 /* staff dark cards wear the customer home card (Triet 29 Dec: "làm style giống vậy"): near-black plum, a rose glow top right,
    the B-heart filled in rose and glowing behind, glass panels inside, the main action in the pink gradient */
@@ -8190,34 +8165,8 @@ html body .ss .lxh-h:not(#_x){margin:0;font:800 34px/1.05 var(--hs,var(--sans))!
 html body .ss .lxh .lx-leg{color:rgb(255 255 255/.75)}
 html body .ss .lxh>.tag:not(#_t){position:absolute;top:24px;right:22px}
 html body .ss .sl.lx>:is(.lx-help,.lxh):not(#_x){grid-column:1/-1}
-/* ===== The plum menu on every device (Triet 29 Dec: "sao chỉ có landscape đổi vậy?"). iPad landscape has it as a rail (above); iPhone and iPad portrait as the floating bar, Duo as the pill beside the page. Same colours, same current item, both apps ===== */
-html body:not(.tland) .tabs.tabs:not(#_n1):not(#_n2):not(#_n3),html body:not(.srl) .ss .stab:not(#_n1):not(#_n2):not(#_n3),html body.duo:not(.tab) .drail .dtabs:not(#_n1):not(#_n2):not(#_n3){background:linear-gradient(115deg,#4A1C40 0%,#35132D 52%,#260E20 100%)!important;border:1px solid rgb(255 255 255/.1)!important;box-shadow:0 18px 38px -14px rgb(38 14 32/.62),0 3px 10px -4px rgb(38 14 32/.35),inset 0 1px 0 rgb(255 255 255/.08)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html body.duo:not(.tab) .drail .dtabs:not(#_n1):not(#_n2):not(#_n3){background:linear-gradient(180deg,#4A1C40 0%,#35132D 48%,#260E20 100%)!important}
-html body:not(.tland) .tabs.tabs>button:not(#_n1):not(#_n2):not(#_n3),html body:not(.srl) .ss .stab>.sn:not(#_n1):not(#_n2):not(#_n3),html body.duo:not(.tab) .drail .dtabs>.dtab:not(#_n1):not(#_n2):not(#_n3){color:rgb(255 255 255/.76)!important;--m1:rgb(255 255 255/.22);--m2:rgb(255 255 255/.22);--t1:rgb(255 255 255/.22)}
-html body:not(.tland) .tabs.tabs>button.on:not(.mid):not(#_n1):not(#_n2):not(#_n3),html body:not(.srl) .ss .stab>.sn.on:not(#_n1):not(#_n2):not(#_n3),html body.duo:not(.tab) .drail .dtabs>.dtab.on:not(#_n1):not(#_n2):not(#_n3){background:rgb(255 255 255/.14)!important;box-shadow:inset 0 0 0 1px rgb(255 255 255/.08)!important;color:#fff!important}
-html body:not(.tland) .tabs.tabs>button.mid.on:not(#_n1):not(#_n2):not(#_n3){color:#fff!important}
-html body:not(.tland) .tabs.tabs>button:not(.mid):not(#_n1):not(#_n2) svg:not(#_n3),html body:not(.srl) .ss .stab>.sn:not(#_n1):not(#_n2) svg:not(#_n3),html body.duo:not(.tab) .drail .dtabs>.dtab:not(#_n1):not(#_n2) svg:not(#_n3){color:inherit!important}
-html body:not(.tland) .tabs.tabs>button.on:not(.mid):not(#_n1):not(#_n2):not(#_n3) svg:not(#_n4),html body:not(.srl) .ss .stab>.sn.on:not(#_n1):not(#_n2):not(#_n3) svg:not(#_n4),html body.duo:not(.tab) .drail .dtabs>.dtab.on:not(#_n1):not(#_n2):not(#_n3) svg:not(#_n4){color:#FF9CC4!important;--m1:rgb(255 122 176/.42);--m2:rgb(255 122 176/.42);--t1:rgb(255 122 176/.42)}
-html body:not(.srl) .ss .stab .lv:not(#_n1){box-shadow:0 0 0 2px #3A1631!important}
-html body.duo:not(.tab) .drail .dtabs>.dtab.on:not(#_n1):not(#_n2):not(#_n3):not(#_n4){background:none!important;box-shadow:none!important}
-html body.duo:not(.tab) .drail .dtabs>.dtab:not(#_n1):not(#_n2):not(#_n3)::before{background:rgb(255 255 255/.14)!important;box-shadow:inset 0 0 0 1px rgb(255 255 255/.08)!important}
-html body.duo:not(.tab) .drail .dtabs>.dtab:not(#_n1):not(#_n2):not(#_n3)>span{color:rgb(255 255 255/.78)!important}html body.duo:not(.tab) .drail .dtabs>.dtab.on:not(#_n1):not(#_n2):not(#_n3)>span{color:#fff!important}
 /* Duo: page and menu side stand on one ground, no seam between them */
 html body.duo:not(.tab) .dshell:not(#_n1):not(#_n2){background:var(--wash)!important}html body.duo:not(.tab) #app .dshell>.main:not(#_n1):not(#_n2){background:none!important}html body.duo:not(.tab) .dshell>.drail:not(#_n1):not(#_n2){background:none!important}
 html body.duo:not(.tab) .drail .dpill:not(#_n1):not(#_n2){width:76px!important;min-width:76px!important;max-width:none!important;align-self:center;margin-inline:-5px!important}
-
-/* ===== The plum menu fills its whole edge, on every device (Triet 29 Dec: "tôi tưởng đổi menu dàn hết page như tablet ngang"): never a floating pill. iPhone, iPad portrait: a bar across the full bottom. Duo: a band down the full right side ===== */
-html body:not(.tland) .tabs.tabs:not(#_f1):not(#_f2):not(#_f3):not(#_f4),html body:not(.srl) .ss .stab:not(#_f1):not(#_f2):not(#_f3):not(#_f4){left:0!important;right:0!important;bottom:0!important;width:100%!important;max-width:none!important;height:auto!important;margin:0!important;transform:none!important;border-radius:0!important;border:0!important;padding:8px 10px 18px!important;display:flex!important;justify-content:space-evenly!important;gap:0!important;background:linear-gradient(100deg,#4A1C40 0%,#35132D 52%,#260E20 100%)!important;box-shadow:0 -14px 34px -18px rgb(38 14 32/.45),inset 0 1px 0 rgb(255 255 255/.08)!important}
-html body:not(.tland) .tabs.tabs>button:not(#_f1):not(#_f2):not(#_f3):not(#_f4),html body:not(.srl) .ss .stab>.sn:not(#_f1):not(#_f2):not(#_f3):not(#_f4){flex:0 1 112px!important;min-width:0!important;width:auto!important;border-radius:18px!important}
-html body.tport .tshell:not(#_f1)::before,html body .shell:not(.tshell) .main:has(>.tabs):not(#_f1):not(#_f2)::after{display:none!important}
-/* Duo */
-html body.duo:not(.tab) .dshell>.drail:not(#_f1):not(#_f2):not(#_f3){background:linear-gradient(180deg,#4A1C40 0%,#35132D 46%,#260E20 100%)!important;color:#fff!important;box-shadow:inset 1px 0 0 rgb(255 255 255/.06),-12px 0 30px -20px rgb(38 14 32/.4)!important}
-html body.duo:not(.tab) .drail .dstat:not(#_f1):not(#_f2){color:#fff!important}
-html body.duo:not(.tab) .drail .dpill:not(#_f1):not(#_f2):not(#_f3):not(#_f4){background:none!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html body.duo:not(.tab) .drail .dbtn:not(#_f1):not(#_f2):not(#_f3){color:rgb(255 255 255/.86)!important;--t1:rgb(255 255 255/.22);--t2:rgb(255 255 255/.22);background:none!important;box-shadow:none!important}
-html body.duo:not(.tab) .dshell>.drail:not(#_f1):not(#_f2):not(#_f3){padding-left:0!important;padding-right:0!important;align-items:center!important}
-html body.duo:not(.tab) .drail>*:not(#_f1):not(#_f2):not(#_f3):not(#_f4){margin-left:auto!important;margin-right:auto!important}
-html body.duo:not(.tab) .drail .dbtn :is(.dot,.bcnt):not(#_f1):not(#_f2){border-color:#40183A!important;box-shadow:0 0 0 2px #40183A!important}
-html body .ss .stab .lv:not(#_f1):not(#_f2){left:calc(50% + 9px)!important;right:auto!important}
-html body.tport .tabs>.mid .tb-i:not(#_f1):not(#_f2):not(#_f3):not(#_f4){translate:0 -5px}
-html body.cmp:not(.duo) .tabs>.mid .tb-i:not(#_f1):not(#_f2):not(#_f3):not(#_f4){translate:0 -4px}html body.cmp:not(.duo) .main .lx-bar2.dock:not(#_f1):not(#_f2){translate:0 -18px}
+/* staff menu: the live dot sits on the white pill, so its ring is white */
+html body .ss .stab .lv:not(#_lv){box-shadow:0 0 0 2px #fff!important}
