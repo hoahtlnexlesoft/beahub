@@ -1174,3 +1174,16 @@ body{font-size:14px}
   .hn::-webkit-scrollbar-track{margin:18px 0}
 }
 .hgrid>.hn-side{scrollbar-gutter:auto}
+
+/* ---------- Side nav compact (29 Dec): one-line groups, tighter rows, Need-a-hand card always in view at the foot of the panel ---------- */
+.hgrid>.hn-side{padding:10px 8px 0!important}
+.hn-gh{gap:9px!important;padding:6px 8px!important;font-size:12.5px!important;border-radius:10px!important}
+.hn-gh span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hn-gh svg.hi:first-child{width:16px!important;height:16px!important}
+.hn-gh em{font-size:10px!important;padding:3px 6px!important}
+.hn-g.op>.hn-l{padding:0 0 6px!important}
+.hn-l a{margin-left:16px!important;padding:4px 8px 4px 16px!important;font-size:12.5px!important;line-height:1.4!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hn-help{position:sticky;bottom:0;z-index:2;margin:10px -8px 0!important;padding:12px 14px 14px!important;border-radius:0 0 19px 19px!important;grid-template-columns:36px 1fr;column-gap:10px!important;row-gap:4px!important;align-items:center;box-shadow:0 -18px 22px -8px rgb(251 249 247/.95)}
+.hn-bea{width:36px!important;height:36px!important;grid-row:1}
+.hn-help b{grid-row:1;font-size:16px!important;margin:0!important}
+.hn-help a{grid-column:1 / -1;font-size:12px!important;padding:2px 0!important}
