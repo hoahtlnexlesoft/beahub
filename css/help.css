@@ -1123,3 +1123,45 @@ html{scrollbar-color:rgb(43 26 43/.18) transparent}
   .hmenu{width:40px!important;height:40px!important}
 }
 .htop::before{display:none}
+
+/* ---------- Type v2 (29 Dec): Instrument Sans for reading (narrower, calmer than Be Vietnam Pro), Noto Serif Display kept for titles; every size one step smaller ---------- */
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/instrument-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/instrument-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/instrument-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/instrument-sans-latin-700-normal.woff2) format("woff2")}
+:root{--sans:"Instrument Sans","Be Vietnam Pro",system-ui,sans-serif}
+body{font-size:14px}
+/* guides */
+.hart h1{font-size:38px!important;line-height:1.1;margin-bottom:12px}
+.hlead{font-size:16px!important;line-height:1.6}
+.hb h2{font-size:24px!important}
+.hb h3{font-size:16px!important}
+.hbody p,.hl li,.hs li{font-size:14.5px!important;line-height:1.7!important}
+.hc b,.hc p{font-size:14px!important}
+.ht,.ht td,.ht th{font-size:13.5px!important}
+.hn-gh{font-size:12.5px!important}.hn-l a{font-size:13px!important}
+.htoc a{font-size:12.5px!important}
+.hpn b{font-size:17px!important}
+.hf figcaption{font-size:12.5px!important}
+.hcrumb{font-size:12.5px}
+/* home */
+.hx h1{font-size:44px!important}
+.hx-lead{font-size:15px!important}.hx-sub{font-size:13px!important}
+.ls-h h2{font-size:28px!important}
+.st h3{font-size:18px!important}.st p{font-size:13px!important}
+.tk-v2 .tk-q{font-size:13.5px!important}.tk-v2 .tk-to{font-size:11.5px!important}
+.hband h2{font-size:26px!important}.hband p{font-size:14px!important}
+.hsearch,.hx-q{font-size:13.5px!important}
+.hcta{font-size:12.5px!important}
+.hbrand span{font-size:18px!important}
+/* contact */
+.cx-hin h1{font-size:40px!important}.cx-hin p{font-size:15px!important}
+@media (max-width:700px){
+  .hart h1{font-size:28px!important}
+  .hlead{font-size:15px!important}
+  .hb h2{font-size:20px!important}
+  .hbody p,.hl li,.hs li{font-size:14px!important}
+  .hx h1{font-size:30px!important}
+  .ls-h h2{font-size:22px!important}
+  .cx-hin h1{font-size:30px!important}
+}
