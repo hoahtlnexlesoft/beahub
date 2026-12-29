@@ -171,7 +171,7 @@ html body .screen .va .btn.full:not(#_st):not(#_s2){width:100%!important;max-wid
 .tw{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:16px}.tw .dl-r .ini,.tw .dl-c{display:none}.tw .dl-r,.tw .dl-b{gap:10px;padding:12px 10px}
 .shc{grid-template-columns:minmax(0,1fr) auto;gap:18px 24px}.shc>.shc-n{grid-column:1/-1;grid-row:2;padding:16px 0 0;border-left:0;border-top:1px solid rgb(255 255 255/.14);justify-content:space-between}
 .st-f{gap:6px}.st-f .chip{padding-inline:11px;font-size:13px}.sd{grid-template-columns:minmax(200px,.5fr) minmax(0,1fr);gap:16px}.sd-t{font-size:21px}.ts-r{display:grid;justify-items:end;gap:4px}.ts li{gap:10px}.ts-d{width:44px}.ts b{font-size:13px}
-.v2{grid-template-columns:repeat(2,minmax(0,1fr))}.v2>.xvc:nth-of-type(3){grid-column:1/-1}.pay2,.ts2,.ck2,.sl,.me2{gap:16px}.vs li{font-size:11px}.shc-n dd{font-size:21px}
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}.pay2,.ts2,.ck2,.sl,.me2{gap:16px}.vs li{font-size:11px}.shc-n dd{font-size:21px}
 .me-h.pay{grid-template-columns:auto minmax(0,1fr)}.me-h.pay>.shc-n{grid-column:1/-1;padding:16px 0 0;border-left:0;border-top:1px solid rgb(255 255 255/.14);justify-content:space-between}
 .pay:not(.sl-h,.me-h){grid-template-columns:minmax(0,1fr)}.pay:not(.me-h)>.shc-n{margin:0;padding:16px 0 0;border-left:0;border-top:1px solid rgb(255 255 255/.14);justify-content:space-between}}
 /* phone and closed Duo: one column, tabs at the bottom */
@@ -184,7 +184,7 @@ html body .screen .va .btn.full:not(#_st):not(#_s2){width:100%!important;max-wid
 html body .screen .shc-b .btn:not(#_st):not(#_s2){flex:1!important;padding:0 10px!important}
 .st-f{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.st-f::-webkit-scrollbar{display:none}
 .wk-d{gap:5px}.wk-d button{border-radius:14px;padding:10px 0}.wk-d small,.wk-d span{font-size:12px}.wk-d b{font-size:21px}
-.sd-s .xvp li:first-child{display:none}.v2>.xvc:nth-of-type(3){grid-column:auto}.v2{padding-bottom:4px}
+.sd-s .xvp li:first-child{display:none}.v2{padding-bottom:4px}
 .va{position:sticky;bottom:-24px;margin:0 -16px -24px;padding:12px 16px 16px;width:auto;justify-self:stretch;background:linear-gradient(transparent,var(--bg) 24%);z-index:3}.va .vm{padding:14px 16px;border-radius:16px;background:var(--surf);border:1px solid var(--line)}
 .vh{padding:20px}.vh h2,.me-h h2{font-size:26px}.vh .ini{width:60px!important;height:60px!important}
 .k3:not(.in){gap:8px}.k3>div{padding:14px 12px;align-content:space-between}.k3 b{font-size:18px}.k3.in>div{padding:0 10px}.k3 small{font-size:12px}
@@ -257,6 +257,16 @@ html body .ss .stop:not(#_ss){border-bottom:0!important;background:transparent!i
 html body .ss .stop .crumb:not(#_ss){font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
 html body .ss .stop h1:not(#_ss){font:400 22px/1.1 var(--serif);letter-spacing:-.015em}
 html body .ss .stop .ibtn:not(#_ss){width:44px;height:44px;border-radius:50%;border:0;background:rgb(255 255 255/.66);box-shadow:0 8px 18px -12px rgb(80 30 70/.4),0 0 0 1px rgb(43 26 43/.06)}
+/* s03 the visit (Triet 29 Dec): the next step sits in the client band, two even columns below */
+.v2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.v2-l{display:flex;flex-direction:column;gap:16px;min-width:0}.v2-l>:last-child{flex:1}
+.vh h2{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.vh h2 .tag{font-family:var(--sans,inherit);letter-spacing:.02em}
+.screen .xvh li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:14px;padding:9px 0}.screen .xvh li:first-child{padding-top:0}.screen .xvh li:last-child{padding-bottom:0}
+.xvh-p{display:block;width:44px;height:44px;border-radius:12px;overflow:hidden}.xvh-p :is(img,svg){width:100%;height:100%;object-fit:cover;display:block}.xvh b{font-size:15px}
+@container (min-width:641px){.v2>.vh,.v2>.va{grid-row:1}.v2>.va{grid-column:1/-1;align-self:start;justify-self:end;width:auto;max-width:300px;min-width:180px;margin:36px 24px 0 0;z-index:1}.v2 .vh-t{padding-right:220px}.v2>.va .vm{color:rgb(255 255 255/.82);max-width:240px}}
+/* s04: the week's bars fill their card */
+@container (min-width:641px){html body .screen .ck-r>.xvc:last-child:not(#_st){grid-template-rows:auto minmax(0,1fr) auto;align-content:stretch}.ck-r .wb>div{grid-template-rows:auto minmax(120px,1fr) auto}.ck-r .wb span{height:100%}}
+@container (max-width:640px){.v2{grid-template-columns:minmax(0,1fr)}.v2-l{display:contents}.v2-c{order:-1}.v2>.vh{order:-2}.vh p{font-size:14px}}
 /* care-note boxes keep their own padding (a shared card rule sets list items to padding-top:0) */
 html body .cs>li:not(#_cs){padding:12px 14px!important;align-items:flex-start}
 </style>

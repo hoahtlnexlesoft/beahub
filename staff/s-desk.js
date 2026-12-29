@@ -106,10 +106,16 @@ screen('s03', GD, 'Visit', {
   nav: 'today', title: 'Visit', crumb: 'My schedule', back: true,
   render: () => { const s = ST.sel && ap(ST.sel), a = s && s.staff === ME() ? s : MY().find(x => x.st === 'confirmed') || MY()[0]; ST.sel = a.id; const c = cl(a.client);
     const past = [['28 Mar', 'Color Treatment', 'er'], ['12 Feb', 'Glow Facial', 'ps'], ['24 Jan', 'Haircut & Blowdry', 'er'], ['9 Jan', 'Gel Manicure', 'er']].filter(x => x[2] === ME()).slice(0, c.visits);
-    return `<div class="v2"><section class="vh"><div class="vh-t">${avc(c, 72)}<span><h2>${c.name}</h2><p>${a.k === TK ? 'Today' : `${dW(a.k)} ${dS(a.k)}`} · ${range(a)}</p></span>${c.tag ? tag(c.tag, c.tag === 'VIP' ? 'gold' : 'ok') : ''}</div>${steps(a)}</section>
-      <div class="card xvc"><h3>Services</h3>${svcs(a)}<p class="xvf"><span>${ic('clock', 18)}${a.dur} min</span><span>${ic('cal', 18)}${a.id.charCodeAt(a.id.length - 1) % 3 ? `Booked by ${first(c.name)} in the app` : 'Booked by the salon'}</span></p></div>
-      <div class="card xvc"><h3>Care note</h3>${CARE[c.id] || c.note ? care(c).replace('<b>Care note</b>', '') : '<p class="mut">No notes for this client.</p>'}<p class="mut xs">Read-only. Only for clients booked with you.</p></div>
-      <div class="card xvc"><h3>Visits with you</h3>${past.length ? `<ul class="xvp">${past.map(([d, n]) => `<li><b>${n}</b><span>${d}</span></li>`).join('')}</ul>` : `<p class="mut">${c.visits ? 'First time with you.' : 'First visit to the salon. Give them a warm welcome.'}</p>`}</div>
+    const who = a.id.charCodeAt(a.id.length - 1) % 3 ? `Booked by ${first(c.name)} in the app` : 'Booked by the salon';
+    const sv = `<div class="card xvc"><h3>Services</h3>${svcs(a)}<p class="xvf"><span>${ic('cal', 18)}${who}</span></p></div>`,
+      vi = `<div class="card xvc"><h3>Visits with you</h3>${past.length ? `<ul class="xvp xvh">${past.map(([d, n]) => `<li><span class="xvh-p">${ART.service({ 'Color Treatment': 'Color', 'Haircut & Blowdry': 'Hair', 'Gel Manicure': 'Nails', 'Glow Facial': 'Skin' }[n])}</span><b>${n}</b><span>${d}</span></li>`).join('')}</ul>` : `<p class="mut">${c.visits ? 'First time with you.' : 'First visit to the salon. Give them a warm welcome.'}</p>`}</div>`,
+      ca = `<div class="card xvc v2-c"><h3>Care note</h3>${CARE[c.id] || c.note ? care(c).replace('<b>Care note</b>', '') : '<p class="mut">No notes for this client.</p>'}<p class="mut xs">Read-only. Only for clients booked with you.</p></div>`,
+      long = (CARE[c.id] || []).length > 2, col = (...x) => `<div class="v2-l">${x.join('')}</div>`,
+      // the two columns stay level whatever the client has on file: a long note stands alone, a short one sits under the services
+      cols = long ? col(sv, vi) + col(ca) : past.length ? col(sv, ca) + col(vi) : col(sv) + col(ca, vi);
+    // the person and the next step in one band; then what to do and what was done on the left, what to know on the right (Triet 29 Dec)
+    return `<div class="v2"><section class="vh"><div class="vh-t">${avc(c, 72)}<span><h2>${c.name}${c.tag ? tag(c.tag, c.tag === 'VIP' ? 'gold' : 'ok') : ''}</h2><p>${a.k === TK ? 'Today' : `${dW(a.k)} ${dS(a.k)}`} · ${range(a)}</p></span></div>${steps(a)}</section>
+      ${cols}
       <div class="va">${act(a)}</div></div>`; }
 });
 
