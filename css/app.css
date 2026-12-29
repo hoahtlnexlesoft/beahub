@@ -8274,3 +8274,17 @@ html.sduo body .ss .stop{box-sizing:border-box;flex:none}
 html.sduo body .ss .sd-c>.va:not(#_d){position:relative!important;inset:auto!important;bottom:auto!important;left:auto!important;right:auto!important;width:auto!important;margin:0!important;transform:none!important}
 /* the shorter side stays put while the other one scrolls */
 html.sduo body .ss .sd-pair>.sd-c{position:sticky;top:0;align-self:start}
+/* S01 Unlock on short screens (iPhone Duo folded): everything fits with no scrolling */
+@media (max-height:760px){
+html body .si2-r:not(#_u){scrollbar-width:none}html body .si2-r::-webkit-scrollbar{display:none}
+html body .si2-r .ul:not(#_u){gap:8px!important;padding-top:12px!important;padding-bottom:10px!important}
+html body .si2-r .ul-me:not(#_u){gap:2px!important}
+html body .si2-r .ul-me .av:not(#_u),html body .si2-r .ul-me>:first-child:not(#_u){width:64px!important;height:64px!important;font-size:22px}
+html body .si2-r .ul-me b:not(#_u){font-size:22px!important;margin-top:4px}
+html body .si2-r .ul-h:not(#_u){margin:4px 0 0!important}
+html body .si2-r .pad:not(#_p){grid-template-columns:repeat(3,58px)!important;gap:9px 16px!important}
+html body .si2-r .pad>button:not(#_p){font-size:21px}
+html body .si2-r .ul>.xs:not(#_u){margin:2px 0 0!important}
+html body .si2-r .ul-o:not(#_u){margin:0!important;padding-top:0!important}
+}
+@media (max-height:760px){html body .si2-r .ul:has(.ul-pw) :is(.ul-h,.pins,.pad){display:none!important}} /* using the password instead: the PIN pad steps aside so the form fits */
