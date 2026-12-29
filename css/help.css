@@ -1095,9 +1095,9 @@ html{scrollbar-color:rgb(43 26 43/.18) transparent}
 /* ---------- Header v2 (29 Dec): a floating glass capsule — brand, one search, Contact support ---------- */
 .htop,.is-home .htop{background:none!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:calc(12px + var(--sat)) 32px 0;pointer-events:none}
 .htop::before{content:"";position:absolute;inset:0 0 -12px;background:linear-gradient(rgb(247 243 239/.95) 55%,rgb(247 243 239/0));pointer-events:none;opacity:0;transition:opacity .3s}
-.hsc .htop::before{opacity:1}
+.is-scrolled .htop::before{opacity:1}
 .htop-in{position:relative;pointer-events:auto;max-width:1312px!important;height:60px!important;padding:0 10px 0 22px!important;border-radius:999px;background:rgb(255 255 255/.72);backdrop-filter:saturate(1.8) blur(20px);-webkit-backdrop-filter:saturate(1.8) blur(20px);border:1px solid rgb(255 255 255/.9);box-shadow:0 1px 0 rgb(43 26 43/.04),0 14px 34px -24px rgb(43 26 43/.35);transition:box-shadow .3s,background .3s}
-.hsc .htop-in{background:rgb(255 255 255/.86);box-shadow:0 1px 0 rgb(43 26 43/.05),0 18px 40px -22px rgb(43 26 43/.42)}
+.is-scrolled .htop-in{background:rgb(255 255 255/.86);box-shadow:0 1px 0 rgb(43 26 43/.05),0 18px 40px -22px rgb(43 26 43/.42)}
 .hbrand{gap:14px!important}
 .hbrand i{height:22px!important;background:linear-gradient(var(--line),#E7D3DC,var(--line))!important}
 .hbrand span,.is-home .hbrand span{font:400 19px/1 var(--serif)!important;letter-spacing:-.005em;color:var(--ink)!important}
@@ -1165,3 +1165,12 @@ body{font-size:14px}
   .ls-h h2{font-size:22px!important}
   .cx-hin h1{font-size:30px!important}
 }
+/* slim scrollbar (29 Dec): Chrome ignores ::-webkit-scrollbar once scrollbar-width is set, which gave the wide thumb — use the 4px webkit thumb there */
+@supports selector(::-webkit-scrollbar){
+  .hn,.hq-r,.hm-p,.ht{scrollbar-width:auto!important;scrollbar-color:auto!important}
+  .hn::-webkit-scrollbar,.hq-r::-webkit-scrollbar,.hm-p::-webkit-scrollbar,.ht::-webkit-scrollbar{width:10px;height:10px}
+  .hn::-webkit-scrollbar-thumb,.hq-r::-webkit-scrollbar-thumb,.hm-p::-webkit-scrollbar-thumb,.ht::-webkit-scrollbar-thumb{border:3px solid transparent;background-clip:padding-box;border-radius:9px;min-height:40px}
+  .hn:hover::-webkit-scrollbar-thumb,.hq-r:hover::-webkit-scrollbar-thumb,.hm-p:hover::-webkit-scrollbar-thumb,.ht:hover::-webkit-scrollbar-thumb{background-color:rgb(43 26 43/.16);background-clip:padding-box}
+  .hn::-webkit-scrollbar-track{margin:18px 0}
+}
+.hgrid>.hn-side{scrollbar-gutter:auto}

@@ -175,7 +175,8 @@ const HC = (() => {
     const bar = document.querySelector('.htoc-bar'), art = document.querySelector('.hart');
     const on = () => { let k = 0; hs.forEach((h, i) => { if (h.getBoundingClientRect().top < 140) k = i; }); links.forEach((a, i) => a.classList.toggle('on', i === k));
       if (bar && art) { const r = art.getBoundingClientRect(), f = Math.min(1, Math.max(0, (innerHeight * .35 - r.top) / Math.max(1, r.height - innerHeight * .5))); bar.style.transform = `scaleY(${f})`; } };
-    removeEventListener('scroll', spyFn); spyFn = on; addEventListener('scroll', on, { passive: true }); on();
+    let rq = 0; const tick = () => { if (!rq) rq = requestAnimationFrame(() => { rq = 0; on(); }); };
+    removeEventListener('scroll', spyFn); spyFn = tick; addEventListener('scroll', tick, { passive: true }); on();
   }
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-act],[data-to],[data-h]'); if (!t) return;
@@ -188,7 +189,7 @@ const HC = (() => {
     else if (a === 'copy') { try { navigator.clipboard.writeText(t.dataset.v); } catch (err) {} toast(t.dataset.v); }
   });
   addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); search(true); } if (e.key === 'Escape') { search(false); menu(false); } });
-  { const sc = () => document.body.classList.toggle('hsc', scrollY > 8); addEventListener('scroll', sc, { passive: true }); sc(); }
+  { const sc = () => document.body.classList.toggle('is-scrolled', scrollY > 8); addEventListener('scroll', sc, { passive: true }); sc(); }
   addEventListener('hashchange', render);
   render();
   return { render, toast };
