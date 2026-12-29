@@ -60,7 +60,7 @@ const lxMap = (label = 'Downtown') => `<div class="lx-map" aria-label="Map showi
   <span class="lx-pin"><i>${ic('pin', 18)}</i><b>${esc(label)}</b></span></div>`;
 
 // Salon switcher in the top-bar eyebrow (same as Home): pin · DOWNTOWN ▾ → Choose salon
-const salonCrumb = (pre = '') => () => `<button class="crumb-loc" data-go="c10" aria-label="Change salon, current ${salon().name}">${ic('pin', 13)}${pre}${salon().name}<span class="hm3-chev">${ic('right', 12)}</span></button>`;
+const salonCrumb = (pre = '') => () => `<button class="crumb-loc" data-go="c10" aria-label="Change salon, current ${salon().name}">${ic('pin', 13)}${pre ? `<i>${pre}</i>` : ""}${salon().name}<span class="hm3-chev">${ic('right', 12)}</span></button>`;
 
 // Sticky book bar: slides in once the hero's buttons scroll out of view, so price + main action stay in reach at the end of a long page.
 const lxBar = (label, price, sub, cta) => `<div class="lx-bar2" aria-hidden="true"><div class="lx-b2in"><div class="lx-b2t"><small>${label}</small><b>${price}</b>${sub ? `<span>${sub}</span>` : ''}</div>${cta}</div></div>`;

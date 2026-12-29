@@ -54,6 +54,7 @@ function patchNode(x, y) {
   const setCmp = () => (document.body.classList.toggle('dfold', DUO && innerWidth < 700), document.body.classList.toggle('cmp', DUO ? innerWidth < 700 || !!SC[current] && SC[current].layout === 'shell' : innerWidth <= 560)); setCmp(); addEventListener('resize', setCmp); // narrow list rows
   // iPhone Duo: status bar, toolbar and tab bar sit in a vertical column on the trailing edge (Apple HIG, Designing for iPhone Duo)
   // iPhone Duo inner display (open): the folded page's own blocks in two columns, one each side of the hinge (js/duo.js); controls stay on the trailing edge
+  const hdM = def => { const c = typeof def.crumb === 'function' ? def.crumb() : ''; return hdTitle(def.id === 'c09' ? 'Home' : def.title || def.n, c, !!c); }; // only the salon picker is a function
   // iPad portrait fills the screen edge to edge (Triet 29 Dec: "sao content lại nằm gọn bên trong"): browsing pages run full width with three or four cards
   // a row (.tpw); forms, bookings, checkout and details stand in two halves like landscape (PORT2). .tpc (one centred column) is left for sign-in, one-message states and Search (Triet asked for that one, 28 Dec).
   const PORT2 = ['c20', 'c10', 'c12', 'c21', 'c22', 'c23', 'c24', 'c25', 'c25a', 'c26', 'c29', 'c30', 'c31', 'c32', 'c33', 'c34', 'c39', 'c40', 'c40a', 'c41', 'c42', 'c44', 'c45', 'c46', 'c47b', 'c48b', 'c53', 'c55', 'c56', 'c58', 'c59', 'c61', 'c63', 'c64', 'c65', 'c66', 'c67', 'c69', 'c35', 'c43', 'c47', 'c48', 'c49', 'c54', 'c57', 'c38'], PORTW = ['c73', 'c74', 'c75', 'c09', 'c13', 'c14', 'c15', 'c16', 'c17', 'c18', 'c19', 'c36', 'c37', 'c50', 'c51', 'c52', 'c60', 'c34a'];
@@ -78,7 +79,7 @@ function patchNode(x, y) {
   function duoShell(def, body) {
     const bag = bagTotals().count, back = def.back !== false && (def.back || H.length > 1 || !TAB_ROOTS.includes(def.id));
     const open = isDuoOpen(def.id), port = TAB === 'port', land = TLAND; // iPad, both ways up: the menu of the iPhone, tabs along the bottom, bell and bag in the header; landscape adds search there (Triet 28 Dec)
-    return `<div class="dshell${open ? ' dtwo' : ''}"><div class="main">${def.quiet ? `<header class="top dtop tq"><div class="ttl"></div>${ibtn('x', { go: def.close || 'c09', aria: 'Close' })}</header>` : `<header class="top dtop">${back ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div class="ttl"><div><div class="crumb">${(typeof def.crumb === 'function' ? def.crumb() : def.crumb) || def.g}</div><span>${def.title || def.n}</span></div></div>${land ? `<button class="ibtn" data-go="c11" aria-label="Search">${ic('search')}</button>` : ''}${port || land ? hdrIcons(bag) : ''}</header>`}<div class="view" id="view">${body}</div>${port || land ? `<div class="shell tshell">${tabBar(def)}</div></div></div>` : `</div>
+    return `<div class="dshell${open ? ' dtwo' : ''}"><div class="main">${def.quiet ? `<header class="top dtop tq"><div class="ttl"></div>${ibtn('x', { go: def.close || 'c09', aria: 'Close' })}</header>` : `<header class="top dtop">${back ? ibtn('left', { act: 'back', aria: 'Back' }) : hdLogo()}<div class="ttl">${hdM(def)}</div>${land ? `<button class="ibtn" data-go="c11" aria-label="Search">${ic('search')}</button>` : ''}${port || land ? hdrIcons(bag) : ''}</header>`}<div class="view" id="view">${body}</div>${port || land ? `<div class="shell tshell">${tabBar(def)}</div></div></div>` : `</div>
       <nav class="drail" aria-label="Main"><div class="dstat"><b>9:41</b><span><svg viewBox="0 0 18 12" width="15" height="10"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 26 12" width="22" height="10"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/></svg></span></div>
       ${navPills(def)}</nav></div>`}`;
   }
@@ -96,7 +97,7 @@ function patchNode(x, y) {
     </nav>`;
     const back = def.back !== false && (def.back || H.length > 1 || !TAB_ROOTS.includes(def.id));
     const top = def.quiet ? `<header class="top tq"><div class="ttl"></div>${ibtn('x', { go: def.close || 'c09', aria: 'Close' })}</header>` : `<header class="top">
-      <div class="ttl">${back ? ibtn('left', { act: 'back', aria: 'Back' }) : ''}<div><div class="crumb">${(typeof def.crumb === 'function' ? def.crumb() : def.crumb) || def.g}</div><span>${def.title || def.n}</span></div></div>
+      <div class="ttl">${back ? ibtn('left', { act: 'back', aria: 'Back' }) : hdLogo()}${hdM(def)}</div>
       ${def.noSearch ? '' : `<label class="sbox">${ic('search', 18)}<input placeholder="Search services, team, products" data-go-focus="c11" aria-label="Search"></label>`}
       ${hdrIcons(bag)}
     </header>`;

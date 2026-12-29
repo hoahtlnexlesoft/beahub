@@ -8091,3 +8091,14 @@ html body .main.gh.scrolled>.top:not(#_hd){background:none!important;border-bott
 .main.gh.scrolled>.top::before,.smain.scrolled>.stop::before{opacity:1}
 /* the buttons that stay are clear glass over whatever passes */
 html body :is(.main.gh.scrolled>.top,.smain.scrolled>.stop) .ibtn:not(#_hd):not(#_ss){background:rgb(255 255 255/.9)!important;-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);box-shadow:0 8px 20px -10px rgb(43 26 43/.45),inset 0 0 0 1px rgb(255 255 255/.7)!important}
+/* ===== header: logo or back, centred title, buttons (Triet 29 Dec: "bên trái là logo, giữa là text Home") ===== */
+html body :is(.top,.stop) .ttl:not(#_hd){position:static;flex:1;display:flex;align-items:center;min-height:44px}
+html body :is(.top,.stop) .hd-m:not(#_hd):not(#_h2){position:absolute;left:0;right:0;width:auto;display:grid;justify-items:center;gap:2px;text-align:center;padding:0 104px;pointer-events:none;z-index:0}
+html body :is(.top,.stop) .hd-m>span:not(#_hd):not(#_h2){font:400 24px/1.15 var(--serif)!important;letter-spacing:-.015em;color:var(--ink);white-space:nowrap;max-width:100%;text-transform:none}
+html body :is(.top,.stop) .hd-m .crumb:not(#_hd):not(#_h2){display:block;margin:0;font-size:11px;line-height:1.25;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.hd-m .crumb-loc{pointer-events:auto}
+.hd-logo{flex:none;display:flex;align-items:center;min-height:44px}.hd-logo svg{display:block;height:28px!important;width:auto}
+.hd-m .crumb i{font-style:normal}html body.tab .top .hd-m>span:not(#_hd):not(#_h2){font-size:26px!important}
+/* phone: a longer title centres in the free space between the back button and the icons, as iOS does */
+@media (max-width:519px){html body :is(.top,.stop) .hd-m>span:not(#_hd):not(#_h2){font-size:22px!important}html body :is(.top,.stop) .hd-m.long:not(#_hd):not(#_h2){padding:0 116px 0 68px}html body .stop .hd-m.long:not(#_hd):not(#_h2){padding:0 68px}html body :is(.top,.stop) .hd-m.long>span:not(#_hd):not(#_h2){font-size:20px!important}html body .top:has(.hd-logo) .hd-m.long:not(#_hd):not(#_h2){padding:0 104px}html body :is(.top,.stop) .hd-m.xl>span:not(#_hd):not(#_h2){font-size:18px!important}.hd-logo svg{height:24px!important}.hd-m .crumb i{display:none}html body :is(.top,.stop) .hd-m .crumb:not(#_hd):not(#_h2){letter-spacing:.06em}}
+html body.dfold .top .hd-m:not(#_hd):not(#_h2):not(#_h3){padding:0 60px}

@@ -143,7 +143,7 @@ screen('s05', GT, 'Time clock', {
 ACT.week = w => { ST.week = +w; ST.day = ST.week === 0 ? TK : ST.week * 7 + [0, 1, 2, 3, 4, 5, 6].find(i => shiftOf(i)); go('s04'); };
 ACT.day = k => { ST.day = +k; rerender(); };
 screen('s04', GD, 'Schedule', {
-  nav: 'schedule', title: 'Schedule', crumb: 'Set by your salon manager',
+  nav: 'schedule', title: 'Schedule', crumb: 'Set by your manager',
   render: () => {
     const w0 = ST.week * 7, k = ST.day, sh = shiftOf(k), l = dayAp(k), days = [0, 1, 2, 3, 4, 5, 6].map(i => w0 + i), tot = days.reduce((s, d) => { const x = shiftOf(d); return s + (x ? x[1] - x[0] : 0); }, 0);
     return `<div class="wk"><div class="wk-h"><button class="ibtn" data-act="week:${ST.week - 1}" aria-label="Previous week"${ST.week <= -1 ? ' disabled' : ''}>${ic('left')}</button><span><b>${dS(w0)} – ${dS(w0 + 6)}</b><small>${days.filter(d => shiftOf(d)).length} shifts · ${hrs(tot).replace(' 00m', '')}</small></span><button class="ibtn" data-act="week:${ST.week + 1}" aria-label="Next week"${ST.week >= 1 ? ' disabled' : ''}>${ic('right')}</button></div>

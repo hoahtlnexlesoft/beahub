@@ -290,9 +290,10 @@ html body .screen .ac-n:not(#_st){padding:18px 10px 10px!important;display:grid;
 .ac-b{font-style:normal;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--rose);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
 .ac-x{display:grid;grid-template-columns:1fr 1fr;gap:12px}html body .screen .ac-x .btn:not(#_st):not(#_s2){width:100%!important;max-width:none!important;min-width:0!important;padding:0 10px!important}
 .sview.enter2 .ac-r{animation:up .3s cubic-bezier(.2,.7,.2,1) both}
-.stop .t-side{display:none}
+
 /* two titles in one line, each above its own side */
-@container (min-width:641px){html body .ss .stop.split:not(#_ss){min-height:calc(66px + var(--sat,0px))}.stop.split>.ibtn{display:none!important}.stop.split .ttl:not(.t-side){position:absolute;left:calc(24px + var(--acw,340px) + 20px)}.stop.split .t-side{display:grid;flex:none}.stop.split .t-side b{font:400 22px/1.1 var(--serif);letter-spacing:-.015em}}
+/* account area: the shared header; wide screens have the menu beside, so the logo takes the place of the back button */
+@container (min-width:641px){.stop.split>.ibtn[data-act="back"]{display:none!important}}@container (max-width:640px){.stop.split>.ibtn[data-act="back"]+.hd-logo{display:none}}
 .cp-c{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:32px;align-items:center}
 .cp-i{display:grid;gap:20px;align-self:stretch;align-content:start;padding-right:32px;border-right:1px solid var(--line)}.cp-i h3{font-size:17px;margin:0}
 .cp-i ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}.cp-i li{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--mut)}.cp-i i{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;background:var(--surf2)}.cp-i .on{color:var(--ink);font-weight:700}.cp-i .on i{background:var(--rose);color:#fff}.cp-i .done i{background:var(--lsoft);color:var(--link)}
@@ -304,7 +305,7 @@ html body .screen .ac-n:not(#_st){padding:18px 10px 10px!important;display:grid;
 .do2{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}.do-e{display:grid;place-items:center}
 .do-l{display:grid}.do-l li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:baseline;padding:10px 0}.do-l li+li{border-top:1px solid var(--line)}.do-l li:last-child{padding-bottom:0}.do-l time{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}.do-l span{display:grid;gap:2px}.do-l b{font-size:15px}.do-l small{font-size:13px;color:var(--mut)}
 .do-w h3{font-size:17px;margin:0}
-@container (max-width:1000px) and (min-width:641px){.ac,.stop.split{--acw:280px}.ac-2{grid-template-columns:minmax(0,1fr)}.ac,.ac-l,.ac-r,.ac-2,.ns>div,.ofl2,.do2{gap:16px}.stop.split .ttl:not(.t-side){left:calc(20px + var(--acw) + 16px)!important}.cp-c{grid-template-columns:minmax(0,1fr)}.cp-i{display:none}.ac-n small{display:none}.ac-me b{font-size:21px}.ac-x .btn{font-size:14px}}
+@container (max-width:1000px) and (min-width:641px){.ac,.stop.split{--acw:280px}.ac-2{grid-template-columns:minmax(0,1fr)}.ac,.ac-l,.ac-r,.ac-2,.ns>div,.ofl2,.do2{gap:16px}.cp-c{grid-template-columns:minmax(0,1fr)}.cp-i{display:none}.ac-n small{display:none}.ac-me b{font-size:21px}.ac-x .btn{font-size:14px}}
 @container (min-width:641px){.cp-c .cp-s{display:none}}
 @container (max-width:640px){.ac,.ac-2,.ofl2,.do2,.cp-c{grid-template-columns:minmax(0,1fr)}.ac,.ac-l,.ac-r,.ac-2,.ns>div,.ofl2,.do2{gap:16px}.ac-w,.ac-me,.ac:not(.ac-0) .ac-l{display:none!important}.ac-l{position:static;order:2}.ac .me-h{display:grid!important}.ac-p{display:flex!important}.ns,.ns>div{display:contents}.ns{display:grid}.ns .card:nth-child(1){order:1}.ns>div:first-child .card:nth-child(2){order:3}.ns>div:last-child .card:nth-child(1){order:2}.ns>div:last-child .card:nth-child(2){order:4}.ofl2-d{grid-row:auto;order:2}.ofl2-k{order:3}}
 .ac-lost{display:flex!important;align-items:center;justify-content:space-between;gap:20px!important}.ac-lost>span{display:grid;gap:2px}.ac-lost b{font-size:15px}.ac-lost small{font-size:13px;color:var(--mut)}.ac-lost .btn{flex:none}

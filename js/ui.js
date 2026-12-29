@@ -237,7 +237,7 @@ function validate(rules, summaryId) {
 
 // ===== the title scrolls away with the page, as on iOS 26 (both apps). hd: the header, v: the scrolling page, m: the frame that carries .scrolled =====
 function headScroll(hd, v, m) {
-  const t = hd.querySelector('.ttl'), kids = t ? [...t.children].filter(e => !e.matches('button')) : [];
+  const kids = [...hd.querySelectorAll('.hd-m,.hd-logo')];
   kids.forEach(e => e.classList.add('hd-t'));
   // follow the column under the title: one that stands still (sticky, or a list beside its detail) keeps its title
   const col = v.querySelector('.dcol'), pane = v.querySelector('.md2>*');
@@ -248,3 +248,8 @@ function headScroll(hd, v, m) {
   hd.classList.toggle('hd-gone', y > 34);
   m.classList.toggle('scrolled', v.scrollTop > 4 || [...v.querySelectorAll('.md2>*')].some(e => e.scrollTop > 4));
 }
+
+// ===== one header for both apps (Triet 29 Dec): logo or back button on the left, the title in the middle of the page, round buttons on the right.
+// The small line above the title stays only when it does or says something: the salon picker, a date, a note. It never repeats the section, the tab bar shows that =====
+const hdTitle = (title, crumb, small) => `<div class="hd-m${String(title).length > 11 ? ' long' : ''}${String(title).length > 18 ? ' xl' : ''}">${small ? `<div class="crumb">${String(crumb).replace(' · Downtown', '<i> · Downtown</i>')}</div>` : ''}<span>${title}</span></div>`;
+const hdLogo = () => `<span class="hd-logo">${ART.logo(28)}</span>`;
