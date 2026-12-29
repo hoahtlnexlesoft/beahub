@@ -60,10 +60,47 @@ const HC = (() => {
     </main>`;
   }
   function helpBand(hand) {
-    return `<div class="hband"><img src="/assets/bea/wave-bust.webp" alt="" class="hband-bea"><div class="hband-t"><p class="hey">Need a hand?</p><h2>Talk to a real person.</h2><p>${hand ? (hand.querySelector('p') || {}).innerHTML || '' : 'Email sales@beahub.com or call +1 951 888 9080.'}</p></div>
+    return `<div class="hband"><span class="hband-bea"><img src="/assets/bea/wave-bust.webp" alt=""></span><div class="hband-t"><p class="hey">Need a hand?</p><h2>Talk to a real person.</h2><p>${hand ? (hand.querySelector('p') || {}).innerHTML || '' : 'Email sales@beahub.com or call +1 951 888 9080.'}</p></div>
       <div class="hband-a"><a class="hbtn lite" href="mailto:sales@beahub.com">${icon('mail')}<span>sales@beahub.com</span></a><a class="hbtn lite" href="tel:+19518889080">${icon('phone')}<span>+1 951 888 9080</span></a><a class="hbtn pri" href="#h39" data-h="h39"><span>All ways to reach us</span>${icon('arrow')}</a></div></div>`;
   }
   const foot = () => `<footer class="hfoot"><span>${ART.logo(18)}</span><span>© 2026 BeaHub · Toronto & Kingston, Canada</span><span class="hfoot-l"><a href="#h40" data-h="h40">Terms & privacy</a><a href="#h39" data-h="h39">Contact support</a></span></footer>`;
+
+  // ---------- contact support (H39): the same content, laid out as contact cards ----------
+  function contactBody(p) {
+    const t = document.createElement('div'); t.innerHTML = p.html;
+    const sec = id => t.querySelector('#' + id).closest('section');
+    const rows = id => [...sec(id).querySelectorAll('tbody tr')].map(tr => [tr.children[0].textContent.trim(), tr.children[1]]);
+    const ways = rows('ways-to-reach-us'), get = k => (ways.find(r => r[0] === k) || [])[1];
+    const formNote = sec('ways-to-reach-us').querySelector('p').innerHTML;
+    const email = get('Email').textContent.trim(), ph = get('Phone').textContent.trim(), ph2 = get('Phone (Kingston office)').textContent.trim(), form = get('Contact form').textContent.trim();
+    const tel = n => 'tel:' + n.replace(/[^+\d]/g, '');
+    const card = (ic, lb, v, sub, act) => `<article class="cx-c rv${ic === 'phone' ? ' ring' : ''}"><span class="cx-ic">${icon(ic, 22)}</span><small>${lb}</small><b>${v}</b>${sub ? `<p>${sub}</p>` : ''}<div class="cx-a">${act}</div></article>`;
+    const offices = rows('our-offices').map(([c, a]) => { const [city, country] = c.split(', '); const addr = a.textContent.trim();
+      return `<article class="cx-o rv"><span class="cx-ic">${icon('pin', 22)}</span><div><small>${country}</small><h3>${city}</h3><p>${addr}</p><a class="cx-l" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}" target="_blank" rel="noopener">Get directions${icon('arrow', 14)}</a></div></article>`; }).join('');
+    const faster = sec('help-us-help-you-faster'), wait = [...sec('while-you-wait').querySelectorAll('li')];
+    const WI = [['search', 'search', null], ['alert', null, 'h04'], ['receipt', null, 'h34']];
+    const waitCards = wait.map((li, k) => { const [ic, act, h] = WI[k] || ['info']; const txt = li.innerHTML.replace(/<a [^>]*>(.*?)<\/a>/, '<b>$1</b>');
+      return `<button class="cx-w rv" ${act ? `data-act="${act}"` : `data-h="${h}"`}><span class="cx-ic sm">${icon(ic, 18)}</span><span>${txt}</span>${icon('right', 16)}</button>`; }).join('');
+    const fig = t.querySelector('figure[data-s="s02"]'), phf = t.querySelector('figure[data-s="c66"]');
+    return `<section class="hb lv2 cx"><h2 id="ways-to-reach-us">Ways to reach us</h2>
+      <article class="cx-mail rv"><span class="cx-av"><img src="/assets/bea/mail-bust.webp" alt=""></span><div class="cx-mt"><small>Email</small><b>${email}</b></div>
+        <div class="cx-a"><a class="hbtn pri" href="mailto:${email}">${icon('mail')}<span>Send an email</span></a><button class="hbtn lite" data-act="copy" data-v="${email}">${icon('copy')}<span>Copy</span></button></div></article>
+      <div class="cx-g">
+        ${card('phone', 'Phone', ph, '', `<a class="cx-l" href="${tel(ph)}">Call now${icon('arrow', 14)}</a>`)}
+        ${card('phone', 'Phone (Kingston office)', ph2, '', `<a class="cx-l" href="${tel(ph2)}">Call Kingston${icon('arrow', 14)}</a>`)}
+        ${card('doc', 'Contact form', form.replace(/^https?:\/\//, ''), formNote, `<a class="cx-l" href="${form}" target="_blank" rel="noopener">Open the form${icon('arrow', 14)}</a>`)}
+        ${card('chat', 'In the app', 'The Support button', get('In the app').innerHTML, `<a class="cx-l" href="/app" target="_blank" rel="noopener">Open BeaHub${icon('arrow', 14)}</a>`)}
+      </div>${fig ? fig.outerHTML : ''}</section>
+      <section class="hb lv2"><h2 id="our-offices">Our offices</h2><div class="cx-og">${offices}</div></section>
+      <section class="hb lv2 has-ph"><div class="hb-t"><h2 id="help-us-help-you-faster">Help us help you faster</h2><div class="cx-chk rv">${[...faster.children].filter(e => e.tagName !== 'H2').map(e => e.outerHTML).join('')}</div></div><div class="hb-f">${phf ? phf.outerHTML : ''}</div></section>
+      <section class="hb lv2"><h2 id="while-you-wait">While you wait</h2><div class="cx-wg">${waitCards}</div></section>`;
+  }
+
+  const cxHero = p => `<header class="cx-hero"><img class="cx-ph" src="/assets/ph/photo-1633681926035-ec1ac984418a.jpg" alt=""><div class="cx-hin">
+      <div class="hcrumb"><a href="#h01" data-h="h01">Help Centre</a>${icon('right', 12)}<span>${p.g}</span></div>
+      <h1>${p.title}</h1><p>${p.lead}</p>
+      <div class="cx-q"><a href="mailto:sales@beahub.com">${icon('mail', 16)}Email</a><a href="tel:+19518889080">${icon('phone', 16)}Call</a><a href="https://agent.beahub.com/contact-us" target="_blank" rel="noopener">${icon('doc', 16)}Contact form</a></div></div>
+      <div class="cx-float" aria-hidden="true"><div class="cx-fc a"><span class="cx-av sm"><img src="/assets/bea/mail-bust.webp" alt=""></span><span><small>Email us</small><b>sales@beahub.com</b></span></div><div class="cx-fc b"><span class="cx-av sm"><img src="/assets/bea/phone-bust.webp" alt=""></span><span><small>Call us</small><b>+1 951 888 9080</b></span></div></div></header>`;
 
   // ---------- guide ----------
   function guide(p) {
@@ -71,14 +108,14 @@ const HC = (() => {
     const toc = p.toc.length > 1 ? `<aside class="htoc"><h4>On this page</h4>${p.toc.map(([h, t]) => `<a href="#${p.id}" data-to="${h}">${t}</a>`).join('')}<a class="htoc-top" href="#${p.id}" data-to="">${icon('arrow', 14)}Back to top</a></aside>` : '<aside class="htoc"></aside>';
     const pn = (q, lb) => q ? `<a class="hpn ${lb === 'Next' ? 'nx' : ''}" href="#${q.id}" data-h="${q.id}"><small>${lb} · ${q.g}</small><b>${q.n}</b></a>` : '<span></span>';
     return `<div class="hgrid">${nav()}<main class="hart">
-      <div class="hcrumb"><a href="#h01" data-h="h01">Help Centre</a>${icon('right', 12)}<span>${p.g}</span></div>
+      ${p.id === 'h39' ? cxHero(p) : `<div class="hcrumb"><a href="#h01" data-h="h01">Help Centre</a>${icon('right', 12)}<span>${p.g}</span></div>
       <h1>${p.title}</h1>
-      ${p.lead ? `<p class="hlead">${p.lead}</p>` : ''}
-      <div class="hmeta"><span>${icon('clock', 15)}${mins(p)} min read</span><span>${icon('cal', 15)}Updated Dec 2026</span></div>
-      <div class="hbody">${p.html.replace(/\{IC:(\w+)\}/g, (_, n) => icon(n, 18))}</div>
+      ${p.lead ? `<p class="hlead">${p.lead}</p>` : ''}`}
+      <div class="hmeta"${p.id === 'h39' ? ' hidden' : ''}><span>${icon('clock', 15)}${mins(p)} min read</span><span>${icon('cal', 15)}Updated Dec 2026</span></div>
+      <div class="hbody${p.id === 'h39' ? ' is-cx' : ''}">${(p.id === 'h39' ? contactBody(p) : p.html).replace(/\{IC:(\w+)\}/g, (_, n) => icon(n, 18))}</div>
       <div class="hfb"><span>Was this guide helpful?</span><button data-act="fb">${icon('check', 16)}Yes</button><button data-act="fb">${icon('x', 16)}Not really</button></div>
       <nav class="hpns" aria-label="More guides">${pn(prev, 'Previous')}${pn(next, 'Next')}</nav>
-      ${helpBand(null)}
+      ${p.id === 'h39' ? '' : helpBand(null)}
       ${foot()}
     </main>${toc}</div>`;
   }
@@ -105,7 +142,8 @@ const HC = (() => {
     el = document.createElement('div'); el.id = 'hm'; el.innerHTML = `<div class="hq-bg" data-act="mclose"></div><div class="hm-p" role="dialog" aria-label="All guides"><span class="sh-grab"></span><div class="hm-h"><b>All guides</b><button data-act="mclose" class="hq-x">Done</button></div>${nav()}</div>`;
     document.body.append(el);
   }
-  function toast(t) { const d = document.createElement('div'); d.className = 'htoast'; d.innerHTML = icon('check', 18) + t; document.body.append(d); setTimeout(() => d.remove(), 2600); }
+  function toast(t) {
+    document.querySelectorAll('.htoast').forEach(x => x.remove()); const d = document.createElement('div'); d.className = 'htoast'; d.innerHTML = icon('check', 18) + t; document.body.append(d); setTimeout(() => d.remove(), 2600); }
 
   // ---------- router ----------
   function render() {
@@ -114,14 +152,21 @@ const HC = (() => {
     document.title = (cur === 'h01' ? '' : p.title + ' · ') + 'BeaHub Help Centre';
     document.body.classList.toggle('is-home', cur === 'h01');
     $('#hc').innerHTML = top() + (cur === 'h01' ? home() : guide(p));
-    search(false); menu(false); scrollTo(0, 0); spy();
-    const a = document.querySelector('.hn a.on'); if (a) a.scrollIntoView({ block: 'center' });
+    search(false); menu(false); scrollTo(0, 0); spy(); reveal();
+    const a = document.querySelector('.hgrid>.hn a.on'), nv = a && a.closest('.hn'); if (nv) nv.scrollTop = a.offsetTop - nv.clientHeight / 2;
   }
+  function reveal() {
+    const els = document.querySelectorAll('.rv'); if (!els.length) return;
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach(e => e.classList.add('in')); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -40px 0px' });
+    els.forEach((e, i) => { e.style.setProperty('--d', (i % 4) * 70 + 'ms'); io.observe(e); });
+  }
+  let spyFn = null;
   function spy() {
     const links = [...document.querySelectorAll('.htoc a[data-to]:not(.htoc-top)')]; if (!links.length) return;
     const hs = links.map(a => document.getElementById(a.dataset.to)).filter(Boolean);
     const on = () => { let k = 0; hs.forEach((h, i) => { if (h.getBoundingClientRect().top < 140) k = i; }); links.forEach((a, i) => a.classList.toggle('on', i === k)); };
-    removeEventListener('scroll', HC._spy); HC._spy = on; addEventListener('scroll', on, { passive: true }); on();
+    removeEventListener('scroll', spyFn); spyFn = on; addEventListener('scroll', on, { passive: true }); on();
   }
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-act],[data-to],[data-h]'); if (!t) return;
@@ -130,6 +175,7 @@ const HC = (() => {
     const a = t.dataset.act;
     if (a === 'search') search(true); else if (a === 'qclose') search(false);
     else if (a === 'menu') menu(true); else if (a === 'mclose') menu(false);
+    else if (a === 'copy') { try { navigator.clipboard.writeText(t.dataset.v); } catch (err) {} toast('Email address copied'); }
     else if (a === 'fb') { t.parentNode.innerHTML = `<span class="hfb-ok">${icon('heart', 18)}Thanks — your feedback helps us improve these guides.</span>`; }
   });
   addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); search(true); } if (e.key === 'Escape') { search(false); menu(false); } });
