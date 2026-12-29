@@ -8080,3 +8080,10 @@ html body.tab .view :is(.op-card,.rv-post,.pmx-list,.lx-card.acts,.vx-act):not([
 /* C53 on iPad portrait: the reward on the left, the points and the button on the right */
 html body.tport .dtwo .view .rd2.dpair>.dcol:last-child:not(#_a):not(#_b):not(#_c){grid-column:2!important;grid-row:1!important}
 html body.tab .cf-rows>.rv-in:not(#_a):not(#_b){margin-inline:-16px}
+/* ===== header like iOS 26 (Triet 29 Dec: "sao thanh header này vẫn có nền … kéo lên nó trong suốt"): no bar and no line; what scrolls under melts away softly towards the top. Shared by the customer and staff apps ===== */
+html body .main.gh.scrolled>.top:not(#_hd){background:none!important;border-bottom-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.main.gh>.top::before,.smain>.stop::before{content:"";position:absolute;inset:0 0 -30px;z-index:-1;pointer-events:none;opacity:0;transition:opacity .25s ease;
+  /* measured from the bottom, so the title always sits on the clear part whatever the header's height */
+  background:linear-gradient(color-mix(in srgb,var(--bg) 94%,transparent),color-mix(in srgb,var(--bg) 84%,transparent) calc(100% - 38px),color-mix(in srgb,var(--bg) 40%,transparent) calc(100% - 16px),transparent);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);-webkit-mask:linear-gradient(#000 calc(100% - 34px),transparent);mask:linear-gradient(#000 calc(100% - 34px),transparent)}
+.main.gh.scrolled>.top::before,.smain.scrolled>.stop::before{opacity:1}

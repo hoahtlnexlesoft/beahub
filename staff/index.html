@@ -267,6 +267,9 @@ html body .ss .stop .ibtn:not(#_ss){width:44px;height:44px;border-radius:50%;bor
 /* s04: the week's bars fill their card */
 @container (min-width:641px){html body .screen .ck-r>.xvc:last-child:not(#_st){grid-template-rows:auto minmax(0,1fr) auto;align-content:stretch}.ck-r .wb>div{grid-template-rows:auto minmax(120px,1fr) auto}.ck-r .wb span{height:100%}}
 @container (max-width:640px){.v2{grid-template-columns:minmax(0,1fr)}.v2-l{display:contents}.v2-c{order:-1}.v2>.vh{order:-2}.vh p{font-size:14px}}
+/* the header has no bar: the page scrolls beneath it (look in css/app.css) */
+html body .ss .smain>.stop:not(#_ss){position:absolute;left:0;right:0;top:0;z-index:5;pointer-events:none}.smain>.stop>*{pointer-events:auto}
+html body .ss .smain>.sview:not(#_ss){padding-top:calc(var(--hh,66px) + 14px)!important;scroll-padding-top:var(--hh,66px)}
 /* care-note boxes keep their own padding (a shared card rule sets list items to padding-top:0) */
 html body .cs>li:not(#_cs){padding:12px 14px!important;align-items:flex-start}
 /* iPhone Duo open (about 890 x 626): same layout as iPad landscape, drawn at 86% like the customer app on Duo open */
