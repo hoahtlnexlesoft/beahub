@@ -8188,3 +8188,12 @@ html body .top .hd-ac .ibtn:not(#_hd) .dot{top:11px;right:9px}html body .top .hd
 html body .top .hd-ac .ibtn:not(#_hd):hover svg.i{opacity:.7}
 html body .main.gh.scrolled>.top .hd-ac{background:rgb(255 255 255/.9);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);box-shadow:0 8px 20px -10px rgb(43 26 43/.45),inset 0 0 0 1px rgb(255 255 255/.7)}
 @media (min-width:901px){body:not(.duo) .shell .top>.hd-ac{display:none}}
+
+/* S12 shift PIN card: room above the steps and below "Forgot your PIN?" */
+html body .ss .card.cp-c:not(#_c){padding:26px 20px 22px!important}
+html body .ss .cp-c .cp:not(#_c){gap:16px}
+html body .ss .cp-c .cp>.link:last-child{margin-top:2px;min-height:44px}
+
+/* S13: the device list gets more room; both cards the same height */
+@container (min-width:901px){html body .ss .lx-sec>.lx-2:not(#_s){grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:stretch}}
+html body .ss .lx-sec>.lx-2>.card:not(#_s){height:100%}
