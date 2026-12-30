@@ -8820,3 +8820,6 @@ html.sduo body .ss .ts3 .ts-leg small:not(#_t5){white-space:nowrap}
   html:not(.sduo) body .ss .sw2>.lx:has(>.lx-hero)>:not(.lx-hero):not(#_x){grid-column:2!important;margin:0 0 20px!important;width:auto;max-width:none}
   html:not(.sduo) body .ss .sw2>.lx:has(>.lx-hero)>:last-child:not(.lx-hero):not(#_x){margin-bottom:0!important}
 }
+/* S07 on tablets: the yearly chart is short enough that the page ends above the floating menu (Triet 30 Dec) */
+@media (min-width:760px){html:not(.sduo) body .ss .sw2>section.pay+.pay2 .wb.pb:not(#_p){height:auto!important;min-height:0!important}html:not(.sduo) body .ss .sw2>section.pay+.pay2 .wb.pb>div>span:not(#_p){height:150px!important}html:not(.sduo) body .ss .sw2>section.pay+.pay2 .wb.pb>div:not(#_p){height:auto!important}}
+html.sduo body .ss .pay2 .wb.pb:not(#_p){height:150px!important;min-height:0!important}
