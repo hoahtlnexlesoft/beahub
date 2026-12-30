@@ -8647,3 +8647,5 @@ html.sduo body .ss .sview:not(#_d):not(#_d2){padding-bottom:20px!important}
 /* Duo rail: 6px around the selected capsule on every side (top equals left and right) */
 html.sduo .sdr .sdr-t:not(#_r2):not(#_r3){padding:6px!important}
 html.sduo .sdr .sdr-t:not(#_r2):not(#_r3):not(#_r4){padding:5px 6px!important}
+/* Page title sits on the same middle line as the logo when there is no crumb under it (Triet 30 Dec) */
+.ss header.stop .ttl:not(#_t1){display:flex!important;flex-direction:column;justify-content:center}
