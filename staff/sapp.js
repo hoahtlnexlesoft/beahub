@@ -83,7 +83,9 @@
   const native = matchMedia('(pointer: coarse)').matches && !/frame=1/.test(location.search) || /frame=0/.test(location.search);
   if (native) document.body.classList.add('native');
   // iPhone Duo open: the iPad landscape page, scaled down, with the menu down the right edge like the customer app (Triet 29 Dec)
-  { const dq = matchMedia('(min-width:860px) and (max-width:960px) and (max-height:700px)'), dset = () => document.documentElement.classList.toggle('sduo', native && (/[?&]duo=1/.test(location.search) || dq.matches)); dset(); dq.addEventListener?.('change', dset); }
+  { const dq = matchMedia('(min-width:860px) and (max-width:960px) and (max-height:700px)'), dset = () => document.documentElement.classList.toggle('sduo', native && innerWidth >= 760 && (/[?&]duo=1/.test(location.search) || dq.matches)); dset(); dq.addEventListener?.('change', dset);
+    // the viewer folds the Duo in place without reloading, so the duo=1 page must drop the two-column layout when the screen narrows to the outer display, and bring it back on unfold (Triet 30 Dec)
+    let was = document.documentElement.classList.contains('sduo'); addEventListener('resize', () => { dset(); const now = document.documentElement.classList.contains('sduo'); if (now !== was && cur) { was = now; render(cur, false); } }); }
   { const m = location.search.match(/[?&]sat=(\d+)/); if (m) document.body.style.setProperty('--sat', m[1] + 'px'); }
   function fit() {
     if (native) return;
