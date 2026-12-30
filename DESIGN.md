@@ -39,25 +39,22 @@ names, serif figures, one pink accent, almost no decoration.*
 
 ### Colour roles
 
-| Role | Token | Light | Dark | Use |
-|---|---|---|---|---|
-| Canvas | `--bg` | `#F7F3EF` | `#121014` | Page background |
-| Card | `--surf` | `#FFFFFF` | `#1C191E` | Cards, sheets (value step to canvas 1.10:1) |
-| Card alt | `--surf2` | `#F2ECE8` | `#262128` | Nested inner panels, chips idle |
-| Border | `--line` / `--hair` / `--div` | `#EAE3DE` / `#E7E1DB` / `#F2EDE9` | — | Card border / hairline / list divider |
-| Ink | `--ink` | `#1E1A1F` | `#F4EFF1` | Body and headings |
-| Muted | `--mut` | `#6B646D` | `#A9A1AB` | Secondary text |
-| **Primary** | `--rose` | `#CE3A7A` | `#EC5C97` | Brand accent: active tab tint, selected states, badges, links. Primary buttons use the logo pink — see Components. |
-| Primary ink | `--rink` | `#B4245F` | `#F27EAD` | **Pink text on any pink tint** |
-| Primary soft | `--rsoft` | `#FBEAF1` | `#3A1F2C` | Selected option fill, focus halo |
-| Logo green | `--leaf` | `#7BB441` | — | Success dots, check fills, icons. **Never text** |
-| Link / success text | `--link` | `#3F6E1C` | `#A2D46D` | Green text and links |
-| Selected | `--plum` / `--plum2` | `#2B1A2B` / `#3D2540` | — | Selected day/slot, dark hero cards |
-| Premium | `--gold` (alias `--champ`) | `#84602F` | `#D6B08A` | Tier badge, eyebrows on cards |
-| Warning / Error | `--warn` / `--bad` (+ `-soft`) | `#A85A00` / `#B3261E` | — | States only |
+**24 names, 22 colours, nothing else (Triet 30 Dec: "gom các màu lại để dùng ít nhất có thể, để devs có thể apply vô"; it was 350 on screen).**
+Source: `css/palette.css`. From it, `python3 tools/palette.py --export` writes `tokens.json`, `flutter/beahub/lib/core/palette.dart` (`P.brand`) and the page `/colors` for devs. Light mode only: no dark values.
 
-Brand logo colours for reference: pink `#DC3B7F`, green `#7BB441`. `#DC3B7F` gives 4.1:1 with white,
-so buttons use the slightly deeper `#CE3A7A`.
+| Group | Names (`--c-…`) |
+|---|---|
+| Client, changes per salon | `brand` `#DC3B7F`, `brand-ink` `#B4245F`, `brand-light` `#F5A9CA`, `brand-soft` `#FBEAF1`, `second` `#7BB441`, `second-ink` `#467A22` |
+| Neutral | `white`, `canvas` `#F8F6F7`, `fill` `#F0EDEF`, `line` `#E6E1E4`, `grey` `#CFC8CD`, `ink-2` `#6B646D`, `ink` `#1E1A1F`, `night-2` `#2A2029`, `night` `#120D12` |
+| Status | `success` / `-ink` / `-soft` (same values as second), `warning` `#A85A00` / `-soft` `#FDF1E2`, `error` `#B3261E` / `-soft` `#FCEBEA`, `gold` `#D0A860` / `-ink` `#7A5A2A` |
+
+- Write `var(--c-name)`, never a hex. See-through: `rgb(from var(--c-ink) r g b/.12)`; white glass `rgb(255 255 255/.12)`. Gradients run between these names.
+- A stray hex: `python3 tools/palette.py` snaps it to the nearest name. The pre-push hook stops a push with colours outside the palette.
+- `second` is a choice the customer made (chip, date, time); `success` is a status. Same green for BeaHub, different for a client.
+- Text on light uses the `-ink` names; small white figures sit on `brand-ink` (6:1), not `brand` (4.2:1).
+- The old names (`--rose`, `--ink`, `--leaf`, …) still work and point at the palette. New code uses `--c-` names.
+- Artwork keeps its own colours: photos, drawings, logos (Google, Visa), the salon logo. A CSS line that is artwork carries the comment `palette:keep`.
+- Flutter: `core/tokens.dart` points at `P`; the screens still hold about 150 hand-written colours to replace.
 
 ### Type
 

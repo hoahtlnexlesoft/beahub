@@ -77,9 +77,9 @@ const ccArt = (k, id) => { const t = CC_T[k]; return `<svg class="cc-art" viewBo
   <g filter="url(#${id}f2)"><path d="M40 230C120 190 170 120 240 90S330 60 380 70L380 140C320 130 270 150 220 190S150 240 110 250Z" fill="#000" fill-opacity="${k === 'gold' ? '.12' : '.28'}"/></g>
   <g filter="url(#${id}f)"><path d="M-10 210C90 180 140 110 210 70S310 20 370 10L370 44C310 52 260 78 220 118S130 210 60 230Z" fill="url(#${id}s)"/>
   <path d="M120 240C180 200 220 150 270 128S340 110 380 112L380 128C340 130 300 144 266 170S210 230 170 250Z" fill="url(#${id}s)" opacity=".7"/></g></svg>`; };
-const ccChip = `<svg class="cc-chip" viewBox="0 0 46 34" aria-hidden="true"><defs><linearGradient id="ccg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7E3A6"/><stop offset=".45" stop-color="#D7AE58"/><stop offset=".7" stop-color="#F2D58C"/><stop offset="1" stop-color="#B88A3A"/></linearGradient></defs>
+const ccChip = `<svg class="cc-chip" viewBox="0 0 46 34" aria-hidden="true"><defs><linearGradient id="ccg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7E3A6"/><stop offset=".45" stop-color="var(--c-gold)"/><stop offset=".7" stop-color="#F2D58C"/><stop offset="1" stop-color="#B88A3A"/></linearGradient></defs>
   <rect x=".5" y=".5" width="45" height="33" rx="6.5" fill="url(#ccg)" stroke="#9C7430" stroke-opacity=".5"/>
-  <g fill="none" stroke="#8C6526" stroke-opacity=".55" stroke-width=".9"><path d="M0 11.5h14M0 22.5h14M32 11.5h14M32 22.5h14M14 0v34M32 0v34"/><rect x="14" y="8" width="18" height="18" rx="4"/></g></svg>`;
+  <g fill="none" stroke="var(--c-gold-ink)" stroke-opacity=".55" stroke-width=".9"><path d="M0 11.5h14M0 22.5h14M32 11.5h14M32 22.5h14M14 0v34M32 0v34"/><rect x="14" y="8" width="18" height="18" rx="4"/></g></svg>`;
 const cardVis = (brand, last, exp, theme, def, more = '') => { const id = 'cc' + last; return `<div class="cc2 cc2-${theme}">${ccArt(theme, id)}${ART.globe({ cls: 'cc2-globe', r: 1.7, step: 6.5, tilt: -18 })}
   <div class="cc2-top"><b class="cc2-brand">${brand}</b><span class="cc2-tr">${def ? '<span class="cc2-pill"><i></i>Default</span>' : ''}${more}</span></div>${ccChip}
   <div class="cc2-num"><span>••••</span>${last}</div><div class="cc2-foot"><span>Sarah Johnson</span><span><small>Exp</small>${exp}</span></div></div>`; };

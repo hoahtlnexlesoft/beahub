@@ -32,7 +32,9 @@ if os.path.isdir(SRC+'/help'):
     s=open(SRC+'/help/index.html').read(); s=FAV.sub('',s)
     s=re.sub(r'(href|src)="/(css|js|assets)/', r'\1="../\2/', s)
     put('help/index.html', s)
-s=open(SRC+'/index.html').read(); s=FAV.sub('',s)
+if os.path.isdir(SRC+'/colors'):
+    put('colors/index.html', re.sub(r'(href|src)="/(css|js|assets)/', r'\1="../\2/', open(SRC+'/colors/index.html').read()))
+s=open(SRC+'/index.html').read(); s=FAV.sub('',s).replace('href="/colors"','href="colors/index.html"')
 s=re.sub(r'(href|src)="/(css|js|assets)/', r'\1="\2/', s).replace('href="/app"','href="app/index.html"')
 s=re.sub(r"([`'\"])/app(?=[?#`'\"/])/?", r"\1app/index.html", s)
 s=re.sub(r"([`'\"])/staff(?=[?#`'\"/])/?", r"\1staff/index.html", s)

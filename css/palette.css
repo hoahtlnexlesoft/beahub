@@ -1,0 +1,39 @@
+/* ===== BeaHub palette: the only colours in the app (Triet 30 Dec). Light mode only. =====
+   Write var(--c-name), never a hex. A see-through colour: rgb(from var(--c-ink) r g b/.12). White glass: rgb(255 255 255/.12).
+   Shades in a gradient come from these names too. After a change here: python3 tools/palette.py --export
+   (writes tokens.json, the Flutter palette and the colour page). */
+/* == Client: change these for each salon */
+:root{
+  --c-brand:#DC3B7F;         /* Main buttons, count of a step, progress, switches on */
+  --c-brand-ink:#B4245F;     /* Brand as text or icon on a light ground, count badges, pressed button */
+  --c-brand-light:#F5A9CA;   /* Brand as text on a dark ground, soft half of an active icon */
+  --c-brand-soft:#FBEAF1;    /* Tint behind brand text and icons */
+}
+:root,.second-brand{
+  --c-second:#7BB441;        /* Chosen chip, date and time, raised tab button, add button */
+  --c-second-ink:#467A22;    /* Dark end of those, second brand as text */
+}
+/* == Neutral: the same for every salon */
+:root{
+  --c-white:#FFFFFF;         /* Cards, bars, sheets, text on colour */
+  --c-canvas:#F8F6F7;        /* Page */
+  --c-fill:#F0EDEF;          /* Fields, quiet buttons, tiles inside a card */
+  --c-line:#E6E1E4;          /* Borders and dividers */
+  --c-grey:#CFC8CD;          /* Disabled, soft half of a grey icon */
+  --c-ink-2:#6B646D;         /* Secondary text */
+  --c-ink:#1E1A1F;           /* Text */
+  --c-night-2:#2A2029;       /* Dark card, light end */
+  --c-night:#120D12;         /* Dark card, dark end */
+}
+/* == Status: the same for every salon */
+:root{
+  --c-success:#7BB441;       /* Done, open, paid: dots and check marks */
+  --c-success-ink:#467A22;   /* Success as text or icon */
+  --c-success-soft:#EDF5E4;  /* Success tint */
+  --c-warning:#A85A00;       /* To pay, low stock: text and icon */
+  --c-warning-soft:#FDF1E2;  /* Warning tint */
+  --c-error:#B3261E;         /* Errors, allergies, cancel: text, icon, button */
+  --c-error-soft:#FCEBEA;    /* Error tint */
+  --c-gold:#D0A860;          /* Stars, points, VIP */
+  --c-gold-ink:#7A5A2A;      /* Gold as text */
+}

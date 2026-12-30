@@ -9,22 +9,22 @@ const NOW = 9 * 60 + 41; // 9:41 AM
 const T = (h, m = 0) => h * 60 + m;
 const hm = m => { const h = Math.floor(m / 60), mm = m % 60; return `${(h + 11) % 12 + 1}:${String(mm).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
 const CL = [
-  ['sj', 'Sarah Johnson', '(604) 555-0101', 'VIP', 1240, 4, 392, '28 Mar', 'Prefers a quiet visit. Patch test done 28 Mar.', '#D6377A'],
+  ['sj', 'Sarah Johnson', '(604) 555-0101', 'VIP', 1240, 4, 392, '28 Mar', 'Prefers a quiet visit. Patch test done 28 Mar.', '#DC3B7F'],
   ['lt', 'Linh Tran', '(604) 555-0142', '', 310, 9, 812, '7 Mar', 'Likes a cooler tone. Allergic to lavender oil.', '#7BB441'],
-  ['oc', 'Olivia Chen', '(604) 555-0177', 'New', 0, 0, 0, '—', 'First visit — booked through the app.', '#A47A52'],
-  ['hp', 'Hannah Park', '(604) 555-0193', '', 520, 6, 640, '14 Feb', 'Bring reference photos (in app).', '#5A3A57'],
+  ['oc', 'Olivia Chen', '(604) 555-0177', 'New', 0, 0, 0, '—', 'First visit — booked through the app.', '#7A5A2A'],
+  ['hp', 'Hannah Park', '(604) 555-0193', '', 520, 6, 640, '14 Feb', 'Bring reference photos (in app).', '#6B646D'],
   ['ml', 'Mia Lopez', '(604) 555-0118', '', 140, 2, 130, '30 Jan', '', '#B4245F'],
   ['gk', 'Grace Kim', '(604) 555-0126', 'VIP', 980, 12, 1460, '21 Mar', 'Sensitive scalp — use the gentle line.', '#3C7414'],
   ['np', 'Noah Patel', '(604) 555-0161', '', 75, 3, 195, '2 Mar', '', '#8C6A3B'],
-  ['an', 'Ava Nguyen', '(604) 555-0135', '', 220, 4, 470, '9 Feb', 'Prefers Vietnamese-speaking staff when possible.', '#D6377A'],
+  ['an', 'Ava Nguyen', '(604) 555-0135', '', 220, 4, 470, '9 Feb', 'Prefers Vietnamese-speaking staff when possible.', '#DC3B7F'],
   ['cm', 'Chloe Martin', '(604) 555-0154', '', 405, 7, 690, 'Today', '', '#7BB441'],
-  ['ew', 'Emma Wilson', '(604) 555-0189', '', 260, 5, 540, '18 Mar', 'Medium pressure. Warm the table.', '#A47A52'],
-  ['za', 'Zoe Adams', '(604) 555-0107', 'New', 0, 0, 0, '—', '', '#5A3A57'],
+  ['ew', 'Emma Wilson', '(604) 555-0189', '', 260, 5, 540, '18 Mar', 'Medium pressure. Warm the table.', '#7A5A2A'],
+  ['za', 'Zoe Adams', '(604) 555-0107', 'New', 0, 0, 0, '—', '', '#6B646D'],
   ['lb', 'Lily Brown', '(604) 555-0112', '', 330, 6, 610, '1 Mar', '', '#B4245F'],
   ['jl', 'James Lee', '(604) 555-0147', '', 60, 2, 70, '6 Feb', '', '#3C7414'],
   ['et', 'Ethan Wong', '(604) 555-0170', '', 95, 3, 195, '12 Mar', '', '#8C6A3B'],
-  ['ls', 'Lucas Silva', '(604) 555-0131', '', 40, 1, 35, '20 Mar', '', '#D6377A'],
-  ['oc2', 'Owen Clark', '(604) 555-0199', '', 120, 4, 140, '15 Mar', '', '#5A3A57'],
+  ['ls', 'Lucas Silva', '(604) 555-0131', '', 40, 1, 35, '20 Mar', '', '#DC3B7F'],
+  ['oc2', 'Owen Clark', '(604) 555-0199', '', 120, 4, 140, '15 Mar', '', '#6B646D'],
   ['rg', 'Ruby Green', '(604) 555-0184', '', 180, 5, 385, 'Today', '', '#B4245F']
 ].map(([id, name, phone, tag, pts, visits, spent, last, note, col]) => ({ id, name, phone, tag, pts, visits, spent, last, note, col }));
 const cl = id => CL.find(c => c.id === id);

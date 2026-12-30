@@ -1,39 +1,42 @@
 // BeaHub design tokens — mirrors DESIGN.md / css/app.css (theme "th-brand": logo colours).
 import 'package:flutter/material.dart';
+import 'palette.dart';
+export 'palette.dart';
 
+/// Old names, all pointing at the palette. New code uses P directly.
 class C {
-  static const bg = Color(0xFFF6F6F7);
-  static const surf = Color(0xFFFFFFFF);
-  static const surf2 = Color(0xFFF1F1F3);
-  static const line = Color(0xFFE8E8EB);
-  static const hair = Color(0xFFE7E1DB);
-  static const div = Color(0xFFF2EDE9);
-  static const ink = Color(0xFF1E1A1F);
-  static const mut = Color(0xFF6B646D);
-  static const rose = Color(0xFFCE3A7A);
-  static const rink = Color(0xFFB4245F);
-  static const rsoft = Color(0xFFFBEAF1);
-  static const logoPink = Color(0xFFDC3B7F);
-  static const leaf = Color(0xFF7BB441);
-  static const lsoft = Color(0xFFEDF5E4);
-  static const link = Color(0xFF3F6E1C);
-  static const plum = Color(0xFF4A1233);
-  static const plum2 = Color(0xFF6B1B49);
-  static const night = Color(0xFF1C1218);
-  static const gold = Color(0xFF4C8528);
-  static const champ = Color(0xFFB08A4E);
-  static const warn = Color(0xFFA85A00);
-  static const warnSoft = Color(0xFFFFF4E5);
-  static const bad = Color(0xFFB3261E);
-  static const badSoft = Color(0xFFFCE8E6);
-  static const okSoft = Color(0xFFE8F3DC);
+  static const bg = P.canvas;
+  static const surf = P.white;
+  static const surf2 = P.fill;
+  static const line = P.line;
+  static const hair = P.line;
+  static const div = P.line;
+  static const ink = P.ink;
+  static const mut = P.ink2;
+  static const rose = P.brand;
+  static const rink = P.brandInk;
+  static const rsoft = P.brandSoft;
+  static const logoPink = P.brand;
+  static const leaf = P.success;
+  static const lsoft = P.successSoft;
+  static const link = P.successInk;
+  static const plum = P.night2;
+  static const plum2 = P.night2;
+  static const night = P.night;
+  static const gold = P.goldInk;
+  static const champ = P.gold;
+  static const warn = P.warning;
+  static const warnSoft = P.warningSoft;
+  static const bad = P.error;
+  static const badSoft = P.errorSoft;
+  static const okSoft = P.successSoft;
 }
 
 /// Primary button gradient (pink, with the satin swoosh drawn on top).
 const kBtnGradient = LinearGradient(
   begin: Alignment(-1, -0.2),
   end: Alignment(1, 0.2),
-  colors: [Color(0xFFE65A95), Color(0xFFDC3B7F), Color(0xFFC22E6C)],
+  colors: [P.brand, P.brand, P.brandInk],
   stops: [0, .45, 1],
 );
 
@@ -41,7 +44,7 @@ const kBtnGradient = LinearGradient(
 const kOrb = RadialGradient(
   center: Alignment(-0.36, -0.76),
   radius: 1.2,
-  colors: [Color(0xFF8CC456), Color(0xFF7BB441), Color(0xFF62992F), Color(0xFF4E8126)],
+  colors: [P.second, P.second, P.second, P.secondInk],
   stops: [0, .38, .72, 1],
 );
 

@@ -3,6 +3,7 @@
 # The check takes over a minute and several chats push at once, so a change that passed is remembered by its patch-id:
 # after a rebase onto someone else's push, the same change goes out without measuring everything again.
 cd "$(git rev-parse --show-toplevel)" || exit 1
+python3 tools/palette.py --check || { echo "Colours: only the palette in css/palette.css. Run: python3 tools/palette.py, look at the result, commit, push again."; exit 1; }
 seen="$(git rev-parse --git-dir)/gap-ok"; id=$(git diff origin/main...HEAD -- app css js staff index.html | git patch-id --stable | cut -d' ' -f1)
 [ -n "$id" ] && grep -qx "$id" "$seen" 2>/dev/null && { echo "gap check: this change already passed"; exit 0; }
 tools/check.sh --gaps && { [ -n "$id" ] && echo "$id" >> "$seen"; exit 0; }

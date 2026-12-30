@@ -51,7 +51,7 @@
     const c = map(F, +r, +g, +b); return c ? fn + c[0] + s1 + c[1] + s2 + c[2] : all; });
   const conv = s => paint(ONE, s);
   // rules where green is the brand, not a status: the brand layer, chosen options and progress steps
-  const SECOND = /th-brand|(chip|date|slot|opt|row|of4-v|ship-t|tab|nav|mid)\b[^,{]*\.on\b|(bk|od)-steps|\.pi-(glow|pat|hero|sp)/;
+  const SECOND = /th-brand|second-brand|(chip|date|slot|opt|row|of4-v|ship-t|tab|nav|mid)\b[^,{]*\.on\b|(bk|od)-steps|\.pi-(glow|pat|hero|sp)/;
   const sheet = s => conv(s.replace(/([^{}]*)\{([^{}]*)\}/g, (all, sel, b) => SECOND.test(sel) ? `${sel}{${paint(TWO, b)}}` : all));
   api.color = conv; api.hex = hex;
   // drawn pictures in the brand pink (the gift box and silk on the gift card): <img data-brand="x,y,w,h …"> is repainted pixel by pixel with the

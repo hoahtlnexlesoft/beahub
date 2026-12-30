@@ -225,7 +225,7 @@ screen('c14', G2, 'Service details', {
     ${(() => { const all = D.staff.filter(x => x.skills.includes(s.cat) || s.cat === 'Combo'), shown = all.slice(0, 3);
       if (!shown.length) return `<section class="sec">${sech('Your specialist', null)}<button class="lx-anysp" data-act="bookSvc:${s.id}">
         <span class="lx-anyav">${D.staff.slice(0, 3).map(x => `<span>${ART.portrait(x.p)}</span>`).join('')}<i>${ic('spark', 16)}</i></span>
-        <span class="lx-rt"><span class="lx-ey" style="color:#D8C4D2">Any available specialist</span><b>We'll match you with the right hands</b><span>Your ${s.cat.toLowerCase()} specialist is confirmed with your booking, based on who's free at your time.</span></span>
+        <span class="lx-rt"><span class="lx-ey" style="color:var(--c-grey)">Any available specialist</span><b>We'll match you with the right hands</b><span>Your ${s.cat.toLowerCase()} specialist is confirmed with your booking, based on who's free at your time.</span></span>
         <span class="lx-anygo">${ic('arrow', 18)}</span></button></section>`;
       return `<section class="sec">${sech(shown.length > 1 ? 'Your specialists' : 'Your specialist', all.length > shown.length ? 'c16' : null)}<div class="${shown.length <= 2 ? 'lx-sp2' : 'g4 hm3-row'}">${shown.map(x => staffCard(x)).join('')}</div></section>`; })()}
     <section class="sec">${sech('Reviews', null)}${quote2(lxQuote(s.cat === 'Color' ? 'Always leave feeling amazing. Emily listened to what I wanted and the colour still looks good six weeks later.' : `Always leave feeling amazing. They listened to exactly what I wanted for my ${s.name.toLowerCase()} — calm, careful and on time.`, 'Sarah J. · verified visit'), lxQuote('Easy to book, seated on time, and nobody rushed me. I left with a plan for my next visit.', 'Hannah K. · verified visit'))}</section>
@@ -259,7 +259,7 @@ screen('c16', G2, 'Our team', {
     <div class="between" style="flex-wrap:wrap;gap:12px"><div class="col lx-pagehead" style="gap:4px"><span class="lx-ey">${t === 'Our team' ? 'Everyone at Downtown' : 'People who know you'}</span><h1 style="font-size:34px">${t === 'Our team' ? 'The hands you trust.' : 'Your team'}</h1></div>${seg(['Your team', 'Our team'], 'team', 'Our team')}</div>
     <p class="mut" style="margin:-8px 0 0">${t === 'Our team' ? 'Everyone at this salon. Choose one, or let us match you with the best available.' : 'People who know you — specialists from your past visits.'}</p>
     <div class="between" style="flex-wrap:wrap;gap:12px">${chips(['All', 'Hair', 'Color', 'Skin', 'Nails', 'Grooming'], 'team', 'All')}<label class="sbox" style="display:flex">${ic('search', 18)}<input placeholder="Search the team" aria-label="Search the team"></label></div>
-    <button class="lx-anysp" data-act="anyStaff"><span class="lx-anyav">${D.staff.slice(0, 3).map(x => `<span>${ART.portrait(x.p)}</span>`).join('')}<i>${ic('spark', 16)}</i></span><span class="lx-rt"><span class="lx-ey" style="color:#D8C4D2">Easiest</span><b>Any available specialist</b><span>We'll match you with the best person free at your time.</span></span><span class="lx-anygo">${ic('arrow', 18)}</span></button>
+    <button class="lx-anysp" data-act="anyStaff"><span class="lx-anyav">${D.staff.slice(0, 3).map(x => `<span>${ART.portrait(x.p)}</span>`).join('')}<i>${ic('spark', 16)}</i></span><span class="lx-rt"><span class="lx-ey" style="color:var(--c-grey)">Easiest</span><b>Any available specialist</b><span>We'll match you with the best person free at your time.</span></span><span class="lx-anygo">${ic('arrow', 18)}</span></button>
     <div class="tm-all">${list.map((s, i) => i ? staffCard(s) : staffCard(s).replace(/^(\s*<\w+)/, '$1 data-duo-right')).join('')}</div>
     ${list.length ? '' : empty('user', 'No one with that skill', 'Try another category, or choose Any staff.')}</div>`;
   }
@@ -388,13 +388,13 @@ ACT.maps = (id, from) => {
 };
 
 const GIFT3D = `<svg viewBox="0 0 260 240" width="100%" height="100%"><defs>
-<linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4DCE7"/></linearGradient>
-<linearGradient id="gs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F7E4EC"/><stop offset="1" stop-color="#E8C2D3"/></linearGradient>
-<linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F8E6EE"/></linearGradient>
-<linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F08DB6"/><stop offset=".6" stop-color="#D6457F"/><stop offset="1" stop-color="#B92E66"/></linearGradient>
-<radialGradient id="gsh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#B4245F" stop-opacity=".25"/><stop offset="1" stop-color="#B4245F" stop-opacity="0"/></radialGradient></defs>
+<linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--c-white)"/><stop offset="1" stop-color="var(--c-brand-soft)"/></linearGradient>
+<linearGradient id="gs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--c-brand-soft)"/><stop offset="1" stop-color="#E8C2D3"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--c-white)"/><stop offset="1" stop-color="var(--c-brand-soft)"/></linearGradient>
+<linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F08DB6"/><stop offset=".6" stop-color="var(--c-brand)"/><stop offset="1" stop-color="var(--c-brand-ink)"/></linearGradient>
+<radialGradient id="gsh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="var(--c-brand-ink)" stop-opacity=".25"/><stop offset="1" stop-color="var(--c-brand-ink)" stop-opacity="0"/></radialGradient></defs>
 <ellipse cx="140" cy="218" rx="88" ry="14" fill="url(#gsh)"/>
-<path d="M30 150c30-10 50 10 70-6" fill="none" stroke="#E9A9C5" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+<path d="M30 150c30-10 50 10 70-6" fill="none" stroke="var(--c-brand-light)" stroke-width="7" stroke-linecap="round" opacity=".7"/>
 <path d="M200 196c24 4 34-14 52-6" fill="none" stroke="#B9DC92" stroke-width="6" stroke-linecap="round" opacity=".7"/>
 <g transform="rotate(-8 140 140)">
 <path d="M70 108 L200 108 L196 206 Q195 214 186 214 L84 214 Q75 214 74 206 Z" fill="url(#gb)"/>
