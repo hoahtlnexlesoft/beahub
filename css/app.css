@@ -8558,3 +8558,19 @@ html body .si2-r:not(#_c1){scrollbar-width:none;scrollbar-gutter:auto}html body 
 html body .si2-r>.ul:not(#_c1){width:100%;box-sizing:border-box}
 html body .si2-l>svg:not(#_c1):not(#_c2){filter:none!important;box-sizing:content-box;padding:8px 14px;border-radius:999px;background:rgb(255 255 255/.92);box-shadow:0 6px 18px -8px rgb(0 0 0/.45);height:22px!important;width:auto}
 @container (max-width:640px){html body .si2-l .si2-t:not(#_u8){margin-top:22px!important}}
+/* S01 (Triet 30 Dec, round 3): logo in brand colours with no pill, made legible by a darker top of the photo;
+   the line above "Not Emily?" gets room; the PIN block is centred in the sheet with the footer right under it (no pinned footer, no gap) */
+html body .si2-l>svg:not(#_c1):not(#_c2):not(#_c3){background:none!important;padding:0!important;box-shadow:none!important;border-radius:0!important;height:28px!important;filter:drop-shadow(0 1px 3px rgb(0 0 0/.55)) drop-shadow(0 0 10px rgb(0 0 0/.35))!important}
+html body .si2-l .si2-sh:not(#_c3){background:linear-gradient(180deg,rgb(14 8 12/.72) 0,rgb(14 8 12/.25) 32%,rgb(14 8 12/.1) 55%,rgb(14 8 12/.62))!important}
+html body .si2-r .ul-o:not(#_c3):not(#_c4){margin-top:6px!important;padding-top:14px!important}
+html body .si2-r>.ul:not(#_c3){justify-content:center}
+@container (max-width:640px){html body .si2-r .ul-o:not(#_c3):not(#_c4):not(#_c5){margin-top:6px!important}}
+/* S01 on short phones (Duo folded, iPhone SE): a band tall enough for the logo to breathe, the pad a touch smaller to make room */
+@media (max-height:720px){@container (max-width:640px){
+html body .si2-l:not(#_u9){padding:calc(var(--sat,0px) + 24px) 22px 50px!important}
+html body .si2-r .pad:not(#_u9){grid-template-columns:repeat(3,52px)!important;gap:6px 18px!important}
+html body .si2-r .ul-me .av:not(#_u9){width:50px!important;height:50px!important}
+html body .si2-r .ul:not(#_u9){gap:6px!important}
+html body .si2-r .ul-me b:not(#_u9){font-size:20px!important}
+}}
+@container (max-width:640px){html body .si2-l .si2-sh:not(#_c3):not(#_c6){background:linear-gradient(180deg,rgb(14 8 12/.78) 0,rgb(14 8 12/.5) 45%,rgb(14 8 12/.66))!important}}
