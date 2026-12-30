@@ -47,7 +47,7 @@ names, serif figures, one pink accent, almost no decoration.*
 | Border | `--line` / `--hair` / `--div` | `#EAE3DE` / `#E7E1DB` / `#F2EDE9` | — | Card border / hairline / list divider |
 | Ink | `--ink` | `#1E1A1F` | `#F4EFF1` | Body and headings |
 | Muted | `--mut` | `#6B646D` | `#A9A1AB` | Secondary text |
-| **Primary** | `--rose` | `#CE3A7A` | `#EC5C97` | Brand accent: active tab tint, selected states, badges, links. (Primary buttons are plum since 24 Dec — see Components.) |
+| **Primary** | `--rose` | `#CE3A7A` | `#EC5C97` | Brand accent: active tab tint, selected states, badges, links. Primary buttons use the logo pink — see Components. |
 | Primary ink | `--rink` | `#B4245F` | `#F27EAD` | **Pink text on any pink tint** |
 | Primary soft | `--rsoft` | `#FBEAF1` | `#3A1F2C` | Selected option fill, focus halo |
 | Logo green | `--leaf` | `#7BB441` | — | Success dots, check fills, icons. **Never text** |
@@ -95,7 +95,7 @@ so buttons use the slightly deeper `#CE3A7A`.
 
 | Component | Rule |
 |---|---|
-| Primary button | **Plum with one satin fold, exactly as Triet's picture (30 Dec, "giống y chang")**: `--wb-bg` deep plum, lighter at both ends and darker at the bottom; `--fold`, one curved panel that rises from the lower right to the top edge with a bright pink rim. End of `app.css`. White label weight 500, 44 px (40 compact), radius 16. The fold is on every filled button in both apps (dark, glass and red ones use the white `--fold-w`). On dark cards the plum is one step lighter. A client theme uses the client's own colour with the same fold. The fold takes a third of the width, max 130px, so it stays off the label. Do not go back to pink buttons, thin wave lines or a flat fill. **One per screen.** |
+| Primary button | **Logo pink with one satin fold (Triet 30 Dec, 14:32: "button theo màu của logo mà"; replaces the plum of the same afternoon)**: `--wb-bg` runs #EE5596 → #C1266A → #BA2062 → #D23A7C around the logo's #DC3B7F, bright at both ends and darkest at the bottom like the sample ("độ đậm nhạt sắc nét như button mẫu"); `--fold`, one curved panel that rises from the lower right to the top edge with a bright rim. End of `app.css`. White label weight 500, 44 px (40 compact), radius 16. The fold is on every filled button in both apps, takes a third of the width, max 130px, so it stays off the label. A client theme uses the client's own colour with the same fold. Do not go back to plum buttons, thin wave lines or a flat fill. **One per screen.** |
 | Icon button / filled mark | **Plum orb** (Triet's choice, 24 Dec, matched to the Shop tab orb): `--orb` radial `#8A4277 → #5E2150 → #3F1338 → #2C0D27` + `--orb-sh`. Used for the Shop tab orb, product `+`, add-card `+`, selected radios and checks, service toggles, map pins. Never flat `#2B1A2B` or pink. Rewards stamps stay pink. |
 | Secondary button | White surface, 1 px `--line`, ink label. Outline pill on dark cards. |
 | Icon button | 44 × 44, round, white, `--sh`. Duo 38 px visual with a 44 px hit area. |
