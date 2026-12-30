@@ -95,3 +95,8 @@ ACT.qPause = () => { ST.qp = !ST.qp; rerender(); toast(ST.qp ? 'Your turns are p
     return html.slice(0, cut) + `<div class="ck-r">${today}${week}</div></div>`;
   };
 }
+
+// ---------- s06: the correction row becomes the same help card as the payslip (icon tile, title, button) (Triet 30 Dec) ----------
+{ const r0 = SC.s06.render;
+  SC.s06.render = () => r0().replace(/<div class="fix">[\s\S]*?<\/div>\s*$/, `<div class="ts-help"><span class="ts-hb">${bea('confused')}</span><span class="ts-ht"><b>Is a time wrong?</b><small>Your manager can correct it. Tell them the day and the right time.</small></span>${btn('Ask for a correction', { k: 'ghost', sm: true, act: 'fix' })}</div>`);
+}
