@@ -13,9 +13,9 @@ const QLINE = () => {
   const me = ME(), done = qDone().length;
   return [
     { id: 'ps', turns: 2, st: 'free', note: 'Free now' },
-    { id: me, turns: done, st: 'busy', note: 'With Sarah Johnson until 11:30 AM' },
-    { id: 'dk', turns: 2, st: 'busy', note: 'With Ethan Tran until 11:15 AM' },
-    { id: 'ml', turns: 3, st: 'break', note: 'On a break until 12:30 PM' }
+    { id: me, turns: done, st: 'busy', note: 'With Sarah J. · until 11:30' },
+    { id: 'dk', turns: 2, st: 'busy', note: 'With Ethan T. · until 11:15' },
+    { id: 'ml', turns: 3, st: 'break', note: 'On break · back 12:30' }
   ].filter((x, i, l) => l.findIndex(y => y.id === x.id) === i && D.staff.some(s => s.id === x.id));
 };
 const QWAIT = [['Grace Lee', 'Haircut & Blowdry', 6], ['Tom Nguyen', 'Beard trim', 2]];
@@ -67,16 +67,16 @@ Object.assign(SC.s04, { n: 'Queue', title: 'Queue', crumb: 'Walk-in turns · Dow
 SC.s04.render = () => {
   const line = QLINE(), pos = qPos(), done = qDone(), inc = qIncome(), turn = done.length + 1, ahead = line.slice(0, pos - 1), me = line[pos - 1];
   const who = id => id === ME() ? 'You' : stf(id).name;
-  const hero = `<section class="q-h" aria-label="Your place in the queue"><p class="hm-eb"><i></i>Walk-in queue · live</p>
+  // the hero says where you stand; when, after what and how busy sit in one quiet strip; pausing is a small pill, not a second big button (Triet 30 Dec)
+  const hero = `<section class="q-h q-h2${ST.qp ? ' paused' : ''}" aria-label="Your place in the queue"><div class="q-top"><p class="hm-eb"><i></i>${ST.qp ? 'Your turns are paused' : 'Walk-in queue · live'}</p><button class="q-pz" data-act="qPause" aria-pressed="${!!ST.qp}">${ic(ST.qp ? 'refresh' : 'cup', 16)}${ST.qp ? 'Resume' : 'Pause'}</button></div>
     <div class="q-big"><b>${ord(pos)}</b><span><h2>in line for turn ${turn}</h2><p>${ahead.length ? `You are up after ${ahead.map(x => who(x.id)).join(' and ')}`.replace(/\.?$/, '.') : 'You take the next walk-in.'}</p></span></div>
-    <div class="q-box"><span class="q-d"><small>Next turn</small><b>~11:30</b></span><span><b>${me && me.st === 'busy' ? 'After your 10:00 AM booking' : 'As soon as a client walks in'}</b><small>${QWAIT.length} walk-ins waiting · about ${QWAIT[0][2] + 9} min</small></span></div>
-    <div class="hm-b"><button class="btn cka" data-act="qPause">${ic('cup', 18)}${ST.qp ? 'Resume my turns' : 'Pause my turns'}</button></div></section>`;
+    <dl class="q-m"><div><dt>Next turn</dt><dd>~11:30</dd></div><div><dt>After</dt><dd>${me && me.st === 'busy' ? 'Your 10:00 booking' : 'Next walk-in'}</dd></div><div><dt>Waiting</dt><dd>${QWAIT.length} walk-ins · ~${QWAIT[0][2] + 9} min</dd></div></dl></section>`;
   const k = (i, l, v, sub, tone) => `<div class="hm-k ${tone}"><span class="hm-ki">${ic(i, 18)}</span><small>${l}</small><b>${v}</b>${sub ? `<em>${sub}</em>` : ''}</div>`;
   const stats = `<div class="hm-ks">${k('hourglass', 'Your turn', `#${turn}`, `${ord(pos)} in line`, 'rose')}${k('clock', 'Next turn', '~11:30', 'after Priya S.', 'plum')}${k('check', 'Completed', done.length, 'turns today', 'leaf')}${k('wallet', 'Income', money(inc.all).replace('.00', ''), inc.tips ? `incl. ${money(inc.tips).replace('.00', '')} tips` : 'today', 'gold')}</div>`;
   const ln = `<div class="card xvc q-ln"><div class="vc-h"><h3>Line-up</h3><b>${line.length} on shift</b></div><ol>${line.map((x, i) => { const s = stf(x.id); return `<li class="${x.id === ME() ? 'me' : ''}"><span class="q-n">${i + 1}</span>${av(s, 40)}<span class="q-p"><b>${who(x.id)}${x.id === ME() ? '' : ` <small>${s.role}</small>`}</b><small>${x.note}</small></span><span class="q-tn"><b>${x.turns}</b><small>turn${x.turns === 1 ? '' : 's'}</small></span><span class="q-st ${x.st}">${{ free: 'Free', busy: 'Busy', break: 'Break' }[x.st]}</span></li>`; }).join('')}</ol></div>`;
   const wt = `<div class="card xvc q-w"><div class="vc-h"><h3>Waiting</h3><b>${QWAIT.length}</b></div><ul>${QWAIT.map(([n, s, m]) => `<li>${avc({ col: '#B5577F', name: n }, 40)}<span><b>${n}</b><small>${s}</small></span><em>${m} min</em></li>`).join('')}</ul></div>`;
   const cp = `<div class="card xvc q-c"><div class="vc-h"><h3>Completed turns</h3><b>${money(inc.s).replace('.00', '')}</b></div>${done.length ? `<ul>${done.map((a, i) => { const c = cl(a.client); return `<li><span class="q-n">${i + 1}</span><span><b>${c.name}</b><small>${hm(a.start)} · ${items(a)}</small></span><span class="q-am"><b>${money(qPrice(a)).replace('.00', '')}</b>${tag(...(a.st === 'paid' ? ['Paid', 'ok'] : ['To pay', 'warn']))}</span></li>`; }).join('')}</ul><p class="q-tip">${ic('heart', 16)}Tips today <b>${money(inc.tips).replace('.00', '')}</b></p>` : '<p class="mut">Your finished turns show here.</p>'}</div>`;
-  return `<div class="q2"><div class="q-l">${hero}${stats}${cp}</div><div class="q-r">${ln}${wt}</div></div>`;
+  return `<div class="q2"><div class="q-l">${hero}${cp}</div><div class="q-r">${ln}${wt}</div></div>`;
 };
 ACT.qPause = () => { ST.qp = !ST.qp; rerender(); toast(ST.qp ? 'Your turns are paused' : 'You are back in the line-up', ST.qp ? 'Walk-ins go to the next person' : `You are ${ord(qPos())} in line`, ST.qp ? 'cup' : 'check'); };
 

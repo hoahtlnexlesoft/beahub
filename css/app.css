@@ -8727,3 +8727,26 @@ html.sduo body .ss .sdr .sdr-t .sdr-tab.ck-break:not(#_r):not(#_r2)>svg{box-shad
 .ss .xvs-tot{display:flex;align-items:baseline;gap:8px;flex:none}
 .ss .xvs-tot>small{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut,#7A6874)}
 .ss .xvs-tot>em{font-size:17px}
+/* S04 Queue hero, quieter (Triet 30 Dec): eyebrow + small pause pill on one line, the big place, then one hairline strip with when / after / waiting */
+.ss .q-h2 .q-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ss .q-h2 .q-top>.hm-eb{margin:0}
+.ss .q-h2 .q-pz{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px 0 11px;border:0;border-radius:99px;background:rgb(255 255 255/.10);color:rgb(255 255 255/.88);font:600 13px/1 inherit;font-family:inherit;cursor:pointer;transition:background .2s}
+.ss .q-h2 .q-pz:hover{background:rgb(255 255 255/.16)}
+.ss .q-h2 .q-pz:focus-visible{outline:2px solid #D6B08A;outline-offset:2px}
+.ss .q-h2.paused .q-pz{background:#D6B08A;color:#2B1A2B}
+.ss .q-h2.paused .q-big{opacity:.55}
+.ss .q-h2 .q-m{display:grid;grid-template-columns:auto auto 1fr;margin:0;padding-top:14px;border-top:1px solid rgb(255 255 255/.10)}
+.ss .q-h2 .q-m>div{padding:0 16px;min-width:0}
+.ss .q-h2 .q-m>div:first-child{padding-left:0}
+.ss .q-h2 .q-m>div+div{border-left:1px solid rgb(255 255 255/.10)}
+.ss .q-h2 .q-m dt{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#D6B08A;margin-bottom:4px}
+.ss .q-h2 .q-m dd{margin:0;font-size:14px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ss .q-h2 .q-m>div:first-child dd{font-family:"Noto Serif Display",Georgia,serif;font-weight:500;font-size:18px;line-height:1.05}
+@container (max-width:470px){.ss .q-h2 .q-m{grid-template-columns:auto 1fr;row-gap:12px}.ss .q-h2 .q-m>div:nth-child(3){grid-column:1/-1;padding-left:0;border-left:0;padding-top:12px;border-top:1px solid rgb(255 255 255/.10)}}
+/* line-up notes stay on one line */
+.ss .q-ln .q-p>small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.ss .q-ln .q-p{min-width:0}
+/* phones and Duo folded: who is in line matters more than what is done, so Line-up and Waiting come before Completed turns */
+@media (max-width:640px){html:not(.sduo) .ss .q2:not(#_q){display:flex;flex-direction:column;gap:16px}html:not(.sduo) .ss .q2>:is(.q-l,.q-r){display:contents}html:not(.sduo) .ss .q2 .q-c{order:9}}
+@media (max-width:640px){html:not(.sduo) .ss .q2 .card:not(#_q){width:auto;max-width:none;align-self:stretch;margin:0}}
+@media (max-width:640px){html:not(.sduo) .ss .q-h2 .q-m:not(#_q){grid-template-columns:auto 1fr;row-gap:12px}html:not(.sduo) .ss .q-h2 .q-m>div:nth-child(3):not(#_q){grid-column:1/-1;padding-left:0;border-left:0;padding-top:12px;border-top:1px solid rgb(255 255 255/.10)}}
