@@ -8612,3 +8612,10 @@ html body .ss .hm-qt>svg{position:absolute;top:16px;right:14px;color:#BFAFB8}
 html body .ss .hm-qt b{font-size:15px;font-weight:700}
 html body .ss .hm-qt small{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 html body .ss .hm-qs:not(#_q4){gap:16px}@container (min-width:641px){html body .ss .hm-qs:not(#_q4){gap:20px}}
+/* quick action tiles, compact: icon beside the words, no empty space (Triet 30 Dec) */
+html body .ss .hm-qt:not(#_q5){display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px}
+html body .ss .hm-qt .hm-qi:not(#_q5){flex:none;width:40px;height:40px;margin:0}
+html body .ss .hm-qx{display:grid;gap:1px;min-width:0}
+html body .ss .hm-qx b{font-size:14.5px;font-weight:700;line-height:1.2}
+html body .ss .hm-qx small{font-size:12.5px;font-weight:600;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .ss .hm-qt.rose .hm-qx small{color:#C23A72}html body .ss .hm-qt.plum .hm-qx small{color:#6E4A6A}html body .ss .hm-qt.gold .hm-qx small{color:#A8701F}html body .ss .hm-qt.leaf .hm-qx small{color:#4E8A2B}

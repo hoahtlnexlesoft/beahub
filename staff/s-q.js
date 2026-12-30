@@ -49,8 +49,8 @@ function hmAlerts() {
 function hmQuick() {
   // four shortcut tiles that each show something live, 2 x 2 on phones, one row on tablets (Triet 30 Dec)
   const sh = SHEET(ME()).reduce((t, x) => t + x.m, 0) + worked() / 60, slip = SLIPS()[0];
-  const q = [['hourglass', 'Queue', `${ord(qPos())} in line`, 'go', 's04', 'rose'], ['doc', 'Timesheet', `${hrs(sh)} this period`, 'go', 's06', 'plum'], ['receipt', 'Payslips', `$${slip.net.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} · ${slip.p}`, 'go', 's07', 'gold'], ['chat', 'Manager', 'Anna · ask or report', 'act', 'mgr', 'leaf']];
-  return `<div class="hm-qs" aria-label="Quick actions">${q.map(([i, l, sub, k, v, t]) => `<button class="hm-qt ${t}" data-${k}="${v}"><span class="hm-qi">${ic(i, 20)}</span>${ic('right', 16)}<b>${l}</b><small>${sub}</small></button>`).join('')}</div>`;
+  const q = [['hourglass', 'Queue', `${ord(qPos())} in line`, 'go', 's04', 'rose'], ['doc', 'Timesheet', hrs(sh), 'go', 's06', 'plum'], ['receipt', 'Payslips', `$${slip.net.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, 'go', 's07', 'gold'], ['chat', 'Manager', 'Anna', 'act', 'mgr', 'leaf']];
+  return `<div class="hm-qs" aria-label="Quick actions">${q.map(([i, l, sub, k, v, t]) => `<button class="hm-qt ${t}" data-${k}="${v}"><span class="hm-qi">${ic(i, 20)}</span><span class="hm-qx"><b>${l}</b><small>${sub}</small></span></button>`).join('')}</div>`;
 }
 Object.assign(SC.s02, { n: 'Home', title: 'Home', crumb: '' }); // no date line: everything on Home is today; the salon sits on the check-in card (Triet 30 Dec)
 SC.s02.render = () => {
