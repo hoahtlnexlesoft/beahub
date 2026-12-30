@@ -8628,3 +8628,12 @@ html body .ss .dl .dl-r>.dl-s:not(#_l4){align-self:center}
 html body .ss .dl .dl-r>.dl-n>:is(b,span):not(#_l6){margin:0!important;line-height:1.3!important}
 @container (max-width:520px){html body .ss .dl .dl-r:not(#_l7):not(#_l8){row-gap:2px!important;column-gap:10px!important}}
 html body .ss .dl .dl-b .dl-n:not(#_l9){gap:2px!important}html body .ss .dl .dl-b .dl-n>*:not(#_l9){margin:0!important;line-height:1.3!important}
+/* dark heroes: info boxes are flat panels, buttons are pills with an outline, so a box never looks like a button (Triet 30 Dec) */
+html body .ss :is(.hm-up,.q-h) .q-box:not(#_b){border:0!important;background:rgb(255 255 255/.06)!important;border-radius:16px}
+html body .ss section:is(.hm-up,.q-h) .hm-b>.btn:not(#_b):not(#_b2){border-radius:999px!important;min-height:46px}
+html body .ss section:is(.hm-up,.q-h) .hm-b>.btn.cka:not(#_b):not(#_b2){background:transparent!important;border:1.5px solid rgb(244 184 210/.6)!important;color:#F8D3E3!important}
+html body .ss section:is(.hm-up,.q-h) .hm-b>.btn.cka svg{color:#F4B8D2!important}
+html body .ss section:is(.hm-up,.q-h) .hm-b>.btn.cka:hover{background:rgb(244 184 210/.1)!important}
+html body .ss :is(.shc,.ckp,.pay) :is(.shc-b,.lxh-acts)>.btn:not(#_b):not(#_b3){border-radius:999px!important}
+html body .ss :is(.shc,.ckp) .shc-b>.btn.cka:not(#_b):not(#_b3){background:transparent!important;border:1.5px solid rgb(244 184 210/.6)!important;color:#F8D3E3!important}
+html body .ss :is(.shc,.ckp) .shc-b>.btn.cka svg{color:#F4B8D2!important}
