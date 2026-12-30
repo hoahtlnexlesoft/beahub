@@ -8319,3 +8319,99 @@ html.sduo body .ss .stop>.ttl>.hd-m>*:not(#_h2){width:auto!important;margin:0!im
 html.sduo body .ss .stop>.ttl>.hd-m>span:not(#_h2){white-space:nowrap}
 html.sduo body .ss .stop>.hd-logo:not(#_h2){margin:0!important;flex:none}
 html.sduo body .ss .stop:not(#_h3){gap:0!important}html.sduo body .ss .stop .hd-logo svg:not(#_h3){height:26px!important}
+/* ===== Staff Home (s02) and Queue (s04), Thảo's review 29 Dec ===== */
+html body .ss :is(.hm2,.q2):not(#_q){display:grid;gap:16px;align-items:start}
+html body .ss :is(.hm-l,.hm-r,.q-l,.q-r){display:grid;gap:16px;min-width:0;align-content:start}
+@container (min-width:900px){html body .ss :is(.hm2,.q2):not(#_q){grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px}html body .ss :is(.hm-l,.hm-r,.q-l,.q-r){gap:18px}}
+html body .ss .hm-h h3{margin:6px 0 -6px;font-family:Fraunces,serif;font-weight:500;font-size:20px;color:var(--ink)}
+/* the highlighted appointment and the queue: dark hero like the customer home card */
+html body .ss :is(.hm-up,.q-h):not(#_q){position:relative;overflow:hidden;display:grid;gap:14px;padding:20px 22px;border-radius:24px;color:#fff;background:radial-gradient(120% 90% at 50% 0%,#2A1E27,#161117 58%,#0C0A0D);box-shadow:0 14px 32px -18px rgb(40 12 28/.55)}
+html body .ss :is(.hm-up,.q-h)::before{content:"";position:absolute;right:-60px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(closest-side,rgb(226 88 143/.32),transparent);pointer-events:none}
+html body .ss :is(.hm-up,.q-h)>*{position:relative}
+html body .ss .hm-eb{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#F4B8D2}
+html body .ss .hm-eb>i{width:8px;height:8px;border-radius:50%;background:#8DC663;box-shadow:0 0 0 4px rgb(141 198 99/.18)}
+html body .ss .hm-who{display:flex;align-items:center;gap:14px}
+html body .ss .hm-who .ini{flex:none;box-shadow:0 0 0 3px rgb(255 255 255/.12)}
+html body .ss .hm-who>span:nth-child(2){min-width:0;flex:1}
+html body .ss .hm-who h2{margin:0;font-family:Fraunces,serif;font-weight:500;font-size:24px;line-height:1.15;color:#fff}
+html body .ss .hm-who h2 em{font-style:normal;font-family:inherit;font-size:11px;font-weight:700;vertical-align:middle;padding:3px 8px;border-radius:99px;color:#2B1A2B;background:#F2C48D;letter-spacing:.04em}
+html body .ss .hm-who p{margin:4px 0 0;font-size:13px;color:rgb(255 255 255/.72)}
+html body .ss .hm-t{flex:none;text-align:right;display:grid;line-height:1}
+html body .ss .hm-t b{font-family:Fraunces,serif;font-weight:500;font-size:34px;color:#fff}
+html body .ss .hm-t small{margin-top:4px;font-size:12px;color:rgb(255 255 255/.66)}
+html body .ss .hm-al{display:flex;align-items:center;gap:10px;margin:0;padding:10px 12px;border-radius:14px;font-size:13px;color:#FFD9D9;background:rgb(226 72 72/.16);border:1px solid rgb(255 140 140/.25)}
+html body .ss .hm-al svg{flex:none;color:#FF9A9A}
+html body .ss .hm-b{display:flex;gap:10px;flex-wrap:wrap}
+html body .ss .hm-b>.btn{flex:1 1 140px;min-height:48px}
+html body .ss .hm-up0 h2{margin:0;font-family:Fraunces,serif;font-weight:500;font-size:24px;color:#fff}
+html body .ss .hm-s{margin:0;font-size:13px;color:rgb(255 255 255/.72)}
+/* numbers row */
+html body .ss .hm-ks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@container (min-width:520px){html body .ss .hm-ks{grid-template-columns:repeat(4,minmax(0,1fr))}}
+html body .ss .hm-k{display:grid;gap:2px;padding:14px;border-radius:18px;background:#fff;border:1px solid rgb(43 26 43/.07);box-shadow:0 6px 18px -14px rgb(43 26 43/.3);min-width:0}
+html body .ss .hm-ki{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;margin-bottom:6px}
+html body .ss .hm-k.gold .hm-ki{background:#FBEBD5;color:#B9782A}html body .ss .hm-k.leaf .hm-ki{background:#E6F2DC;color:#4E8A2B}html body .ss .hm-k.rose .hm-ki{background:#FBE3EC;color:#C23A72}html body .ss .hm-k.plum .hm-ki{background:#EFE6EE;color:#6E4A6A}
+html body .ss .hm-k small{font-size:12px;color:var(--mut)}
+html body .ss .hm-k b{font-family:Fraunces,serif;font-weight:500;font-size:26px;line-height:1.1;color:var(--ink)}
+html body .ss .hm-k em{font-style:normal;font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* alerts */
+html body .ss .hm-alr ul,html body .ss :is(.q-ln,.q-w,.q-c) :is(ul,ol){list-style:none;margin:6px 0 0;padding:0;display:grid}
+html body .ss .hm-a{width:100%;display:flex;align-items:center;gap:12px;padding:11px 0;background:none;border:0;border-top:1px solid rgb(43 26 43/.07);text-align:left;cursor:pointer;color:var(--ink)}
+html body .ss .hm-alr li:first-child .hm-a{border-top:0}
+html body .ss .hm-a>span:nth-child(2){flex:1;min-width:0;display:grid}
+html body .ss .hm-a b{font-size:14px;font-weight:700}html body .ss .hm-a small{font-size:12.5px;color:var(--mut)}
+html body .ss .hm-a>svg:last-child{color:var(--mut);flex:none}
+html body .ss .hm-ai{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center}
+html body .ss .hm-a.al .hm-ai{background:#FDE4E4;color:#C83A3A}html body .ss .hm-a.mv .hm-ai{background:#FBEBD5;color:#B9782A}html body .ss .hm-a.ok .hm-ai{background:#E6F2DC;color:#4E8A2B}
+/* quick actions */
+html body .ss .hm-qg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+html body .ss .hm-qb{display:grid;justify-items:center;gap:8px;padding:14px 6px;border-radius:16px;border:1px solid rgb(43 26 43/.08);background:#FBF8F9;font-size:12.5px;font-weight:700;color:var(--ink);cursor:pointer;text-align:center;line-height:1.2}
+html body .ss .hm-qb>span{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:#fff;color:#C23A72;box-shadow:0 4px 12px -8px rgb(194 58 114/.6)}
+html body .ss .hm-qb:hover{background:#FBEFF4}html body .ss .hm-qb:disabled{opacity:.45;cursor:default}
+/* queue hero */
+html body .ss .q-big{display:flex;align-items:center;gap:16px}
+html body .ss .q-big>b{font-family:Fraunces,serif;font-weight:500;font-size:64px;line-height:.9;color:#fff;background:linear-gradient(135deg,#FFFFFF,#F4B8D2);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+html body .ss .q-big h2{margin:0;font-family:Fraunces,serif;font-weight:500;font-size:24px;color:#fff}
+html body .ss .q-big p{margin:4px 0 0;font-size:13px;color:rgb(255 255 255/.72)}
+html body .ss .q-box{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:18px;background:rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.1)}
+html body .ss .q-d{flex:none;display:grid;text-align:center;padding:8px 10px;border-radius:12px;background:#fff;color:#2B1A2B;line-height:1.1}
+html body .ss .q-d small{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#C23A72}
+html body .ss .q-d b{font-family:Fraunces,serif;font-weight:500;font-size:20px}
+html body .ss .q-box>span:last-child{display:grid;gap:2px;min-width:0}
+html body .ss .q-box>span:last-child b{font-size:14px}html body .ss .q-box>span:last-child small{font-size:12.5px;color:rgb(255 255 255/.68)}
+/* line-up, waiting, completed */
+html body .ss :is(.q-ln,.q-w,.q-c) li{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid rgb(43 26 43/.07)}
+html body .ss :is(.q-ln,.q-w,.q-c) li:first-child{border-top:0}
+html body .ss .q-ln li.me{margin:0 -12px;padding:11px 12px;border-radius:16px;background:#FBEFF4;border-top-color:transparent}
+html body .ss .q-ln li.me+li{border-top-color:transparent}
+html body .ss .q-n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#6E4A6A;background:#EFE6EE}
+html body .ss .q-ln li.me .q-n{background:#C23A72;color:#fff}
+html body .ss .q-ln .av{flex:none}
+html body .ss :is(.q-p,.q-w li>span:not(.ini),.q-c li>span:nth-child(2)){flex:1;min-width:0;display:grid}
+html body .ss :is(.q-p,.q-w li>span,.q-c li>span:nth-child(2)) b{font-size:14px}
+html body .ss .q-p b small{font-weight:500;color:var(--mut);font-size:12px}
+html body .ss :is(.q-p,.q-w li>span,.q-c li>span:nth-child(2))>small{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .ss .q-tn{flex:none;display:grid;text-align:center;line-height:1.05}
+html body .ss .q-tn b{font-family:Fraunces,serif;font-weight:500;font-size:20px}html body .ss .q-tn small{font-size:10.5px;color:var(--mut)}
+html body .ss .q-st{flex:none;min-width:48px;text-align:center;padding:4px 9px;border-radius:99px;font-size:11.5px;font-weight:700}
+html body .ss .q-st.free{background:#E6F2DC;color:#3F7A1F}html body .ss .q-st.busy{background:#FBE3EC;color:#B02F66}html body .ss .q-st.break{background:#FBEBD5;color:#9A6420}
+html body .ss .q-w li>em{flex:none;font-style:normal;font-size:12.5px;font-weight:700;color:#9A6420;background:#FBEBD5;padding:4px 9px;border-radius:99px}
+html body .ss .q-am{flex:none;display:grid;justify-items:end;gap:4px}
+html body .ss .q-am b{font-size:15px}
+html body .ss .q-tip{display:flex;align-items:center;gap:8px;margin:8px 0 0;padding:10px 12px;border-radius:14px;background:#FBF4EA;font-size:13px;color:#7A5320}
+html body .ss .q-tip b{margin-left:auto}
+html body .ss :is(.hm-l,.hm-r,.q-l,.q-r){container-type:inline-size}
+html body .ss .q-ln .av:not(#_q){position:relative;overflow:hidden;border-radius:50%;flex:none;display:block}
+html body .ss .q-ln .av :is(img,svg){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+html body .ss .q-w li>.ini{flex:none}
+html body .ss .q-ln li.me:not(#_q),html body .ss .q-ln li.me :is(b,small):not(#_q){color:var(--ink)}
+html body .ss .q-ln li.me .q-p>small:not(#_q),html body .ss .q-ln li.me .q-tn small:not(#_q){color:var(--mut)}
+html body .ss :is(.hm-up,.q-h) .btn.ckb:not(#_q){color:#fff;border:0;background:linear-gradient(135deg,#E25A93,#C42F6E);box-shadow:0 10px 22px -10px rgb(226 90 147/.75)}
+html body .ss :is(.hm-up,.q-h) .btn.cka:not(#_q){color:#fff;background:rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.16)}
+html body .ss .hm-r .shc .shc-n{display:none} /* the numbers already sit under the highlighted booking */
+html body .ss section:is(.hm-up,.q-h) .hm-b>.btn.ckb:not(#_q):not(#_r){color:#fff!important;border:0!important;background:linear-gradient(135deg,#E25A93,#C42F6E)!important;box-shadow:0 10px 22px -10px rgb(226 90 147/.75)!important}
+html body .ss section:is(.hm-up,.q-h) .hm-b>.btn.ckb svg{color:#fff!important}
+html body .ss .hm-qb:not(#_q){font-family:"Be Vietnam Pro",system-ui,sans-serif}
+@container (max-width:460px){html body .ss .q-p b small{display:none}}
+html body .ss .q-p>small:not(#_q){white-space:normal}
+html body .ss .sw2:has(.hm-up) .shc .shc-n{display:none}

@@ -1,0 +1,78 @@
+// HOME (s02) and QUEUE (s04): review comments from Thảo, 29 Dec
+// Home, in this order: the highlighted appointment, the specialist's numbers (income first), today's appointments,
+// alerts, clocking in (check-in), quick actions.
+// Queue (was Schedule): the walk-in turn line-up. Which turn you are on, your next turn, the turns you finished, what you earned.
+
+// ---------- shared figures ----------
+const qPrice = a => a.items.reduce((s, i) => s + svc(i).price, 0);
+const qDone = () => MY().filter(a => ['completed', 'paid'].includes(a.st));
+const Q_TIPS = { er: 18, ml: 22, ps: 15, dk: 9 };
+const qIncome = () => { const s = qDone().reduce((t, a) => t + qPrice(a), 0); return { s, tips: s ? Q_TIPS[ME()] || 0 : 0, all: s + (s ? Q_TIPS[ME()] || 0 : 0) }; };
+// the salon's walk-in rotation this morning: whoever has had the fewest turns goes next; ties go to who finished first
+const QLINE = () => {
+  const me = ME(), done = qDone().length;
+  return [
+    { id: 'ps', turns: 2, st: 'free', note: 'Free now' },
+    { id: me, turns: done, st: 'busy', note: 'With Sarah Johnson until 11:30 AM' },
+    { id: 'dk', turns: 2, st: 'busy', note: 'With Ethan Tran until 11:15 AM' },
+    { id: 'ml', turns: 3, st: 'break', note: 'On a break until 12:30 PM' }
+  ].filter((x, i, l) => l.findIndex(y => y.id === x.id) === i && D.staff.some(s => s.id === x.id));
+};
+const QWAIT = [['Grace Lee', 'Haircut & Blowdry', 6], ['Tom Nguyen', 'Beard trim', 2]];
+const qPos = () => QLINE().findIndex(x => x.id === ME()) + 1;
+const ord = n => n + (['th', 'st', 'nd', 'rd'][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || 'th');
+
+// ---------- s02 home ----------
+const hmNext = () => { const l = MY().filter(a => !['cancelled', 'noshow'].includes(a.st)); return l.find(a => ['service', 'checked'].includes(a.st)) || l.find(a => a.st === 'confirmed' && a.start + a.dur > NOW) || null; };
+function hmUp() {
+  const a = hmNext();
+  if (!a) return `<section class="hm-up hm-up0"><p class="hm-eb">${ic('check', 14)} All done</p><h2>No more appointments today</h2><p class="hm-s">New bookings show up here the moment they are made.</p></section>`;
+  const c = cl(a.client), mins = a.start - NOW, al = (CARE[c.id] || []).find(x => x[0] === 'alert'), n = nextAction[a.st];
+  const when = a.st === 'service' ? 'In service now' : a.st === 'checked' ? 'Checked in · waiting for you' : mins > 0 ? `Up next · in ${mins >= 60 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : `${mins} min`}` : 'Up next · now';
+  return `<section class="hm-up" aria-label="Your next appointment"><p class="hm-eb"><i></i>${when}</p>
+    <div class="hm-who">${avc(c, 64)}<span><h2>${c.name}${c.tag ? ` <em>${c.tag}</em>` : ''}</h2><p>${items(a)} · ${a.dur} min</p></span><span class="hm-t"><b>${hm(a.start).replace(/ [AP]M/, '')}</b><small>${hm(a.start).slice(-2)} – ${hm(a.start + a.dur)}</small></span></div>
+    ${al ? `<p class="hm-al">${ic('alert', 16)}<span><b>${al[1]}:</b> ${al[2]}</span></p>` : ''}
+    <div class="hm-b">${n ? btn(n[0], { k: 'ckb', ic: n[2], act: `apst:${a.id}:${n[1]}` }) : ''}<button class="btn cka" data-act="hmOpen:${a.id}">${ic('doc', 18)}Open visit</button></div></section>`;
+}
+ACT.hmOpen = id => { ST.sel = id; go('s03'); };
+function hmStats() {
+  const live = MY().filter(a => !['cancelled', 'noshow'].includes(a.st)), inc = qIncome(), s = stf(ME());
+  const k = (i, l, v, sub, tone) => `<div class="hm-k ${tone}"><span class="hm-ki">${ic(i, 18)}</span><small>${l}</small><b>${v}</b>${sub ? `<em>${sub}</em>` : ''}</div>`;
+  return `<div class="hm-ks" aria-label="Your day in numbers">${k('wallet', 'Income today', money(inc.all).replace('.00', ''), inc.tips ? `incl. ${money(inc.tips).replace('.00', '')} tips` : 'No turns yet', 'gold')}${k('check', 'Turns done', qDone().length, `${live.length - qDone().length} to go`, 'leaf')}${k('cal', 'Bookings', live.length, hrs(live.reduce((t, a) => t + a.dur, 0)).replace(' 00m', '') + ' booked', 'rose')}${k('starf', 'Rating', s.rate, `${s.n} reviews`, 'plum')}</div>`;
+}
+function hmAlerts() {
+  const live = MY().filter(a => ['confirmed', 'checked', 'service'].includes(a.st));
+  const al = live.flatMap(a => (CARE[a.client] || []).filter(x => x[0] === 'alert').map(x => ['alert', 'al', `${cl(a.client).name} · ${x[1].toLowerCase()}`, `${x[2]} · ${hm(a.start)}`, `hmOpen:${a.id}`]));
+  const l = [...al, ['history', 'mv', 'Olivia Chen moved her booking', 'Now at 12:00 PM, was 11:00 AM', `hmOpen:${(live.find(a => a.client === 'oc') || live[0] || {}).id}`], ['check', 'ok', 'Your clock-in was approved', 'By Anna, salon manager · 7:36 AM', 'nav:s05']];
+  return `<div class="card xvc hm-alr"><div class="vc-h"><h3>Alerts</h3><b>${l.length}</b></div><ul>${l.map(([i, t, b, s, act]) => `<li><button class="hm-a ${t}" ${act.startsWith('nav:') ? `data-go="${act.slice(4)}"` : `data-act="${act}"`}><span class="hm-ai">${ic(i, 18)}</span><span><b>${b}</b><small>${s}</small></span>${ic('right', 16)}</button></li>`).join('')}</ul></div>`;
+}
+function hmQuick() {
+  const q = [['clock', 'Time clock', 'go', 's05'], ['hourglass', 'Queue', 'go', 's04'], ['doc', 'Timesheet', 'go', 's06'], ['receipt', 'Payslips', 'go', 's07'], ['cup', ckSt() === 'break' ? 'End break' : 'Take a break', 'act', ckSt() === 'break' ? 'clk:back' : 'clk:break'], ['chat', 'Message manager', 'act', 'mgr']];
+  return `<div class="card xvc hm-q"><h3>Quick actions</h3><div class="hm-qg">${q.map(([i, l, k, v]) => `<button class="hm-qb" data-${k}="${v}"${k === 'act' && v.startsWith('clk') && ckSt() === 'out' ? ' disabled' : ''}><span>${ic(i, 20)}</span>${l}</button>`).join('')}</div></div>`;
+}
+Object.assign(SC.s02, { n: 'Home', title: 'Home' });
+SC.s02.render = () => {
+  const chips = `<div class="chips st-f" role="group" aria-label="Filter by status">${['All', ...FLOW].map(k => { const n = MY().filter(a => k === 'All' ? !['cancelled', 'noshow'].includes(a.st) : a.st === k).length; return `<button class="chip${ST.filter === k ? ' on' : ''}" aria-pressed="${ST.filter === k}" data-act="flt:${k}">${k === 'All' ? 'All' : `<i class="dot-${k}"></i>${STATUS[k][0]}`}<small>${n}</small></button>`; }).join('')}</div>`;
+  return `<div class="hm2"><div class="hm-l">${hmUp()}${hmStats()}<div class="hm-h"><h3>Today's appointments</h3></div>${chips}${dayList()}</div>
+    <div class="hm-r">${hmAlerts()}<div class="hm-h"><h3>Check-in</h3></div>${shiftCard()}${hmQuick()}</div></div>`;
+};
+// on Home a row opens the visit; the highlighted card already shows what is next
+{ const sel0 = ACT.sel; ACT.sel = id => current() === 's02' ? (ST.sel = id, go('s03')) : sel0(id); }
+
+// ---------- s04 queue (was Schedule) ----------
+Object.assign(SC.s04, { n: 'Queue', title: 'Queue', crumb: 'Walk-in turns · Downtown' });
+SC.s04.render = () => {
+  const line = QLINE(), pos = qPos(), done = qDone(), inc = qIncome(), turn = done.length + 1, ahead = line.slice(0, pos - 1), me = line[pos - 1];
+  const who = id => id === ME() ? 'You' : stf(id).name;
+  const hero = `<section class="q-h" aria-label="Your place in the queue"><p class="hm-eb"><i></i>Walk-in queue · live</p>
+    <div class="q-big"><b>${ord(pos)}</b><span><h2>in line for turn ${turn}</h2><p>${ahead.length ? `You are up after ${ahead.map(x => who(x.id)).join(' and ')}`.replace(/\.?$/, '.') : 'You take the next walk-in.'}</p></span></div>
+    <div class="q-box"><span class="q-d"><small>Next turn</small><b>~11:30</b></span><span><b>${me && me.st === 'busy' ? 'After your 10:00 AM booking' : 'As soon as a client walks in'}</b><small>${QWAIT.length} walk-ins waiting · about ${QWAIT[0][2] + 9} min</small></span></div>
+    <div class="hm-b"><button class="btn cka" data-act="qPause">${ic('cup', 18)}${ST.qp ? 'Resume my turns' : 'Pause my turns'}</button></div></section>`;
+  const k = (i, l, v, sub, tone) => `<div class="hm-k ${tone}"><span class="hm-ki">${ic(i, 18)}</span><small>${l}</small><b>${v}</b>${sub ? `<em>${sub}</em>` : ''}</div>`;
+  const stats = `<div class="hm-ks">${k('hourglass', 'Your turn', `#${turn}`, `${ord(pos)} in line`, 'rose')}${k('clock', 'Next turn', '~11:30', 'after Priya S.', 'plum')}${k('check', 'Completed', done.length, 'turns today', 'leaf')}${k('wallet', 'Income', money(inc.all).replace('.00', ''), inc.tips ? `incl. ${money(inc.tips).replace('.00', '')} tips` : 'today', 'gold')}</div>`;
+  const ln = `<div class="card xvc q-ln"><div class="vc-h"><h3>Line-up</h3><b>${line.length} on shift</b></div><ol>${line.map((x, i) => { const s = stf(x.id); return `<li class="${x.id === ME() ? 'me' : ''}"><span class="q-n">${i + 1}</span>${av(s, 40)}<span class="q-p"><b>${who(x.id)}${x.id === ME() ? '' : ` <small>${s.role}</small>`}</b><small>${x.note}</small></span><span class="q-tn"><b>${x.turns}</b><small>turn${x.turns === 1 ? '' : 's'}</small></span><span class="q-st ${x.st}">${{ free: 'Free', busy: 'Busy', break: 'Break' }[x.st]}</span></li>`; }).join('')}</ol></div>`;
+  const wt = `<div class="card xvc q-w"><div class="vc-h"><h3>Waiting</h3><b>${QWAIT.length}</b></div><ul>${QWAIT.map(([n, s, m]) => `<li>${avc({ col: '#B5577F', name: n }, 40)}<span><b>${n}</b><small>${s}</small></span><em>${m} min</em></li>`).join('')}</ul></div>`;
+  const cp = `<div class="card xvc q-c"><div class="vc-h"><h3>Completed turns</h3><b>${money(inc.s).replace('.00', '')}</b></div>${done.length ? `<ul>${done.map((a, i) => { const c = cl(a.client); return `<li><span class="q-n">${i + 1}</span><span><b>${c.name}</b><small>${hm(a.start)} · ${items(a)}</small></span><span class="q-am"><b>${money(qPrice(a)).replace('.00', '')}</b>${tag(...(a.st === 'paid' ? ['Paid', 'ok'] : ['To pay', 'warn']))}</span></li>`; }).join('')}</ul><p class="q-tip">${ic('heart', 16)}Tips today <b>${money(inc.tips).replace('.00', '')}</b></p>` : '<p class="mut">Your finished turns show here.</p>'}</div>`;
+  return `<div class="q2"><div class="q-l">${hero}${stats}${cp}</div><div class="q-r">${ln}${wt}</div></div>`;
+};
+ACT.qPause = () => { ST.qp = !ST.qp; rerender(); toast(ST.qp ? 'Your turns are paused' : 'You are back in the line-up', ST.qp ? 'Walk-ins go to the next person' : `You are ${ord(qPos())} in line`, ST.qp ? 'cup' : 'check'); };

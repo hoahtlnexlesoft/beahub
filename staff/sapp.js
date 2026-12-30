@@ -4,7 +4,7 @@
 {
   const app = document.getElementById('app'), screenEl = document.querySelector('.screen');
   const H = []; let cur = null;
-  const NAV = [['today', 'home', 'Today', 's02'], ['schedule', 'cal', 'Schedule', 's04'], ['clock', 'clock', 'Clock', 's05'], ['pay', 'wallet', 'Pay', 's07'], ['me', 'user', 'Profile', 's10']];
+  const NAV = [['today', 'home', 'Home', 's02'], ['schedule', 'hourglass', 'Queue', 's04'], ['clock', 'clock', 'Clock', 's05'], ['pay', 'wallet', 'Pay', 's07'], ['me', 'user', 'Profile', 's10']];
   window.current = () => cur;
   // dialogs + toasts live inside the iPad screen
   window.dialog = html => { const s = document.createElement('div'); s.className = 'scrim sheet'; s.innerHTML = `<div class="dlg" role="dialog" aria-modal="true"><div class="sh-grab"></div>${html}</div>`; s.addEventListener('click', e => { if (e.target === s || e.target.closest('[data-close]')) s.remove(); }); screenEl.appendChild(s); const d = s.firstElementChild; d.tabIndex = -1; (d.querySelector('input:not([type=checkbox])') || d).focus({ preventScroll: true }); return s; };

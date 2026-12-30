@@ -7,7 +7,7 @@ window.sDuo = (app) => {
   const GAP = 24, hx = sr.left + sr.width / 2, lw = Math.round((hx - GAP / 2 * z - wr.left) / z), rw = Math.round((wr.right - hx - GAP / 2 * z) / z);
   const hd = app.querySelector('.stop'); if (hd) { hd.style.width = ''; const hr = hd.getBoundingClientRect(); hd.style.width = Math.round((hx - GAP / 2 * z - hr.left) / z) + 'px'; } // the title stays on the left screen, clear of the fold
   // wrappers that only group blocks: their children are dealt one by one
-  const OPEN = '.sw2,.v2,.v2-l,.ck2,.ck-r,.pay2,.sl,.aj,.ac,.ac-l,.ac-r,.ac-2,.xnt,.ts2,.do2,.ofl2,.sd,.tw';
+  const OPEN = '.sw2,.hm2,.hm-l,.hm-r,.q2,.q-l,.q-r,.v2,.v2-l,.ck2,.ck-r,.pay2,.sl,.aj,.ac,.ac-l,.ac-r,.ac-2,.xnt,.ts2,.do2,.ofl2,.sd,.tw';
   const leaves = (el, out = []) => { for (const c of el.children) { if (c.matches(OPEN) && c.children.length) leaves(c, out); else out.push(c); } return out; };
   wrap.style.width = lw + 'px'; wrap.classList.add('sd-m');                 // measure the blocks at the left column's width, stacked
   // account area: the left screen is always the same (who you are, the account menu, Lock / Log out); the right screen is the page
