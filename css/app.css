@@ -8514,3 +8514,25 @@ html body .ss .ac-x>.btn:first-child svg{color:#5E3B5A!important}
 html body .ss .ac-x>.btn:last-child:not(#_x):not(#_x2){background:#FDECEC!important;color:#B83232!important}
 html body .ss .ac-x>.btn:last-child svg{color:#B83232!important}
 html body .ss .ac-x>.btn:first-child:hover{background:#E9DFE8!important}html body .ss .ac-x>.btn:last-child:hover{background:#FBDEDE!important}
+/* Day list (Home, offline Home, Queue days): cleaner time column, smaller avatar on phones so names fit, compact status pills (Triet 30 Dec) */
+html body .ss .dl .dl-t:not(#_l){width:46px;flex:none;display:grid;justify-items:end;gap:0;text-align:right;padding-right:2px}
+html body .ss .dl .dl-t b:not(#_l){font-size:15.5px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.15}
+html body .ss .dl .dl-t small:not(#_l){font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--mut);line-height:1.2}
+html body .ss .dl .dl-b .dl-t b{color:var(--mut);font-weight:700}
+html body .ss .dl .dl-r.sel:not(#_l){background:#FBEFF4!important;box-shadow:inset 0 0 0 1.5px rgb(194 58 114/.35);border-radius:16px}
+html body .ss .dl .dl-n b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@container (max-width:520px){
+html body .ss .dl .dl-r:not(#_l),html body .ss .dl .dl-b:not(#_l){gap:10px!important}
+html body .ss .dl .dl-r>.ini:not(#_l),html body .ss .dl .dl-b>.dl-c:not(#_l){width:38px!important;height:38px!important;font-size:13px!important;flex:none}
+html body .ss .dl .dl-n>span:not(#_l){font-size:12.5px;line-height:1.35}
+html body .ss .dl .dl-s:not(#_l){height:26px;padding:0 9px!important;font-size:12px!important;gap:5px!important;white-space:nowrap}
+}
+@container (max-width:520px){
+/* name and status share the first line; the service line runs the full width under them, so it no longer wraps */
+html body .ss .dl .dl-r:not(#_l2){display:grid!important;grid-template-columns:46px 38px minmax(0,1fr) auto;grid-template-areas:"t a n p" "t a d d";column-gap:10px;row-gap:2px;align-items:center}
+html body .ss .dl .dl-r>.dl-t{grid-area:t}html body .ss .dl .dl-r>.ini{grid-area:a}
+html body .ss .dl .dl-r>.dl-n:not(#_l2){display:contents}
+html body .ss .dl .dl-r>.dl-n>b{grid-area:n;align-self:end;min-width:0}
+html body .ss .dl .dl-r>.dl-n>span:not(#_l2){grid-area:d;align-self:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+html body .ss .dl .dl-r>.dl-s{grid-area:p;align-self:end;justify-self:end}
+}

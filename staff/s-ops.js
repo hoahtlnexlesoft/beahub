@@ -60,7 +60,7 @@ screen('s11', GM, 'Notifications', {
 });
 
 screen('s15', GS, 'Offline', {
-  nav: 'today', title: 'Today', crumb: 'Saturday, 4 April · Downtown',
+  nav: 'today', title: 'Home', crumb: '', // same title as Home, which this page stands in for when offline (Triet 30 Dec)
   render: () => `<div class="xoff">${ic('wifioff', 24)}<span><b>No connection</b>Showing your schedule from 9:38 AM. Your hours keep counting and sync when you are back online.</span>${btn('Try again', { sm: true, k: 'ghost', ic: 'refresh', act: 'retryS' })}</div>
     <div class="ofl2"><div class="ofl2-d">${dayList()}</div>
       <div class="card xvc ofl2-w"><h3>Waiting to sync</h3><ul class="ps"><li><div><span class="ps-i">${ic('check', 20)}</span><span class="ps-t"><b>Linh Tran, service finished</b><small>9:40 AM · saved on this device</small></span>${tag('Waiting', 'warn')}</div></li></ul></div>
