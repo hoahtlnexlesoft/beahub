@@ -8417,3 +8417,18 @@ html body .ss .q-p>small:not(#_q){white-space:normal}
 html body .ss .sw2:has(.hm-up) .shc .shc-n{display:none}
 html body .ss .shc .hm-loc:not(#_q){display:flex;align-items:center;gap:6px;margin:2px 0 0;font-size:12.5px;color:rgb(255 255 255/.66)}
 html body .ss .shc .hm-loc svg{color:#F4B8D2}
+/* S05 time clock on phones: a compact card, dial on the left and the words beside it, buttons underneath (Triet 30 Dec) */
+@container (max-width:640px){
+html body .ss .ckp:not(#_c){display:grid!important;grid-template-columns:124px minmax(0,1fr);grid-template-areas:"dial st" "dial d" "dial l" "b b";column-gap:16px;row-gap:4px;align-items:center;justify-items:start;padding:16px 16px 16px!important;text-align:left}
+html body .ss .ckp>.shc-s:not(#_c){grid-area:st;align-self:end;margin:0!important}
+html body .ss .ckp>.dial:not(#_c){grid-area:dial;width:124px!important;height:124px!important;margin:0!important}
+html body .ss .ckp>.dial svg:not(#_c){width:124px!important;height:124px!important}
+html body .ss .ckp>.dial>div:not(#_c){gap:1px!important}
+html body .ss .ckp>.dial>div span:not(#_c){font-size:10.5px!important}
+html body .ss .ckp>.dial b:not(#_c){font-size:26px!important}
+html body .ss .ckp>.dial small:not(#_c){font-size:10.5px!important}
+html body .ss .ckp>.ckp-d:not(#_c){grid-area:d;margin:0!important;font-size:12.5px!important;line-height:1.35;text-align:left}
+html body .ss .ckp>.ckp-l:not(#_c){grid-area:l;align-self:start;margin:0!important;font-size:12px!important;justify-content:flex-start;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block!important}html body .ss .ckp>.ckp-l svg{vertical-align:-3px;margin-right:4px}
+html body .ss .ckp>.shc-b:not(#_c){grid-area:b;width:100%;margin-top:12px!important}
+html body .ss .ckp>:not(.shc-s,.dial,.ckp-d,.ckp-l,.shc-b){grid-column:1/-1;width:100%}
+}
