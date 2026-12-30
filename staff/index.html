@@ -112,7 +112,7 @@ html body .screen .xvc:not(#_st){display:grid;gap:14px;align-content:start;paddi
 .xvc>.link,.vd-m{justify-self:start;min-height:32px}.vd-m{justify-self:center}
 .screen :is(.xvc,.pay,.vh,.vd) ul,.screen :is(.vs){list-style:none;margin:0;padding:0}
 /* dark surfaces share one finish */
-.shc,.ckp,.pay,.vh{color:var(--c-white);border-radius:24px;background:radial-gradient(120% 150% at 100% 0%,var(--c-night-2) 0%,var(--c-night-2) 46%,var(--c-night) 100%);box-shadow:0 18px 40px -24px rgb(from var(--c-night) r g b/0.7),inset 0 0 0 1px rgb(255 255 255/.06)}
+.shc,.ckp,.pay,.vh{color:var(--c-white);border-radius:24px;background:radial-gradient(120% 150% at 100% 0%,color-mix(in oklab,var(--c-night-2) 90%,var(--c-white)) 0%,var(--c-night-2) 46%,color-mix(in oklab,var(--c-night) 96%,var(--c-white)) 100%);box-shadow:0 18px 40px -24px rgb(from var(--c-night) r g b/0.7),inset 0 0 0 1px rgb(255 255 255/.06)}
 .shc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:32px;padding:22px 24px}
 .shc-m{display:grid;gap:4px;text-align:left;color:var(--c-white)}
 .shc-s{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600}.shc-s i{width:9px;height:9px;border-radius:50%;background:var(--c-success);box-shadow:0 0 0 4px rgb(from var(--c-success) r g b/0.18)}.s-break .shc-s i{background:var(--c-gold);box-shadow:0 0 0 4px rgb(from var(--c-gold) r g b/0.2)}.s-out .shc-s i{background:var(--c-grey);box-shadow:none}
@@ -336,11 +336,11 @@ html body .screen .ac-sh:not(#_st){display:grid;gap:16px;width:100%;text-align:l
 .lx-rows li+li{border-top:1px solid var(--line)}
 .lx-rt{flex:1;min-width:0;display:grid;gap:2px}.lx-rt b{font-size:15px}.lx-rt small{font-size:13px;color:var(--mut)}
 .lx-amt{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.lx-sh{display:block;height:4px;border-radius:4px;background:var(--surf2);margin-top:6px;max-width:220px;overflow:hidden}.lx-sh>i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--c-brand-light),var(--rose))}
+.lx-sh{display:block;height:4px;border-radius:4px;background:var(--surf2);margin-top:6px;max-width:220px;overflow:hidden}.lx-sh>i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,color-mix(in oklab,var(--c-brand-light) 88%,var(--c-night)),var(--rose))}
 .lx-hero{overflow:hidden;position:relative}html body .lx-hero>.tag:not(#_t){position:absolute;top:22px;right:24px}html body .lx-hero:not(.lx-prot):not(#_t){grid-template-columns:minmax(0,1fr) auto;align-items:end}
 .lx-split{grid-column:1/-1;display:grid;gap:8px;justify-self:stretch;justify-items:stretch;width:100%}html body .lx-split:not(#_s){grid-template-columns:minmax(0,1fr)!important;position:relative;z-index:1}html body .lx-bar:not(#_s){height:10px!important;display:flex!important;opacity:1!important;animation:none!important}html body .lx-bar:not(#_s)::before,html body .lx-bar:not(#_s)::after{display:none!important}html body .lx-bar>i:not(#_s){height:10px!important;opacity:1!important}.lx-bar{width:100%}html body .lx-bar>i:not(#_s){animation:none!important;transform:none!important;flex:none}html body .lx-hero:not(#_t){min-height:0!important}.lx-leg{justify-content:flex-start}
 .lx-bar{display:flex;height:10px;border-radius:6px;overflow:hidden;background:rgb(255 255 255/.12);gap:2px}
-.lx-bar i{display:block;height:100%}.lx-bar i.n{background:linear-gradient(90deg,var(--c-brand-light),var(--c-brand));border-radius:6px 0 0 6px}.lx-bar i.d{background:var(--c-gold);border-radius:0 6px 6px 0}
+.lx-bar i{display:block;height:100%}.lx-bar i.n{background:linear-gradient(90deg,var(--c-brand-light),color-mix(in oklab,var(--c-brand) 88%,var(--c-white)));border-radius:6px 0 0 6px}.lx-bar i.d{background:var(--c-gold);border-radius:0 6px 6px 0}
 .lx-leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:rgb(255 255 255/.78)}.lx-leg span{display:inline-flex;align-items:center;gap:7px}.lx-leg b{color:var(--c-white)}
 .lx-leg i{width:9px;height:9px;border-radius:3px}.lx-leg i.n{background:var(--c-brand)}.lx-leg i.d{background:var(--c-gold)}.lx-leg .mut{color:rgb(255 255 255/.6)}
 .sl-f dd svg{vertical-align:-2px;opacity:.8}

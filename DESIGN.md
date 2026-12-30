@@ -48,9 +48,10 @@ Source: `css/palette.css`. From it, `python3 tools/palette.py --export` writes `
 | Neutral | `white`, `canvas` `#F8F6F7`, `fill` `#F0EDEF`, `line` `#E6E1E4`, `grey` `#CFC8CD`, `ink-2` `#6B646D`, `ink` `#1E1A1F`, `night-2` `#2A2029`, `night` `#120D12` |
 | Status | `success` / `-ink` / `-soft` (same values as second), `warning` `#A85A00` / `-soft` `#FDF1E2`, `error` `#B3261E` / `-soft` `#FCEBEA`, `gold` `#D0A860` / `-ink` `#7A5A2A` |
 
-- Write `var(--c-name)`, never a hex. See-through: `rgb(from var(--c-ink) r g b/.12)`; white glass `rgb(255 255 255/.12)`. Gradients run between these names.
+- Write `var(--c-name)`, never a hex. See-through: `rgb(from var(--c-ink) r g b/.12)`; white glass `rgb(255 255 255/.12)`. Gradients keep their light and dark by mixing these names (`color-mix(in oklab,var(--c-second) 68%,var(--c-white))`), never flat: the raised Orders / Clock button must look like a lit ball (Triet 30 Dec: "nhớ icon này màu nổi lên mà").
 - A stray hex: `python3 tools/palette.py` snaps it to the nearest name. The pre-push hook stops a push with colours outside the palette.
 - `second` is a choice the customer made (chip, date, time); `success` is a status. Same green for BeaHub, different for a client.
+- **No plum or wine (Triet 30 Dec: "không dùng màu mận, đó chỉ là 1 option để xem thôi").** The old wine option (`?brand=0`) is removed. Dark surfaces are `night`, colour on them is `brand`. `--plum` is only an old name for `night-2`.
 - Text on light uses the `-ink` names; small white figures sit on `brand-ink` (6:1), not `brand` (4.2:1).
 - The old names (`--rose`, `--ink`, `--leaf`, …) still work and point at the palette. New code uses `--c-` names.
 - Artwork keeps its own colours: photos, drawings, logos (Google, Visa), the salon logo. A CSS line that is artwork carries the comment `palette:keep`.
@@ -93,10 +94,10 @@ Source: `css/palette.css`. From it, `python3 tools/palette.py --export` writes `
 | Component | Rule |
 |---|---|
 | Primary button | **Logo pink with one satin fold (Triet 30 Dec, 14:32: "button theo màu của logo mà"; replaces the plum of the same afternoon)**: `--wb-bg` runs #EE5596 → #C1266A → #BA2062 → #D23A7C around the logo's #DC3B7F, bright at both ends and darkest at the bottom like the sample ("độ đậm nhạt sắc nét như button mẫu"); `--fold`, one curved panel that rises from the lower right to the top edge with a bright rim. End of `app.css`. White label weight 500, 44 px (40 compact), radius 16. The fold is on the main button only, in both apps; glass, dark and red buttons are flat (30 Dec). It takes a third of the width, max 130px; main buttons under 200px have no fold (it would cut the label) and keep the light-to-dark colour. A client theme uses the client's own colour with the same fold. Do not go back to plum buttons, thin wave lines or a flat fill. **One per screen.** |
-| Icon button / filled mark | **Plum orb** (Triet's choice, 24 Dec, matched to the Shop tab orb): `--orb` radial `#8A4277 → #5E2150 → #3F1338 → #2C0D27` + `--orb-sh`. Used for the Shop tab orb, product `+`, add-card `+`, selected radios and checks, service toggles, map pins. Never flat `#2B1A2B` or pink. Rewards stamps stay pink. |
+| Icon button / filled mark | **Green orb**: `--orb`, `second` to `second-ink` + `--orb-sh`. Used for the raised tab button, product `+`, add-card `+`, selected radios and checks, service toggles, map pins. Rewards stamps stay pink. |
 | Secondary button | White surface, 1 px `--line`, ink label. Outline pill on dark cards. |
 | Icon button | 44 × 44, round, white, `--sh`. Duo 38 px visual with a 44 px hit area. |
-| Chip / filter | 40 px tall, pill. Idle `--surf2`/transparent, selected plum fill with white text. |
+| Chip / filter | 40 px tall, pill. Idle `--surf2`/transparent, selected `--sel` (green, `second` to `second-ink`) with white text. |
 | Card | `--surf`, radius 14–22, `--lift`. Nested inner panel uses `--surf2`, never a second shadow. |
 | Option row (`.opt`) | Selected = `--rose` border + `--rsoft` fill. Text inside stays ink or `--rink`. |
 | Input | 52 px, radius 14, `--line` border. Focus = `--rose` border + 4 px `--rsoft` halo. |
@@ -146,7 +147,6 @@ Source: `css/palette.css`. From it, `python3 tools/palette.py --export` writes `
 | Weight | 700 ×114, 600 ×45, 800 ×43, 500 ×43, 400 ×8, 450 ×1 | 450 is an outlier |
 | Gap | 12 ×110, 8 ×103, 10 ×80, 6 ×63, 16 ×62, 14 ×57 | 8/12/16 system; 6/10/14 tolerated half-steps |
 | Control height | 40 ×33, 44 ×31, 36 ×21, 42 ×20, 38 ×20, 48 ×16, 52 ×14 | 44/40/52 system; 36/38/42 drift |
-| Colour literals | 574 hex literals; `#2B1A2B` hard-coded 79× | Should be `var(--plum)` |
 | Root tokens | Defined in 7 `:root` blocks; `--bg`, `--line`, `--gold`, `--r` redefined | Last-wins cascade; consolidate into one block |
 
 Inferred from majority (provisional): radius 14/22, type steps, gap half-steps.
@@ -156,7 +156,6 @@ Unambiguous in code: colour tokens, fonts, focus ring, control 44/52.
 
 | Token expected | Value found | Where | Priority |
 |---|---|---|---|
-| `var(--plum)` | `#2B1A2B` literal ×79 | `css/app.css` throughout | P3 |
 | One `:root` | 7 blocks redefining tokens | lines 1, 304, 1274, 1671, 1716, 4063, 4190 | P3 |
 | Radius 14 / 22 | 16, 18, 20, 24, 28 | card variants across screens | P3 |
 | Font 12 / 13 / 14 / 15 | 12.5, 13.5, 14.5, 11.5 | ≈100 rules | P3 |

@@ -25,7 +25,7 @@ ul{margin:10px 0 0;padding-left:18px;max-width:72ch}li{margin:6px 0}li code{font
 <li>For a new salon, change the Client group only.</li>
 <li>Text on a light ground takes the <code>ink</code> version of a colour. On a dark card, brand text is <code>brand-light</code>.</li>
 <li>A see-through colour is one of these with an opacity, such as <code>rgb(from var(--c-ink) r g b/.12)</code> or <code>P.ink.withValues(alpha: .12)</code>.</li>
-<li>A gradient runs between two of these: button <code>brand</code> to <code>brand-ink</code>, chosen chip <code>second</code> to <code>second-ink</code>, dark card <code>night-2</code> to <code>night</code>.</li>
+<li>A gradient keeps its light and dark with these same colours: mix in <code>white</code> for the light end, the <code>ink</code> version for the dark end. Raised green button: 68% <code>second</code> with <code>white</code>, then <code>second</code>, then <code>second-ink</code>.</li>
 <li>Photos, drawings, the salon logo and payment logos keep their own colours.</li></ul></section>
 </main><div id="t" role="status"></div>
 <script>

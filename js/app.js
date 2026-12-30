@@ -25,9 +25,7 @@ function patchNode(x, y) {
   let current = null;
   const NAV = [['home', 'Home', 'c09', 'home'], ['cal', 'Appointment', 'c35', 'bookings'], ['bag', 'Orders', 'c43', 'shop'], ['gift', 'Rewards', 'c50', 'rewards'], ['user', 'Profile', 'c60', 'profile']];
 
-  // theme: Default = the logo's pink + green, Plum red = wine buttons (?brand=0, or the viewer's Theme switch, shared through localStorage)
-  const thSet = () => { const q = new URLSearchParams(location.search).get('brand'); let v = q !== '0'; try { if (q === null) v = localStorage.getItem('bh-theme') !== 'wine'; } catch (e) {} document.documentElement.classList.toggle('th-brand', v); };
-  thSet(); addEventListener('storage', e => { if (e.key === 'bh-theme') thSet(); });
+  document.documentElement.classList.add('th-brand'); // one look: logo pink and green (the wine option is gone, Triet 30 Dec)
   function fitHeroes(root) {
     if (innerWidth > 760 && !document.querySelector('.dtwo')) return;
     root.querySelectorAll('.lx-hero.tall:not(.bd-hero) .lx-hin').forEach(h => {

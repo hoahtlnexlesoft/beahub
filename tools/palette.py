@@ -69,6 +69,18 @@ def name(rgb, prop, sel, al=1):
     if text: return 'brand-light' if L > .68 else ('brand' if prop == 'stroke' and L > .56 else 'brand-ink')
     return 'brand' if L > .555 else 'brand-ink'
 
+def shade(rgb, n):
+    """a stop in a gradient keeps its light and dark: the palette colour with some white or night mixed in, no new colour"""
+    L = lch(rgb)[0]; base = parse(PAL[n])[0]; B = lch(base)[0]
+    if abs(L - B) < .022: return f'var(--c-{n})'
+    ink = {'gold': 'gold-ink'}.get(n, n + '-ink')
+    if L < B and ink in PAL and L >= (I := lch(parse(PAL[ink])[0])[0]) - .02:  # darker in its own hue, not greyer
+        return f'color-mix(in oklab,var(--c-{n}) {max(0, min(98, round(100 * (L - I) / (B - I) / 2) * 2))}%,var(--c-{ink}))'
+    to, T = ('var(--c-white)', 1) if L > B else ('var(--c-night)', lch(parse(PAL['night'])[0])[0])
+    if (T - B) * (L - B) <= 0 or abs(T - B) < .02: return f'var(--c-{n})'
+    k = round(100 * (1 - (L - B) / (T - B)) / 2) * 2
+    return f'color-mix(in oklab,var(--c-{n}) {max(4, min(98, k))}%,{to})'
+
 def lightdark(s):
     """light mode only: light-dark(a,b) becomes a"""
     while (i := s.find('light-dark(')) >= 0:
@@ -101,6 +113,7 @@ def css(s, found):
         n = name(rgb, prop, sel, al)
         if n is None: found.append((m[0], prop)); continue
         if prop == 'color' and n in ('line', 'grey', 'fill'): new = 'rgb(255 255 255/.8)'
+        elif al >= 1 and re.search(r'gradient\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*$', seg): new = shade(rgb, n)
         else: new = f'var(--c-{n})' if al >= 1 else f'rgb(from var(--c-{n}) r g b/{al:g})'
         out.append(s[last:a]); out.append(new); last = b; found.append((m[0], prop, n))
     return ''.join(out) + s[last:]

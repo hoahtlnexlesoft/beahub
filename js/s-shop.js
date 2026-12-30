@@ -64,7 +64,7 @@ function bagAside(cta, act, o = {}) {
 const orderMini = `<div class="lx-card bk-mini"><span class="bk-svph lxp-tile" style="width:84px;height:84px">${ART.product('shampoo')}</span><div class="lx-rt" style="gap:4px"><span class="lx-ey">Order · ORD-003</span><b style="font-family:var(--serif);font-size:18px;font-weight:500">2 × Silk Repair Shampoo</b><small class="mut" style="font-size:12.5px">Delivered · refund window open until 16 Mar</small><span>1 × Calm Hand Cream · $92.66</span></div></div>`;
 // Wallet card, drawn after Triet's reference: plum or champagne silk with sweeping light ribbons, a real gold chip, glass Default pill
 const CC_T = {
-  plum: { a: '#7B3770', b: '#4A1B42', c: '#250E22', glow: '#C46AA8', silk: '#F3C6E4' },
+  plum: { a: '#B4245F', b: '#5E1D3B', c: '#120D12', glow: '#DC3B7F', silk: '#F5A9CA' },
   gold: { a: '#E9D2AE', b: '#C8A273', c: '#8E6A43', glow: '#FFF4DE', silk: '#FFF1D6' }
 };
 const ccArt = (k, id) => { const t = CC_T[k]; return `<svg class="cc-art" viewBox="0 0 340 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>

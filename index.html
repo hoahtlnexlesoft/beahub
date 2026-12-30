@@ -490,7 +490,6 @@ function go() { mount(); if (st.view === 'grid') grid(); }
 function step(d) { const L = LISTS[st.app] || []; const i = L.findIndex(x => x[0] === st.id); if (L.length) pick(L[(i + d + L.length) % L.length][0]); }
 
 // Theme choice removed (29 Dec): every app always uses the Default brand theme
-try { localStorage.setItem('bh-theme', 'brand'); } catch (e) {}
 const setTheme = t => { st.theme = t; save(); mount(true); if (st.view === 'grid') grid(); };
 $('thSeg').addEventListener('click', e => { const b = e.target.closest('[data-th]'); if (b) setTheme(b.dataset.th); });
 $('thSeg').addEventListener('change', e => { if (e.target.type === 'color') setTheme([...$('thSeg').querySelectorAll('input')].map(i => i.value.slice(1)).join('-')); });

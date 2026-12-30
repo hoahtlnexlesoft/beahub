@@ -125,8 +125,8 @@ function obScene(kind) { // real photography, slow Ken Burns drift, one quiet gl
 const obWave = () => { // layered pointed (triangle) edge into the panel
   const zz = (y, w, h, ph = 0) => { let d = `M0 ${y}`; for (let x = -ph; x < 400 + w; x += w) d += ` L${(x + w / 2).toFixed(1)} ${y - h} L${(x + w).toFixed(1)} ${y}`; return d + ' V200 H0Z'; };
   const zv = (x0, w, h, ph = 0) => { let d = `M${x0} 0`; for (let y = -ph; y < 400 + w; y += w) d += ` L${x0 - h} ${(y + w / 2).toFixed(1)} L${x0} ${(y + w).toFixed(1)}`; return d + ' H200 V0Z'; };
-  return `<svg class="ob-edge h" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="${zz(30, 46, 26, 10)}" fill="#7B3E68" opacity=".55"/><path d="${zz(44, 34, 22, 22)}" fill="#4E2647"/><path d="${zz(56, 26, 16, 4)}" fill="#2B1A2B"/></svg>
-  <svg class="ob-edge v" viewBox="0 0 60 400" preserveAspectRatio="none" aria-hidden="true"><path d="${zv(30, 46, 26, 10)}" fill="#7B3E68" opacity=".55"/><path d="${zv(44, 34, 22, 22)}" fill="#4E2647"/><path d="${zv(56, 26, 16, 4)}" fill="#2B1A2B"/></svg>`;
+  return `<svg class="ob-edge h" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="${zz(30, 46, 26, 10)}" fill="#B4245F" opacity=".55"/><path d="${zz(44, 34, 22, 22)}" fill="#2A2029"/><path d="${zz(56, 26, 16, 4)}" fill="#2B1A2B"/></svg>
+  <svg class="ob-edge v" viewBox="0 0 60 400" preserveAspectRatio="none" aria-hidden="true"><path d="${zv(30, 46, 26, 10)}" fill="#B4245F" opacity=".55"/><path d="${zv(44, 34, 22, 22)}" fill="#2A2029"/><path d="${zv(56, 26, 16, 4)}" fill="#2B1A2B"/></svg>`;
 };
 // ---------- Onboarding & Welcome, after the strongest salon shots on Dribbble: full-bleed photo, soft fade to plum, serif headline over the image ----------
 // No recognisable faces in Getting started: photo licences do not cover the people in them (Triet 28 Dec, see assets/PHOTO-CREDITS.md)
