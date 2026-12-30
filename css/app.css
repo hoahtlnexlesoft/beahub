@@ -8801,3 +8801,14 @@ html.sduo body .ss .ts3:not(#_t):not(#_t2):not(#_t5){grid-template-columns:320px
 html body .ss .ts3 .ts-n:not(#_t5){white-space:nowrap}
 html.sduo body .ss .ts3 .ts-leg b:not(#_t5){white-space:nowrap}
 html.sduo body .ss .ts3 .ts-leg small:not(#_t5){white-space:nowrap}
+/* S07 Pay on tablets (Triet 30 Dec): the dark summary stops spanning the screen; summary + yearly chart on the left, payslips on the right */
+@media (min-width:760px){
+  html:not(.sduo) body .ss .sw2:has(>section.pay+.pay2):not(#_p){display:grid!important;grid-template-columns:1fr 1fr;grid-template-areas:"h s" "c s";gap:20px;align-items:start}
+  html:not(.sduo) body .ss .sw2:has(>section.pay+.pay2)>section.pay:not(#_p){grid-area:h;display:grid!important;grid-template-columns:1fr auto;grid-template-areas:"m e" "n n";gap:18px 12px;align-items:start;margin:0}
+  html:not(.sduo) body .ss .sw2>section.pay+.pay2:not(#_p){display:contents!important}
+  html:not(.sduo) body .ss .sw2>section.pay+.pay2>.card:first-child:not(#_p){grid-area:s;margin:0}
+  html:not(.sduo) body .ss .sw2>section.pay+.pay2>.card:nth-child(2):not(#_p){grid-area:c;margin:0}
+  html:not(.sduo) body .ss section.pay>.pay-m:not(#_p){grid-area:m}
+  html:not(.sduo) body .ss section.pay>.pay-e:not(#_p){grid-area:e;position:static!important}
+  html:not(.sduo) body .ss section.pay>.shc-n:not(#_p){grid-area:n;width:100%;margin:0;display:grid;grid-template-columns:repeat(3,1fr)}
+}
