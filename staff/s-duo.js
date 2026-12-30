@@ -13,7 +13,7 @@ window.sDuo = (app) => {
   // account area: the left screen is always the same (who you are, the account menu, Lock / Log out); the right screen is the page
   const ac = wrap.querySelector('.ac');
   if (ac) {
-    const hero = ac.querySelector('.ac-r>.me-h'), lft = [...ac.querySelectorAll('.ac-l>*')].filter(e => !(hero && e.matches('.ac-me'))), rgt = [...ac.querySelectorAll('.ac-r>*')].filter(e => e !== hero);
+    const hero = ac.querySelector('.me-h'), lft = [...ac.querySelectorAll('.ac-l>*')].filter(e => !(hero && e.matches('.ac-me'))), rgt = [...ac.querySelectorAll('.ac-r>*')].filter(e => e !== hero);
     const l = document.createElement('div'), r = document.createElement('div'); l.className = 'sd-c sd-l sd-ac'; r.className = 'sd-c sd-r';
     if (hero) l.append(hero); l.append(...lft); r.append(...rgt.flatMap(e => e.matches('.ac-2,.xnt') ? [...e.children] : [e]));
     wrap.replaceChildren(l, r); wrap.classList.add('sd-pair'); wrap.style.gridTemplateColumns = `${lw}px ${Math.max(rw, 200)}px`; wrap.style.columnGap = GAP + 'px';

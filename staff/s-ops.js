@@ -33,8 +33,11 @@ screen('s08', GP, 'Payslip', {
 // The account area (S10, S11, S12, S13, S14) on iPad and Duo open: who I am and the menu stay on the left, only the right side changes
 // (like Settings on iPad). Phone and Duo folded: one page at a time, the menu shows on S10 only.
 const acct = (id, body) => { const s = stf(ME()), n = NOTES().filter(x => x[5]).length;
-  const it = ([k, i, t, d, a]) => `<li${k === 's14' ? ' class="ac-w"' : ''}><button ${a}${k === id ? ' class="on" aria-current="page"' : ''}><span class="ps-i">${ic(i, 20)}</span><span class="ps-t"><b>${t}</b><small>${d}</small></span>${k === 's11' && n ? `<i class="ac-b" aria-hidden="true">${n}</i>` : ''}${ic('right', 18)}</button></li>`;
-  return `<div class="ac${id === 's10' ? ' ac-0' : ''}"><aside class="ac-l" aria-label="Account"><button class="pay ac-me${id === 's10' ? ' on' : ''}" data-go="s10"${id === 's10' ? ' aria-current="page"' : ''}>${av(s, 60)}<span><b>${s.name}</b><small>${s.role}</small></span></button>
+  const it = ([k, i, t, d, a]) => `<li><button ${a}${k === id ? ' class="on" aria-current="page"' : ''}><span class="ps-i">${ic(i, 20)}</span><span class="ps-t"><b>${t}</b><small>${d}</small></span>${k === 's11' && n ? `<i class="ac-b" aria-hidden="true">${n}</i>` : ''}${ic('right', 18)}</button></li>`;
+    // S10: the full profile card heads the account column on every device, so iPad, Duo and phone show the same blocks (Triet 30 Dec)
+  const hm0 = body.match(/<section class="pay me-h">[\s\S]*?<\/section>/), top = id === 's10' && hm0 ? hm0[0] : `<button class="pay ac-me${id === 's10' ? ' on' : ''}" data-go="s10"${id === 's10' ? ' aria-current="page"' : ''}>${av(s, 60)}<span><b>${s.name}</b><small>${s.role}</small></span></button>`;
+  if (id === 's10' && hm0) body = body.replace(hm0[0], '');
+  return `<div class="ac${id === 's10' ? ' ac-0' : ''}"><aside class="ac-l" aria-label="Account">${top}
     <div class="card ac-n"><h3>Account</h3><ul>${[['s11', 'bell', 'Notifications', 'Bookings, hours and pay', 'data-go="s11"'], ['s14', 'sliders', 'Notification settings', 'What you hear about', 'data-go="s14"'], ['s12', 'lock', 'Shift PIN', 'For clocking in', 'data-act="cpOpen"'], ['s13', 'shield', 'Security', 'Face ID and devices', 'data-go="s13"']].map(it).join('')}</ul></div>
     <div class="ac-x">${btn('Lock app', { k: 'ghost', ic: 'lock', act: 'lockNow' })}${btn('Log out', { k: 'ghost', ic: 'out', act: 'logout' })}</div></aside>
     <div class="ac-r">${body}</div></div>`; };
@@ -44,10 +47,9 @@ screen('s10', GM, 'Profile', {
     const it = (i, t, d, v, a) => `<li><button ${a}><span class="ps-i">${ic(i, 20)}</span><span class="ps-t"><b>${t}</b><small>${d}</small></span><b>${v}</b>${ic('right', 18)}</button></li>`;
     return acct('s10', `<section class="pay me-h">${av(s, 92)}<div><h2>${s.name}</h2><p>${s.role} · Downtown</p><small>With BeaHub since March 2023</small></div>
         <dl class="shc-n"><div><dt>Rating</dt><dd>${s.rate}</dd></div><div><dt>Reviews</dt><dd>${s.n}</dd></div><div><dt>Skills</dt><dd class="sm">${s.skills.join(', ')}</dd></div></dl></section>
-      <div class="k3 ac-w"><div><small>Rating</small><b>${s.rate}</b></div><div><small>Reviews</small><b>${s.n}</b></div><div><small>With BeaHub</small><b>3 years</b></div></div>
       <div class="ac-2"><div class="card xvc"><h3>Work</h3><ul class="ps">${it('clock', 'Timesheet', 'This period', hrs(h), 'data-go="s06"')}${it('receipt', 'Payslips', l.p, mny(l.net), 'data-go="s07"')}</ul></div>
-      <div class="card xvc ac-w"><h3>About me</h3><ul class="xvp"><li><b>Role</b><span>${s.role}</span></li><li><b>Salon</b><span>Downtown</span></li><li><b>Skills</b><span>${s.skills.join(', ')}</span></li><li><b>Started</b><span>March 2023</span></li></ul></div></div>
-      <button class="card hov ac-sh ac-w" data-act="${k > 6 ? 'dayGo' : 'nextDay'}:${k}" aria-label="Next shift, ${dL(k)} ${dS(k)}, ${shT(shiftOf(k))}, ${dayAp(k).length} bookings. Open the schedule"><span class="ash-h"><b>Next shift</b><span>Open schedule${ic('right', 16)}</span></span>
+      <div class="card xvc"><h3>About me</h3><ul class="xvp"><li><b>Role</b><span>${s.role}</span></li><li><b>Salon</b><span>Downtown</span></li><li><b>Skills</b><span>${s.skills.join(', ')}</span></li><li><b>Started</b><span>March 2023</span></li></ul></div></div>
+      <button class="card hov ac-sh" data-act="${k > 6 ? 'dayGo' : 'nextDay'}:${k}" aria-label="Next shift, ${dL(k)} ${dS(k)}, ${shT(shiftOf(k))}, ${dayAp(k).length} bookings. Open the schedule"><span class="ash-h"><b>Next shift</b><span>Open schedule${ic('right', 16)}</span></span>
         <span class="ash-b"><span class="ash-w"><span class="ash-c"><small>${dW(k)}</small><b>${dayD(k).getDate()}</b><small>${dS(k).split(' ')[1]}</small></span><span class="ash-t"><b>${shT(shiftOf(k))}</b><small>${hrs(shiftOf(k)[1] - shiftOf(k)[0]).replace(' 00m', '')} · ${dayAp(k).length} bookings</small></span></span>
           <span class="ash-l">${dayAp(k).slice(0, 3).map(a => `<span><time>${hm(a.start)}</time><b>${cl(a.client).name}</b><small>${items(a)}</small></span>`).join('')}</span></span></button>`); }
 });

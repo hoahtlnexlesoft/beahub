@@ -8807,9 +8807,9 @@ html.sduo body .ss .ts3 .ts-leg small:not(#_t5){white-space:nowrap}
   html:not(.sduo) body .ss .sw2>section.pay+.pay2:not(#_p){display:contents!important}
   html:not(.sduo) body .ss .sw2>section.pay+.pay2>.card:first-child:not(#_p){grid-area:s;margin:0}
   html:not(.sduo) body .ss .sw2>section.pay+.pay2>.card:nth-child(2):not(#_p){grid-area:c;margin:0}
-  html:not(.sduo) body .ss section.pay>.pay-m:not(#_p){grid-area:m}
-  html:not(.sduo) body .ss section.pay>.pay-e:not(#_p){grid-area:e;position:static!important}
-  html:not(.sduo) body .ss section.pay>.shc-n:not(#_p){grid-area:n;width:100%;margin:0;display:grid;grid-template-columns:repeat(3,1fr)}
+  html:not(.sduo) body .ss .sw2>section.pay>.pay-m:not(#_p){grid-area:m}
+  html:not(.sduo) body .ss .sw2>section.pay>.pay-e:not(#_p){grid-area:e;position:static!important}
+  html:not(.sduo) body .ss .sw2>section.pay>.shc-n:not(#_p){grid-area:n;width:100%;margin:0;display:grid;grid-template-columns:repeat(3,1fr)}
 }
 /* Tablets (Triet 30 Dec): detail pages with a dark hero (S08 payslip, S09 adjustment, S13) read like an app, not a stretched web page:
    the hero is a fixed side panel on the left, the detail cards stack on the right */
@@ -8831,3 +8831,20 @@ html.sduo body .ss .pay2 .wb.pb:not(#_p){height:150px!important;min-height:0!imp
 html body .btn:not(.ghost),html body .obx-cta,html body .pq-cta,html body .hm5-go,html body .ct-act.dark,html body .pf3-pill,html body .ofn-try{overflow:hidden;isolation:isolate}
 html body .btn:not(.ghost)::before,html body .obx-cta::before,html body .pq-cta::before,html body .hm5-go::before,html body .ct-act.dark::before,html body .pf3-pill::before,html body .ofn-try::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:var(--wave) right center/min(220px,50%) 100% no-repeat}
 html body .btn.lite::before,html body .btn.cka::before,html body .ct-act.dark::before,html body .pf3-pill::before{opacity:.6}
+/* S10 (Triet 30 Dec): one set of blocks on every device. The profile card heads the left column on iPad and Duo; on phones the order is profile, work, about, next shift, account. */
+html body .ss .ac-0>.ac-l>.me-h:not(#_a):not(#_a2){display:grid!important;margin:0}
+html:not(.sduo) body .ss .ac-0:not(#_a){align-items:start}
+@media (max-width:759px){
+  html:not(.sduo) body .ss .ac.ac-0:not(#_a):not(#_a2){display:flex!important;flex-direction:column;gap:16px}
+  html:not(.sduo) body .ss .ac.ac-0>:is(.ac-l,.ac-r):not(#_a){display:contents!important}
+  html:not(.sduo) body .ss .ac.ac-0 .me-h{order:0}
+  html:not(.sduo) body .ss .ac.ac-0 .ac-2{order:1}
+  html:not(.sduo) body .ss .ac.ac-0 .ac-sh{order:2}
+  html:not(.sduo) body .ss .ac.ac-0 .ac-n{order:3}
+  html:not(.sduo) body .ss .ac.ac-0 .ac-x{order:4}
+}
+html body .ss .ac-0>.ac-l>.me-h:not(#_a):not(#_a3){grid-template-columns:auto 1fr;gap:16px 18px;padding:16px}
+html body .ss .ac-0>.ac-l>.me-h>.shc-n:not(#_a3){grid-column:1/-1}
+@media (max-width:759px){html:not(.sduo) body .ss .ac.ac-0 .ac-2:not(#_a3){display:flex;flex-direction:column;gap:16px;width:100%}html:not(.sduo) body .ss .ac.ac-0 .ac-2>.card:not(#_a3){width:auto;max-width:none}}
+@media (max-width:759px){html:not(.sduo) body .ss .ac.ac-0 .me-h:not(#_a4){width:auto;max-width:none;align-self:stretch;margin:0}}
+@media (max-width:759px){html:not(.sduo) body .ss .ac.ac-0 :is(.ac-n,.ac-x,.ac-sh):not(#_a5){width:auto;max-width:none;align-self:stretch}}
