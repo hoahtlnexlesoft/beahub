@@ -8505,3 +8505,4 @@ html body .ss .lx-help:not(#_g):not(#_g2){background:#FFF8EC!important;border:1.
 html body .ss .lx-help .lx-ti:not(#_g){background:#FBE9C8!important;color:#A8701F!important}
 html body .ss .lx-help .lx-ti svg{color:#A8701F!important}
 html body .ss .lx-help .btn:not(#_g){background:#fff;border-color:#EBCF9F}
+html body .ss .lx-k3>div>small:not(#_k3){font-size:14px!important;font-weight:600;color:var(--ink);letter-spacing:0}
