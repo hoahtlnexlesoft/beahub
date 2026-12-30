@@ -4978,7 +4978,7 @@ body:not(.cmp) .ci2-wrap .seg>*{padding-inline:6px!important;font-size:13px!impo
 /* ---------- Primary button v3 — matched to Triet's reference: dark plum, lighter at both ends, one satin swoosh
    on the right with a soft pink highlight edge (replaces the thin wave lines of v2) ---------- */
 :root{--wb-bg:linear-gradient(180deg,rgb(255 255 255/.05),rgb(0 0 0/.14)),linear-gradient(90deg,#5C1B55 0%,#45173F 24%,#361337 52%,#3A143B 72%,#4A1946 100%);--wb-sh:rgb(54 19 55/.5)}
-.btn:not(.ghost):not(.lite):not(.danger),.obx-cta,.pq-cta,.hm5-go{border-radius:14px!important;font-weight:500!important;letter-spacing:.01em}
+.btn:not(.ghost):not(.lite):not(.danger),.obx-cta,.pq-cta,.hm5-go{border-radius:16px!important;font-weight:500!important;letter-spacing:.01em}
 /* page h1 that only repeats the header title: for screen readers only */
 .h1-dup{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
 
@@ -8141,7 +8141,7 @@ html body .ss .pay.ac-me:not(#_h)::after{width:150px;height:150px;right:-34px;to
 html body .ss .ckp:not(#_h)::before{right:50%;margin-right:-160px;top:-60px}
 html body .ss :is(.shc,.pay) .shc-n:not(#_h){background:rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.1)!important;border-radius:18px;padding:12px 16px!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 html body .ss :is(.shc,.pay,.ckp) .shc-s:not(#_h){color:#F4B8D2}
-html body .screen .ss :is(.shc,.pay,.ckp) .btn.ckb:not(#_st):not(#_s2):not(#_h){background:linear-gradient(135deg,#E25A93,#C42F6E)!important;color:#fff!important;border:0!important;box-shadow:0 12px 24px -12px rgb(220 59 127/.8)!important}
+html body .screen .ss :is(.shc,.pay,.ckp) .btn.ckb:not(#_st):not(#_s2):not(#_h){background:var(--wb-bg)!important;color:#fff!important;border:0!important;box-shadow:0 12px 24px -12px var(--wb-sh)!important}
 
 /* S08 and S09 headers built like the customer "Your next glow" card: pink eyebrow, big figure, a glass box with a white date tile, pink action + quiet link */
 html body .ss .pay.lxh:not(#_x){display:block!important;padding:26px 22px 22px!important;border-radius:28px}
@@ -8399,10 +8399,10 @@ html body .ss .q-ln .av :is(img,svg){position:absolute;inset:0;width:100%;height
 html body .ss .q-w li>.ini{flex:none}
 html body .ss .q-ln li.me:not(#_q),html body .ss .q-ln li.me :is(b,small):not(#_q){color:var(--ink)}
 html body .ss .q-ln li.me .q-p>small:not(#_q),html body .ss .q-ln li.me .q-tn small:not(#_q){color:var(--mut)}
-html body .ss :is(.hm-up,.q-h) .btn.ckb:not(#_q){color:#fff;border:0;background:linear-gradient(135deg,#E25A93,#C42F6E);box-shadow:0 10px 22px -10px rgb(226 90 147/.75)}
+html body .ss :is(.hm-up,.q-h) .btn.ckb:not(#_q){color:#fff;border:0;background:var(--wb-bg);box-shadow:0 10px 22px -10px var(--wb-sh)}
 html body .ss :is(.hm-up,.q-h) .btn.cka:not(#_q){color:#fff;background:rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.16)}
 html body .ss .hm-r .shc .shc-n{display:none} /* the numbers already sit under the highlighted booking */
-html body .ss section:is(.hm-up,.q-h) .hm-b>.btn.ckb:not(#_q):not(#_r){color:#fff!important;border:0!important;background:linear-gradient(135deg,#E25A93,#C42F6E)!important;box-shadow:0 10px 22px -10px rgb(226 90 147/.75)!important}
+html body .ss section:is(.hm-up,.q-h) .hm-b>.btn.ckb:not(#_q):not(#_r){color:#fff!important;border:0!important;background:var(--wb-bg)!important;box-shadow:0 10px 22px -10px var(--wb-sh)!important}
 html body .ss section:is(.hm-up,.q-h) .hm-b>.btn.ckb svg{color:#fff!important}
 html body .ss .hm-qb:not(#_q){font-family:"Be Vietnam Pro",system-ui,sans-serif}
 @container (max-width:460px){html body .ss .q-p b small{display:none}}
@@ -8823,14 +8823,19 @@ html.sduo body .ss .ts3 .ts-leg small:not(#_t5){white-space:nowrap}
 @media (min-width:760px){html:not(.sduo) body .ss .sw2>section.pay+.pay2 .wb.pb:not(#_p){height:auto!important;min-height:0!important}html:not(.sduo) body .ss .sw2>section.pay+.pay2 .wb.pb>div>span:not(#_p){height:150px!important}html:not(.sduo) body .ss .sw2>section.pay+.pay2 .wb.pb>div:not(#_p){height:auto!important}}
 html.sduo body .ss .pay2 .wb.pb:not(#_p){height:150px!important;min-height:0!important}
 
-/* ---------- The wave on buttons (Triet 30 Dec: loves it, wants it on every button) ----------
-   One drawing for every filled button in both apps: four fine white lines that rise to the right corner. White, so it suits
-   any client colour; never a filled shape. It starts faint and takes the right half at most, so it stays off a centred label. */
-:root{--wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 48' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='56' y1='0' x2='200' y2='0'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='0'/%3E%3Cstop offset='.5' stop-color='%23fff' stop-opacity='.45'/%3E%3Cstop offset='1' stop-color='%23fff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23g)'%3E%3Cpath d='M10 52C70 48 92 20 134 15S184 8 204-2' stroke-opacity='0.62' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M24 54C80 50 100 26 140 20S186 14 204 6' stroke-opacity='0.42' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M40 56C92 52 110 32 148 25S188 21 204 15' stroke-opacity='0.3' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M58 58C106 54 122 38 158 31S190 28 204 25' stroke-opacity='0.2' vector-effect='non-scaling-stroke'/%3E%3C/g%3E%3C/svg%3E")}
+/* ---------- The button, exactly as Triet's picture (30 Dec, "y chang"): deep plum, lighter at both ends and darker toward
+   the bottom, one satin fold that rises from the lower right to the top edge with a bright rim. Every filled button has the fold.
+   BeaHub is plum; a client theme keeps the client's own colour (the pink ramp, recoloured by js/theme.js) with the same fold.
+   --fold is tinted for brand buttons, --fold-w is white for dark, glass and red ones. ---------- */
+:root{--fold:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 48' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='f' x1='.75' y1='0' x2='.55' y2='1'%3E%3Cstop offset='0' stop-color='%23C0489A' stop-opacity='0.42'/%3E%3Cstop offset='.45' stop-color='%23C0489A' stop-opacity='0.13'/%3E%3Cstop offset='1' stop-color='%23C0489A' stop-opacity='0.05'/%3E%3C/linearGradient%3E%3ClinearGradient id='e' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='130' y2='0'%3E%3Cstop offset='.04' stop-color='%23E879BE' stop-opacity='0'/%3E%3Cstop offset='.4' stop-color='%23E879BE' stop-opacity='0.35'/%3E%3Cstop offset='.64' stop-color='%23E879BE' stop-opacity='0.95'/%3E%3Cstop offset='1' stop-color='%23E879BE' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M-2 48C18 44 28 32 38 23.5S66 2 92 .6L130 .6V48Z' fill='url(%23f)'/%3E%3Cpath d='M-2 48C18 44 28 32 38 23.5S66 2 92 .6L130 .6' fill='none' stroke='url(%23e)' stroke-width='4' stroke-opacity='.22' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M-2 48C18 44 28 32 38 23.5S66 2 92 .6L130 .6' fill='none' stroke='url(%23e)' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");--fold-w:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 48' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='f' x1='.75' y1='0' x2='.55' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='0.16'/%3E%3Cstop offset='.45' stop-color='%23fff' stop-opacity='0.07'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0.03'/%3E%3C/linearGradient%3E%3ClinearGradient id='e' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='130' y2='0'%3E%3Cstop offset='.04' stop-color='%23fff' stop-opacity='0'/%3E%3Cstop offset='.4' stop-color='%23fff' stop-opacity='0.2'/%3E%3Cstop offset='.64' stop-color='%23fff' stop-opacity='0.55'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M-2 48C18 44 28 32 38 23.5S66 2 92 .6L130 .6V48Z' fill='url(%23f)'/%3E%3Cpath d='M-2 48C18 44 28 32 38 23.5S66 2 92 .6L130 .6' fill='none' stroke='url(%23e)' stroke-width='4' stroke-opacity='.22' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M-2 48C18 44 28 32 38 23.5S66 2 92 .6L130 .6' fill='none' stroke='url(%23e)' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+html.themed:root{--wb-bg:linear-gradient(180deg,rgb(255 255 255/.08),rgb(0 0 0/.06)),linear-gradient(95deg,#E65A95 0%,#DC3B7F 45%,#C22E6C 100%);--wb-sh:rgb(220 59 127/.45)}
+html:root:not(.themed){--wb-bg:linear-gradient(180deg,rgb(24 8 32/0),rgb(24 8 32/.52)),linear-gradient(90deg,#641E5B 0%,#4B1849 22%,#431743 48%,#481A46 68%,#561C4F 100%);--wb-sh:rgb(54 19 55/.5)}
+/* on dark cards and photos the same plum, one step lighter, so the button does not sink into the black */
+html:not(.themed) :is(.obx,.hm7-hero,.lx-hero,.ci4-top,.hm-up,.shc,.ckp,.pay,.q-h){--wb-bg:linear-gradient(180deg,rgb(24 8 32/0),rgb(24 8 32/.36)),linear-gradient(90deg,#8E3683 0%,#6E2A68 24%,#61245D 50%,#69295F 70%,#7C3173 100%)}
 :where(html body .btn:not(.ghost),html body .obx-cta,html body .pq-cta,html body .hm5-go,html body .ct-act.dark,html body .pf3-pill,html body .ofn-try){position:relative}
 html body .btn:not(.ghost),html body .obx-cta,html body .pq-cta,html body .hm5-go,html body .ct-act.dark,html body .pf3-pill,html body .ofn-try{overflow:hidden;isolation:isolate}
-html body .btn:not(.ghost)::before,html body .obx-cta::before,html body .pq-cta::before,html body .hm5-go::before,html body .ct-act.dark::before,html body .pf3-pill::before,html body .ofn-try::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:var(--wave) right center/min(220px,50%) 100% no-repeat}
-html body .btn.lite::before,html body .btn.cka::before,html body .ct-act.dark::before,html body .pf3-pill::before{opacity:.6}
+html body .btn:not(.ghost)::before,html body .obx-cta::before,html body .pq-cta::before,html body .hm5-go::before,html body .ct-act.dark::before,html body .pf3-pill::before,html body .ofn-try::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:var(--fold) right center/min(130px,34%) 100% no-repeat}
+html body .btn:is(.lite,.cka,.danger)::before,html body .ct-act.dark::before,html body .pf3-pill::before,html body .ofn-try::before,html.themed body .btn:not(.ghost)::before,html.themed body :is(.obx-cta,.pq-cta,.hm5-go)::before{background-image:var(--fold-w)}
 /* S10 (Triet 30 Dec): one set of blocks on every device. The profile card heads the left column on iPad and Duo; on phones the order is profile, work, about, next shift, account. */
 html body .ss .ac-0>.ac-l>.me-h:not(#_a):not(#_a2){display:grid!important;margin:0}
 html:not(.sduo) body .ss .ac-0:not(#_a){align-items:start}
