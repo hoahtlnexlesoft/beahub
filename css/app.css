@@ -8923,3 +8923,18 @@ html.sfold body .ss .sdr:not(#_r):not(#_f){padding:12px 14px 18px 0}
 :is(html.sduo,html.sfold) .sdr .sdr-b:not(#_r):not(#_s1){height:44px}
 :is(html.sduo,html.sfold) .sdr .sdr-b svg:not(#_s1){width:20px!important;height:20px!important}
 :is(html.sduo,html.sfold) .sdr .sdr-tab:is(.ck-in,.ck-break)>svg:not(#_c):not(#_s1){padding:4px;margin:-4px -4px 1px}
+/* C59 gift card hero, drawn from Triet's mockup (30 Dec): silk wave and gift box fill the card, plum serif price, GIFT CARD in a soft pill. Text stays live. */
+.gb-prev>.gbc:not(#_g){aspect-ratio:750/388;border-radius:24px;padding:22px 20px 20px}
+.gb-prev>.gbc-blush:not(#_g){background:#FBEAF1;color:#2F1140;box-shadow:0 18px 34px -22px rgb(122 46 104/.42),inset 0 0 0 1px rgb(255 255 255/.7)}
+.gbc-bl img{object-position:100% 100%}
+.gb-prev>.gbc .gbc-top:not(#_g){align-items:flex-start}
+.gb-prev>.gbc .gbc-top>span:not(#_g){font-size:11.5px;font-weight:700;letter-spacing:.03em;line-height:1;opacity:1;padding:7px 11px;border-radius:99px;background:rgb(255 255 255/.16);margin:-6px -8px 0 0}
+.gb-prev>.gbc-blush .gbc-top>span:not(#_g){color:#86195F;background:rgb(253 238 247/.82)}
+.gb-prev>.gbc .gbc-bot b:not(#_g){font-weight:600;font-size:52px;line-height:.95}
+.gb-prev>.gbc .gbc-bot{gap:6px}.gb-prev>.gbc .gbc-bot span:not(#_g){font-size:14px;font-weight:500;opacity:1;max-width:52%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gb-prev>.gbc:not(#_g):not(#_g2):not(#_g3){max-height:none!important}
+.gb-prev>.gbc .gbc-bot b:not(#_g):not(#_g2){font-size:56px;-webkit-text-stroke:.7px currentColor}
+@media (max-width:360px){.gb-prev>.gbc .gbc-bot b:not(#_g):not(#_g2){font-size:46px}}
+.gb-prev>.gbc .gbc-bot b:not(#_g):not(#_g2){letter-spacing:.01em}
+.gb-prev>.gbc .gbc-top>span:not(#_g):not(#_g2){padding:6px 11px;margin-top:-8px}
+.gb-prev>.gbc-salon:not(#_g)::before{background:linear-gradient(90deg,rgb(30 16 30/.62),rgb(30 16 30/.12) 70%),linear-gradient(180deg,rgb(30 16 30/.25),transparent 45%,rgb(30 16 30/.55))}

@@ -202,8 +202,8 @@ screen('c59', G5, 'Buy a gift card', {
   render: () => {
     const g = S.gift = S.gift || { amt: 50, des: 'blush' };
     const DES = [['blush', 'Blush'], ['plum', 'Midnight'], ['salon', 'Salon']];
-    const card = d => `<div class="gbc gbc-${d}" id="g-prev">${d === 'salon' ? `<span class="gbc-ph">${ART.storefront()}</span>` : ''}${d === 'blush' ? '<span class="gbc-art"><img src="/assets/offer-gift.jpg" alt=""></span>' : ''}
-      <div class="gbc-top">${ART.logo(20, '', d === 'blush' ? '#7BB441' : '#fff')}<span>Gift card</span></div>
+    const card = d => `<div class="gbc gbc-${d}" id="g-prev">${d === 'salon' ? `<span class="gbc-ph">${ART.storefront()}</span>` : ''}${d === 'blush' ? '<span class="gbc-ph gbc-bl"><img src="/assets/gift-blush.webp" alt=""></span>' : ''}
+      <div class="gbc-top">${ART.logo(24, '', d === 'blush' ? '#7BB441' : '#fff')}<span>Gift card</span></div>
       <div class="gbc-bot"><b id="g-amt">$${g.amt}</b><span id="g-to">For someone lovely</span></div></div>`;
     const sum = `<div class="gb-sum"><div class="gb-row"><span>Gift card</span><b id="g-sv">$${g.amt}.00</b></div><div class="gb-row"><span>Pay with</span><b>${ic('card', 16)}Visa ·· 4242</b></div>
       <p class="ferr" id="g-sum" hidden>${ic('info', 14)}Add a recipient name and email to continue.</p>${btn(`Pay $${g.amt} & send`, { full: true, act: 'giftBuy', id: 'cta', ic: 'gift' })}<p class="gb-fine">The recipient gets an email with the code. Valid for 12 months at every BeaHub salon.</p></div>`;

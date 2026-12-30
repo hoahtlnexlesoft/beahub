@@ -247,3 +247,6 @@ and publish every file that differs (patch mode) — not just the ones you touch
 - Detail pages with a dark hero (payslip, adjustment) on iPad landscape: the hero is a fixed 420px side panel; detail cards stack on the right.
 - Nothing touches the floating menu: when a page fits on screen, its last card ends at least 16px above the menu's top edge. Shorten a chart or a list before letting it run under the menu.
 - Phones: one column, the list the user acts on first.
+
+### Gift card hero (C59), 30 Dec
+Built from Triet's mockup: `assets/gift-blush.webp` (silk wave, white box, plum bow, two gold sparks) fills the card at 750/388; logo, price, recipient and the GIFT CARD pill are live text. The three designs share this layout.
