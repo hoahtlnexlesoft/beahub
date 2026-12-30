@@ -64,7 +64,7 @@
   const root = document.documentElement; root.classList.add('themed'); root.style.opacity = 0;
   const show = () => { root.style.opacity = ''; }, late = setTimeout(show, 4000);
   const css = async l => { let t;
-    try { t = await (await fetch(l.href)).text(); t = t.replace(/url\((["']?)(?!data:|https?:|#|["'])([^)"']+)\1\)/g, (a, k, u) => `url("${new URL(u, l.href)}")`); }
+    try { t = await (await fetch(l.href)).text(); t = t.replace(/url\((["']?)(?!data:|https?:|#|%23|["'])([^)"']+)\1\)/g, (a, k, u) => `url("${new URL(u, l.href)}")`); }
     catch (e) { t = [...l.sheet.cssRules].map(r => r.cssText).join('\n'); }
     const s = document.createElement('style'); s.dataset.from = l.getAttribute('href'); s.textContent = sheet(t); l.after(s); l.disabled = true; };
   const links = () => [...document.querySelectorAll('link[rel=stylesheet]')].filter(l => !/fonts/.test(l.href));
