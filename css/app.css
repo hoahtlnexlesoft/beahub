@@ -8507,3 +8507,10 @@ html body .ss .lx-help .lx-ti svg{color:#A8701F!important}
 html body .ss .lx-help .btn:not(#_g){background:#fff;border-color:#EBCF9F}
 html body .ss .lx-k3>div>small:not(#_k3){font-size:14px!important;font-weight:600;color:var(--ink);letter-spacing:0}
 html body .ss .lx-hd>.lx-ti{display:none!important} /* card titles stand alone; the rows carry the icons (Triet 30 Dec) */
+/* Lock app / Log out: tinted pills with no border or shadow, so they read as actions, not as more cards (Triet 30 Dec) */
+html body .ss .ac-x>.btn:not(#_x):not(#_x2){min-height:46px;border-radius:999px!important;border:0!important;box-shadow:none!important;font-weight:700;gap:8px}
+html body .ss .ac-x>.btn:first-child:not(#_x):not(#_x2){background:#F1EAF0!important;color:#5E3B5A!important}
+html body .ss .ac-x>.btn:first-child svg{color:#5E3B5A!important}
+html body .ss .ac-x>.btn:last-child:not(#_x):not(#_x2){background:#FDECEC!important;color:#B83232!important}
+html body .ss .ac-x>.btn:last-child svg{color:#B83232!important}
+html body .ss .ac-x>.btn:first-child:hover{background:#E9DFE8!important}html body .ss .ac-x>.btn:last-child:hover{background:#FBDEDE!important}
