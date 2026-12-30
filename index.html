@@ -179,6 +179,7 @@ aside .lbl{font-size:11px;padding:8px 6px 0}
 /* theme switch: a dot of the theme's own colours beside each name */
 .sw{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgb(0 0 0/.08)}
 .sw-d{background:linear-gradient(135deg,#DC3B7F 50%,#7BB441 50%)}.sw-p{background:linear-gradient(135deg,#7A2E68,#361337)}
+#thBox{margin-top:22px}.ths{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ths>*{position:relative;display:flex;align-items:center;gap:6px;min-height:44px;min-width:0;padding:0 8px;border-radius:12px;border:1px solid var(--line,#E8E8EB);background:#fff;font-family:inherit;font-size:12.5px;font-weight:600;color:inherit;cursor:pointer;white-space:nowrap}.ths>:hover{border-color:#C9C4CB}.ths>.on{border-color:#1E1A1F;box-shadow:inset 0 0 0 1px #1E1A1F}.ths>:focus-visible,.ths>:focus-within{outline:2px solid #1E1A1F;outline-offset:2px}.ths i{width:16px;height:16px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgb(0 0 0/.12)}.ths label{grid-column:1/-1}.ths input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 </style>
 <link rel="stylesheet" href="/css/fonts.css">
 </head>
@@ -194,13 +195,14 @@ aside .lbl{font-size:11px;padding:8px 6px 0}
     <a class="pbtn pri" id="open" href="/app" target="_blank" rel="noopener">Open live ↗</a>
     <h3 id="devH">Device</h3><div id="devs"></div>
     <h3>View</h3><div class="seg" id="viewSeg"><button data-view="single" class="on">Single</button><button data-view="grid">Grid</button></div>
-    <h3>Menu</h3><div class="seg" id="menuSeg"><button data-menu="a" class="on">A · Pill</button><button data-menu="b">B · Bar</button></div>
+    <div id="thBox"><h3>Client colour</h3><div class="ths" id="thSeg"></div></div>
     <button class="pbtn" id="reload" style="margin-top:16px">Reload screen</button>
     <button class="pbtn" id="fb" style="display:none">Comments ↗</button>
     <p class="dim" style="margin-top:10px;white-space:normal;line-height:1.6">← → next screen · G grid</p>
   </section>
 </div>
 <script src="/js/art.js"></script>
+<script src="/js/theme.js"></script>
 <script>
 {
 // ---------- devices ----------
@@ -215,7 +217,8 @@ const DEV = {
   'duo-half': { label: 'iPhone Duo · Book pose · 890 × 626 pt', w: 890, h: 626, bz: 12, r: 40, ir: 30, duo: 'half' }
 };
 const FRESH = Math.floor(Date.now() / 6e4).toString(36); // new address each minute, so the frame never shows a page the browser kept from before an update
-const MQ = () => st.menu === 'b' ? '&menu=b' : ''; // menu option to compare: A the white pill (default), B the plum bar
+// client colour (js/theme.js): '' is BeaHub, a preset name, or a hex from the colour picker
+const MQ = () => st.theme ? '&theme=' + st.theme : '';
 const APPS = { customer: { src: (id, k) => { const d = DEV[k || st.dk]; return d.duo ? `/app?duo=1&f=${FRESH}${MQ()}#${id}` : `/app?sat=${d.sb}&f=${FRESH}${MQ()}#${id}`; }, live: '/app', first: 'c09' }, staff: { src: (id, k) => `/staff?frame=0&sat=${DEV[k || st.dk].sb || 0}${DEV[k || st.dk].duo && DEV[k || st.dk].duo !== 'closed' ? '&duo=1' : ''}&f=${FRESH}${MQ()}#${id}`, live: '/staff', first: 's02' } , help: { src: (id, k) => `/help?sat=${DEV[k || st.dk].sb || 0}&f=${FRESH}#${id}`, live: '/help', first: 'h01' } };
 let st = { app: 'customer', dk: 'tablet-land', view: 'single', id: null };
 const DLIST = [['tablet-land', 'iPad Pro 11″ · Landscape'], ['tablet-port', 'iPad Pro 11″ · Portrait'], ['i16', 'iPhone 16 Pro Max'], ['duo-closed', 'iPhone Duo · Folded'], ['duo-open', 'iPhone Duo · Open']];
@@ -411,7 +414,7 @@ const dkOf = h => { const t = String(h || '').toLowerCase(), v = Object.values(D
 const hashFor = id => { const n = nameOf(id); return '#' + (DSLUG[st.dk] ? DSLUG[st.dk] + '-' : '') + id + (n ? '-' + slug(n) : ''); };
 // The status bar is transparent everywhere. Each side picks light or dark text from what is under it
 // (the staff rail is plum on the left while the page on the right is ivory).
-const DARK_UNDER = '.mb .srl .srail,.mb .tland .tshell>.tabs,.obx,.auth .pane,.auth-hero,.sph,.spl2,.spl3,.spl5,.spv,.ihero,.scrim';
+const DARK_UNDER = '.obx,.auth .pane,.auth-hero,.sph,.spl2,.spl3,.spl5,.spv,.ihero,.scrim';
 function darkUnder(doc, x) {
   const w = doc.defaultView, lum = c => c[0] * .299 + c[1] * .587 + c[2] * .114;
   const y = Math.max(10, (parseFloat(w.getComputedStyle(doc.body).getPropertyValue('--sat') || w.getComputedStyle(doc.documentElement).getPropertyValue('--sat')) || 20) / 2); // the middle of the status bar
@@ -441,7 +444,8 @@ function ui() {
   { const on = $('apps').querySelector('.on'); if (on && openBtn) { on.after(openBtn); openBtn.style.display = st.app === 'help' ? '' : 'none'; } }  // Open live sits right under Help Centre only: that one is a website; Customer and Staff are phone and tablet apps, seen in the device frame (Triet 29 Dec)
   { const hide = st.app === 'help'; $('devH').hidden = hide; $('devs').hidden = hide; if (hide && st.dk !== 'web') st.dk = 'web'; }  // Help Centre: website only for now
   $('devs').innerHTML = (st.app === 'help' ? [['web', 'Website · Desktop'], ...DLIST] : DLIST).map(([k, l]) => { return `<button class="opt${st.dk === k ? ' on' : ''}" data-dk="${k}" style="margin-bottom:8px">${l}</button>`; }).join('');
-  document.querySelectorAll('#menuSeg button').forEach(b => b.classList.toggle('on', b.dataset.menu === (st.menu || 'a')));
+  $('thBox').hidden = st.app === 'help';
+  { const T = BHTheme.list, own = st.theme && !T[st.theme]; $('thSeg').innerHTML = Object.keys(T).map(k => { const v = k === 'beahub' ? '' : k; return `<button data-th="${v}" class="${(st.theme || '') === v ? 'on' : ''}"><i style="background:${T[k][1]}"></i>${T[k][0]}</button>`; }).join('') + `<label class="${own ? 'on' : ''}"><i style="background:${own ? '#' + st.theme : 'conic-gradient(#e33,#fb0,#3b5,#29f,#a3e,#e33)'}"></i>${own ? '#' + st.theme.toUpperCase() : 'Other colour'}<input type="color" value="${own ? '#' + st.theme : '#8a5a2b'}" aria-label="Pick any client colour"></label>`; }
   document.querySelectorAll('#viewSeg button').forEach(b => b.classList.toggle('on', b.dataset.view === st.view));
   document.body.classList.toggle('grid', st.view === 'grid');
   const L = LISTS[st.app] || [], r = L.find(x => x[0] === st.id) || [st.id, '', ''];
@@ -471,7 +475,9 @@ function step(d) { const L = LISTS[st.app] || []; const i = L.findIndex(x => x[0
 
 // Theme choice removed (29 Dec): every app always uses the Default brand theme
 try { localStorage.setItem('bh-theme', 'brand'); } catch (e) {}
-document.querySelectorAll('#menuSeg button').forEach(b => b.onclick = () => { st.menu = b.dataset.menu; save(); mount(true); if (st.view === 'grid') grid(); });
+const setTheme = t => { st.theme = t; save(); mount(true); if (st.view === 'grid') grid(); };
+$('thSeg').addEventListener('click', e => { const b = e.target.closest('[data-th]'); if (b) setTheme(b.dataset.th); });
+$('thSeg').addEventListener('change', e => { if (e.target.type === 'color') setTheme(e.target.value.slice(1)); });
 document.querySelectorAll('#viewSeg button').forEach(b => b.onclick = () => { st.view = b.dataset.view; save(); ui(); if (st.view === 'grid') grid(); else fit(); });
 document.addEventListener('keydown', e => { if (e.target.matches('input')) return; if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); if (e.key.toLowerCase() === 'g') $('viewSeg').querySelector(`[data-view="${st.view === 'grid' ? 'single' : 'grid'}"]`).click(); });
 new ResizeObserver(fit).observe($('stage'));

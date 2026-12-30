@@ -78,5 +78,5 @@ const Duo = (() => {
     if (!ro && 'ResizeObserver' in window) ro = new ResizeObserver(() => requestAnimationFrame(stick));
     if (ro) { ro.disconnect(); cols.forEach(c => ro.observe(c)); ro.observe(v); }
   }
-  return { sheets, fit, pair: (...a) => { pair(...a); requestAnimationFrame(stick); setTimeout(stick, 900); } /* again once the page's entrance motion has settled */, stick, known: id => !!recipe[id] };
+  return { sheets, refit: () => { const w = on; on = null; fit(w); }, fit, pair: (...a) => { pair(...a); requestAnimationFrame(stick); setTimeout(stick, 900); } /* again once the page's entrance motion has settled */, stick, known: id => !!recipe[id] };
 })();
