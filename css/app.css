@@ -5560,7 +5560,7 @@ html.th-brand .sh-opt.on .sh-rd{color:var(--c-white)}
 /* ===== Confirm dialogs (Triet 25 Dec): red warning badge on destructive art, clean red Delete, real secondary button ===== */
 .es-art .bd.bad{fill:var(--c-error)!important;stroke:none}
 .es-art:has(.bd.bad) .bg *{stroke:var(--c-white)!important}
-.btn.danger,.btn.btn.danger{background:linear-gradient(180deg,color-mix(in oklab,var(--c-error) 68%,var(--c-white)),color-mix(in oklab,var(--c-error) 80%,var(--c-white)))!important;color:var(--c-white)!important;border:0!important;
+.btn.danger,.btn.btn.danger{background:linear-gradient(180deg,color-mix(in oklab,var(--c-error) 88%,var(--c-white)),var(--c-error))!important;color:var(--c-white)!important;border:0!important;
   box-shadow:0 10px 22px -12px rgb(from var(--c-error) r g b/0.75),inset 0 1px 0 rgb(255 255 255/.22)!important;border-radius:14px!important;font-weight:600!important}
 
 .btn.danger:hover{filter:brightness(1.05)}
