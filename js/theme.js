@@ -88,10 +88,15 @@
     for (const a of AT) { const v = e.getAttribute(a); if (v && !/url\(["']?data/.test(v)) { const n = conv(v); if (n !== v) e.setAttribute(a, n); } } };
   // the client's own logo replaces the BeaHub one everywhere it is drawn (Triet 30 Dec: files from Thảo / the clients' sites).
   // size: [height factor against the BeaHub wordmark, white version on dark grounds]
-  const LOGOS = { lunhata: ['lunhata.png', 1.55], freya: ['freya.svg', 1.6, 'freya-light.svg'], handy: ['handy.png', 1.6, 1], kingston: ['kingston.svg', .85, 1] }, LG = LOGOS[q];
-  const swapLogo = e => { if (!LG || !e.matches('svg[aria-label="BeaHub"]')) return false; const h = parseFloat(e.style.height) || e.getBoundingClientRect().height || 28, im = document.createElement('img');
-    const dark = !!e.closest('.si2-l,.lx-hero,.card.dark,.q-h,.pay,.hero'); im.src = LOGO_BASE + (dark && typeof LG[2] === 'string' ? LG[2] : LG[0]); im.alt = THEMES[q][0]; im.className = (e.getAttribute('class') || '') + ' cl-logo cl-' + q + (LG[2] === 1 ? ' cl-dk' : ''); im.decoding = 'sync';
-    im.style.cssText = `height:${Math.round(h * LG[1])}px;width:auto;display:block;object-fit:contain`; e.replaceWith(im); return true; };
+  // header lockup: the client's mark + their name set in type, so it reads at header size (their full logos are too detailed at 30px).
+  // [mark, mark on dark, name, line 2] — Kingston's logo is already a wordmark and is used whole.
+  const LOGOS = { lunhata: ['lunhata-mark.png', 'lunhata-mark.png', 'Lunhata', 'Head Spa'], freya: ['freya-mark.svg', 'freya-mark-light.svg', 'Freya Spa', 'Head Spa'],
+    handy: ['handy-mark.png', 'handy-mark.png', 'Handy Fairies', ''], kingston: ['kingston.svg', 'kingston.svg', '', ''] }, LG = LOGOS[q];
+  const swapLogo = e => { if (!LG || !e.matches('svg[aria-label="BeaHub"]')) return false; const h = parseFloat(e.style.height) || 28, dark = !!e.closest('.si2-l,.lx-hero,.card.dark,.q-h,.pay,.hero'), x = document.createElement('span');
+    x.className = (e.getAttribute('class') || '') + ' cl-logo cl-' + q + (dark ? ' cl-on-dark' : ''); x.setAttribute('role', 'img'); x.setAttribute('aria-label', THEMES[q][0]);
+    x.style.setProperty('--lh', h + 'px');
+    x.innerHTML = LG[2] ? `<img src="${LOGO_BASE + (dark ? LG[1] : LG[0])}" alt="" decoding="sync"><span class="cl-n"><b>${LG[2]}</b><small>${LG[3]}</small></span>` : `<img class="cl-word" src="${LOGO_BASE + LG[0]}" alt="" decoding="sync">`;
+    e.replaceWith(x); return true; };
   const walk = n => { if (n.nodeType !== 1) return; if (LG) { if (swapLogo(n)) return; n.querySelectorAll('svg[aria-label="BeaHub"]').forEach(swapLogo); } (n.matches('img[data-brand]') ? [n] : n.querySelectorAll('img[data-brand]')).forEach(brandArt); if (n.matches(SEL)) one(n); n.querySelectorAll(SEL).forEach(one); };
   new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(walk))).observe(root, { childList: true, subtree: true });
   walk(root);

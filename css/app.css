@@ -8951,3 +8951,16 @@ html body :is(.bk-steps,.od-steps) .done>span:not(#_c){background:var(--sel)!imp
 :is(.si2,.si2-l,.lx-hero,.pay,.card.dark,.hero,.q-h,.sp,.splash) img.cl-logo.cl-dk{filter:brightness(0) invert(1)}
 html body .si2-l>img.cl-logo:not(#_cl){position:relative!important;inset:auto!important;z-index:2;width:auto!important;opacity:1!important;object-fit:contain!important;filter:drop-shadow(0 1px 3px rgb(18 13 18/.55))}
 html body .si2-l>img.cl-logo.cl-dk:not(#_cl){filter:brightness(0) invert(1) drop-shadow(0 1px 3px rgb(18 13 18/.55))}
+/* client logo lockup (Triet 30 Dec): mark + name in the app's serif, sized from the BeaHub logo it replaces (--lh) */
+html body .cl-logo:not(#_cl2){display:inline-flex!important;align-items:center;gap:8px;height:auto;flex:none;position:relative!important;inset:auto!important;z-index:2;white-space:nowrap;line-height:1}
+html body .cl-logo>img:not(.cl-word):not(#_cl2){height:calc(var(--lh) * 1.3)!important;width:auto!important;position:static!important;display:block;object-fit:contain;flex:none}
+html body .cl-logo>img.cl-word:not(#_cl2){height:calc(var(--lh) * .85)!important;width:auto!important;position:static!important;display:block}
+html body .cl-logo .cl-n{display:flex;flex-direction:column;gap:3px;text-align:left}
+html body .cl-logo .cl-n b{font-family:"Noto Serif Display",Georgia,serif;font-weight:500;font-size:calc(var(--lh) * .66);letter-spacing:-.005em;color:var(--c-brand-ink,#B4245F)}
+html body .cl-logo .cl-n small{font-size:calc(var(--lh) * .3);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mut,#7A6874)}
+html body .cl-logo.cl-on-dark .cl-n b,html body .cl-logo.cl-on-dark .cl-n small{color:#fff}
+html body .cl-logo.cl-on-dark .cl-n small{opacity:.8}
+html body .cl-logo.cl-on-dark:is(.cl-handy,.cl-kingston)>img{filter:brightness(0) invert(1)}
+html body .cl-logo.cl-on-dark{filter:drop-shadow(0 1px 3px rgb(18 13 18/.5))}
+html body .cl-logo.cl-handy .cl-n b:not(#_cl3){white-space:normal;width:min-content;line-height:.98;font-size:calc(var(--lh) * .6)}
+html body .cl-logo .cl-n small:empty{display:none}
