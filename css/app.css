@@ -9047,3 +9047,20 @@ html body .cl-logo .cl-n small:empty{display:none}
 .spc-lunhata.go .spc-art>svg{animation:none!important}
 .spc .spc-c{animation:none;z-index:3}
 .spc.spc-freya .spc-c,.spc.spc-kingston .spc-c{mix-blend-mode:normal}
+/* splash polish (Triet 30 Dec) */
+/* Freya: crisp rust on cream, stronger secondary text, a warm metallic shine instead of a glow */
+.spv.spw.spc-freya:not(#_x){--sp-t:#9A3A24;--sp-s:#7B5348;--sp-r:#C8834A;background:#F8EDE7!important}
+.spv.spw.spc-freya::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 42%,#FFFBF8 0%,rgb(255 251 248/0) 100%);pointer-events:none}
+.spc-freya .spc-in{position:relative}
+.spc-freya .spc-t{font-size:22px}
+.spc-freya .spc-s{font-weight:700}
+/* Handy Fairies: one smooth diagonal of their red-orange, no dark corner; fewer, softer sparks */
+.spv.spw.spc-handy:not(#_x){background:linear-gradient(150deg,#D4572F 0%,#C2402F 50%,#A8293A 100%)!important}
+.spc-handy .spc-art{width:min(70vw,300px)}
+.spc-handy .spc-t,.spc-handy .spc-s{color:#FFF1EA}
+.spc-handy .spc-h{background:linear-gradient(90deg,transparent,rgb(255 241 234/.7),transparent)!important}
+/* Kingston: their black and white, with the salon's pink as the only accent */
+.spv.spw.spc-kingston:not(#_x){--sp-ink:#FFFFFF;--sp-t:#FFFFFF;--sp-s:#C9BEC3;--sp-r:#EC5598;background:radial-gradient(80% 55% at 50% 45%,#2A2326 0%,#1A1617 55%,#121011 100%)!important}
+.spc-kingston .spc-art{width:min(78vw,330px)}
+.spc-kingston .ca .a-tag path{fill:#EC5598!important}
+.spc-kingston .spc-h{width:64px!important;height:2px!important;background:#EC5598!important;border-radius:2px}
