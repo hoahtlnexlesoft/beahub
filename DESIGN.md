@@ -240,3 +240,10 @@ and publish every file that differs (patch mode) — not just the ones you touch
   - Never use pink to mean a status: in a client theme it becomes the client's colour.
   - In client themes the staff status "Confirmed" is a fixed blue, because two of the first four clients are red and it would read as an error. BeaHub keeps pink.
   - A brand colour on a dark ground takes the light tint, not the main colour (`EXTRA` in js/theme.js).
+
+## Staff app: two-column pages on iPad and Duo open (30 Dec)
+- One arrangement per page, the same on iPad landscape, iPad portrait and Duo open. Left: the summary (dark hero) and anything that explains it (chart, help). Right: the list the user acts on (payslips, weeks, line-up).
+- Duo open: nothing crosses the hinge. The left column is the left screen, the right column the right screen. Mark the first right-hand block with `data-sd-right` so the Duo split matches the iPad columns.
+- Detail pages with a dark hero (payslip, adjustment) on iPad landscape: the hero is a fixed 420px side panel; detail cards stack on the right.
+- Nothing touches the floating menu: when a page fits on screen, its last card ends at least 16px above the menu's top edge. Shorten a chart or a list before letting it run under the menu.
+- Phones: one column, the list the user acts on first.
