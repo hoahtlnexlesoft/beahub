@@ -8941,3 +8941,6 @@ html.sfold body .ss .sdr:not(#_r):not(#_f){padding:12px 14px 18px 0}
 .gb-prev>.gbc .gbc-bot b:not(#_g):not(#_g2){letter-spacing:.01em}
 .gb-prev>.gbc .gbc-top>span:not(#_g):not(#_g2){padding:6px 11px;margin-top:-8px}
 .gb-prev>.gbc-salon:not(#_g)::before{background:linear-gradient(90deg,rgb(30 16 30/.62),rgb(30 16 30/.12) 70%),linear-gradient(180deg,rgb(30 16 30/.25),transparent 45%,rgb(30 16 30/.55))}
+/* the fold marks the main button only (Triet 30 Dec asked: every button or just the main one?): glass, dark and red buttons are flat, so one button per card leads. Main buttons under 200px have no room beside the label, so they keep only the light and dark */
+html body :is(.btn:is(.lite,.cka,.danger),.ct-act.dark,.pf3-pill,.ofn-try):not(#_fo)::before{content:none!important}
+html body :is(.btn:not(.ghost),.obx-cta,.pq-cta,.hm5-go):not(#_fo)::before{background-size:min(130px,34%,max(0px,(100% - 200px)*99)) 100%}
