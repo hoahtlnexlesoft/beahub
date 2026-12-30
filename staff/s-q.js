@@ -47,15 +47,16 @@ function hmAlerts() {
   return `<div class="card xvc hm-alr"><div class="vc-h"><h3>Alerts</h3><b>${l.length}</b></div><ul>${l.map(([i, t, b, s, act]) => `<li><button class="hm-a ${t}" ${act.startsWith('nav:') ? `data-go="${act.slice(4)}"` : `data-act="${act}"`}><span class="hm-ai">${ic(i, 18)}</span><span><b>${b}</b><small>${s}</small></span>${ic('right', 16)}</button></li>`).join('')}</ul></div>`;
 }
 function hmQuick() {
-  // four shortcuts in one row; break and clock-out already sit on the check-in card above (Triet 30 Dec)
-  const q = [['hourglass', 'Queue', 'go', 's04', 'rose'], ['doc', 'Timesheet', 'go', 's06', 'plum'], ['receipt', 'Payslips', 'go', 's07', 'gold'], ['chat', 'Manager', 'act', 'mgr', 'leaf']];
-  return `<div class="card xvc hm-q"><h3>Quick actions</h3><div class="hm-qg">${q.map(([i, l, k, v, t]) => `<button class="hm-qb ${t}" data-${k}="${v}"><span>${ic(i, 22)}</span>${l}</button>`).join('')}</div></div>`;
+  // four shortcut tiles that each show something live, 2 x 2 on phones, one row on tablets (Triet 30 Dec)
+  const sh = SHEET(ME()).reduce((t, x) => t + x.m, 0) + worked() / 60, slip = SLIPS()[0];
+  const q = [['hourglass', 'Queue', `${ord(qPos())} in line`, 'go', 's04', 'rose'], ['doc', 'Timesheet', `${hrs(sh)} this period`, 'go', 's06', 'plum'], ['receipt', 'Payslips', `$${slip.net.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} · ${slip.p}`, 'go', 's07', 'gold'], ['chat', 'Manager', 'Anna · ask or report', 'act', 'mgr', 'leaf']];
+  return `<div class="hm-qs" aria-label="Quick actions">${q.map(([i, l, sub, k, v, t]) => `<button class="hm-qt ${t}" data-${k}="${v}"><span class="hm-qi">${ic(i, 20)}</span>${ic('right', 16)}<b>${l}</b><small>${sub}</small></button>`).join('')}</div>`;
 }
 Object.assign(SC.s02, { n: 'Home', title: 'Home', crumb: '' }); // no date line: everything on Home is today; the salon sits on the check-in card (Triet 30 Dec)
 SC.s02.render = () => {
   const chips = `<div class="chips st-f" role="group" aria-label="Filter by status">${['All', ...FLOW].map(k => { const n = MY().filter(a => k === 'All' ? !['cancelled', 'noshow'].includes(a.st) : a.st === k).length; return `<button class="chip${ST.filter === k ? ' on' : ''}" aria-pressed="${ST.filter === k}" data-act="flt:${k}">${k === 'All' ? 'All' : `<i class="dot-${k}"></i>${STATUS[k][0]}`}<small>${n}</small></button>`; }).join('')}</div>`;
   return `<div class="hm2"><div class="hm-l">${hmUp()}${hmStats()}<div class="hm-h"><h3>Today's appointments</h3></div>${chips}${dayList()}</div>
-    <div class="hm-r">${hmAlerts()}<div class="hm-h"><h3>Check-in</h3></div>${shiftCard().replace(/<\/section>$/, `<p class="ckp-l hm-loc">${ic('pin', 16)}Downtown · 1188 Robson St</p></section>`)}${hmQuick()}</div></div>`;
+    <div class="hm-r">${hmAlerts()}<div class="hm-h"><h3>Check-in</h3></div>${shiftCard().replace(/<\/section>$/, `<p class="ckp-l hm-loc">${ic('pin', 16)}Downtown · 1188 Robson St</p></section>`)}<div class="hm-h"><h3>Quick actions</h3></div>${hmQuick()}</div></div>`;
 };
 // on Home a row opens the visit; the highlighted card already shows what is next
 { const sel0 = ACT.sel; ACT.sel = id => current() === 's02' ? (ST.sel = id, go('s03')) : sel0(id); }
