@@ -8703,3 +8703,7 @@ html.sduo body .ss .sdr .sdr-t .sdr-tab.ck-break:not(#_r):not(#_r2)>svg{box-shad
 .ss .stab .sn.mid.ck-in.on{--ck:light-dark(#3F6D1D,#B5DB90);--ckr:#7BB441}.ss .stab .sn.mid.ck-break.on{--ck:light-dark(#8A5A12,#F0C77E);--ckr:#DDA954}
 .ss .stab .sn.mid:is(.ck-in,.ck-break).on:not(#_m) .sn-o{box-shadow:0 0 0 3px light-dark(#fff,rgb(70 56 74/.95)),0 0 0 5px var(--ckr),0 10px 22px -10px var(--o-sh)}
 .ss .stab .sn.mid:is(.ck-in,.ck-break).on:not(#_m):not(#_m2)>span:last-child{color:var(--ck)!important;bottom:7px}
+/* Home Alerts card (Triet 30 Dec): the first row starts one card-padding under the title, the last row ends one card-padding above the edge */
+.ss .card.hm-alr:not(#_a){row-gap:4px}
+.ss .card.hm-alr:not(#_a)>ul{margin-top:0}
+.ss .card.hm-alr:not(#_a)>ul>li:last-child>.hm-a{padding-bottom:0}
