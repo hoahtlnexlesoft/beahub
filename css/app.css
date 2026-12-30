@@ -8812,3 +8812,11 @@ html.sduo body .ss .ts3 .ts-leg small:not(#_t5){white-space:nowrap}
   html:not(.sduo) body .ss section.pay>.pay-e:not(#_p){grid-area:e;position:static!important}
   html:not(.sduo) body .ss section.pay>.shc-n:not(#_p){grid-area:n;width:100%;margin:0;display:grid;grid-template-columns:repeat(3,1fr)}
 }
+/* Tablets (Triet 30 Dec): detail pages with a dark hero (S08 payslip, S09 adjustment, S13) read like an app, not a stretched web page:
+   the hero is a fixed side panel on the left, the detail cards stack on the right */
+@media (min-width:1000px){
+  html:not(.sduo) body .ss .sw2>.lx:has(>.lx-hero):not(#_x){display:grid!important;grid-template-columns:minmax(340px,420px) minmax(0,1fr);column-gap:20px;row-gap:0;align-items:start;grid-auto-rows:min-content}
+  html:not(.sduo) body .ss .sw2>.lx:has(>.lx-hero)>.lx-hero:not(#_x){grid-column:1;grid-row:1/span 12;position:sticky;top:0;margin:0;width:auto}
+  html:not(.sduo) body .ss .sw2>.lx:has(>.lx-hero)>:not(.lx-hero):not(#_x){grid-column:2!important;margin:0 0 20px!important;width:auto;max-width:none}
+  html:not(.sduo) body .ss .sw2>.lx:has(>.lx-hero)>:last-child:not(.lx-hero):not(#_x){margin-bottom:0!important}
+}
