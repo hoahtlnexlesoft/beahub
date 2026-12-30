@@ -8583,3 +8583,21 @@ html body .ss .hm-qb:not(#_q2)>span{width:52px;height:52px;border-radius:17px;bo
 html body .ss .hm-qb.rose>span{background:#FBE3EC;color:#C23A72}html body .ss .hm-qb.plum>span{background:#EFE6EE;color:#6E4A6A}html body .ss .hm-qb.gold>span{background:#FBEBD5;color:#A8701F}html body .ss .hm-qb.leaf>span{background:#E6F2DC;color:#4E8A2B}
 html body .ss .hm-qb:hover{background:none}html body .ss .hm-qb:hover>span{filter:brightness(.96)}
 html body .ss .hm-q:not(#_q3){padding:16px!important}html body .ss .hm-qb:not(#_q3){padding:0}
+/* ===== Staff spacing system (Triet 30 Dec): one step for everything on a page.
+   Phones and Duo columns: 16px inside cards and 16px between them. Tablets: 20px and 20px. Lists keep their own row padding. ===== */
+@container (max-width:640px){
+html body .ss .sview :is(.card.xvc,.lx-c,.lx-help,.ts-help,.shc,.pay,.ckp,.hm-up,.q-h,.ts-h,.do-h,.vh,.xoff,.cp-c,.aj-c,.nt-set,.v2-c):not(#_s):not(#_s2):not(#_s3){padding:16px!important}
+html body .ss .sview :is(.sw2,.sl,.lx,.lx-2,.ac,.ac-l,.ac-r,.ac-2,.hm2,.hm-l,.hm-r,.q2,.q-l,.q-r,.v2,.v2-l,.ts2,.ck2,.ck-r,.do2,.ofl2,.ofl2-d,.xnt,.tw,.sd,.sd-c):not(#_s):not(#_s2){gap:16px!important;row-gap:16px!important}
+}
+@container (min-width:641px){
+html body .ss .sview :is(.card.xvc,.lx-c,.lx-help,.ts-help,.shc,.pay,.hm-up,.q-h,.ts-h,.do-h,.vh,.xoff,.cp-c,.aj-c,.nt-set,.v2-c):not(#_s):not(#_s2):not(#_s3){padding:20px!important}
+html body .ss .sview :is(.sw2,.sl,.lx,.lx-2,.ac,.ac-l,.ac-r,.ac-2,.hm2,.hm-l,.hm-r,.q2,.q-l,.q-r,.v2,.v2-l,.ts2,.ck2,.ck-r,.do2,.ofl2,.ofl2-d,.xnt,.tw,.sd):not(#_s):not(#_s2){gap:20px!important}
+}
+html body .ss .sview :is(.card,.lx-help,.ts-help,.shc,.pay,.ckp,.hm-up,.q-h,.ts-h,.do-h,.vh,.xoff,.hm-ks,.hm-h,.chips):not(#_s):not(#_s2){margin-top:0!important;margin-bottom:0!important}
+/* any element that directly holds cards uses the same step */
+@container (max-width:640px){html body .ss .sview :is(div,section):has(> :is(.card,.pay,.shc,.ckp,.hm-up,.q-h,.ts-h,.do-h,.vh,.lx-help,.ts-help,.xoff)):not(.card,.pay,.shc,.ckp,.hm-up,.q-h,.ts-h,.do-h,.vh,.lx-help,.ts-help,.hm-qg,.ct-k,.cw-b,.hm-ks):not(#_s):not(#_s2):not(#_s4){gap:16px!important;row-gap:16px!important;padding-top:0!important}}
+@container (min-width:641px){html body .ss .sview :is(div,section):has(> :is(.card,.pay,.shc,.ckp,.hm-up,.q-h,.ts-h,.do-h,.vh,.lx-help,.ts-help,.xoff)):not(.card,.pay,.shc,.ckp,.hm-up,.q-h,.ts-h,.do-h,.vh,.lx-help,.ts-help,.hm-qg,.ct-k,.cw-b,.hm-ks):not(#_s):not(#_s2):not(#_s4){gap:20px!important;padding-top:0!important}}
+/* Account menu card lines up with the other cards: title and icons start 16px in (6px card + 10px row) */
+html body .ss .sview .ac-n:not(#_s):not(#_s2):not(#_s5){padding:16px 6px 6px!important}
+html body .ss .sview .ac-n h3:not(#_s5){padding-left:10px!important;margin-left:0!important}
+@container (min-width:641px){html body .ss .sview .ac-n:not(#_s):not(#_s2):not(#_s5){padding:20px 10px 10px!important}}
