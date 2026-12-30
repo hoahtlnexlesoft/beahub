@@ -8757,4 +8757,5 @@ html body .scrim.sheet>.dlg:not(#_e0):not(#_e1):not(#_e2),html body .sh-sheet:no
 html.sduo body .scrim.sheet>.dlg:not(#_e0):not(#_e1):not(#_e2),html body.duo:is(.tab,:not(.dfold)) .scrim.sheet>.dlg:not(#_e0):not(#_e1):not(#_e2),html body.duo:is(.tab,:not(.dfold)) .sh-sheet:not(#_e0):not(#_e1):not(#_e2){width:min(560px,100%)!important;margin:0 auto!important;padding-bottom:24px!important}
 /* Queue on phones: the reordered column still aligned its cards to the start, so the dark card shrank to its text (Triet 30 Dec: "bị lỗi rồi") */
 @container (max-width:640px){html body .ss .q2:not(#_q):not(#_q7){align-items:stretch}html body .ss .q2 .q-h:not(#_q):not(#_q7){width:100%;box-sizing:border-box}}
-@container (max-width:640px){html body .ss .q-ln .q-p>b:not(#_q):not(#_q7){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+/* media, not container: the column around it is display:contents on phones, so it has no container size */
+@media (max-width:640px){html body .ss .q-ln .q-p>b:not(#_q):not(#_q7){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
