@@ -10,9 +10,13 @@
   window.dialog = html => { const s = document.createElement('div'); s.className = 'scrim sheet'; s.innerHTML = `<div class="dlg" role="dialog" aria-modal="true"><div class="sh-grab"></div>${html}</div>`; s.addEventListener('click', e => { if (e.target === s || e.target.closest('[data-close]')) s.remove(); }); screenEl.appendChild(s); const d = s.firstElementChild; d.tabIndex = -1; (d.querySelector('input:not([type=checkbox])') || d).focus({ preventScroll: true }); return s; };
   window.closeDlg = () => screenEl.querySelector('.scrim')?.remove();
 
+  // menu option B (?menu=b): on iPad landscape the staff menu is the plum rail on the left
+  const MB = document.documentElement.classList.contains('mb'), rail = () => document.body.classList.toggle('srl', MB && !document.documentElement.classList.contains('sduo') && (document.body.classList.contains('native') ? innerWidth >= 1001 && innerWidth > innerHeight : (ST.orient || 'land') === 'land'));
+  if (MB) addEventListener('resize', rail);
   function shell(def, body) {
+    if (MB) rail();
     const who = stf(ME()), sn = ([k, i, l, g]) => `<button class="sn${def.nav === k ? ' on' : ''}" data-go="${g}"${def.nav === k ? ' aria-current="page"' : ''}>${ic(i, 24)}<span>${l}</span>${k === 'clock' && ckSt() !== 'out' ? `<i class="lv ${ckSt()}"></i>` : ''}</button>`;
-    return `<div class="ss">
+    return `<div class="ss">${MB ? `<nav class="srail" aria-label="Main"><span class="rl-mk" aria-hidden="true">${ART.mark(38)}</span>${NAV.map(sn).join('')}</nav>` : ''}
       <div class="smain" data-nav="${def.nav || ""}"${def.back ? " data-sub" : ""}><span class="s-band" aria-hidden="true"></span><header class="stop${def.split ? ' split' : ''}">${def.back ? ibtn('left', { act: 'back', aria: 'Back' }) + (def.split ? hdLogo() : '') : hdLogo()}<div class="ttl">${hdTitle(def.title || def.n, def.crumb, /\d|your |Only/.test(def.crumb || ''))}</div>${def.id === 's11' ? '' : ibtn('bell', { go: 's11', dot: true, aria: 'Notifications' })}</header>
         <div class="sview" id="view">${body}</div><nav class="stab" aria-label="Main">${NAV.map(sn).join('')}</nav></div>
       <nav class="sdr" aria-label="Main"><div class="sdr-st"><b>9:41</b><span><svg viewBox="0 0 18 12" width="15" height="10"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg viewBox="0 0 26 12" width="22" height="10"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/></svg></span></div>

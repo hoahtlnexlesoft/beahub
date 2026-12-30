@@ -194,6 +194,7 @@ aside .lbl{font-size:11px;padding:8px 6px 0}
     <a class="pbtn pri" id="open" href="/app" target="_blank" rel="noopener">Open live ↗</a>
     <h3 id="devH">Device</h3><div id="devs"></div>
     <h3>View</h3><div class="seg" id="viewSeg"><button data-view="single" class="on">Single</button><button data-view="grid">Grid</button></div>
+    <h3>Menu</h3><div class="seg" id="menuSeg"><button data-menu="a" class="on">A · Pill</button><button data-menu="b">B · Bar</button></div>
     <button class="pbtn" id="reload" style="margin-top:16px">Reload screen</button>
     <button class="pbtn" id="fb" style="display:none">Comments ↗</button>
     <p class="dim" style="margin-top:10px;white-space:normal;line-height:1.6">← → next screen · G grid</p>
@@ -214,7 +215,8 @@ const DEV = {
   'duo-half': { label: 'iPhone Duo · Book pose · 890 × 626 pt', w: 890, h: 626, bz: 12, r: 40, ir: 30, duo: 'half' }
 };
 const FRESH = Math.floor(Date.now() / 6e4).toString(36); // new address each minute, so the frame never shows a page the browser kept from before an update
-const APPS = { customer: { src: (id, k) => { const d = DEV[k || st.dk]; return d.duo ? `/app?duo=1&f=${FRESH}#${id}` : `/app?sat=${d.sb}&f=${FRESH}#${id}`; }, live: '/app', first: 'c09' }, staff: { src: (id, k) => `/staff?frame=0&sat=${DEV[k || st.dk].sb || 0}${DEV[k || st.dk].duo && DEV[k || st.dk].duo !== 'closed' ? '&duo=1' : ''}&f=${FRESH}#${id}`, live: '/staff', first: 's02' } , help: { src: (id, k) => `/help?sat=${DEV[k || st.dk].sb || 0}&f=${FRESH}#${id}`, live: '/help', first: 'h01' } };
+const MQ = () => st.menu === 'b' ? '&menu=b' : ''; // menu option to compare: A the white pill (default), B the plum bar
+const APPS = { customer: { src: (id, k) => { const d = DEV[k || st.dk]; return d.duo ? `/app?duo=1&f=${FRESH}${MQ()}#${id}` : `/app?sat=${d.sb}&f=${FRESH}${MQ()}#${id}`; }, live: '/app', first: 'c09' }, staff: { src: (id, k) => `/staff?frame=0&sat=${DEV[k || st.dk].sb || 0}${DEV[k || st.dk].duo && DEV[k || st.dk].duo !== 'closed' ? '&duo=1' : ''}&f=${FRESH}${MQ()}#${id}`, live: '/staff', first: 's02' } , help: { src: (id, k) => `/help?sat=${DEV[k || st.dk].sb || 0}&f=${FRESH}#${id}`, live: '/help', first: 'h01' } };
 let st = { app: 'customer', dk: 'tablet-land', view: 'single', id: null };
 const DLIST = [['tablet-land', 'iPad Pro 11″ · Landscape'], ['tablet-port', 'iPad Pro 11″ · Portrait'], ['i16', 'iPhone 16 Pro Max'], ['duo-closed', 'iPhone Duo · Folded'], ['duo-open', 'iPhone Duo · Open']];
 const isPhone = k => /^(i16|duo)/.test(k);
@@ -409,7 +411,7 @@ const dkOf = h => { const t = String(h || '').toLowerCase(), v = Object.values(D
 const hashFor = id => { const n = nameOf(id); return '#' + (DSLUG[st.dk] ? DSLUG[st.dk] + '-' : '') + id + (n ? '-' + slug(n) : ''); };
 // The status bar is transparent everywhere. Each side picks light or dark text from what is under it
 // (the staff rail is plum on the left while the page on the right is ivory).
-const DARK_UNDER = '.obx,.auth .pane,.auth-hero,.sph,.spl2,.spl3,.spl5,.spv,.ihero,.scrim';
+const DARK_UNDER = '.mb .srl .srail,.mb .tland .tshell>.tabs,.obx,.auth .pane,.auth-hero,.sph,.spl2,.spl3,.spl5,.spv,.ihero,.scrim';
 function darkUnder(doc, x) {
   const w = doc.defaultView, lum = c => c[0] * .299 + c[1] * .587 + c[2] * .114;
   const y = Math.max(10, (parseFloat(w.getComputedStyle(doc.body).getPropertyValue('--sat') || w.getComputedStyle(doc.documentElement).getPropertyValue('--sat')) || 20) / 2); // the middle of the status bar
@@ -439,6 +441,7 @@ function ui() {
   { const on = $('apps').querySelector('.on'); if (on && openBtn) { on.after(openBtn); openBtn.style.display = st.app === 'help' ? '' : 'none'; } }  // Open live sits right under Help Centre only: that one is a website; Customer and Staff are phone and tablet apps, seen in the device frame (Triet 29 Dec)
   { const hide = st.app === 'help'; $('devH').hidden = hide; $('devs').hidden = hide; if (hide && st.dk !== 'web') st.dk = 'web'; }  // Help Centre: website only for now
   $('devs').innerHTML = (st.app === 'help' ? [['web', 'Website · Desktop'], ...DLIST] : DLIST).map(([k, l]) => { return `<button class="opt${st.dk === k ? ' on' : ''}" data-dk="${k}" style="margin-bottom:8px">${l}</button>`; }).join('');
+  document.querySelectorAll('#menuSeg button').forEach(b => b.classList.toggle('on', b.dataset.menu === (st.menu || 'a')));
   document.querySelectorAll('#viewSeg button').forEach(b => b.classList.toggle('on', b.dataset.view === st.view));
   document.body.classList.toggle('grid', st.view === 'grid');
   const L = LISTS[st.app] || [], r = L.find(x => x[0] === st.id) || [st.id, '', ''];
@@ -468,6 +471,7 @@ function step(d) { const L = LISTS[st.app] || []; const i = L.findIndex(x => x[0
 
 // Theme choice removed (29 Dec): every app always uses the Default brand theme
 try { localStorage.setItem('bh-theme', 'brand'); } catch (e) {}
+document.querySelectorAll('#menuSeg button').forEach(b => b.onclick = () => { st.menu = b.dataset.menu; save(); mount(true); if (st.view === 'grid') grid(); });
 document.querySelectorAll('#viewSeg button').forEach(b => b.onclick = () => { st.view = b.dataset.view; save(); ui(); if (st.view === 'grid') grid(); else fit(); });
 document.addEventListener('keydown', e => { if (e.target.matches('input')) return; if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); if (e.key.toLowerCase() === 'g') $('viewSeg').querySelector(`[data-view="${st.view === 'grid' ? 'single' : 'grid'}"]`).click(); });
 new ResizeObserver(fit).observe($('stage'));
