@@ -30,7 +30,7 @@ function hmUp() {
   const c = cl(a.client), mins = a.start - NOW, al = (CARE[c.id] || []).find(x => x[0] === 'alert'), n = nextAction[a.st];
   const when = a.st === 'service' ? 'In service now' : a.st === 'checked' ? 'Checked in · waiting for you' : mins > 0 ? `Up next · in ${mins >= 60 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : `${mins} min`}` : 'Up next · now';
   return `<section class="hm-up" aria-label="Your next appointment"><p class="hm-eb"><i></i>${when}</p>
-    <div class="hm-who">${avc(c, 64)}<span><h2>${c.name}${c.tag ? ` <em>${c.tag}</em>` : ''}</h2><p>${items(a)} · ${a.dur} min</p></span><span class="hm-t"><b>${hm(a.start).replace(/ [AP]M/, '')}</b><small>${hm(a.start).slice(-2)} – ${hm(a.start + a.dur)}</small></span></div>
+    <div class="hm-who">${avc(c, 64)}<span><h2>${c.name}${c.tag ? ` <em>${c.tag}</em>` : ''}</h2><p>${items(a)} · ${a.dur}&nbsp;min</p></span><span class="hm-t"><b>${hm(a.start).replace(/ [AP]M/, '')}</b><small>${hm(a.start).slice(-2)} – ${hm(a.start + a.dur)}</small></span></div>
     ${al ? `<p class="hm-al">${ic('alert', 16)}<span><b>${al[1]}:</b> ${al[2]}</span></p>` : ''}
     <div class="hm-b">${n ? btn(n[0], { k: 'ckb', ic: n[2], act: `apst:${a.id}:${n[1]}` }) : ''}<button class="btn cka" data-act="hmOpen:${a.id}">${ic('doc', 18)}Open visit</button></div></section>`;
 }
