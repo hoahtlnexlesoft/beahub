@@ -8975,3 +8975,54 @@ html body .cl-logo .cl-n small:empty{display:none}
 @keyframes spcInW{to{opacity:1;transform:none;filter:brightness(0) invert(1)}}
 @keyframes spcUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.spc-logo,.spc-t,.spc-h,.spc-s{animation:none;opacity:1;transform:none;filter:none}.spc-logo.w{filter:brightness(0) invert(1)}}
+/* ===== client splash, drawn in (Triet 30 Dec). Every logo: lines draw, then fill; each brand adds its own move. ===== */
+.spc-art{width:min(66vw,300px);display:grid;place-items:center}
+.spc-art>svg{display:block;width:100%;height:auto;max-height:min(34vh,250px);overflow:visible}
+.spc-kingston .spc-art{width:min(74vw,320px)}
+.spc .ca .a-draw path{fill:var(--f);fill-opacity:0;stroke:var(--f);stroke-width:var(--sw);stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1;vector-effect:none}
+.spc.go .ca .a-draw path{animation:caDraw 1.5s cubic-bezier(.45,.05,.3,1) calc(.35s + var(--i) * .035s) forwards,caFill .7s ease calc(1.55s + var(--i) * .03s) forwards}
+@keyframes caDraw{to{stroke-dashoffset:0}}
+@keyframes caFill{to{fill-opacity:1;stroke-opacity:0}}
+/* Lunhata: the teal moon rises first, the gold lines are drawn on it, a soft halo breathes once */
+.spc-lunhata .a-disc{transform-box:fill-box;transform-origin:center;transform:scale(.6);opacity:0}
+.spc.go .spc-lunhata .a-disc,.spc-lunhata.go .a-disc{animation:caDisc .9s cubic-bezier(.2,.8,.2,1) .05s forwards}
+@keyframes caDisc{to{transform:none;opacity:1}}
+.spc-lunhata.go .spc-art>svg{animation:caHalo 2.4s ease 1.9s 1}
+@keyframes caHalo{0%,100%{filter:none}45%{filter:drop-shadow(0 0 18px rgb(237 193 92/.45))}}
+/* Freya: the arch is drawn, the portrait fills in, then "Freya Spa" is written left to right */
+.spc-freya .a-arch{stroke-dasharray:1 1;stroke-dashoffset:1}
+.spc-freya.go .a-arch{animation:caDraw 1.2s cubic-bezier(.45,.05,.3,1) .2s forwards,caOut .6s ease 1.9s forwards}
+@keyframes caOut{to{opacity:0}}
+.spc-freya .a-wr{transform-box:fill-box;transform-origin:left center;transform:scaleX(0)}
+.spc-freya.go .a-wr{animation:caWrite 1.3s cubic-bezier(.5,0,.3,1) 1.7s forwards}
+@keyframes caWrite{to{transform:none}}
+/* Handy Fairies: the fairy flies in on an arc, sparkles pop where she passes, the name is drawn, the line fades up */
+.spc-handy .a-fly{transform-box:fill-box;transform-origin:center;opacity:0;transform:translate(-55%,40%) rotate(-14deg) scale(.7)}
+.spc-handy.go .a-fly{animation:caFly 1.3s cubic-bezier(.25,.8,.3,1) .15s forwards}
+@keyframes caFly{55%{opacity:1;transform:translate(8%,-6%) rotate(4deg) scale(1.02)}100%{opacity:1;transform:none}}
+.spc-handy .a-spark path{transform-box:fill-box;transform-origin:center;transform:scale(0) rotate(-45deg);opacity:0}
+.spc-handy.go .a-spark path{animation:caPop .5s cubic-bezier(.3,1.6,.5,1) calc(.9s + var(--i) * .06s) forwards}
+@keyframes caPop{to{transform:none;opacity:1}}
+.spc-handy .spc-art .a-draw path{animation-delay:calc(1.2s + var(--i) * .04s),calc(2.2s + var(--i) * .03s)!important}
+/* shared: the small line under the logo */
+.spc .ca .a-tag{opacity:0;transform:translateY(4%)}
+.spc.go .ca .a-tag{animation:caTag .8s ease 2.1s forwards}
+@keyframes caTag{to{opacity:1;transform:none}}
+/* Kingston: the letters are drawn in a straight stroke, then the line beneath slides up */
+.spc-kingston.go .ca .a-draw path{animation-duration:1.1s,.5s}
+/* the line, rule and services come in after the logo */
+.spc .spc-t{animation-delay:2.4s}.spc .spc-h{animation-delay:2.65s}.spc .spc-s{animation-delay:2.85s}
+@media (prefers-reduced-motion:reduce){.spc .ca *{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important;fill-opacity:1!important}.spc .ca .a-draw path{stroke-opacity:0}}
+/* the fill comes in as one shape (holes kept), the drawn lines fade over it */
+.spc .ca .a-draw path:not(.a-fillall){fill:none!important}
+.spc .ca .a-draw .a-fillall{fill:var(--f);fill-opacity:1!important;stroke:none;opacity:0}
+.spc.go .ca .a-draw .a-fillall{animation:caFillAll .8s ease 1.6s forwards}
+.spc-handy.go .ca .a-draw .a-fillall{animation-delay:2.25s}
+.spc-kingston.go .ca .a-draw .a-fillall{animation-delay:1.2s}
+@keyframes caFillAll{to{opacity:1}}
+.spc.go .ca .a-draw path:not(.a-fillall){animation:caDraw 1.5s cubic-bezier(.45,.05,.3,1) calc(.35s + var(--i) * .035s) forwards,caOut .7s ease 2.2s forwards}
+.spc-handy.go .ca .a-draw path:not(.a-fillall){animation-delay:calc(1.2s + var(--i) * .04s),2.8s!important}
+.spc-kingston.go .ca .a-draw path:not(.a-fillall){animation-duration:1.1s,.5s;animation-delay:calc(.35s + var(--i) * .035s),1.7s}
+@media (prefers-reduced-motion:reduce){.spc .ca .a-fillall{opacity:1!important}}
+.spc-handy .ca .a-draw .a-fillall:not(#_h){opacity:0}
+.spc-handy.go .ca .a-draw .a-fillall:not(#_h){animation:caFillAll .8s ease 2.25s forwards!important}

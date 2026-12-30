@@ -91,8 +91,8 @@
   // header lockup: the client's mark + their name set in type, so it reads at header size (their full logos are too detailed at 30px).
   // [mark, mark on dark, name, line 2] — Kingston's logo is already a wordmark and is used whole.
   // splash: full logo (dark-ground version), line under it, services line — from the clients' own logos and print material (Triet 30 Dec)
-  api.splash = { lunhata: ['lunhata.png', 'Head spa rituals', 'Head spa · Scalp care · Relaxation'], freya: ['freya-light.svg', 'Find your balance', 'Herbal head spa · Scalp care'],
-    handy: ['handy.png', '', 'Home · Office · Deep clean', 1], kingston: ['kingston.svg', '', 'Manicure · Pedicure · Nail art', 1] }[q];
+  api.splash = { lunhata: ['anim-lunhata.svg', 'Head spa rituals', 'Head spa · Scalp care · Relaxation'], freya: ['anim-freya.svg', 'Find your balance', 'Herbal head spa · Scalp care'],
+    handy: ['anim-handy.svg', '', 'Home · Office · Deep clean'], kingston: ['anim-kingston.svg', '', 'Manicure · Pedicure · Nail art'] }[q];
   const LOGOS = { lunhata: ['lunhata-mark.png', 'lunhata-mark.png', 'Lunhata', 'Head Spa'], freya: ['freya-mark.svg', 'freya-mark-light.svg', 'Freya Spa', 'Head Spa'],
     handy: ['handy-mark.png', 'handy-mark.png', 'Handy Fairies', ''], kingston: ['kingston.svg', 'kingston.svg', '', ''] }, LG = LOGOS[q];
   const swapLogo = e => { if (!LG || !e.matches('svg[aria-label="BeaHub"]')) return false; const h = parseFloat(e.style.height) || 28, dark = !!e.closest('.si2-l,.lx-hero,.card.dark,.q-h,.pay,.hero'), x = document.createElement('span');
