@@ -8536,3 +8536,20 @@ html body .ss .dl .dl-r>.dl-n>b{grid-area:n;align-self:end;min-width:0}
 html body .ss .dl .dl-r>.dl-n>span:not(#_l2){grid-area:d;align-self:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 html body .ss .dl .dl-r>.dl-s{grid-area:p;align-self:end;justify-self:end}
 }
+/* S01 Unlock on phones (Triet 30 Dec): white logo that reads on the photo, a shorter photo band and a tighter pad so it fits without scrolling */
+@container (max-width:640px){
+html body .si2-l:not(#_u){padding:54px 20px 36px!important}
+html body .si2-l>svg:not(#_u){filter:brightness(0) invert(1) drop-shadow(0 1px 6px rgb(0 0 0/.35));height:26px!important;width:auto}
+html body .si2-l .si2-sh:not(#_u){background:linear-gradient(180deg,rgb(20 12 18/.55),rgb(20 12 18/.15) 45%,rgb(20 12 18/.6))!important}
+html body .si2-t h1:not(#_u){font-size:26px!important}
+html body .si2-r .ul:not(#_u){gap:10px!important}
+html body .si2-r .ul-me .av:not(#_u){width:68px!important;height:68px!important}
+html body .si2-r .ul-me b:not(#_u){font-size:22px!important}
+html body .si2-r .pad:not(#_p2){grid-template-columns:repeat(3,60px)!important;gap:9px 18px!important}
+html body .si2-r .ul>.xs:not(#_u){margin:0!important}
+html body .si2-r .ul-o:not(#_u){padding-top:10px!important}
+}
+@container (max-width:640px){html body .si2-l:not(#_u2){height:auto!important;min-height:0!important;flex:none}}
+@media (max-height:700px){html body .si2-r .pad:not(#_p3){grid-template-columns:repeat(3,54px)!important;gap:7px 16px!important}html body .si2-r .ul:not(#_u3){gap:7px!important}html body .si2-r .ul-me .av:not(#_u3){width:56px!important;height:56px!important}}
+@container (max-width:640px){html body .si2:not(#_u4){grid-template-rows:auto minmax(0,1fr)!important}}
+@container (max-width:640px){html body .si2-l .si2-t:not(#_u5){margin-top:18px!important}html body .si2-r:not(#_u5){display:flex!important;flex-direction:column;justify-content:center}}
