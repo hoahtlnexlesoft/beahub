@@ -8855,3 +8855,7 @@ html body .ss .ac>.ac-l>.me-h[data-go]:not(#_a6){cursor:pointer}
 html body .ss .ac>.ac-l>.me-h[data-go]:focus-visible{outline:2px solid #D6B08A;outline-offset:3px}
 html.sduo body .ss .sd-ac>.me-h:not(#_a6){display:grid!important;grid-template-columns:auto 1fr;gap:16px 18px;padding:16px}
 html.sduo body .ss .sd-ac>.me-h>.shc-n:not(#_a6){grid-column:1/-1}
+/* Number badges (Triet 30 Dec): the digit is centred on its cap height, not on the font's line box, so it sits in the optical middle
+   in every browser and font fallback (Safari and Chrome support text-box trimming; others keep line-height 1 + grid centring) */
+html body :is(.ac-b,.q-n,.chip>small,.ss .sn .bdg,.hd-n,.tb-n,.cart-n,.nbadge):not(#_bd){display:inline-grid;place-items:center;line-height:1;font-variant-numeric:tabular-nums}
+@supports (text-box:trim-both cap alphabetic){html body :is(.ac-b,.q-n,.chip>small,.hd-n,.tb-n,.cart-n,.nbadge):not(#_bd){text-box:trim-both cap alphabetic}}
