@@ -8680,3 +8680,15 @@ html.sduo .sdr .sdr-tab:is(.ck-in,.ck-break):not(#_c)>svg{margin:-5px -5px 1px}
 html body .ss .sd-c>.st-f:not(#_s):not(#_s2):not(#_s3):not(#_s4){margin-inline:0!important;padding-inline:0 20px!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent)}
 /* quick actions: four in one row wherever the page is one wide column, iPad portrait (Triet 30 Dec) */
 @container (min-width:641px){html body .ss .hm-qs:not(#_q4):not(#_q6){grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+/* Duo open, menu rail in both apps: the tabs open up into the free space above them (52px rows with 2px between looked squeezed, Triet 30 Dec); short windows fall back to the old rows */
+html.sduo body .ss .sdr .sdr-t:not(#_r2):not(#_r3):not(#_r4):not(#_r5){gap:6px!important;padding:6px!important}
+html.sduo body .ss .sdr .sdr-t .sdr-tab:not(#_r):not(#_r2){height:clamp(52px,10.4vh,66px);gap:5px;border-radius:24px}
+html.sduo body .ss .sdr .sdr-t .sdr-tab:not(#_r):not(#_r2)::before{border-radius:24px!important}
+html.sduo body .ss .sdr .sdr-t .sdr-tab:not(#_r):not(#_r2)>span{font-size:11px!important}
+html body.duo:not(.tab) .drail .dtabs:not(#_n1):not(#_n2):not(#_n3):not(#_n4){padding:6px!important;gap:6px!important}
+html body.duo:not(.tab) .drail .dtabs>.dtab:not(#_n1):not(#_n2):not(#_n3):not(#_n4){height:clamp(52px,10.4vh,66px)!important;min-height:52px!important;gap:5px!important}
+html body.duo:not(.tab) .drail .dtabs>.dtab:not(#_n1):not(#_n2):not(#_n3):not(#_n4)>:is(svg,.tab-ic){width:24px!important;height:24px!important}
+html body.duo:not(.tab) .drail .dtabs>.dtab:not(#_n1):not(#_n2):not(#_n3):not(#_n4)::before{border-radius:24px!important}
+html body.duo:not(.tab) .drail .dtabs>.dtab:not(#_n1):not(#_n2):not(#_n3):not(#_n4)>span:not(.bcnt){font-size:9.5px!important}
+/* staff on the open Duo: the scrolled title keeps room inside its glass pill (the left-aligned header zeroed it and the letters touched the edge) */
+html.sduo body .ss .smain.scrolled>.stop>.ttl>.hd-m>span:not(#_h2):not(#_h3):not(#_h4){padding:0 18px!important;margin-left:-8px!important}
