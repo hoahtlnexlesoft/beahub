@@ -8707,3 +8707,23 @@ html.sduo body .ss .sdr .sdr-t .sdr-tab.ck-break:not(#_r):not(#_r2)>svg{box-shad
 .ss .card.hm-alr:not(#_a){row-gap:4px}
 .ss .card.hm-alr:not(#_a)>ul{margin-top:0}
 .ss .card.hm-alr:not(#_a)>ul>li:last-child>.hm-a{padding-bottom:0}
+/* S03 Services card as a small receipt (Triet 30 Dec) */
+.ss .card.xvs:not(#_s){display:flex;flex-direction:column;gap:12px}
+.ss .xvs-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.ss .xvs-h>h3{margin:0}
+.ss .xvs-h>span{font-size:12.5px;font-weight:600;color:var(--mut,#7A6874)}
+.ss .xvs-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.ss .xvs-l>li{display:grid;grid-template-columns:60px 1fr auto;align-items:center;gap:14px;padding:4px 0}
+.ss .xvs-l>li+li{border-top:1px solid light-dark(rgb(43 26 43/.07),rgb(255 255 255/.08));padding-top:12px;margin-top:8px}
+.ss .xvs-p{width:60px;height:60px;border-radius:16px;overflow:hidden;display:block;box-shadow:0 6px 14px -8px rgb(43 26 43/.35)}
+.ss .xvs-p>*{width:100%!important;height:100%!important;object-fit:cover;display:block}
+.ss .xvs-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ss .xvs-t>b{font-size:15.5px;font-weight:800;line-height:1.25}
+.ss .xvs-t>small{font-size:12.5px;color:var(--mut,#7A6874);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ss .xvs-l em,.ss .xvs-tot em{font-style:normal;font-family:"Noto Serif Display",Georgia,serif;font-weight:500;font-size:20px;letter-spacing:-.01em;color:var(--ink,#2B1A2B)}
+.ss .xvs-f{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 12px;border-radius:14px;background:light-dark(#F7F1F3,rgb(255 255 255/.06))}
+.ss .xvs-f>span:first-child{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mut,#7A6874);min-width:0}
+.ss .xvs-f>span:first-child>svg{flex:none;color:var(--rose,#CE3A7A)}
+.ss .xvs-tot{display:flex;align-items:baseline;gap:8px;flex:none}
+.ss .xvs-tot>small{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut,#7A6874)}
+.ss .xvs-tot>em{font-size:17px}
