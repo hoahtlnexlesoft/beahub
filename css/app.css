@@ -8471,3 +8471,15 @@ html body .ss .cw-l{width:100%;display:flex;align-items:center;justify-content:s
 html body .ss .cw-l>span{display:flex;align-items:center;gap:10px}html body .ss .cw-l svg{color:#C23A72}
 html body .ss .cw-l:hover{background:#FBEFF4}
 html body .ss .ck-r .cw-b>div{grid-template-rows:16px minmax(120px,1fr) auto}
+/* S03 visit cards: one spacing step, 16px, for the card edge, between the boxes and between sections, the same as between the cards (Triet 30 Dec) */
+html body .ss .v2 .card.xvc:not(#_v){padding:16px!important;gap:16px!important}
+html body .ss .v2 .card.xvc>*:not(#_v){margin-top:0!important;margin-bottom:0!important}
+html body .ss .v2 .v2-c .cs:not(#_v){gap:16px!important;margin:0!important;padding:0!important}
+html body .ss .v2 .v2-c .cs>li:not(#_v){margin:0!important}
+/* S05 phones: a bigger dial in the same space; the svg's empty margin spills past its box, so the card does not grow (Triet 30 Dec) */
+@container (max-width:640px){
+html body .ss .ckp>.dial:not(#_c2){overflow:visible;position:relative}
+html body .ss .ckp>.dial svg:not(#_c2){width:210px!important;height:210px!important;margin:-13px!important;max-width:none}
+html body .ss .ckp>.dial b:not(#_c2){font-size:40px!important}
+html body .ss .ckp>.dial>div span:not(#_c2),html body .ss .ckp>.dial small:not(#_c2){font-size:12.5px!important}
+}
