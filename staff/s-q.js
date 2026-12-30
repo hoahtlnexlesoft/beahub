@@ -105,6 +105,6 @@ ACT.qPause = () => { ST.qp = !ST.qp; rerender(); toast(ST.qp ? 'Your turns are p
   // tablets: the summary and the help card sit in a side column, the two weeks stack beside it, so nothing stretches across the whole screen (Triet 30 Dec)
   const r1 = SC.s06.render;
   SC.s06.render = () => { const h = r1(), a = h.indexOf('<section class="ts-h"'), b = h.indexOf('<div class="ts2">'), c = h.indexOf('<div class="ts-help">');
-    if (a < 0 || b < 0 || c < 0) return h;
+    if (a < 0 || b < 0 || c < 0 || document.documentElement.classList.contains('sduo')) return h; // Duo open: s-duo splits the blocks around the hinge, nothing may cross it
     return `<div class="ts3"><aside class="ts3-l">${h.slice(a, b)}${h.slice(c)}</aside><div class="ts3-r">${h.slice(b, c)}</div></div>`; };
 }
