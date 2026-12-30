@@ -8692,3 +8692,14 @@ html body.duo:not(.tab) .drail .dtabs>.dtab:not(#_n1):not(#_n2):not(#_n3):not(#_
 html body.duo:not(.tab) .drail .dtabs>.dtab:not(#_n1):not(#_n2):not(#_n3):not(#_n4)>span:not(.bcnt){font-size:9.5px!important}
 /* staff on the open Duo: the scrolled title keeps room inside its glass pill (the left-aligned header zeroed it and the letters touched the edge) */
 html.sduo body .ss .smain.scrolled>.stop>.ttl>.hd-m>span:not(#_h2):not(#_h3):not(#_h4){padding:0 18px!important;margin-left:-8px!important}
+/* Duo rail, Clock open: the round button is its own mark, so no pink plate behind it and the label takes the button's colour (green on pink with a red label clashed, Triet 30 Dec) */
+html.sduo body .ss .sdr .sdr-t .sdr-tab:is(.ck-in,.ck-break).on:not(#_r):not(#_r2)::before{background:light-dark(#EAF4E1,rgb(123 180 65/.2))!important}
+html.sduo body .ss .sdr .sdr-t .sdr-tab.ck-in.on:not(#_r):not(#_r2)>span{color:light-dark(#3F6D1D,#B5DB90)!important}
+html.sduo body .ss .sdr .sdr-t .sdr-tab.ck-break.on:not(#_r):not(#_r2)::before{background:light-dark(#FBF0DC,rgb(221 169 84/.2))!important}
+html.sduo body .ss .sdr .sdr-t .sdr-tab.ck-break.on:not(#_r):not(#_r2)>span{color:light-dark(#8A5A12,#F0C77E)!important}
+html.sduo body .ss .sdr .sdr-t .sdr-tab:is(.ck-in,.ck-break):not(#_r):not(#_r2)>svg{width:22px!important;height:22px!important;padding:6px;margin:-5px 0 -2px;box-shadow:0 6px 12px -6px rgb(63 109 29/.55)}
+html.sduo body .ss .sdr .sdr-t .sdr-tab.ck-break:not(#_r):not(#_r2)>svg{box-shadow:0 6px 12px -6px rgb(138 90 18/.5)}
+/* same rule on the bottom bar: ring and label of the open Clock in the button's own colour */
+.ss .stab .sn.mid.ck-in.on{--ck:light-dark(#3F6D1D,#B5DB90);--ckr:#7BB441}.ss .stab .sn.mid.ck-break.on{--ck:light-dark(#8A5A12,#F0C77E);--ckr:#DDA954}
+.ss .stab .sn.mid:is(.ck-in,.ck-break).on:not(#_m) .sn-o{box-shadow:0 0 0 3px light-dark(#fff,rgb(70 56 74/.95)),0 0 0 5px var(--ckr),0 10px 22px -10px var(--o-sh)}
+.ss .stab .sn.mid:is(.ck-in,.ck-break).on:not(#_m):not(#_m2)>span:last-child{color:var(--ck)!important;bottom:7px}
