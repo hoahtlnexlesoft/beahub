@@ -302,7 +302,7 @@ screen('c18', G2, 'Location details', { keepH1: true,
     <section class="fu-card" aria-label="Where to find ${s.name}">
       <div class="fu-map">${lxMap(s.name)}</div>
       <div class="fu-row">${lxIc('pin')}<span class="lx-rt"><b>${s.addr.split(',')[0]}</b><span>${s.addr.split(',').slice(1).join(',').trim()} · ${s.km} from you</span></span>
-        <span class="fu-acts"><button class="ct-act" data-act="toast:Address copied|${s.addr}|copy">Copy</button>${mapA(s.addr, `<button class="ct-act dark">${ic('nav', 14)}Directions</button>`)}</span></div>
+        <span class="fu-acts"><button class="ct-act" data-act="toast:Address copied|${s.addr}|copy">${ic('copy', 14)}Copy</button>${mapA(s.addr, `<button class="ct-act dark">${ic('nav', 14)}Directions</button>`)}</span></div>
     </section>
     <div class="fu-two">
     ${lxCard('Opening hours', `<div class="lx-hours">${D.hours.map(([d, h], k) => `<div class="${k === today ? 'today' : ''}"><span>${d}</span><span>${h}</span></div>`).join('')}</div>`)}
