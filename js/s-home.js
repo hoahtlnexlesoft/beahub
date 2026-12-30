@@ -49,7 +49,7 @@ screen('c09', G2, 'Home', {
 
     <section class="hm7-sec hm7-a-gift"><div class="hm7-sh"><h2>Gift cards</h2><button class="see" data-go="c57" aria-label="See all gift cards">See all ${ic('right', 14)}</button></div>
       <article class="hgc" data-go="c59" role="button" tabindex="0" aria-label="Buy a gift card"><div class="hgc-b"><h3>Give a little glow.</h3><p>From $25, sent by email.</p><span class="btn hgc-go">${ic('gift', 18)}Buy gift card</span></div>
-        <span class="hgc-v" aria-hidden="true">${[['salon', '$50', `<i class="hgv-ph">${ART.storefront()}</i>`], ['plum', '$100', ''], ['blush', '$25', '<i class="hgv-gift"><img src="/assets/offer-gift.jpg" alt=""></i>']].map(([d, a, art]) => `<span class="hgv hgv-${d}">${art}${ART.logo(14, '', d === 'blush' ? '#7BB441' : '#fff')}<b>${a}</b></span>`).join('')}</span></article></section>
+        <span class="hgc-v" aria-hidden="true">${[['salon', '$50', `<i class="hgv-ph">${ART.storefront()}</i>`], ['plum', '$100', ''], ['blush', '$25', '<i class="hgv-gift"><img src="/assets/offer-gift.jpg" alt="" data-brand></i>']].map(([d, a, art]) => `<span class="hgv hgv-${d}">${art}${ART.logo(14, '', d === 'blush' ? '#7BB441' : '#fff')}<b>${a}</b></span>`).join('')}</span></article></section>
 
     <section class="hm7-sec hm7-a-pick" data-duo-right><div class="hm7-sh"><h2>Services</h2><button class="see" data-go="c13" aria-label="See all services">See all ${ic('right', 14)}</button></div>
       <div class="hm7-row">${['col', 'fac', 'cut'].map(svc).filter(Boolean).map(x => `<button class="hm7-svc" data-go="c14" data-set="svc=${x.id}"><span class="hm7-ph">${ART.service(x.cat)}</span><span class="hm7-st"><b>${x.name}</b><span>${x.min} min · from $${x.price}</span></span></button>`).join('')}</div></section>

@@ -7901,7 +7901,7 @@ html body .hgc .hgc-go.btn:not(#_g){margin-top:12px;height:44px;padding:0 16px;f
 .hgv-ph{inset:0}.hgv-ph :is(img,svg){width:100%;height:100%;object-fit:cover}.hgv-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(30 16 30/.6),rgb(30 16 30/.28) 45%,rgb(30 16 30/.78))}
 .hgv-plum{background:radial-gradient(75% 95% at 96% 0%,rgb(206 58 122/.62),transparent 70%),linear-gradient(135deg,#43273F,#2B1A2B 55%,#1C101C);right:0;top:0}
 .hgv-blush{background:linear-gradient(140deg,#FFF9FB,#FBE4EE 60%,#F6D3E2);color:var(--ink);left:0;bottom:0;box-shadow:0 14px 26px -14px rgb(150 40 90/.5),0 2px 5px -2px rgb(43 26 43/.16),inset 0 0 0 1px rgb(206 58 122/.14)}
-.hgv-gift{right:-3%;bottom:-8%;width:52%;aspect-ratio:1;-webkit-mask:radial-gradient(closest-side,#000 62%,transparent);mask:radial-gradient(closest-side,#000 62%,transparent)}.hgv-gift img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+.hgv-gift{right:-3%;bottom:-8%;width:52%;aspect-ratio:1;-webkit-mask:radial-gradient(closest-side,#000 62%,transparent);mask:radial-gradient(closest-side,#000 62%,transparent)}.hgv-gift :is(img,canvas){width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
 .hgv-salon{display:none}
 @container (min-width:600px){.hgc-b{padding-left:8px}.hgc-v{--w:186px;display:flex;gap:12px;width:auto;height:auto}.hgv,.hgv-salon{display:flex;position:relative;inset:auto;flex:none;padding:14px 15px;border-radius:15px}.hgv-blush{order:-1}}
 @container (max-width:340px){.hgc-v{--w:128px}}
@@ -8928,8 +8928,8 @@ html.sfold body .ss .sdr:not(#_r):not(#_f){padding:12px 14px 18px 0}
 :is(html.sduo,html.sfold) .sdr .sdr-tab:is(.ck-in,.ck-break)>svg:not(#_c):not(#_s1){padding:4px;margin:-4px -4px 1px}
 /* C59 gift card hero, drawn from Triet's mockup (30 Dec): silk wave and gift box fill the card, plum serif price, GIFT CARD in a soft pill. Text stays live. */
 .gb-prev>.gbc:not(#_g){aspect-ratio:750/388;border-radius:24px;padding:22px 20px 20px}
-.gb-prev>.gbc-blush:not(#_g){background:#FBEAF1;color:#2F1140;box-shadow:0 18px 34px -22px rgb(122 46 104/.42),inset 0 0 0 1px rgb(255 255 255/.7)}
-.gbc-bl img{object-position:100% 100%}
+.gb-prev>.gbc-blush:not(#_g){background:#FBEAF1;color:#33103B;box-shadow:0 18px 34px -22px rgb(122 46 104/.42),inset 0 0 0 1px rgb(255 255 255/.7)}
+.gbc-bl :is(img,canvas){width:100%;height:100%;object-fit:cover;object-position:100% 100%;display:block}
 .gb-prev>.gbc .gbc-top:not(#_g){align-items:flex-start}
 .gb-prev>.gbc .gbc-top>span:not(#_g){font-size:11.5px;font-weight:700;letter-spacing:.03em;line-height:1;opacity:1;padding:7px 11px;border-radius:99px;background:rgb(255 255 255/.16);margin:-6px -8px 0 0}
 .gb-prev>.gbc-blush .gbc-top>span:not(#_g){color:#86195F;background:rgb(253 238 247/.82)}

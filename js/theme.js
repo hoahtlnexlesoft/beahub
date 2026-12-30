@@ -54,6 +54,17 @@
   const SECOND = /th-brand|(chip|date|slot|opt|row|of4-v|ship-t|tab|nav|mid)\b[^,{]*\.on\b|(bk|od)-steps|\.pi-(glow|pat|hero|sp)/;
   const sheet = s => conv(s.replace(/([^{}]*)\{([^{}]*)\}/g, (all, sel, b) => SECOND.test(sel) ? `${sel}{${paint(TWO, b)}}` : all));
   api.color = conv; api.hex = hex;
+  // drawn pictures in the brand pink (the gift box and silk on the gift card): <img data-brand="x,y,w,h …"> is repainted pixel by pixel with the
+  // same rule, so light and shade stay and only the colour moves. The boxes (fractions of the picture) keep their own colour: the gold sparks.
+  const ANY = { ...ONE, a: 0, z: 361, seen: new Map() }, ART = new Map();
+  const repaint = async src => { const im = new Image(); im.src = src; await im.decode();
+    const c = document.createElement('canvas'), W = c.width = im.naturalWidth, H = c.height = im.naturalHeight, x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0); return [c, x, W, H]; };
+  const brandArt = async img => { const src = img.src, keep = img.dataset.brand; img.style.visibility = 'hidden';
+    try { if (!ART.has(src)) ART.set(src, (async () => { const [c, x, W, H] = await repaint(src), px = x.getImageData(0, 0, W, H), d = px.data, K = keep.split(' ').filter(Boolean).map(b => b.split(',').map((v, i) => v * (i % 2 ? H : W)));
+        for (let i = 0; i < d.length; i += 4) { const X = i / 4 % W, Y = i / 4 / W | 0; if (K.some(k => X >= k[0] && X < k[0] + k[2] && Y >= k[1] && Y < k[1] + k[3]) && d[i] - d[i + 2] > 26) continue; const n = map(ANY, d[i], d[i + 1], d[i + 2]); if (n) { d[i] = n[0]; d[i + 1] = n[1]; d[i + 2] = n[2]; } }
+        x.putImageData(px, 0, 0); return c; })());
+      const c = await ART.get(src), k = document.createElement('canvas'); k.width = c.width; k.height = c.height; k.getContext('2d').drawImage(c, 0, 0); k.className = img.className; k.setAttribute('aria-hidden', 'true'); img.replaceWith(k);
+    } catch (e) { img.style.visibility = ''; } };
 
   // staff app: "Confirmed" is a status, so in a client theme it is a fixed blue; in the client's colour it would read as an error for a red brand (two of the four clients are red)
   const EXTRA = '.dl-s.s-confirmed.s-confirmed{background:#E7EFFA}.dot-confirmed.dot-confirmed{background:#2F6FC4}'
@@ -73,7 +84,7 @@
   const AT = ['style', 'fill', 'stroke', 'stop-color', 'flood-color'], SEL = AT.map(a => `[${a}*="#"],[${a}*="rgb"]`).join(',') + ',style';
   const one = e => { if (e.closest('[aria-label="BeaHub"]')) return; if (e.tagName.toLowerCase() === 'style') { if (!e.dataset.from) { const t = sheet(e.textContent); if (t !== e.textContent) e.textContent = t; } return; }
     for (const a of AT) { const v = e.getAttribute(a); if (v && !/url\(["']?data/.test(v)) { const n = conv(v); if (n !== v) e.setAttribute(a, n); } } };
-  const walk = n => { if (n.nodeType !== 1) return; if (n.matches(SEL)) one(n); n.querySelectorAll(SEL).forEach(one); };
+  const walk = n => { if (n.nodeType !== 1) return; (n.matches('img[data-brand]') ? [n] : n.querySelectorAll('img[data-brand]')).forEach(brandArt); if (n.matches(SEL)) one(n); n.querySelectorAll(SEL).forEach(one); };
   new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(walk))).observe(root, { childList: true, subtree: true });
   walk(root);
   { const P = CanvasRenderingContext2D.prototype, G = CanvasGradient.prototype.addColorStop;
