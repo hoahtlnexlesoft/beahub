@@ -30,7 +30,7 @@ window.sDuo = (app) => {
     if (!vis[i]) continue; let j = i - 1; while (j >= 0 && !vis[j]) j--; if (j < 0) continue;
     if (R[i].top < R[j].bottom - 4) continue;                                // never cut inside a row
     const a = R[j].bottom - top, b = end - R[i].top, head = R[j].height < 56 || (R[i].height < 56 && L[i].matches('.ac-x,.fix,.va,.xoff'));  // nor right after a small title or filter row
-    const c = Math.max(a, b) + (head ? 400 : 0) - (L[i].matches('.pane2,[data-sd-right]') ? 1e5 : 0);
+    const c = Math.max(a, b) + (head ? 400 : 0) - (L[i].matches('.pane2,[data-sd-right],.lx-hero+*') ? 1e5 : 0);
     if (c < best) { best = c; k = i; }
   }
   const right = document.createElement('div'); right.className = 'sd-c sd-r'; tmp.classList.add('sd-l');
