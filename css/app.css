@@ -8753,3 +8753,51 @@ html.sduo body .scrim.sheet>.dlg:not(#_e0):not(#_e1):not(#_e2),html body.duo:is(
 @container (max-width:640px){html body .ss .q2:not(#_q):not(#_q7){align-items:stretch}html body .ss .q2 .q-h:not(#_q):not(#_q7){width:100%;box-sizing:border-box}}
 /* media, not container: the column around it is display:contents on phones, so it has no container size */
 @media (max-width:640px){html body .ss .q-ln .q-p>b:not(#_q):not(#_q7){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@container (max-width:640px){html body .ss .q-ln .q-p>b:not(#_q):not(#_q7){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+/* Tablets and Duo open (Triet 30 Dec): a sheet pinned to the bottom of a big screen looked stranded, so there it is an iPad-style form sheet in the middle of the screen, rounded on every corner, no drag handle. Phones keep the edge-to-edge bottom sheet. */
+@media (min-width:700px){html body .scrim.sheet>.dlg:not(#_e0):not(#_e1):not(#_e2):not(#_e3),html body .sh-sheet:not(#_e0):not(#_e1):not(#_e2):not(#_e3){inset:0!important;margin:auto!important;height:fit-content!important;max-height:calc(100% - 64px)!important;width:min(520px,calc(100% - 48px))!important;border-radius:28px!important;padding-bottom:24px!important}
+  html body .scrim.sheet>.dlg:not(#_e3)>.sh-grab,html body .scrim.sheet>.dlg:not(#_e3)::before,html body .sh-sheet:not(#_e3)>.sh-grab{display:none!important}}
+html.sduo body .scrim.sheet>.dlg:not(#_e0):not(#_e1):not(#_e2):not(#_e3),html body.duo:not(.tab):not(.dfold) .scrim.sheet>.dlg:not(#_e0):not(#_e1):not(#_e2):not(#_e3),html body.duo:not(.tab):not(.dfold) .sh-sheet:not(#_e0):not(#_e1):not(#_e2):not(#_e3){inset:0!important;margin:auto!important;height:fit-content!important;max-height:calc(100% - 48px)!important;width:min(480px,calc(100% - 48px))!important;border-radius:28px!important;padding-bottom:24px!important}
+
+@media (min-width:700px){html body .scrim.sheet>.dlg>.sh-grab:not(#_g0):not(#_g1):not(#_g2){display:none!important}}
+/* customer app on tablets reports a narrow layout width, so it is matched by its .tab body class as well */
+html body.tab .scrim.sheet>.dlg:not(#_e0):not(#_e1):not(#_e2):not(#_e3),html body.tab .sh-sheet:not(#_e0):not(#_e1):not(#_e2):not(#_e3){inset:0!important;margin:auto!important;height:fit-content!important;max-height:calc(100% - 64px)!important;width:min(520px,calc(100% - 48px))!important;border-radius:28px!important;padding-bottom:24px!important}
+html body.tab .scrim.sheet>.dlg>.sh-grab:not(#_g0):not(#_g1):not(#_g2){display:none!important}
+/* S06 Timesheet on tablets (Triet 30 Dec): summary + help in a 340px side column, This week / Last week stacked on the right */
+.ss .ts3{display:flex;flex-direction:column;gap:16px}
+.ss .ts3>.ts3-l,.ss .ts3>.ts3-r{display:contents}
+.ss .ts3 .ts-help{order:9}
+.ss .ts3 .ts2:not(#_t){display:flex;flex-direction:column;gap:16px}
+@media (min-width:760px){
+  html body .ss .ts3:not(#_t){display:grid;grid-template-columns:minmax(300px,340px) 1fr;gap:20px;align-items:start}
+  html body .ss .ts3>.ts3-l:not(#_t){display:flex;flex-direction:column;gap:20px;position:sticky;top:0}
+  html body .ss .ts3>.ts3-r:not(#_t){display:flex;flex-direction:column;gap:20px;min-width:0}
+  html body .ss .ts3 .ts2:not(#_t){gap:20px}
+  html body .ss .ts3 .ts-help:not(#_t){flex-direction:column;align-items:flex-start;text-align:left;gap:12px}
+  html body .ss .ts3 .ts-help .btn{align-self:stretch}
+  html body .ss .ts3 .ts-h .ts-leg:not(#_t){grid-template-columns:1fr 1fr}
+}
+html.sduo body .ss .ts3:not(#_t):not(#_t2){display:grid;grid-template-columns:minmax(260px,300px) 1fr;gap:16px;align-items:start}
+html.sduo body .ss .ts3>:is(.ts3-l,.ts3-r):not(#_t):not(#_t2){display:flex;flex-direction:column;gap:16px;min-width:0}
+@media (min-width:760px){
+  html body .ss .ts3:not(#_t):not(#_t3){width:100%;max-width:none;align-self:stretch}
+  html body .ss .ts3 .ts-help:not(#_t):not(#_t3){display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px 14px}
+  html body .ss .ts3 .ts-help>.btn:not(#_t3){grid-column:1/-1;width:100%;justify-content:center}
+  html body .ss .ts3 .ts-help .ts-ht:not(#_t3){min-width:0}
+}
+/* landscape: the right side is wide enough for the two weeks side by side */
+@media (min-width:1000px){html body .ss .ts3 .ts2:not(#_t):not(#_t3){display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}}
+@media (min-width:760px){
+  html body .ss .ts3 .ts-help:not(#_t):not(#_t3):not(#_t4){grid-template-columns:56px 1fr!important;grid-template-areas:"b t" "x x"!important;grid-template-rows:auto auto!important}
+  html body .ss .ts3 .ts-help>.ts-hb:not(#_t4){grid-area:b!important}
+  html body .ss .ts3 .ts-help>.ts-ht:not(#_t4){grid-area:t!important}
+  html body .ss .ts3 .ts-help>.btn:not(#_t4){grid-area:x!important;position:static!important}
+  /* hours over the status pill, so the time range keeps its room */
+  html body .ss .ts3 .ts .ts-r:not(#_t4){display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+  html body .ss .ts3 .ts .ts-t>b:not(#_t4){white-space:nowrap}
+}
+html body .ss .ts3 .ts2:not(#_t5),html body .ss .ts3 .ts2>.card:not(#_t5){width:100%;max-width:none;justify-self:stretch;align-self:stretch;margin:0}
+html.sduo body .ss .ts3:not(#_t):not(#_t2):not(#_t5){grid-template-columns:320px 1fr}
+html body .ss .ts3 .ts-n:not(#_t5){white-space:nowrap}
+html.sduo body .ss .ts3 .ts-leg b:not(#_t5){white-space:nowrap}
+html.sduo body .ss .ts3 .ts-leg small:not(#_t5){white-space:nowrap}

@@ -102,4 +102,9 @@ ACT.qPause = () => { ST.qp = !ST.qp; rerender(); toast(ST.qp ? 'Your turns are p
 // ---------- s06: the correction row becomes the same help card as the payslip (icon tile, title, button) (Triet 30 Dec) ----------
 { const r0 = SC.s06.render;
   SC.s06.render = () => r0().replace(/<div class="fix">[\s\S]*?<\/div>\s*$/, `<div class="ts-help"><span class="ts-hb">${bea('confused')}</span><span class="ts-ht"><b>Is a time wrong?</b><small>Your manager can correct it. Tell them the day and the right time.</small></span>${btn('Ask for a correction', { k: 'ghost', sm: true, act: 'fix' })}</div>`);
+  // tablets: the summary and the help card sit in a side column, the two weeks stack beside it, so nothing stretches across the whole screen (Triet 30 Dec)
+  const r1 = SC.s06.render;
+  SC.s06.render = () => { const h = r1(), a = h.indexOf('<section class="ts-h"'), b = h.indexOf('<div class="ts2">'), c = h.indexOf('<div class="ts-help">');
+    if (a < 0 || b < 0 || c < 0) return h;
+    return `<div class="ts3"><aside class="ts3-l">${h.slice(a, b)}${h.slice(c)}</aside><div class="ts3-r">${h.slice(b, c)}</div></div>`; };
 }
