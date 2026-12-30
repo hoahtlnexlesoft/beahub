@@ -50,11 +50,11 @@ function hmQuick() {
   const q = [['clock', 'Time clock', 'go', 's05'], ['hourglass', 'Queue', 'go', 's04'], ['doc', 'Timesheet', 'go', 's06'], ['receipt', 'Payslips', 'go', 's07'], ['cup', ckSt() === 'break' ? 'End break' : 'Take a break', 'act', ckSt() === 'break' ? 'clk:back' : 'clk:break'], ['chat', 'Message manager', 'act', 'mgr']];
   return `<div class="card xvc hm-q"><h3>Quick actions</h3><div class="hm-qg">${q.map(([i, l, k, v]) => `<button class="hm-qb" data-${k}="${v}"${k === 'act' && v.startsWith('clk') && ckSt() === 'out' ? ' disabled' : ''}><span>${ic(i, 20)}</span>${l}</button>`).join('')}</div></div>`;
 }
-Object.assign(SC.s02, { n: 'Home', title: 'Home' });
+Object.assign(SC.s02, { n: 'Home', title: 'Home', crumb: '' }); // no date line: everything on Home is today; the salon sits on the check-in card (Triet 30 Dec)
 SC.s02.render = () => {
   const chips = `<div class="chips st-f" role="group" aria-label="Filter by status">${['All', ...FLOW].map(k => { const n = MY().filter(a => k === 'All' ? !['cancelled', 'noshow'].includes(a.st) : a.st === k).length; return `<button class="chip${ST.filter === k ? ' on' : ''}" aria-pressed="${ST.filter === k}" data-act="flt:${k}">${k === 'All' ? 'All' : `<i class="dot-${k}"></i>${STATUS[k][0]}`}<small>${n}</small></button>`; }).join('')}</div>`;
   return `<div class="hm2"><div class="hm-l">${hmUp()}${hmStats()}<div class="hm-h"><h3>Today's appointments</h3></div>${chips}${dayList()}</div>
-    <div class="hm-r">${hmAlerts()}<div class="hm-h"><h3>Check-in</h3></div>${shiftCard()}${hmQuick()}</div></div>`;
+    <div class="hm-r">${hmAlerts()}<div class="hm-h"><h3>Check-in</h3></div>${shiftCard().replace(/<\/section>$/, `<p class="ckp-l hm-loc">${ic('pin', 16)}Downtown · 1188 Robson St</p></section>`)}${hmQuick()}</div></div>`;
 };
 // on Home a row opens the visit; the highlighted card already shows what is next
 { const sel0 = ACT.sel; ACT.sel = id => current() === 's02' ? (ST.sel = id, go('s03')) : sel0(id); }

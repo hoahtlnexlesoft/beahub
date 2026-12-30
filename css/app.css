@@ -8415,3 +8415,5 @@ html body .ss .hm-qb:not(#_q){font-family:"Be Vietnam Pro",system-ui,sans-serif}
 @container (max-width:460px){html body .ss .q-p b small{display:none}}
 html body .ss .q-p>small:not(#_q){white-space:normal}
 html body .ss .sw2:has(.hm-up) .shc .shc-n{display:none}
+html body .ss .shc .hm-loc:not(#_q){display:flex;align-items:center;gap:6px;margin:2px 0 0;font-size:12.5px;color:rgb(255 255 255/.66)}
+html body .ss .shc .hm-loc svg{color:#F4B8D2}
