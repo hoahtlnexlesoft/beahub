@@ -47,8 +47,9 @@ function hmAlerts() {
   return `<div class="card xvc hm-alr"><div class="vc-h"><h3>Alerts</h3><b>${l.length}</b></div><ul>${l.map(([i, t, b, s, act]) => `<li><button class="hm-a ${t}" ${act.startsWith('nav:') ? `data-go="${act.slice(4)}"` : `data-act="${act}"`}><span class="hm-ai">${ic(i, 18)}</span><span><b>${b}</b><small>${s}</small></span>${ic('right', 16)}</button></li>`).join('')}</ul></div>`;
 }
 function hmQuick() {
-  const q = [['clock', 'Time clock', 'go', 's05'], ['hourglass', 'Queue', 'go', 's04'], ['doc', 'Timesheet', 'go', 's06'], ['receipt', 'Payslips', 'go', 's07'], ['cup', ckSt() === 'break' ? 'End break' : 'Take a break', 'act', ckSt() === 'break' ? 'clk:back' : 'clk:break'], ['chat', 'Message manager', 'act', 'mgr']];
-  return `<div class="card xvc hm-q"><h3>Quick actions</h3><div class="hm-qg">${q.map(([i, l, k, v]) => `<button class="hm-qb" data-${k}="${v}"${k === 'act' && v.startsWith('clk') && ckSt() === 'out' ? ' disabled' : ''}><span>${ic(i, 20)}</span>${l}</button>`).join('')}</div></div>`;
+  // four shortcuts in one row; break and clock-out already sit on the check-in card above (Triet 30 Dec)
+  const q = [['hourglass', 'Queue', 'go', 's04', 'rose'], ['doc', 'Timesheet', 'go', 's06', 'plum'], ['receipt', 'Payslips', 'go', 's07', 'gold'], ['chat', 'Manager', 'act', 'mgr', 'leaf']];
+  return `<div class="card xvc hm-q"><h3>Quick actions</h3><div class="hm-qg">${q.map(([i, l, k, v, t]) => `<button class="hm-qb ${t}" data-${k}="${v}"><span>${ic(i, 22)}</span>${l}</button>`).join('')}</div></div>`;
 }
 Object.assign(SC.s02, { n: 'Home', title: 'Home', crumb: '' }); // no date line: everything on Home is today; the salon sits on the check-in card (Triet 30 Dec)
 SC.s02.render = () => {
