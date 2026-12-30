@@ -355,11 +355,15 @@ async function fold(dir, k) {
     }
     if (ok) {
       wrap.prepend(gs); hw.classList.add('flat');
+      // the hinge strip stays drawn at the fold axis the whole swing (the clip that hides the left half used to cut it in two); it hands over to the folded body's spine at the end (Triet 30 Dec)
+      const hg = document.createElement('i'); hg.className = 'hingeb hg-anim'; hg.style.cssText = `top:${-1}px;height:${OH + 2}px;bottom:auto;z-index:7;pointer-events:none`; wrap.appendChild(hg);
       const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, K = { leaf: [], wrap: [], sh: [], shf: [], gs: [] };
       for (let i = 0; i <= N; i++) { const p = i / N, q = pose(dir === 'open' ? 180 * (1 - ease(p)) : 180 * ease(p)); K.leaf.push({ offset: p, transform: q.leaf }); K.wrap.push({ offset: p, transform: q.wrap }); K.sh.push({ offset: p, opacity: q.sh }); K.gs.push({ offset: p, transform: `scaleX(${(.5 + .5 * Math.max(0, Math.cos((dir === 'open' ? 180 * (1 - ease(p)) : 180 * ease(p)) * Math.PI / 180))).toFixed(4)})` }); K.shf.push({ offset: p, opacity: q.shf }); }
       const o = { duration: T, easing: 'linear', fill: 'forwards' };
-      const an = [leaf.animate(K.leaf, o), wrap.animate(K.wrap, o), leaf.querySelector('.lsh').animate(K.sh, o), leaf.querySelector('.lshf').animate(K.shf, o), gs.animate(K.gs, o)];
+      const K2 = K.leaf.map(f => { const a = +f.transform.match(/rotateY\((-?[\d.]+)deg/)[1]; return { offset: f.offset, opacity: a < 150 ? 1 : Math.max(0, (175 - a) / 25) }; });
+      const an = [leaf.animate(K.leaf, o), wrap.animate(K.wrap, o), leaf.querySelector('.lsh').animate(K.sh, o), leaf.querySelector('.lshf').animate(K.shf, o), gs.animate(K.gs, o), hg.animate(K2, o)];
       await an[0].finished;
+      hg.remove();
       if (dir === 'close') { morphDuo(k); ifr.style.width = ifr.style.height = ''; cover.remove(); hw.style.clipPath = 'none'; wrap.style.transform = 'none'; an[1].cancel(); leaf.remove(); }
       else { hw.style.clipPath = 'none'; await frames(2); leaf.remove(); if (cover) cover.remove(); an[1].cancel(); wrap.style.transform = ''; }
     }
