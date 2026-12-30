@@ -8947,3 +8947,7 @@ html body :is(.btn:not(.ghost),.obx-cta,.pq-cta,.hm5-go):not(#_fo)::before{backg
 html body :is(.bcnt,.nt-n,.ac-b):not(#_c){background:var(--c-brand-ink)!important}
 html body .view .rv-cal small{color:var(--c-brand-ink)}
 html body :is(.bk-steps,.od-steps) .done>span:not(#_c){background:var(--sel)!important}
+/* client logos (Triet 30 Dec): a dark wordmark (Kingston) turns white on a dark ground */
+:is(.si2,.si2-l,.lx-hero,.pay,.card.dark,.hero,.q-h,.sp,.splash) img.cl-logo.cl-dk{filter:brightness(0) invert(1)}
+html body .si2-l>img.cl-logo:not(#_cl){position:relative!important;inset:auto!important;z-index:2;width:auto!important;opacity:1!important;object-fit:contain!important;filter:drop-shadow(0 1px 3px rgb(18 13 18/.55))}
+html body .si2-l>img.cl-logo.cl-dk:not(#_cl){filter:brightness(0) invert(1) drop-shadow(0 1px 3px rgb(18 13 18/.55))}

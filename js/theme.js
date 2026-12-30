@@ -18,6 +18,7 @@
     beahub: ['BeaHub', '#DC3B7F', '#7BB441'], lunhata: ['Lunhata Head Spa', '#2A5A66', '#C6A25A'], freya: ['Freya Spa', '#90301F', '#B98A7A'],
     handy: ['Handy Fairies', '#912D29'], kingston: ['Kingston Nails Spa', '#EC5598', '#81A090'] };
   const q = (new URLSearchParams(location.search).get('theme') || '').toLowerCase().replace('#', '');
+  const LOGO_BASE = new URL('../assets/clients/', (document.currentScript && document.currentScript.src) || location.href).href;
   const [hex, hex2] = THEMES[q] ? THEMES[q].slice(1) : /^[0-9a-f]{6}(-[0-9a-f]{6})?$/.test(q) ? q.split('-').map(x => '#' + x) : [];
   const api = window.BHTheme = { list: THEMES, on: false, color: x => x };
   if (!hex || q === 'beahub') return;
@@ -85,7 +86,13 @@
   const one = e => { const logo = e.closest('[aria-label="BeaHub"]'); if (logo) { for (const a of AT) { const v = e.getAttribute(a); if (v) { const n = paint(TWO, conv(v)); if (n !== v) e.setAttribute(a, n); } } return; } // the logo follows the client colours too: pink part → main colour, green part → second colour (Triet 30 Dec)
     if (e.tagName.toLowerCase() === 'style') { if (!e.dataset.from) { const t = sheet(e.textContent); if (t !== e.textContent) e.textContent = t; } return; }
     for (const a of AT) { const v = e.getAttribute(a); if (v && !/url\(["']?data/.test(v)) { const n = conv(v); if (n !== v) e.setAttribute(a, n); } } };
-  const walk = n => { if (n.nodeType !== 1) return; (n.matches('img[data-brand]') ? [n] : n.querySelectorAll('img[data-brand]')).forEach(brandArt); if (n.matches(SEL)) one(n); n.querySelectorAll(SEL).forEach(one); };
+  // the client's own logo replaces the BeaHub one everywhere it is drawn (Triet 30 Dec: files from Thảo / the clients' sites).
+  // size: [height factor against the BeaHub wordmark, white version on dark grounds]
+  const LOGOS = { lunhata: ['lunhata.png', 1.55], freya: ['freya.svg', 1.6, 'freya-light.svg'], handy: ['handy.png', 1.6, 1], kingston: ['kingston.svg', .85, 1] }, LG = LOGOS[q];
+  const swapLogo = e => { if (!LG || !e.matches('svg[aria-label="BeaHub"]')) return false; const h = parseFloat(e.style.height) || e.getBoundingClientRect().height || 28, im = document.createElement('img');
+    const dark = !!e.closest('.si2-l,.lx-hero,.card.dark,.q-h,.pay,.hero'); im.src = LOGO_BASE + (dark && typeof LG[2] === 'string' ? LG[2] : LG[0]); im.alt = THEMES[q][0]; im.className = (e.getAttribute('class') || '') + ' cl-logo cl-' + q + (LG[2] === 1 ? ' cl-dk' : ''); im.decoding = 'sync';
+    im.style.cssText = `height:${Math.round(h * LG[1])}px;width:auto;display:block;object-fit:contain`; e.replaceWith(im); return true; };
+  const walk = n => { if (n.nodeType !== 1) return; if (LG) { if (swapLogo(n)) return; n.querySelectorAll('svg[aria-label="BeaHub"]').forEach(swapLogo); } (n.matches('img[data-brand]') ? [n] : n.querySelectorAll('img[data-brand]')).forEach(brandArt); if (n.matches(SEL)) one(n); n.querySelectorAll(SEL).forEach(one); };
   new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(walk))).observe(root, { childList: true, subtree: true });
   walk(root);
   { const P = CanvasRenderingContext2D.prototype, G = CanvasGradient.prototype.addColorStop;
