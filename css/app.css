@@ -8496,3 +8496,7 @@ html body .ss .ts-ht{grid-area:t;display:grid;gap:3px;min-width:0}
 html body .ss .ts-ht b{font-family:Fraunces,serif;font-weight:500;font-size:18px;color:var(--ink)}
 html body .ss .ts-ht small{font-size:13px;line-height:1.4;color:var(--mut)}
 html body .ss .ts-help>.btn{grid-area:a;min-height:44px;background:#fff}
+/* S06 foot, Triet 30 Dec: dashed gold border on a pale gold ground */
+html body .ss .ts-help:not(#_h):not(#_h2){background:#FFF8EC;border:1.5px dashed #E2B66E;box-shadow:none}
+html body .ss .ts-hb:not(#_h2){background:linear-gradient(140deg,#F6DDB0,#E2B66E 60%,#B9832F);box-shadow:0 6px 16px -8px rgb(185 131 47/.5)}
+html body .ss .ts-help>.btn:not(#_h2){border-color:#EBCF9F}
