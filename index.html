@@ -179,8 +179,9 @@ aside .lbl{font-size:11px;padding:8px 6px 0}
 /* theme switch: a dot of the theme's own colours beside each name */
 .sw{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgb(0 0 0/.08)}
 .sw-d{background:linear-gradient(135deg,#DC3B7F 50%,#7BB441 50%)}.sw-p{background:linear-gradient(135deg,#7A2E68,#361337)}
-#thBox{margin-top:22px}.ths{display:grid;gap:8px}.ths>*{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid #E8E8EB;background:#fff;font-family:inherit;font-size:13px;font-weight:600;color:inherit;white-space:nowrap}.ths>button{cursor:pointer}.ths>button:hover{border-color:#C9C4CB}.ths>.on{border-color:#1E1A1F;box-shadow:inset 0 0 0 1px #1E1A1F}.ths>button:focus-visible,.ths label:focus-within{outline:2px solid #1E1A1F;outline-offset:2px}.ths i{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgb(0 0 0/.1)}
-.ths .own{gap:6px;padding-right:8px}.ths .own span{flex:1}.ths label{position:relative;width:28px;height:28px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgb(0 0 0/.12);cursor:pointer}.ths input{position:absolute;inset:-6px -2px;width:32px;height:40px;opacity:0;cursor:pointer}
+/* client colours: the same rows as App and Device, 33px high and 5px apart (Triet 30 Dec); selected keeps a light ground so the two-tone dot stays readable */
+#thBox h3{margin:16px 0 8px}.ths{display:grid;gap:5px}.ths>*{display:flex;align-items:center;gap:8px;height:33px;padding:0 9px;border-radius:8px;border:0;background:var(--card);font:700 12.5px/1.2 "Be Vietnam Pro",sans-serif;color:var(--ink);white-space:nowrap;transition:background .15s}.ths>button{cursor:pointer}.ths>button:hover{background:#ECE5EA}.ths>.on.on,.ths>.on.on:hover{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}.ths>button:focus-visible,.ths label:focus-within{outline:2px solid var(--ink);outline-offset:2px}.ths i{width:16px;height:16px;border-radius:50%;flex:none}
+.ths .own{gap:6px}.ths .own span{flex:1}.ths label{position:relative;width:20px;height:20px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgb(0 0 0/.12);cursor:pointer}.ths input{position:absolute;inset:-6px -3px;width:26px;height:32px;opacity:0;cursor:pointer}
 </style>
 <link rel="stylesheet" href="/css/fonts.css">
 </head>
