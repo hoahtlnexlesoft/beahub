@@ -9045,3 +9045,5 @@ html body .cl-logo .cl-n small:empty{display:none}
 /* Lunhata splash: no disc, the gold drawing sits straight on the teal ground (Triet 30 Dec) */
 .spc-lunhata .ca .a-disc{display:none}
 .spc-lunhata.go .spc-art>svg{animation:none!important}
+.spc .spc-c{animation:none;z-index:3}
+.spc.spc-freya .spc-c,.spc.spc-kingston .spc-c{mix-blend-mode:normal}
