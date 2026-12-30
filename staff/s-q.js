@@ -76,3 +76,22 @@ SC.s04.render = () => {
   return `<div class="q2"><div class="q-l">${hero}${stats}${cp}</div><div class="q-r">${ln}${wt}</div></div>`;
 };
 ACT.qPause = () => { ST.qp = !ST.qp; rerender(); toast(ST.qp ? 'Your turns are paused' : 'You are back in the line-up', ST.qp ? 'Walk-ins go to the next person' : `You are ${ord(qPos())} in line`, ST.qp ? 'cup' : 'check'); };
+
+// ---------- s05: richer Today and This week cards (Triet 30 Dec) ----------
+{ const r0 = SC.s05.render;
+  SC.s05.render = () => {
+    const html = r0(), cut = html.indexOf('<div class="ck-r">'); if (cut < 0) return html;
+    const sh = shiftOf(TK), e = ck(), st = ckSt(), inT = e.find(x => x[0] === 'in'), br = Math.floor(rested() / 60);
+    const ev = { in: ['Clocked in', 'clock', 'g'], break: ['Break started', 'cup', 'o'], back: ['Back from break', 'check', 'g'], out: ['Clocked out', 'out', 'r'] };
+    const tl = e.map(([w, t]) => `<li class="${ev[w][2]}"><i></i><b>${ev[w][0]}</b><time>${hm(Math.floor(t / 60))}</time></li>`).join('')
+      + (st !== 'out' && sh ? `<li class="nx"><i></i><b>Shift ends</b><time>${hm(sh[1])}</time></li>` : '');
+    const today = `<div class="card xvc ct"><div class="vc-h"><h3>Today</h3><b>${hrs(worked() / 60).replace(' 00m', 'h').replace(/^0h /, '')} worked</b></div>
+      <div class="ct-k"><span><small>In</small><b>${inT ? hm(Math.floor(inT[1] / 60)) : '—'}</b></span><span><small>Break</small><b>${br ? `${br} min` : 'Not yet'}</b></span><span><small>Ends</small><b>${sh ? hm(sh[1]) : '—'}</b></span></div>
+      ${e.length ? `<ol class="ct-tl">${tl}</ol>` : '<p class="mut">Clock in when you arrive at the salon.</p>'}</div>`;
+    const S = SHEET(ME()), wk = [0, 1, 2, 3, 4, 5, 6].map(k => k === TK ? worked() / 60 : (S.find(x => x.k === k) || {}).m || 0), tot = wk.reduce((a, b) => a + b, 0), n = wk.filter((m, k) => m && k <= TK).length, mx = 600;
+    const week = `<div class="card xvc cw"><div class="vc-h"><h3>This week</h3><b>${hrs(tot)}</b></div><p class="cw-s">${n} shifts so far · about ${(tot / 60 / Math.max(1, n)).toFixed(1)}h a day</p>
+      <div class="cw-b">${wk.map((m, k) => { const off = !shiftOf(k), fut = k > TK; return `<div class="${k === TK ? 'on' : ''}${off ? ' off' : ''}${fut ? ' fut' : ''}"><small>${m ? (m / 60).toFixed(1) : off ? '' : fut ? '' : '0'}</small><span>${off ? '<em>Off</em>' : `<i style="height:${m ? Math.max(8, m / mx * 100) : 0}%"></i>`}</span><b>${k === TK ? 'Today' : dW(k)}</b></div>`; }).join('')}</div>
+      <button class="cw-l" data-go="s06"><span>${ic('doc', 18)}See timesheet</span>${ic('right', 16)}</button></div>`;
+    return html.slice(0, cut) + `<div class="ck-r">${today}${week}</div></div>`;
+  };
+}
