@@ -8912,3 +8912,14 @@ html.sfold body .ss .sdr .sdr-t .sdr-tab:is(.ck-in,.ck-break):not(#_r):not(#_r2)
 html.sfold body .ss .sdr .sdr-t .sdr-tab.ck-break:not(#_r):not(#_r2)>svg{box-shadow:0 6px 12px -6px rgb(138 90 18/.5)}
 html.sfold body .ss .sview:not(#_d):not(#_d2){padding-bottom:20px!important}
 html.sfold body .ss .sdr:not(#_r):not(#_f){padding:12px 14px 18px 0}
+/* Duo open and folded (Triet 30 Dec): a slimmer menu rail, 60px instead of 76px */
+:is(html.sduo,html.sfold) body .ss .sdr:not(#_r):not(#_s1):not(#_f){padding:12px 12px 16px 4px}
+:is(html.sduo,html.sfold) .sdr :is(.sdr-st,.sdr-p):not(#_r):not(#_s1){width:60px}
+:is(html.sduo,html.sfold) .sdr .sdr-t:not(#_r):not(#_r2):not(#_s1){padding:5px!important;gap:2px!important}
+:is(html.sduo,html.sfold) .sdr .sdr-tab:not(#_r):not(#_s1){width:50px;height:46px;gap:2px;border-radius:17px}
+:is(html.sduo,html.sfold) .sdr .sdr-tab::before{border-radius:17px!important}
+:is(html.sduo,html.sfold) .sdr .sdr-tab svg:not(#_s1){width:20px!important;height:20px!important}
+:is(html.sduo,html.sfold) .sdr .sdr-tab span:not(#_s1){font-size:9.5px!important}
+:is(html.sduo,html.sfold) .sdr .sdr-b:not(#_r):not(#_s1){height:44px}
+:is(html.sduo,html.sfold) .sdr .sdr-b svg:not(#_s1){width:20px!important;height:20px!important}
+:is(html.sduo,html.sfold) .sdr .sdr-tab:is(.ck-in,.ck-break)>svg:not(#_c):not(#_s1){padding:4px;margin:-4px -4px 1px}
