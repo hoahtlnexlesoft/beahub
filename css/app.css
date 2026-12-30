@@ -8859,3 +8859,56 @@ html.sduo body .ss .sd-ac>.me-h>.shc-n:not(#_a6){grid-column:1/-1}
    in every browser and font fallback (Safari and Chrome support text-box trimming; others keep line-height 1 + grid centring) */
 html body :is(.ac-b,.q-n,.chip>small,.ss .sn .bdg,.hd-n,.tb-n,.cart-n,.nbadge):not(#_bd){display:inline-grid;place-items:center;line-height:1;font-variant-numeric:tabular-nums}
 @supports (text-box:trim-both cap alphabetic){html body :is(.ac-b,.q-n,.chip>small,.hd-n,.tb-n,.cart-n,.nbadge):not(#_bd){text-box:trim-both cap alphabetic}}
+
+/* Duo folded (Triet 30 Dec): the menu sits down the right edge as on the open Duo; the page itself stays one column. Rules copied from the open-Duo rail. */
+html.sfold body .ss:not(#_d){grid-template-columns:minmax(0,1fr) auto!important}
+html.sfold body .ss .stab:not(#_d),html.sfold body .ss .stop>.ibtn:last-child:not(:first-child){display:none!important}
+html.sfold body .ss .sdr{zoom:.9;display:flex;flex-direction:column;align-items:flex-end;gap:12px;align-self:stretch;min-height:0;padding:14px 19px 28px 6px;box-sizing:border-box}
+html.sfold .sdr-st{width:84px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink)}
+html.sfold .sdr-st b{font-size:14px;font-weight:700}
+html.sfold .sdr-p{width:84px;box-sizing:border-box;border-radius:999px!important;padding:6px 0!important;display:flex!important;flex-direction:column;align-items:center;gap:0!important}
+html.sfold .sdr-st+.sdr-p{margin-bottom:auto}
+html.sfold .sdr-t{margin-top:auto}
+html.sfold .sdr-b{position:relative;width:100%;height:56px;display:grid;place-items:center;background:none;border:0;color:var(--ink);cursor:pointer}
+html.sfold .sdr-b.on{color:var(--rink)}
+html.sfold .sdr-dot{position:absolute;left:calc(50% + 5px);top:15px;width:8px;height:8px;border-radius:50%;background:var(--rink);box-shadow:0 0 0 2px #fff}
+html.sfold .sdr-tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;width:100%;height:62px;padding:6px 0 0;background:none;border:0;cursor:pointer;color:var(--mut)}
+html.sfold .sdr-tab::before{content:"";position:absolute;top:1px;left:50%;width:60px;height:33px;border-radius:999px;transform:translateX(-50%) scale(.6);opacity:0;background:var(--rsoft);transition:transform .25s cubic-bezier(.2,.9,.3,1.2),opacity .2s}
+html.sfold .sdr-tab.on::before{opacity:1;transform:translateX(-50%) scale(1)}
+html.sfold .sdr-tab svg{position:relative;z-index:1;width:23px;height:23px}
+html.sfold .sdr-tab.on svg{color:var(--rink)}
+html.sfold .sdr-tab span{position:relative;font-size:11.5px;line-height:1.2;font-weight:600;color:var(--mut);white-space:nowrap}
+html.sfold .sdr-tab.on span{color:var(--rink);font-weight:700}
+html.sfold .sdr-tab .lv{position:absolute;top:6px;left:calc(50% + 9px);width:8px;height:8px;border-radius:50%;background:#6FB34A;box-shadow:0 0 0 2px #fff;z-index:2}
+html.sfold .sdr-tab .lv.break{background:#E9A35B}
+html.sfold body .ss .sdr:not(#_r){zoom:1;padding:14px 18px 22px 6px}
+html.sfold .sdr .sdr-st,html.sfold .sdr .sdr-p:not(#_r){width:76px}
+html.sfold .sdr .sdr-t:not(#_r){padding:6px!important;gap:2px!important}
+html.sfold .sdr .sdr-tab:not(#_r){width:64px;height:52px;padding:0;gap:3px;justify-content:center;border-radius:21px}
+html.sfold .sdr .sdr-tab::before{inset:0!important;top:0!important;left:0!important;width:auto!important;height:auto!important;border-radius:21px!important;transform:scale(.9)!important}
+html.sfold .sdr .sdr-tab.on::before{transform:none!important}
+html.sfold .sdr .sdr-tab svg{width:24px!important;height:24px!important}
+html.sfold .sdr .sdr-tab span{font-size:10px!important}
+html.sfold .sdr .sdr-tab .lv{top:6px!important;left:calc(50% + 7px)!important}
+html.sfold .sdr .sdr-b:not(#_r){height:52px}
+html.sfold .sdr .sdr-t:not(#_r2){padding:12px 6px!important;overflow:visible}
+html.sfold .sdr .sdr-tab::before{border-radius:999px!important}
+html.sfold .sdr .sdr-t:not(#_r2):not(#_r3){padding:6px!important}
+html.sfold .sdr .sdr-t:not(#_r2):not(#_r3):not(#_r4){padding:5px 6px!important}
+html.sfold .sdr .sdr-tab.ck-in:not(#_c)>svg{color:#fff;background:radial-gradient(120% 120% at 32% 12%,#8CC456,#62992F);border-radius:50%;padding:5px;box-sizing:content-box;margin:-5px}
+html.sfold .sdr .sdr-tab.ck-break:not(#_c)>svg{color:#fff;background:radial-gradient(120% 120% at 32% 12%,#F0C77E,#C08A35);border-radius:50%;padding:5px;box-sizing:content-box;margin:-5px}
+html.sfold .sdr .sdr-tab:is(.ck-in,.ck-break) svg .t1{fill:rgb(255 255 255/.28)}
+html.sfold .sdr .sdr-tab:is(.ck-in,.ck-break) .lv{display:none}
+html.sfold .sdr .sdr-tab:is(.ck-in,.ck-break):not(#_c)>svg{margin:-5px -5px 1px}
+html.sfold body .ss .sdr .sdr-t:not(#_r2):not(#_r3):not(#_r4):not(#_r5){gap:6px!important;padding:6px!important}
+html.sfold body .ss .sdr .sdr-t .sdr-tab:not(#_r):not(#_r2){height:clamp(52px,10.4vh,66px);gap:5px;border-radius:24px}
+html.sfold body .ss .sdr .sdr-t .sdr-tab:not(#_r):not(#_r2)::before{border-radius:24px!important}
+html.sfold body .ss .sdr .sdr-t .sdr-tab:not(#_r):not(#_r2)>span{font-size:11px!important}
+html.sfold body .ss .sdr .sdr-t .sdr-tab:is(.ck-in,.ck-break).on:not(#_r):not(#_r2)::before{background:light-dark(#EAF4E1,rgb(123 180 65/.2))!important}
+html.sfold body .ss .sdr .sdr-t .sdr-tab.ck-in.on:not(#_r):not(#_r2)>span{color:light-dark(#3F6D1D,#B5DB90)!important}
+html.sfold body .ss .sdr .sdr-t .sdr-tab.ck-break.on:not(#_r):not(#_r2)::before{background:light-dark(#FBF0DC,rgb(221 169 84/.2))!important}
+html.sfold body .ss .sdr .sdr-t .sdr-tab.ck-break.on:not(#_r):not(#_r2)>span{color:light-dark(#8A5A12,#F0C77E)!important}
+html.sfold body .ss .sdr .sdr-t .sdr-tab:is(.ck-in,.ck-break):not(#_r):not(#_r2)>svg{width:22px!important;height:22px!important;padding:6px;margin:-5px 0 -2px;box-shadow:0 6px 12px -6px rgb(63 109 29/.55)}
+html.sfold body .ss .sdr .sdr-t .sdr-tab.ck-break:not(#_r):not(#_r2)>svg{box-shadow:0 6px 12px -6px rgb(138 90 18/.5)}
+html.sfold body .ss .sview:not(#_d):not(#_d2){padding-bottom:20px!important}
+html.sfold body .ss .sdr:not(#_r):not(#_f){padding:12px 14px 18px 0}
