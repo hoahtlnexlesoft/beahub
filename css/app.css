@@ -8619,3 +8619,12 @@ html body .ss .hm-qx{display:grid;gap:1px;min-width:0}
 html body .ss .hm-qx b{font-size:14.5px;font-weight:700;line-height:1.2}
 html body .ss .hm-qx small{font-size:12.5px;font-weight:600;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html body .ss .hm-qt.rose .hm-qx small{color:#C23A72}html body .ss .hm-qt.plum .hm-qx small{color:#6E4A6A}html body .ss .hm-qt.gold .hm-qx small{color:#A8701F}html body .ss .hm-qt.leaf .hm-qx small{color:#4E8A2B}
+/* day list: rows have 12px inside on every side, so a selected row never touches the card; status pill centred on the row (Triet 30 Dec) */
+html body .ss .dl :is(.dl-r,.dl-b):not(#_l3){padding:12px!important}
+html body .ss .dl:not(#_l3){padding:6px!important}
+@container (max-width:520px){html body .ss .dl .dl-r>.dl-s:not(#_l3){grid-row:1/3;align-self:center}}
+html body .ss .dl .dl-r>.dl-s:not(#_l4){align-self:center}
+@container (max-width:520px){html body .ss .dl .dl-r:not(#_l5){grid-template-rows:auto auto;align-content:center;row-gap:3px}html body .ss .dl .dl-r>.dl-t:not(#_l5),html body .ss .dl .dl-r>.ini:not(#_l5){grid-row:1/3;align-self:center}}
+html body .ss .dl .dl-r>.dl-n>:is(b,span):not(#_l6){margin:0!important;line-height:1.3!important}
+@container (max-width:520px){html body .ss .dl .dl-r:not(#_l7):not(#_l8){row-gap:2px!important;column-gap:10px!important}}
+html body .ss .dl .dl-b .dl-n:not(#_l9){gap:2px!important}html body .ss .dl .dl-b .dl-n>*:not(#_l9){margin:0!important;line-height:1.3!important}
