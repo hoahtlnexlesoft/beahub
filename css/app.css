@@ -8649,3 +8649,30 @@ html.sduo .sdr .sdr-t:not(#_r2):not(#_r3){padding:6px!important}
 html.sduo .sdr .sdr-t:not(#_r2):not(#_r3):not(#_r4){padding:5px 6px!important}
 /* Page title sits on the same middle line as the logo when there is no crumb under it (Triet 30 Dec) */
 .ss header.stop .ttl:not(#_t1){display:flex!important;flex-direction:column;justify-content:center}
+/* Staff centre Clock button (Triet 30 Dec): raised orb like the customer app's Orders, colour tells the shift state, thin ring shows how much of today's shift is done */
+.ss .stab .sn.mid:not(#_m){position:relative;overflow:visible;background:none!important;box-shadow:none!important;color:var(--ink)}
+.ss .stab .sn.mid .sn-o{position:absolute;left:50%;top:-25px;transform:translateX(-50%);width:58px;height:58px;border-radius:50%;display:grid;place-items:center;transition:transform .2s;
+  box-shadow:0 0 0 5px light-dark(#FBF8F5,rgb(70 56 74/.95)),0 0 0 6px light-dark(rgb(43 26 43/.07),rgb(255 255 255/.06)),0 10px 22px -10px var(--o-sh),inset 0 1px 0 rgb(255 255 255/.28)}
+.ss .stab .sn.mid>svg.i{display:none}
+.ss .stab .sn.mid>span:last-child{margin-top:auto}
+.ss .stab .sn.mid:active .sn-o{transform:translateX(-50%) scale(.95)}
+.ss .stab .sn.mid .sn-o>svg.i{width:28px!important;height:28px!important;position:relative;z-index:1}
+.ss .stab .sn.mid.ck-in .sn-o{--o-sh:rgb(70 122 34/.6);background:radial-gradient(120% 120% at 32% 12%,#8CC456 0%,#7BB441 38%,#62992F 72%,#4E8126 100%);color:#fff}
+.ss .stab .sn.mid.ck-break .sn-o{--o-sh:rgb(150 104 40/.55);background:radial-gradient(120% 120% at 32% 12%,#F0C77E 0%,#DDA954 45%,#C08A35 100%);color:#fff}
+.ss .stab .sn.mid.ck-out .sn-o{--o-sh:rgb(43 26 43/.35);background:radial-gradient(120% 120% at 32% 12%,#FFFFFF 0%,#F3EEF1 60%,#E6DEE3 100%);color:var(--plum,#5B2A4E)}
+.ss .stab .sn.mid .sn-o svg.i .t1{fill:rgb(255 255 255/.28)}
+.ss .stab .sn.mid.ck-out .sn-o svg.i .t1{fill:rgb(91 42 78/.12)}
+.ss .stab .sn.mid .sn-r{position:absolute;inset:-4px;width:66px;height:66px;transform:rotate(-90deg);pointer-events:none}
+.ss .stab .sn.mid .sn-r circle{fill:none;stroke:rgb(255 255 255/.28);stroke-width:2.5}
+.ss .stab .sn.mid .sn-r circle.p{stroke:#fff;stroke-linecap:round}
+.ss .stab .sn.mid.on .sn-o{box-shadow:0 0 0 4px light-dark(#FBF8F5,rgb(70 56 74/.95)),0 0 0 5.5px color-mix(in srgb,var(--rose,#CE3A7A) 55%,transparent),0 10px 22px -10px var(--o-sh)}
+.ss .stab .sn.mid.on>span:last-child{color:var(--rose,#CE3A7A);font-weight:700}
+.ss .stab .sn.mid .sn-r:not(#_m){inset:0;width:58px;height:58px}
+.ss .stab .sn.mid:not(#_m)>span:last-child{grid-row:1/-1;align-self:end}
+.ss .stab .sn.mid:not(#_m):not(#_m2)>span:last-child{position:absolute;left:0;right:0;bottom:8px;text-align:center}
+/* Duo open rail: the Clock tab carries the same shift colour as the centre orb */
+html.sduo .sdr .sdr-tab.ck-in:not(#_c)>svg{color:#fff;background:radial-gradient(120% 120% at 32% 12%,#8CC456,#62992F);border-radius:50%;padding:5px;box-sizing:content-box;margin:-5px}
+html.sduo .sdr .sdr-tab.ck-break:not(#_c)>svg{color:#fff;background:radial-gradient(120% 120% at 32% 12%,#F0C77E,#C08A35);border-radius:50%;padding:5px;box-sizing:content-box;margin:-5px}
+html.sduo .sdr .sdr-tab:is(.ck-in,.ck-break) svg .t1{fill:rgb(255 255 255/.28)}
+html.sduo .sdr .sdr-tab:is(.ck-in,.ck-break) .lv{display:none}
+html.sduo .sdr .sdr-tab:is(.ck-in,.ck-break):not(#_c)>svg{margin:-5px -5px 1px}
