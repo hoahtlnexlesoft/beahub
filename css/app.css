@@ -8637,3 +8637,8 @@ html body .ss section:is(.hm-up,.q-h) .hm-b>.btn.cka:hover{background:rgb(244 18
 html body .ss :is(.shc,.ckp,.pay) :is(.shc-b,.lxh-acts)>.btn:not(#_b):not(#_b3){border-radius:999px!important}
 html body .ss :is(.shc,.ckp) .shc-b>.btn.cka:not(#_b):not(#_b3){background:transparent!important;border:1.5px solid rgb(244 184 210/.6)!important;color:#F8D3E3!important}
 html body .ss :is(.shc,.ckp) .shc-b>.btn.cka svg{color:#F4B8D2!important}
+/* fewer outlines on dark cards: secondary pills are a soft fill, the allergy strip a tint, no borders (Triet 30 Dec) */
+html body .ss section:is(.hm-up,.q-h) .hm-b>.btn.cka:not(#_b):not(#_b2):not(#_b4),html body .ss :is(.shc,.ckp) .shc-b>.btn.cka:not(#_b):not(#_b3):not(#_b4){border:0!important;background:rgb(255 255 255/.12)!important;color:#fff!important}
+html body .ss section:is(.hm-up,.q-h) .hm-b>.btn.cka svg,html body .ss :is(.shc,.ckp) .shc-b>.btn.cka svg{color:#fff!important}
+html body .ss section:is(.hm-up,.q-h) .hm-b>.btn.cka:hover,html body .ss :is(.shc,.ckp) .shc-b>.btn.cka:hover{background:rgb(255 255 255/.18)!important}
+html body .ss .hm-al:not(#_b4){border:0!important;background:rgb(226 72 72/.18)!important}
