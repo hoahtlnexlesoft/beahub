@@ -8553,3 +8553,8 @@ html body .si2-r .ul-me .av:not(#_u6){width:72px!important;height:72px!important
 html body .si2-r .pad:not(#_u6){grid-template-columns:repeat(3,62px)!important;gap:10px 20px!important}
 }
 @media (max-height:720px){html body .si2-l:not(#_u7){padding-top:calc(var(--sat,20px) + 14px)!important;padding-bottom:40px!important}html body .si2-l .si2-t:not(#_u7){margin-top:14px!important}html body .si2-l .si2-t h1:not(#_u7){font-size:24px!important}html body .si2-r .pad:not(#_u7){grid-template-columns:repeat(3,54px)!important;gap:7px 18px!important}html body .si2-r .ul-me .av:not(#_u7){width:56px!important;height:56px!important}html body .si2-r .ul:not(#_u7){gap:7px!important}}
+/* S01: no reserved scrollbar lane, so the PIN block sits dead centre; the logo keeps its brand colours on a white pill so it reads on the photo (Triet 30 Dec) */
+html body .si2-r:not(#_c1){scrollbar-width:none;scrollbar-gutter:auto}html body .si2-r::-webkit-scrollbar{display:none}
+html body .si2-r>.ul:not(#_c1){width:100%;box-sizing:border-box}
+html body .si2-l>svg:not(#_c1):not(#_c2){filter:none!important;box-sizing:content-box;padding:8px 14px;border-radius:999px;background:rgb(255 255 255/.92);box-shadow:0 6px 18px -8px rgb(0 0 0/.45);height:22px!important;width:auto}
+@container (max-width:640px){html body .si2-l .si2-t:not(#_u8){margin-top:22px!important}}
