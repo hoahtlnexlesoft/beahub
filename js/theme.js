@@ -82,7 +82,8 @@
 
   // ---------- markup: inline styles and SVG paint; the logo keeps its own colours ----------
   const AT = ['style', 'fill', 'stroke', 'stop-color', 'flood-color'], SEL = AT.map(a => `[${a}*="#"],[${a}*="rgb"]`).join(',') + ',style';
-  const one = e => { if (e.closest('[aria-label="BeaHub"]')) return; if (e.tagName.toLowerCase() === 'style') { if (!e.dataset.from) { const t = sheet(e.textContent); if (t !== e.textContent) e.textContent = t; } return; }
+  const one = e => { const logo = e.closest('[aria-label="BeaHub"]'); if (logo) { for (const a of AT) { const v = e.getAttribute(a); if (v) { const n = paint(TWO, conv(v)); if (n !== v) e.setAttribute(a, n); } } return; } // the logo follows the client colours too: pink part → main colour, green part → second colour (Triet 30 Dec)
+    if (e.tagName.toLowerCase() === 'style') { if (!e.dataset.from) { const t = sheet(e.textContent); if (t !== e.textContent) e.textContent = t; } return; }
     for (const a of AT) { const v = e.getAttribute(a); if (v && !/url\(["']?data/.test(v)) { const n = conv(v); if (n !== v) e.setAttribute(a, n); } } };
   const walk = n => { if (n.nodeType !== 1) return; (n.matches('img[data-brand]') ? [n] : n.querySelectorAll('img[data-brand]')).forEach(brandArt); if (n.matches(SEL)) one(n); n.querySelectorAll(SEL).forEach(one); };
   new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(walk))).observe(root, { childList: true, subtree: true });

@@ -8648,7 +8648,7 @@ html.sduo .sdr .sdr-t:not(#_r2):not(#_r3):not(#_r4){padding:5px 6px!important}
 .ss .stab .sn.mid>span:last-child{margin-top:auto}
 .ss .stab .sn.mid:active .sn-o{transform:translateX(-50%) scale(.95)}
 .ss .stab .sn.mid .sn-o>svg.i{width:28px!important;height:28px!important;position:relative;z-index:1}
-.ss .stab .sn.mid.ck-in .sn-o{--o-sh:rgb(from var(--c-success-ink) r g b/0.6);background:radial-gradient(120% 120% at 32% 12%,color-mix(in oklab,var(--c-success) 82%,var(--c-white)) 0%,var(--c-success) 38%,color-mix(in oklab,var(--c-success) 54%,var(--c-success-ink)) 72%,color-mix(in oklab,var(--c-success-ink) 96%,var(--c-white)) 100%);color:var(--c-white)}
+.ss .stab .sn.mid.ck-in:not(.second-brand) .sn-o{--o-sh:rgb(from var(--c-second-ink) r g b/0.6);background:radial-gradient(120% 120% at 32% 12%,color-mix(in oklab,var(--c-second) 82%,var(--c-white)) 0%,var(--c-second) 38%,color-mix(in oklab,var(--c-second) 54%,var(--c-second-ink)) 72%,color-mix(in oklab,var(--c-second-ink) 96%,var(--c-white)) 100%);color:var(--c-white)}
 .ss .stab .sn.mid.ck-break .sn-o{--o-sh:rgb(from var(--c-gold-ink) r g b/0.55);background:radial-gradient(120% 120% at 32% 12%,color-mix(in oklab,var(--c-gold) 60%,var(--c-white)) 0%,var(--c-gold) 45%,color-mix(in oklab,var(--c-warning) 72%,var(--c-white)) 100%);color:var(--c-white)}
 .ss .stab .sn.mid.ck-out .sn-o{--o-sh:rgb(from var(--c-night-2) r g b/0.35);background:radial-gradient(120% 120% at 32% 12%,var(--c-white) 0%,var(--c-fill) 60%,var(--c-line) 100%);color:var(--plum,var(--c-brand-ink))}
 .ss .stab .sn.mid .sn-o svg.i .t1{fill:rgb(255 255 255/.28)}
@@ -8662,7 +8662,7 @@ html.sduo .sdr .sdr-t:not(#_r2):not(#_r3):not(#_r4){padding:5px 6px!important}
 .ss .stab .sn.mid:not(#_m)>span:last-child{grid-row:1/-1;align-self:end}
 .ss .stab .sn.mid:not(#_m):not(#_m2)>span:last-child{position:absolute;left:0;right:0;bottom:8px;text-align:center}
 /* Duo open rail: the Clock tab carries the same shift colour as the centre orb */
-html.sduo .sdr .sdr-tab.ck-in:not(#_c)>svg{color:var(--c-white);background:radial-gradient(120% 120% at 32% 12%,color-mix(in oklab,var(--c-success) 82%,var(--c-white)),color-mix(in oklab,var(--c-success) 54%,var(--c-success-ink)));border-radius:50%;padding:5px;box-sizing:content-box;margin:-5px}
+html.sduo .sdr .sdr-tab.ck-in:not(.second-brand):not(#_c)>svg{color:var(--c-white);background:radial-gradient(120% 120% at 32% 12%,color-mix(in oklab,var(--c-second) 82%,var(--c-white)),color-mix(in oklab,var(--c-second) 54%,var(--c-second-ink)));border-radius:50%;padding:5px;box-sizing:content-box;margin:-5px}
 html.sduo .sdr .sdr-tab.ck-break:not(#_c)>svg{color:var(--c-white);background:radial-gradient(120% 120% at 32% 12%,color-mix(in oklab,var(--c-gold) 60%,var(--c-white)),color-mix(in oklab,var(--c-warning) 72%,var(--c-white)));border-radius:50%;padding:5px;box-sizing:content-box;margin:-5px}
 html.sduo .sdr .sdr-tab:is(.ck-in,.ck-break) svg .t1{fill:rgb(255 255 255/.28)}
 html.sduo .sdr .sdr-tab:is(.ck-in,.ck-break) .lv{display:none}
@@ -8896,7 +8896,7 @@ html.sfold .sdr .sdr-t:not(#_r2){padding:12px 6px!important;overflow:visible}
 html.sfold .sdr .sdr-tab::before{border-radius:999px!important}
 html.sfold .sdr .sdr-t:not(#_r2):not(#_r3){padding:6px!important}
 html.sfold .sdr .sdr-t:not(#_r2):not(#_r3):not(#_r4){padding:5px 6px!important}
-html.sfold .sdr .sdr-tab.ck-in:not(#_c)>svg{color:var(--c-white);background:radial-gradient(120% 120% at 32% 12%,color-mix(in oklab,var(--c-success) 82%,var(--c-white)),color-mix(in oklab,var(--c-success) 54%,var(--c-success-ink)));border-radius:50%;padding:5px;box-sizing:content-box;margin:-5px}
+html.sfold .sdr .sdr-tab.ck-in:not(.second-brand):not(#_c)>svg{color:var(--c-white);background:radial-gradient(120% 120% at 32% 12%,color-mix(in oklab,var(--c-second) 82%,var(--c-white)),color-mix(in oklab,var(--c-second) 54%,var(--c-second-ink)));border-radius:50%;padding:5px;box-sizing:content-box;margin:-5px}
 html.sfold .sdr .sdr-tab.ck-break:not(#_c)>svg{color:var(--c-white);background:radial-gradient(120% 120% at 32% 12%,color-mix(in oklab,var(--c-gold) 60%,var(--c-white)),color-mix(in oklab,var(--c-warning) 72%,var(--c-white)));border-radius:50%;padding:5px;box-sizing:content-box;margin:-5px}
 html.sfold .sdr .sdr-tab:is(.ck-in,.ck-break) svg .t1{fill:rgb(255 255 255/.28)}
 html.sfold .sdr .sdr-tab:is(.ck-in,.ck-break) .lv{display:none}
