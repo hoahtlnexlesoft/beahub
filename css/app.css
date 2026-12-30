@@ -8642,3 +8642,8 @@ html body .ss section:is(.hm-up,.q-h) .hm-b>.btn.cka:not(#_b):not(#_b2):not(#_b4
 html body .ss section:is(.hm-up,.q-h) .hm-b>.btn.cka svg,html body .ss :is(.shc,.ckp) .shc-b>.btn.cka svg{color:#fff!important}
 html body .ss section:is(.hm-up,.q-h) .hm-b>.btn.cka:hover,html body .ss :is(.shc,.ckp) .shc-b>.btn.cka:hover{background:rgb(255 255 255/.18)!important}
 html body .ss .hm-al:not(#_b4){border:0!important;background:rgb(226 72 72/.18)!important}
+/* Duo open has no bottom tab bar (the menu is on the right), so the page ends with one normal step, not the 120px kept for the bar (Triet 30 Dec) */
+html.sduo body .ss .sview:not(#_d):not(#_d2){padding-bottom:20px!important}
+/* Duo rail: 6px around the selected capsule on every side (top equals left and right) */
+html.sduo .sdr .sdr-t:not(#_r2):not(#_r3){padding:6px!important}
+html.sduo .sdr .sdr-t:not(#_r2):not(#_r3):not(#_r4){padding:5px 6px!important}
