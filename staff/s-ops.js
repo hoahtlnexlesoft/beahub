@@ -35,9 +35,11 @@ screen('s08', GP, 'Payslip', {
 const acct = (id, body) => { const s = stf(ME()), n = NOTES().filter(x => x[5]).length;
   const it = ([k, i, t, d, a]) => `<li><button ${a}${k === id ? ' class="on" aria-current="page"' : ''}><span class="ps-i">${ic(i, 20)}</span><span class="ps-t"><b>${t}</b><small>${d}</small></span>${k === 's11' && n ? `<i class="ac-b" aria-hidden="true">${n}</i>` : ''}${ic('right', 18)}</button></li>`;
     // S10: the full profile card heads the account column on every device, so iPad, Duo and phone show the same blocks (Triet 30 Dec)
-  const hm0 = body.match(/<section class="pay me-h">[\s\S]*?<\/section>/), top = id === 's10' && hm0 ? hm0[0] : `<button class="pay ac-me${id === 's10' ? ' on' : ''}" data-go="s10"${id === 's10' ? ' aria-current="page"' : ''}>${av(s, 60)}<span><b>${s.name}</b><small>${s.role}</small></span></button>`;
+  // the same profile card heads every account page (S10–S14) on iPad and Duo open; on the inner pages it leads back to the profile (Triet 30 Dec)
+  const hm0 = body.match(/<section class="pay me-h">[\s\S]*?<\/section>/), card = `<section class="pay me-h"${id === 's10' ? '' : ' data-go="s10" role="link" tabindex="0" aria-label="Your profile"'}>${av(s, 92)}<div><h2>${s.name}</h2><p>${s.role} · Downtown</p><small>With BeaHub since March 2023</small></div>
+        <dl class="shc-n"><div><dt>Rating</dt><dd>${s.rate}</dd></div><div><dt>Reviews</dt><dd>${s.n}</dd></div><div><dt>Skills</dt><dd class="sm">${s.skills.join(', ')}</dd></div></dl></section>`, top = card;
   if (id === 's10' && hm0) body = body.replace(hm0[0], '');
-  return `<div class="ac${id === 's10' ? ' ac-0' : ''}"><aside class="ac-l" aria-label="Account">${top}
+  return `<div class="ac ac-h${id === 's10' ? ' ac-0' : ''}"><aside class="ac-l" aria-label="Account">${top}
     <div class="card ac-n"><h3>Account</h3><ul>${[['s11', 'bell', 'Notifications', 'Bookings, hours and pay', 'data-go="s11"'], ['s14', 'sliders', 'Notification settings', 'What you hear about', 'data-go="s14"'], ['s12', 'lock', 'Shift PIN', 'For clocking in', 'data-act="cpOpen"'], ['s13', 'shield', 'Security', 'Face ID and devices', 'data-go="s13"']].map(it).join('')}</ul></div>
     <div class="ac-x">${btn('Lock app', { k: 'ghost', ic: 'lock', act: 'lockNow' })}${btn('Log out', { k: 'ghost', ic: 'out', act: 'logout' })}</div></aside>
     <div class="ac-r">${body}</div></div>`; };
