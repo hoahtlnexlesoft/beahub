@@ -8676,3 +8676,7 @@ html.sduo .sdr .sdr-tab.ck-break:not(#_c)>svg{color:#fff;background:radial-gradi
 html.sduo .sdr .sdr-tab:is(.ck-in,.ck-break) svg .t1{fill:rgb(255 255 255/.28)}
 html.sduo .sdr .sdr-tab:is(.ck-in,.ck-break) .lv{display:none}
 html.sduo .sdr .sdr-tab:is(.ck-in,.ck-break):not(#_c)>svg{margin:-5px -5px 1px}
+/* staff Home on the open Duo: the filter strip ends with its own column; the phone's edge-to-edge strip ran under the card beside it (Triet 30 Dec: "bị nằm chồng lên") */
+html body .ss .sd-c>.st-f:not(#_s):not(#_s2):not(#_s3):not(#_s4){margin-inline:0!important;padding-inline:0 20px!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 20px),transparent)}
+/* quick actions: four in one row wherever the page is one wide column, iPad portrait (Triet 30 Dec) */
+@container (min-width:641px){html body .ss .hm-qs:not(#_q4):not(#_q6){grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}

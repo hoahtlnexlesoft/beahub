@@ -54,7 +54,8 @@ function hmQuick() {
 }
 Object.assign(SC.s02, { n: 'Home', title: 'Home', crumb: '' }); // no date line: everything on Home is today; the salon sits on the check-in card (Triet 30 Dec)
 SC.s02.render = () => {
-  const chips = `<div class="chips st-f" role="group" aria-label="Filter by status">${['All', ...FLOW].map(k => { const n = MY().filter(a => k === 'All' ? !['cancelled', 'noshow'].includes(a.st) : a.st === k).length; return `<button class="chip${ST.filter === k ? ' on' : ''}" aria-pressed="${ST.filter === k}" data-act="flt:${k}">${k === 'All' ? 'All' : `<i class="dot-${k}"></i>${STATUS[k][0]}`}<small>${n}</small></button>`; }).join('')}</div>`;
+  // a status with nobody in it is not offered as a filter: it only led to an empty list, and six pills did not fit the column (Triet 30 Dec)
+  const chips = `<div class="chips st-f" role="group" aria-label="Filter by status">${['All', ...FLOW].map(k => { const n = MY().filter(a => k === 'All' ? !['cancelled', 'noshow'].includes(a.st) : a.st === k).length; return !n && k !== 'All' && k !== ST.filter ? '' : `<button class="chip${ST.filter === k ? ' on' : ''}" aria-pressed="${ST.filter === k}" data-act="flt:${k}">${k === 'All' ? 'All' : `<i class="dot-${k}"></i>${STATUS[k][0]}`}<small>${n}</small></button>`; }).join('')}</div>`;
   return `<div class="hm2"><div class="hm-l">${hmUp()}${hmStats()}<div class="hm-h"><h3>Today's appointments</h3></div>${chips}${dayList()}</div>
     <div class="hm-r">${hmAlerts()}<div class="hm-h"><h3>Check-in</h3></div>${shiftCard().replace(/<\/section>$/, `<p class="ckp-l hm-loc">${ic('pin', 16)}Downtown · 1188 Robson St</p></section>`)}<div class="hm-h"><h3>Quick actions</h3></div>${hmQuick()}</div></div>`;
 };
