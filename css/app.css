@@ -8964,3 +8964,14 @@ html body .cl-logo.cl-on-dark:is(.cl-handy,.cl-kingston)>img{filter:brightness(0
 html body .cl-logo.cl-on-dark{filter:drop-shadow(0 1px 3px rgb(18 13 18/.5))}
 html body .cl-logo.cl-handy .cl-n b:not(#_cl3){white-space:normal;width:min-content;line-height:.98;font-size:calc(var(--lh) * .6)}
 html body .cl-logo .cl-n small:empty{display:none}
+/* client splash (Triet 30 Dec): each salon opens on its own logo, line and services, same dark stage and timing as BeaHub's */
+.spc-in{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:0 32px}
+.spc-logo{display:block;width:auto;height:auto;max-width:min(64vw,300px);max-height:min(30vh,210px);object-fit:contain;opacity:0;transform:scale(.94);filter:blur(6px);animation:spcIn 1.1s cubic-bezier(.2,.7,.2,1) .25s forwards}
+.spc-logo.w{filter:brightness(0) invert(1) blur(6px);animation-name:spcInW}
+.spc-t{margin:6px 0 0;font-family:"Noto Serif Display",Georgia,serif;font-style:italic;font-size:21px;color:#FBF1EC;opacity:0;animation:spcUp .8s ease 1.15s forwards}
+.spc-h{display:block;width:150px;height:1px;background:linear-gradient(90deg,transparent,#E9C9A6,transparent);opacity:0;animation:spcUp .8s ease 1.45s forwards}
+.spc-s{margin:0;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#D9C3D0;opacity:0;animation:spcUp .8s ease 1.7s forwards}
+@keyframes spcIn{to{opacity:1;transform:none;filter:none}}
+@keyframes spcInW{to{opacity:1;transform:none;filter:brightness(0) invert(1)}}
+@keyframes spcUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.spc-logo,.spc-t,.spc-h,.spc-s{animation:none;opacity:1;transform:none;filter:none}.spc-logo.w{filter:brightness(0) invert(1)}}

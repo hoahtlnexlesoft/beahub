@@ -54,7 +54,7 @@
   // rules where green is the brand, not a status: the brand layer, chosen options and progress steps
   const SECOND = /th-brand|second-brand|(chip|date|slot|opt|row|of4-v|ship-t|tab|nav|mid)\b[^,{]*\.on\b|(bk|od)-steps|\.pi-(glow|pat|hero|sp)/;
   const sheet = s => conv(s.replace(/([^{}]*)\{([^{}]*)\}/g, (all, sel, b) => SECOND.test(sel) ? `${sel}{${paint(TWO, b)}}` : all));
-  api.color = conv; api.hex = hex;
+  api.color = conv; api.hex = hex; api.client = q; api.logoBase = LOGO_BASE;
   // drawn pictures in the brand pink (the gift box and silk on the gift card): <img data-brand="x,y,w,h …"> is repainted pixel by pixel with the
   // same rule, so light and shade stay and only the colour moves. The boxes (fractions of the picture) keep their own colour: the gold sparks.
   const ANY = { ...ONE, a: 0, z: 361, seen: new Map() }, ART = new Map();
@@ -90,6 +90,9 @@
   // size: [height factor against the BeaHub wordmark, white version on dark grounds]
   // header lockup: the client's mark + their name set in type, so it reads at header size (their full logos are too detailed at 30px).
   // [mark, mark on dark, name, line 2] — Kingston's logo is already a wordmark and is used whole.
+  // splash: full logo (dark-ground version), line under it, services line — from the clients' own logos and print material (Triet 30 Dec)
+  api.splash = { lunhata: ['lunhata.png', 'Head spa rituals', 'Head spa · Scalp care · Relaxation'], freya: ['freya-light.svg', 'Find your balance', 'Herbal head spa · Scalp care'],
+    handy: ['handy.png', '', 'Home · Office · Deep clean', 1], kingston: ['kingston.svg', '', 'Manicure · Pedicure · Nail art', 1] }[q];
   const LOGOS = { lunhata: ['lunhata-mark.png', 'lunhata-mark.png', 'Lunhata', 'Head Spa'], freya: ['freya-mark.svg', 'freya-mark-light.svg', 'Freya Spa', 'Head Spa'],
     handy: ['handy-mark.png', 'handy-mark.png', 'Handy Fairies', ''], kingston: ['kingston.svg', 'kingston.svg', '', ''] }, LG = LOGOS[q];
   const swapLogo = e => { if (!LG || !e.matches('svg[aria-label="BeaHub"]')) return false; const h = parseFloat(e.style.height) || 28, dark = !!e.closest('.si2-l,.lx-hero,.card.dark,.q-h,.pay,.hero'), x = document.createElement('span');
