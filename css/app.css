@@ -8500,3 +8500,8 @@ html body .ss .ts-help>.btn{grid-area:a;min-height:44px;background:#fff}
 html body .ss .ts-help:not(#_h):not(#_h2){background:#FFF8EC;border:1.5px dashed #E2B66E;box-shadow:none}
 html body .ss .ts-hb:not(#_h2){background:linear-gradient(140deg,#F6DDB0,#E2B66E 60%,#B9832F);box-shadow:0 6px 16px -8px rgb(185 131 47/.5)}
 html body .ss .ts-help>.btn:not(#_h2){border-color:#EBCF9F}
+/* help cards everywhere in the staff app match the timesheet foot: dashed gold border, pale gold ground (Triet 30 Dec) */
+html body .ss .lx-help:not(#_g):not(#_g2){background:#FFF8EC!important;border:1.5px dashed #E2B66E!important;box-shadow:none!important}
+html body .ss .lx-help .lx-ti:not(#_g){background:#FBE9C8!important;color:#A8701F!important}
+html body .ss .lx-help .lx-ti svg{color:#A8701F!important}
+html body .ss .lx-help .btn:not(#_g){background:#fff;border-color:#EBCF9F}
