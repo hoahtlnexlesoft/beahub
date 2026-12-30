@@ -23,8 +23,8 @@ button), iPhone Duo (`?duo=1`, narrow right rail).
 **Direction.** *Clean, airy, quietly luxurious: nested white cards on a warm cream canvas, bold sans
 names, serif figures, one pink accent, almost no decoration.*
 
-**Exclusions.** No background patterns, stripes, sparkles, glows or aurora washes. Primary buttons are deep plum with the wave
-(see Components); pink is the accent. No emoji as icons.
+**Exclusions.** No background patterns, stripes, sparkles, glows or aurora washes. Buttons carry no wave, swoosh or pattern
+(Triet 30 Dec): a smooth gradient in the brand colour and a fine light top edge, the same on every button. No emoji as icons.
 
 **Decision contract.**
 - *Outcome:* a customer completes a booking or purchase without hunting for the button.
@@ -95,7 +95,7 @@ so buttons use the slightly deeper `#CE3A7A`.
 
 | Component | Rule |
 |---|---|
-| Primary button | **Deep plum** (Triet's choice, 24 Dec): `--wb-bg`: dark plum `#5C1B55 → #361337 → #4A1946` (lighter at both ends, slightly darker at the bottom), one satin swoosh on the right with a soft pink highlight edge (`::before`, matched to Triet's reference), white label weight 500, 44 px (40 compact), radius 14. Same on every filled button incl. small ones, onboarding (`.obx-cta`, plus a light rim on photos) and `.pq-cta`. **One per screen.** Pink stays for active tab tint, selected states, links and badges. |
+| Primary button | **Brand colour** (`--wb-bg`, BeaHub pink `#E65A95 → #DC3B7F → #C22E6C`, a client's own colour in a client theme): a smooth gradient and a fine light top edge, nothing else. **No wave, swoosh or lines** (Triet 30 Dec; they ran behind the label). White label weight 500, 44 px (40 compact), radius 14. Same on every filled button incl. small ones, onboarding (`.obx-cta`, plus a light rim on photos) and `.pq-cta`. **One per screen.** |
 | Icon button / filled mark | **Plum orb** (Triet's choice, 24 Dec, matched to the Shop tab orb): `--orb` radial `#8A4277 → #5E2150 → #3F1338 → #2C0D27` + `--orb-sh`. Used for the Shop tab orb, product `+`, add-card `+`, selected radios and checks, service toggles, map pins. Never flat `#2B1A2B` or pink. Rewards stamps stay pink. |
 | Secondary button | White surface, 1 px `--line`, ink label. Outline pill on dark cards. |
 | Icon button | 44 × 44, round, white, `--sh`. Duo 38 px visual with a 44 px hit area. |
