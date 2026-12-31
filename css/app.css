@@ -8949,28 +8949,28 @@ html body .view .rv-cal small{color:var(--c-brand-ink)}
 html body :is(.bk-steps,.od-steps) .done>span:not(#_c){background:var(--sel)!important}
 /* client logos (Triet 30 Dec): a dark wordmark (Kingston) turns white on a dark ground */
 :is(.si2,.si2-l,.lx-hero,.pay,.card.dark,.hero,.q-h,.sp,.splash) img.cl-logo.cl-dk{filter:brightness(0) invert(1)}
-html body .si2-l>img.cl-logo:not(#_cl){position:relative!important;inset:auto!important;z-index:2;width:auto!important;opacity:1!important;object-fit:contain!important;filter:drop-shadow(0 1px 3px rgb(18 13 18/.55))}
-html body .si2-l>img.cl-logo.cl-dk:not(#_cl){filter:brightness(0) invert(1) drop-shadow(0 1px 3px rgb(18 13 18/.55))}
+html body .si2-l>img.cl-logo:not(#_cl){position:relative!important;inset:auto!important;z-index:2;width:auto!important;opacity:1!important;object-fit:contain!important;filter:drop-shadow(0 1px 3px rgb(from var(--c-night) r g b/0.55))}
+html body .si2-l>img.cl-logo.cl-dk:not(#_cl){filter:brightness(0) invert(1) drop-shadow(0 1px 3px rgb(from var(--c-night) r g b/0.55))}
 /* client logo lockup (Triet 30 Dec): mark + name in the app's serif, sized from the BeaHub logo it replaces (--lh) */
 html body .cl-logo:not(#_cl2){display:inline-flex!important;align-items:center;gap:8px;height:auto;flex:none;position:relative!important;inset:auto!important;z-index:2;white-space:nowrap;line-height:1}
 html body .cl-logo>img:not(.cl-word):not(#_cl2){height:calc(var(--lh) * 1.3)!important;width:auto!important;position:static!important;display:block;object-fit:contain;flex:none}
 html body .cl-logo>img.cl-word:not(#_cl2){height:calc(var(--lh) * .85)!important;width:auto!important;position:static!important;display:block}
 html body .cl-logo .cl-n{display:flex;flex-direction:column;gap:3px;text-align:left}
-html body .cl-logo .cl-n b{font-family:"Noto Serif Display",Georgia,serif;font-weight:500;font-size:calc(var(--lh) * .66);letter-spacing:-.005em;color:var(--c-brand-ink,#B4245F)}
-html body .cl-logo .cl-n small{font-size:calc(var(--lh) * .3);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mut,#7A6874)}
-html body .cl-logo.cl-on-dark .cl-n b,html body .cl-logo.cl-on-dark .cl-n small{color:#fff}
+html body .cl-logo .cl-n b{font-family:"Noto Serif Display",Georgia,serif;font-weight:500;font-size:calc(var(--lh) * .66);letter-spacing:-.005em;color:var(--c-brand-ink,var(--c-brand-ink))}
+html body .cl-logo .cl-n small{font-size:calc(var(--lh) * .3);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mut,var(--c-ink-2))}
+html body .cl-logo.cl-on-dark .cl-n b,html body .cl-logo.cl-on-dark .cl-n small{color:var(--c-white)}
 html body .cl-logo.cl-on-dark .cl-n small{opacity:.8}
 html body .cl-logo.cl-on-dark:is(.cl-handy,.cl-kingston)>img{filter:brightness(0) invert(1)}
-html body .cl-logo.cl-on-dark{filter:drop-shadow(0 1px 3px rgb(18 13 18/.5))}
+html body .cl-logo.cl-on-dark{filter:drop-shadow(0 1px 3px rgb(from var(--c-night) r g b/0.5))}
 html body .cl-logo.cl-handy .cl-n b:not(#_cl3){white-space:normal;width:min-content;line-height:.98;font-size:calc(var(--lh) * .6)}
 html body .cl-logo .cl-n small:empty{display:none}
 /* client splash (Triet 30 Dec): each salon opens on its own logo, line and services, same dark stage and timing as BeaHub's */
 .spc-in{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:0 32px}
 .spc-logo{display:block;width:auto;height:auto;max-width:min(64vw,300px);max-height:min(30vh,210px);object-fit:contain;opacity:0;transform:scale(.94);filter:blur(6px);animation:spcIn 1.1s cubic-bezier(.2,.7,.2,1) .25s forwards}
 .spc-logo.w{filter:brightness(0) invert(1) blur(6px);animation-name:spcInW}
-.spc-t{margin:6px 0 0;font-family:"Noto Serif Display",Georgia,serif;font-style:italic;font-size:21px;color:#FBF1EC;opacity:0;animation:spcUp .8s ease 1.15s forwards}
-.spc-h{display:block;width:150px;height:1px;background:linear-gradient(90deg,transparent,#E9C9A6,transparent);opacity:0;animation:spcUp .8s ease 1.45s forwards}
-.spc-s{margin:0;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#D9C3D0;opacity:0;animation:spcUp .8s ease 1.7s forwards}
+.spc-t{margin:6px 0 0;font-family:"Noto Serif Display",Georgia,serif;font-style:italic;font-size:21px;color:#FBF1EC;opacity:0;animation:spcUp .8s ease 1.15s forwards} /* client brand, palette:keep */
+.spc-h{display:block;width:150px;height:1px;background:linear-gradient(90deg,transparent,#E9C9A6,transparent);opacity:0;animation:spcUp .8s ease 1.45s forwards} /* client brand, palette:keep */
+.spc-s{margin:0;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#D9C3D0;opacity:0;animation:spcUp .8s ease 1.7s forwards} /* client brand, palette:keep */
 @keyframes spcIn{to{opacity:1;transform:none;filter:none}}
 @keyframes spcInW{to{opacity:1;transform:none;filter:brightness(0) invert(1)}}
 @keyframes spcUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -8988,7 +8988,7 @@ html body .cl-logo .cl-n small:empty{display:none}
 .spc.go .spc-lunhata .a-disc,.spc-lunhata.go .a-disc{animation:caDisc .9s cubic-bezier(.2,.8,.2,1) .05s forwards}
 @keyframes caDisc{to{transform:none;opacity:1}}
 .spc-lunhata.go .spc-art>svg{animation:caHalo 2.4s ease 1.9s 1}
-@keyframes caHalo{0%,100%{filter:none}45%{filter:drop-shadow(0 0 18px rgb(237 193 92/.45))}}
+@keyframes caHalo{0%,100%{filter:none}45%{filter:drop-shadow(0 0 18px rgb(237 193 92/.45))}} /* client brand, palette:keep */
 /* Freya: the arch is drawn, the portrait fills in, then "Freya Spa" is written left to right */
 .spc-freya .a-arch{stroke-dasharray:1 1;stroke-dashoffset:1}
 .spc-freya.go .a-arch{animation:caDraw 1.2s cubic-bezier(.45,.05,.3,1) .2s forwards,caOut .6s ease 1.9s forwards}
@@ -9023,21 +9023,21 @@ html body .cl-logo .cl-n small:empty{display:none}
 .spc-handy .ca .a-draw .a-fillall:not(#_h){opacity:0}
 .spc-handy.go .ca .a-draw .a-fillall:not(#_h){animation:caFillAll .8s ease 2.25s forwards!important}
 /* client splash in each brand's own colours (Triet 30 Dec) */
-.spv.spw.spc-lunhata{--sp-t:#F3DFA6;--sp-s:#B9D3D4;--sp-r:#EDC15C;background:radial-gradient(90% 70% at 50% 44%,#0F4A52 0%,#0A353B 45%,#061F23 100%)!important}
-.spv.spw.spc-freya{--sp-ink:#AE3C25;--sp-ink2:#C8834A;--sp-t:#8F3320;--sp-s:#7A5A50;--sp-r:#C8834A;background:radial-gradient(90% 70% at 50% 44%,#FCF5F1 0%,#F8EDE7 55%,#F1E0D7 100%)!important}
-.spv.spw.spc-handy{--sp-t:#FFF1EA;--sp-s:#FBD9CC;--sp-r:#FFE2D6;background:radial-gradient(110% 80% at 30% 20%,#D45B30 0%,#C4402F 45%,#A8293A 100%)!important}
-.spv.spw.spc-kingston{--sp-ink:#231F20;--sp-t:#231F20;--sp-s:#6E6468;--sp-r:#EC5598;background:radial-gradient(90% 70% at 50% 44%,#FFFFFF 0%,#FBF3F6 60%,#F4E4EB 100%)!important}
-.spc .spc-t:not(#_s){color:var(--sp-t,#FBF1EC)}
-.spc .spc-s:not(#_s){color:var(--sp-s,#D9C3D0)}
-.spc .spc-h:not(#_s){background:linear-gradient(90deg,transparent,var(--sp-r,#E9C9A6),transparent)}
+.spv.spw.spc-lunhata{--sp-t:#F3DFA6;--sp-s:#B9D3D4;--sp-r:#EDC15C;background:radial-gradient(90% 70% at 50% 44%,#0F4A52 0%,#0A353B 45%,#061F23 100%)!important} /* client brand, palette:keep */
+.spv.spw.spc-freya{--sp-ink:#AE3C25;--sp-ink2:#C8834A;--sp-t:#8F3320;--sp-s:#7A5A50;--sp-r:#C8834A;background:radial-gradient(90% 70% at 50% 44%,#FCF5F1 0%,#F8EDE7 55%,#F1E0D7 100%)!important} /* client brand, palette:keep */
+.spv.spw.spc-handy{--sp-t:#FFF1EA;--sp-s:#FBD9CC;--sp-r:#FFE2D6;background:radial-gradient(110% 80% at 30% 20%,#D45B30 0%,#C4402F 45%,#A8293A 100%)!important} /* client brand, palette:keep */
+.spv.spw.spc-kingston{--sp-ink:#231F20;--sp-t:#231F20;--sp-s:#6E6468;--sp-r:#EC5598;background:radial-gradient(90% 70% at 50% 44%,#FFFFFF 0%,#FBF3F6 60%,#F4E4EB 100%)!important} /* client brand, palette:keep */
+.spc .spc-t:not(#_s){color:var(--sp-t,#FBF1EC)} /* client brand, palette:keep */
+.spc .spc-s:not(#_s){color:var(--sp-s,#D9C3D0)} /* client brand, palette:keep */
+.spc .spc-h:not(#_s){background:linear-gradient(90deg,transparent,var(--sp-r,#E9C9A6),transparent)} /* client brand, palette:keep */
 /* logo inks on light grounds: their original colours */
 .spc-freya .ca .a-draw{--f:var(--sp-ink)!important}
 .spc-freya .ca .a-arch{stroke:var(--sp-ink2)}
 .spc-freya .ca .a-script path{fill:var(--sp-ink)}
 .spc-kingston .ca .a-draw{--f:var(--sp-ink)!important}
 .spc-kingston .ca .a-tag path{fill:var(--sp-ink)}
-.spc-handy .ca .a-spark path{fill:#FFE2D6}
-.spc-handy .ca .a-tag path{fill:#FFF1EA}
+.spc-handy .ca .a-spark path{fill:#FFE2D6} /* client brand, palette:keep */
+.spc-handy .ca .a-tag path{fill:#FFF1EA} /* client brand, palette:keep */
 /* Lunhata splash: no disc, the gold drawing sits straight on the teal ground (Triet 30 Dec) */
 .spc-lunhata .ca .a-disc{display:none}
 .spc-lunhata.go .spc-art>svg{animation:none!important}
@@ -9045,21 +9045,21 @@ html body .cl-logo .cl-n small:empty{display:none}
 .spc.spc-freya .spc-c,.spc.spc-kingston .spc-c{mix-blend-mode:normal}
 /* splash polish (Triet 30 Dec) */
 /* Freya: crisp rust on cream, stronger secondary text, a warm metallic shine instead of a glow */
-.spv.spw.spc-freya:not(#_x){--sp-t:#9A3A24;--sp-s:#7B5348;--sp-r:#C8834A;background:#F8EDE7!important}
-.spv.spw.spc-freya::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 42%,#FFFBF8 0%,rgb(255 251 248/0) 100%);pointer-events:none}
+.spv.spw.spc-freya:not(#_x){--sp-t:#9A3A24;--sp-s:#7B5348;--sp-r:#C8834A;background:#F8EDE7!important} /* client brand, palette:keep */
+.spv.spw.spc-freya::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 42%,#FFFBF8 0%,rgb(255 251 248/0) 100%);pointer-events:none} /* client brand, palette:keep */
 .spc-freya .spc-in{position:relative}
 .spc-freya .spc-t{font-size:22px}
 .spc-freya .spc-s{font-weight:700}
 /* Handy Fairies: one smooth diagonal of their red-orange, no dark corner; fewer, softer sparks */
-.spv.spw.spc-handy:not(#_x){background:linear-gradient(150deg,#D4572F 0%,#C2402F 50%,#A8293A 100%)!important}
+.spv.spw.spc-handy:not(#_x){background:linear-gradient(150deg,#D4572F 0%,#C2402F 50%,#A8293A 100%)!important} /* client brand, palette:keep */
 .spc-handy .spc-art{width:min(70vw,300px)}
-.spc-handy .spc-t,.spc-handy .spc-s{color:#FFF1EA}
-.spc-handy .spc-h{background:linear-gradient(90deg,transparent,rgb(255 241 234/.7),transparent)!important}
+.spc-handy .spc-t,.spc-handy .spc-s{color:#FFF1EA} /* client brand, palette:keep */
+.spc-handy .spc-h{background:linear-gradient(90deg,transparent,rgb(255 241 234/.7),transparent)!important} /* client brand, palette:keep */
 /* Kingston: their black and white, with the salon's pink as the only accent */
-.spv.spw.spc-kingston:not(#_x){--sp-ink:#FFFFFF;--sp-t:#FFFFFF;--sp-s:#C9BEC3;--sp-r:#EC5598;background:radial-gradient(80% 55% at 50% 45%,#2A2326 0%,#1A1617 55%,#121011 100%)!important}
+.spv.spw.spc-kingston:not(#_x){--sp-ink:#FFFFFF;--sp-t:#FFFFFF;--sp-s:#C9BEC3;--sp-r:#EC5598;background:radial-gradient(80% 55% at 50% 45%,#2A2326 0%,#1A1617 55%,#121011 100%)!important} /* client brand, palette:keep */
 .spc-kingston .spc-art{width:min(78vw,330px)}
-.spc-kingston .ca .a-tag path{fill:#EC5598!important}
-.spc-kingston .spc-h{width:64px!important;height:2px!important;background:#EC5598!important;border-radius:2px}
+.spc-kingston .ca .a-tag path{fill:#EC5598!important} /* client brand, palette:keep */
+.spc-kingston .spc-h{width:64px!important;height:2px!important;background:#EC5598!important;border-radius:2px} /* client brand, palette:keep */
 /* ===== Handy Fairies splash, take 2 (Triet 31 Dec) ===== */
 .spc-handy .ca .a-draw path:not(.a-fillall){display:none}
 .spc-handy .ca .a-tag{opacity:1}
@@ -9073,8 +9073,8 @@ html body .cl-logo .cl-n small:empty{display:none}
 .spc-freya.go .a-arch{animation-duration:1.1s,.6s;animation-delay:.15s,2.3s}
 @media (prefers-reduced-motion:reduce){.spc .spc-ch{animation:none;opacity:1;transform:none;filter:none}}
 /* Freya splash on a deep ground like BeaHub's (Triet 31 Dec): espresso-rust stage with a warm glow, logo in cream with copper arch */
-.spv.spw.spc-freya:not(#_x):not(#_y){--sp-ink:#F7E6DC;--sp-ink2:#D9935E;--sp-t:#F4D9C8;--sp-s:#CBAA9B;--sp-r:#D9935E;background:radial-gradient(90% 70% at 50% 44%,#4A2118 0%,#2B130E 52%,#170A08 100%)!important}
-.spv.spw.spc-freya::before{background:radial-gradient(42% 30% at 50% 42%,rgb(217 147 94/.22),transparent 70%)!important}
+.spv.spw.spc-freya:not(#_x):not(#_y){--sp-ink:#F7E6DC;--sp-ink2:#D9935E;--sp-t:#F4D9C8;--sp-s:#CBAA9B;--sp-r:#D9935E;background:radial-gradient(90% 70% at 50% 44%,#4A2118 0%,#2B130E 52%,#170A08 100%)!important} /* client brand, palette:keep */
+.spv.spw.spc-freya::before{background:radial-gradient(42% 30% at 50% 42%,rgb(217 147 94/.22),transparent 70%)!important} /* client brand, palette:keep */
 /* Handy Fairies splash (Triet 31 Dec): the drawing is moved only by handyMagic() in js/s-start.js; here just the state before it starts and the resting state */
 @media (prefers-reduced-motion:no-preference){.spc-handy .a-fly,.spc-handy .a-spark path{opacity:0}}
 .spc-handy .a-spark path{transform-box:fill-box;transform-origin:center}
