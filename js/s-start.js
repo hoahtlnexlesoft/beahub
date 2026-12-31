@@ -124,6 +124,44 @@ function clientLight(root, art, client) {
   };
   requestAnimationFrame(frame);
 }
+
+// Handy Fairies splash (Triet 31 Dec): the fairy loops in leaving a trail of fairy dust from her duster, then dusts the name clean from left to right; afterwards she hovers and the sparkles twinkle
+function handyMagic(root, art) {
+  const svg = art.querySelector('svg'); if (!svg || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const NS = 'http://www.w3.org/2000/svg', vb = svg.viewBox.baseVal, word = svg.querySelector('.a-draw'), tag = svg.querySelector('.a-tag'), fly = svg.querySelector('.a-fly');
+  // the name is uncovered by a wipe that follows the duster
+  const defs = svg.insertBefore(document.createElementNS(NS, 'defs'), svg.firstChild);
+  defs.innerHTML = `<clipPath id="hfw"><rect class="hf-wipe" x="${vb.x}" y="${vb.y}" width="${vb.width}" height="${vb.height}"/></clipPath>`;
+  word.setAttribute('clip-path', 'url(#hfw)'); tag.setAttribute('clip-path', 'url(#hfw)');
+  const cv = document.createElement('canvas'); cv.className = 'spw-c spc-c'; root.appendChild(cv); const c = cv.getContext('2d');
+  const rnd = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
+  const blob = stops => { const q = document.createElement('canvas'); q.width = q.height = 128; const x = q.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); stops.forEach(([o, k]) => g.addColorStop(o, k)); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return q; };
+  const halo = blob([[0, 'rgba(255,214,170,.6)'], [.35, 'rgba(255,190,140,.2)'], [1, 'rgba(255,180,130,0)']]), core = blob([[0, 'rgba(255,255,255,1)'], [.22, 'rgba(255,246,225,.9)'], [.55, 'rgba(255,220,180,.25)'], [1, 'rgba(255,220,180,0)']]);
+  const spot = (im, x, y, w, h = w) => c.drawImage(im, x - w / 2, y - h / 2, w, h);
+  const star = (x, y, r, a) => { c.globalAlpha = a; c.fillStyle = '#FFF6E8'; c.beginPath(); for (let k = 0; k < 8; k++) { const ang = k * Math.PI / 4, rr = k % 2 ? r * .28 : r; c.lineTo(x + Math.cos(ang - Math.PI / 2) * rr, y + Math.sin(ang - Math.PI / 2) * rr); } c.fill(); };
+  const parts = [], W0 = 1.55, W1 = 2.65, t0 = performance.now(); let last = 0, n = 0;
+  const wipe = svg.querySelector('.hf-wipe');
+  const frame = now => {
+    if (!cv.isConnected) return; const t = (now - t0) / 1000, dt = Math.min(.05, t - last); last = t;
+    const d = Math.min(2, devicePixelRatio || 1), R = root.getBoundingClientRect(), Wd = R.width, H = R.height;
+    if (cv.width !== Math.round(Wd * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(Wd * d); cv.height = Math.round(H * d); }
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.setTransform(d, 0, 0, d, 0, 0); c.globalCompositeOperation = 'lighter';
+    const F = fly.getBoundingClientRect(), Wb = word.getBBox(), M = svg.getScreenCTM();
+    const wand = [F.left - R.left + F.width * .86, F.top - R.top + F.height * .62];
+    // during the wipe the light runs along the name, just ahead of the uncovered edge
+    const u = Math.min(1, Math.max(0, (t - W0) / (W1 - W0))), e = u < .5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2;
+    const wx = Wb.x + Wb.width * e; wipe.setAttribute('width', Math.max(0, wx - vb.x + 4));
+    const sweep = [M.a * wx + M.e - R.left, M.d * (Wb.y + Wb.height * .55) + M.f - R.top];
+    const src = t < W0 ? wand : t < W1 ? sweep : wand, on = t > .15 && t < W1 + .15;
+    if (on) { const k = t < W0 ? 3 : 2; for (let i = 0; i < k; i++) { n++; parts.push({ x: src[0], y: src[1], vx: (rnd(n) - .5) * 70 - (t < W0 ? 30 : 0), vy: (rnd(n + 50) - .65) * 70, l: .6 + rnd(n + 90) * .7, a: 0, r: 1 + rnd(n + 130) * 2.2, s: rnd(n + 170) < .18 }); } }
+    for (const p of parts) { p.a += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 60 * dt; p.vx *= .97; }
+    for (let i = parts.length - 1; i >= 0; i--) if (parts[i].a > parts[i].l) parts.splice(i, 1);
+    for (const p of parts) { const f = 1 - p.a / p.l; if (p.s) { c.globalCompositeOperation = 'source-over'; star(p.x, p.y, p.r * 3.2, f * .9); c.globalCompositeOperation = 'lighter'; } else { c.globalAlpha = f * .9; spot(core, p.x, p.y, p.r * 7); } }
+    if (on) { const g = t < .4 ? (t - .15) / .25 : t > W1 - .1 ? Math.max(0, 1 - (t - W1 + .1) / .25) : 1; c.globalAlpha = g; spot(halo, src[0], src[1], t < W0 ? 90 : 60); spot(core, src[0], src[1], t < W0 ? 22 : 16); c.globalAlpha = g * .55; spot(core, src[0], src[1], 70, 2); spot(core, src[0], src[1], 2, 34); }
+    c.globalAlpha = 1; if (t < 5 || parts.length) requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
 screen('c01', G1, 'Splash', {
   layout: 'bare',
   render: () => window.BHTheme && BHTheme.splash ? (([f, l1, l2]) => `<div class="spv spw spc spc-${BHTheme.client}" data-go="c02" role="button" tabindex="0" aria-label="Continue">
@@ -150,7 +188,7 @@ screen('c01', G1, 'Splash', {
   mount: app => {
     const root = app.querySelector('.spv'); if (root.querySelector('.spw-c')) splashLight(root.querySelector('.spw-c'), root.querySelector('.spw-l'));
     // client splash: the client's logo is drawn in, path by path, like BeaHub's (Triet 30 Dec)
-    const art = root.querySelector('.spc-art'); if (art) fetch(art.dataset.src).then(r => r.text()).then(t => { art.innerHTML = t; requestAnimationFrame(() => { root.classList.add('go'); clientLight(root, art, BHTheme.client); }); }).catch(() => root.classList.add('go'));
+    const art = root.querySelector('.spc-art'); if (art) fetch(art.dataset.src).then(r => r.text()).then(t => { art.innerHTML = t; requestAnimationFrame(() => { root.classList.add('go'); BHTheme.client === 'handy' ? handyMagic(root, art) : clientLight(root, art, BHTheme.client); }); }).catch(() => root.classList.add('go'));
     later(() => { if (root.isConnected) root.classList.add('out'); }, 4300); later(() => { if (root.isConnected) go('c02'); }, 4800);
   }
 });

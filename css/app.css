@@ -9064,3 +9064,28 @@ html body .cl-logo .cl-n small:empty{display:none}
 .spc-kingston .spc-art{width:min(78vw,330px)}
 .spc-kingston .ca .a-tag path{fill:#EC5598!important}
 .spc-kingston .spc-h{width:64px!important;height:2px!important;background:#EC5598!important;border-radius:2px}
+/* ===== Handy Fairies splash, take 2 (Triet 31 Dec) ===== */
+.spc-handy .ca .a-draw path:not(.a-fillall){display:none}
+.spc-handy .ca .a-draw .a-fillall:not(#_h):not(#_h2){opacity:1!important;animation:none!important}
+.spc-handy .ca .a-tag:not(#_h){opacity:1;transform:none;animation:none!important}
+.spc-handy .a-fly:not(#_h){transform-box:view-box;transform-origin:50% 50%;opacity:0;transform:translate(-62%,48%) rotate(-24deg) scale(.45)}
+.spc-handy.go .a-fly:not(#_h){animation:hfFly 1.45s cubic-bezier(.4,0,.2,1) .15s forwards,hfHover 2.6s ease-in-out 1.6s infinite}
+@keyframes hfFly{
+  0%{opacity:0;transform:translate(-62%,48%) rotate(-24deg) scale(.45)}
+  15%{opacity:1}
+  40%{transform:translate(-28%,-2%) rotate(-6deg) scale(.7)}
+  62%{transform:translate(14%,-20%) rotate(10deg) scale(.9)}
+  82%{transform:translate(5%,4%) rotate(-3deg) scale(1.03)}
+  100%{opacity:1;transform:none}}
+@keyframes hfHover{0%,100%{opacity:1;transform:translateY(0)}50%{opacity:1;transform:translateY(-1.6%) rotate(1.2deg)}}
+.spc-handy .a-fly>path{transform-box:fill-box;transform-origin:62% 30%}
+.spc-handy.go .a-fly>path{animation:hfFlap .22s ease-in-out .15s 7 alternate,hfFlap .5s ease-in-out 1.7s infinite alternate}
+@keyframes hfFlap{to{transform:scaleX(.93) skewY(-1.5deg)}}
+.spc-handy .a-spark path:not(#_h){transform-box:fill-box;transform-origin:center;transform:scale(0) rotate(-90deg);opacity:0}
+.spc-handy.go .a-spark path:not(#_h){animation:hfPop .55s cubic-bezier(.3,1.7,.5,1) calc(1.3s + var(--i) * .07s) forwards,hfTwinkle 1.8s ease-in-out calc(2.2s + var(--i) * .23s) infinite}
+@keyframes hfPop{to{transform:none;opacity:1}}
+@keyframes hfTwinkle{0%,100%{transform:none;opacity:1}50%{transform:scale(.55) rotate(45deg);opacity:.55}}
+.spv.spw.spc-handy::after{content:"";position:absolute;inset:-20%;background:radial-gradient(35% 25% at 50% 46%,rgb(255 214 170/.28),transparent 70%);opacity:0;pointer-events:none}
+.spv.spw.spc-handy.go::after{animation:hfGlow 3.2s ease-in-out 1.4s infinite}
+@keyframes hfGlow{0%,100%{opacity:.2}50%{opacity:.9}}
+.spc-handy .spc-t{animation-delay:2.7s!important}.spc-handy .spc-h{animation-delay:2.85s!important}.spc-handy .spc-s{animation-delay:3s!important}
