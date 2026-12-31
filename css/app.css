@@ -8997,11 +8997,7 @@ html body .cl-logo .cl-n small:empty{display:none}
 .spc-freya.go .a-wr{animation:caWrite 1.3s cubic-bezier(.5,0,.3,1) 1.7s forwards}
 @keyframes caWrite{to{transform:none}}
 /* Handy Fairies: the fairy flies in on an arc, sparkles pop where she passes, the name is drawn, the line fades up */
-.spc-handy .a-fly{transform-box:fill-box;transform-origin:center;opacity:0;transform:translate(-55%,40%) rotate(-14deg) scale(.7)}
-.spc-handy.go .a-fly{animation:caFly 1.3s cubic-bezier(.25,.8,.3,1) .15s forwards}
 @keyframes caFly{55%{opacity:1;transform:translate(8%,-6%) rotate(4deg) scale(1.02)}100%{opacity:1;transform:none}}
-.spc-handy .a-spark path{transform-box:fill-box;transform-origin:center;transform:scale(0) rotate(-45deg);opacity:0}
-.spc-handy.go .a-spark path{animation:caPop .5s cubic-bezier(.3,1.6,.5,1) calc(.9s + var(--i) * .06s) forwards}
 @keyframes caPop{to{transform:none;opacity:1}}
 .spc-handy .spc-art .a-draw path{animation-delay:calc(1.2s + var(--i) * .04s),calc(2.2s + var(--i) * .03s)!important}
 /* shared: the small line under the logo */
@@ -9066,50 +9062,10 @@ html body .cl-logo .cl-n small:empty{display:none}
 .spc-kingston .spc-h{width:64px!important;height:2px!important;background:#EC5598!important;border-radius:2px}
 /* ===== Handy Fairies splash, take 2 (Triet 31 Dec) ===== */
 .spc-handy .ca .a-draw path:not(.a-fillall){display:none}
+.spc-handy .ca .a-tag{opacity:1}
 .spc-handy .ca .a-draw .a-fillall:not(#_h):not(#_h2){opacity:1!important;animation:none!important}
-.spc-handy .ca .a-tag:not(#_h){opacity:1;transform:none;animation:none!important}
-.spc-handy .a-fly:not(#_h){transform-box:view-box;transform-origin:50% 50%;opacity:0;transform:translate(-62%,48%) rotate(-24deg) scale(.45)}
-.spc-handy.go .a-fly:not(#_h){animation:hfFly 1.45s cubic-bezier(.4,0,.2,1) .15s forwards,hfHover 2.6s ease-in-out 1.6s infinite}
-@keyframes hfFly{
-  0%{opacity:0;transform:translate(-62%,48%) rotate(-24deg) scale(.45)}
-  15%{opacity:1}
-  40%{transform:translate(-28%,-2%) rotate(-6deg) scale(.7)}
-  62%{transform:translate(14%,-20%) rotate(10deg) scale(.9)}
-  82%{transform:translate(5%,4%) rotate(-3deg) scale(1.03)}
-  100%{opacity:1;transform:none}}
-@keyframes hfHover{0%,100%{opacity:1;transform:translateY(0)}50%{opacity:1;transform:translateY(-1.6%) rotate(1.2deg)}}
-.spc-handy .a-fly>path{transform-box:fill-box;transform-origin:62% 30%}
-.spc-handy.go .a-fly>path{animation:hfFlap .22s ease-in-out .15s 7 alternate,hfFlap .5s ease-in-out 1.7s infinite alternate}
-@keyframes hfFlap{to{transform:scaleX(.93) skewY(-1.5deg)}}
-.spc-handy .a-spark path:not(#_h){transform-box:fill-box;transform-origin:center;transform:scale(0) rotate(-90deg);opacity:0}
-.spc-handy.go .a-spark path:not(#_h){animation:hfPop .55s cubic-bezier(.3,1.7,.5,1) calc(1.3s + var(--i) * .07s) forwards,hfTwinkle 1.8s ease-in-out calc(2.2s + var(--i) * .23s) infinite}
-@keyframes hfPop{to{transform:none;opacity:1}}
-@keyframes hfTwinkle{0%,100%{transform:none;opacity:1}50%{transform:scale(.55) rotate(45deg);opacity:.55}}
-.spv.spw.spc-handy::after{content:"";position:absolute;inset:-20%;background:radial-gradient(35% 25% at 50% 46%,rgb(255 214 170/.28),transparent 70%);opacity:0;pointer-events:none}
-.spv.spw.spc-handy.go::after{animation:hfGlow 3.2s ease-in-out 1.4s infinite}
-@keyframes hfGlow{0%,100%{opacity:.2}50%{opacity:.9}}
+.spc-handy .ca .a-tag:not(#_h){transform:none;animation:none!important}
 .spc-handy .spc-t{animation-delay:2.7s!important}.spc-handy .spc-h{animation-delay:2.85s!important}.spc-handy .spc-s{animation-delay:3s!important}
-/* Handy Fairies take 3 (Triet 31 Dec): real wing beats (wings hinge at the shoulder), a swooping flight that banks into its turns, then a lively hover */
-.spc-handy .a-fly>g>path{animation:none!important}
-.spc-handy .a-wing{transform-box:view-box;transform-origin:612px 209px}
-.spc-handy.go .a-wing{animation:hfBeat .16s cubic-bezier(.4,0,.6,1) .1s 9 alternate,hfBeatSlow .42s cubic-bezier(.45,0,.55,1) 1.55s infinite alternate}
-@keyframes hfBeat{from{transform:none}to{transform:scaleX(.32) skewY(9deg)}}
-@keyframes hfBeatSlow{from{transform:none}to{transform:scaleX(.55) skewY(6deg)}}
-.spc-handy.go .a-fly:not(#_h):not(#_h3){animation:hfFly3 1.5s cubic-bezier(.35,0,.25,1) .1s forwards,hfHover3 2.2s ease-in-out 1.6s infinite}
-@keyframes hfFly3{
-  0%{opacity:0;transform:translate(-70%,60%) rotate(-32deg) scale(.4)}
-  12%{opacity:1;transform:translate(-55%,34%) rotate(-28deg) scale(.5)}
-  32%{transform:translate(-30%,6%) rotate(-12deg) scale(.66)}
-  50%{transform:translate(-2%,-18%) rotate(6deg) scale(.8)}
-  64%{transform:translate(20%,-22%) rotate(18deg) scale(.88)}
-  76%{transform:translate(18%,-6%) rotate(8deg) scale(.96)}
-  88%{transform:translate(4%,3%) rotate(-5deg) scale(1.03)}
-  100%{opacity:1;transform:none}}
-@keyframes hfHover3{
-  0%,100%{opacity:1;transform:translate(0,0) rotate(0)}
-  25%{opacity:1;transform:translate(.6%,-1.4%) rotate(1.5deg)}
-  50%{opacity:1;transform:translate(0,-2.2%) rotate(0)}
-  75%{opacity:1;transform:translate(-.6%,-1%) rotate(-1.5deg)}}
 /* letter-by-letter words under client logos (Triet 31 Dec) */
 .spc .spc-ch{display:inline-block;white-space:pre;opacity:0;transform:translateY(5px);filter:blur(3px);animation:spcCh .5s cubic-bezier(.2,.7,.2,1) both}
 @keyframes spcCh{to{opacity:1;transform:none;filter:none}}
@@ -9119,3 +9075,7 @@ html body .cl-logo .cl-n small:empty{display:none}
 /* Freya splash on a deep ground like BeaHub's (Triet 31 Dec): espresso-rust stage with a warm glow, logo in cream with copper arch */
 .spv.spw.spc-freya:not(#_x):not(#_y){--sp-ink:#F7E6DC;--sp-ink2:#D9935E;--sp-t:#F4D9C8;--sp-s:#CBAA9B;--sp-r:#D9935E;background:radial-gradient(90% 70% at 50% 44%,#4A2118 0%,#2B130E 52%,#170A08 100%)!important}
 .spv.spw.spc-freya::before{background:radial-gradient(42% 30% at 50% 42%,rgb(217 147 94/.22),transparent 70%)!important}
+/* Handy Fairies splash (Triet 31 Dec): the drawing is moved only by handyMagic() in js/s-start.js; here just the state before it starts and the resting state */
+@media (prefers-reduced-motion:no-preference){.spc-handy .a-fly,.spc-handy .a-spark path{opacity:0}}
+.spc-handy .a-spark path{transform-box:fill-box;transform-origin:center}
+.spc-handy .spc-in{position:relative} /* above the ground glow, so the fairy is as white as the name */

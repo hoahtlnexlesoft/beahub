@@ -151,41 +151,57 @@ function clientLight(root, art, client) {
   requestAnimationFrame(frame);
 }
 
-// Handy Fairies splash (Triet 31 Dec): the fairy loops in leaving a trail of fairy dust from her duster, then dusts the name clean from left to right; afterwards she hovers and the sparkles twinkle
+// Handy Fairies splash (Triet 31 Dec): one thought from start to end. The fairy glides in on a single curve, always facing the way she flies, and settles without
+// overshooting; she flicks her duster; the dust falls on the name and the name appears where it lands, from under her outwards. One light only: the duster.
+// Everything reads one clock in this function, no CSS animation on the drawing.
+const HANDY = { in: .1, land: 1.6, flick: 1.22, name: 1.5, done: 2.6 };
 function handyMagic(root, art) {
   const svg = art.querySelector('svg'); if (!svg || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const NS = 'http://www.w3.org/2000/svg', vb = svg.viewBox.baseVal, word = svg.querySelector('.a-draw'), tag = svg.querySelector('.a-tag'), fly = svg.querySelector('.a-fly');
-  // the name is uncovered by a wipe that follows the duster
+  const NS = 'http://www.w3.org/2000/svg', $ = q => svg.querySelector(q), word = $('.a-draw'), tag = $('.a-tag'), fly = $('.a-fly'), wing = $('.a-wing'), stars = [...svg.querySelectorAll('.a-spark path')], T = HANDY;
+  const DUST = [748, 330], MID = 604; // the duster, and the middle of the name, in the drawing's own units
   const defs = svg.insertBefore(document.createElementNS(NS, 'defs'), svg.firstChild);
-  defs.innerHTML = `<clipPath id="hfw"><rect class="hf-wipe" x="${vb.x}" y="${vb.y}" width="${vb.width}" height="${vb.height}"/></clipPath>`;
-  word.setAttribute('clip-path', 'url(#hfw)'); tag.setAttribute('clip-path', 'url(#hfw)');
-  spcLetters(root, 2.75);
+  defs.innerHTML = `<linearGradient id="hfg" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000"/><stop offset=".12" stop-color="#fff"/><stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="hfm" maskUnits="userSpaceOnUse" x="-60" y="460" width="1328" height="300"><rect x="-60" y="460" width="1328" height="300" fill="url(#hfg)"/></mask>`;
+  const grad = defs.querySelector('#hfg'), edge = [grad.children[1], grad.children[2]]; word.setAttribute('mask', 'url(#hfm)'); tag.setAttribute('mask', 'url(#hfm)');
+  spcLetters(root, T.done - .2);
   const cv = document.createElement('canvas'); cv.className = 'spw-c spc-c'; root.appendChild(cv); const c = cv.getContext('2d');
-  const rnd = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
-  const blob = stops => { const q = document.createElement('canvas'); q.width = q.height = 128; const x = q.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); stops.forEach(([o, k]) => g.addColorStop(o, k)); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return q; };
-  const halo = blob([[0, 'rgba(255,214,170,.6)'], [.35, 'rgba(255,190,140,.2)'], [1, 'rgba(255,180,130,0)']]), core = blob([[0, 'rgba(255,255,255,1)'], [.22, 'rgba(255,246,225,.9)'], [.55, 'rgba(255,220,180,.25)'], [1, 'rgba(255,220,180,0)']]);
-  const spot = (im, x, y, w, h = w) => c.drawImage(im, x - w / 2, y - h / 2, w, h);
-  const star = (x, y, r, a) => { c.globalAlpha = a; c.fillStyle = '#FFF6E8'; c.beginPath(); for (let k = 0; k < 8; k++) { const ang = k * Math.PI / 4, rr = k % 2 ? r * .28 : r; c.lineTo(x + Math.cos(ang - Math.PI / 2) * rr, y + Math.sin(ang - Math.PI / 2) * rr); } c.fill(); };
-  const parts = [], W0 = 1.55, W1 = 2.65, t0 = performance.now(); let last = 0, n = 0;
-  const wipe = svg.querySelector('.hf-wipe');
+  const rnd = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); }, cl = v => Math.min(1, Math.max(0, v)), io = u => u * u * (3 - 2 * u);
+  const blob = stops => { const q = document.createElement('canvas'); q.width = q.height = 64; const x = q.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); stops.forEach(([o, k]) => g.addColorStop(o, k)); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return q; };
+  const grain = blob([[0, 'rgba(255,252,244,1)'], [.3, 'rgba(255,236,206,.7)'], [1, 'rgba(255,220,180,0)']]), halo = blob([[0, 'rgba(255,222,184,.5)'], [1, 'rgba(255,200,150,0)']]);
+  const star = (x, y, r) => { c.beginPath(); for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 - Math.PI / 2, q = k % 2 ? r * .26 : r; c.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } c.fill(); };
+  // her path: from below left, off the screen, up in one swoop, down softly on the name
+  const m0 = svg.getScreenCTM(), R0 = root.getBoundingClientRect(), far = (m0.e - R0.left + 820 * m0.a) / m0.a, P = [[-far, 330], [-far * .55, 420], [-far * .3, -210], [0, 0]];
+  const bz = (u, k) => { const v = 1 - u; return v * v * v * P[0][k] + 3 * v * v * u * P[1][k] + 3 * v * u * u * P[2][k] + u * u * u * P[3][k]; };
+  const pathAt = t => { const u = 1 - (1 - cl((t - T.in) / (T.land - T.in))) ** 2.1; return [bz(u, 0), bz(u, 1)]; };
+  const parts = []; let last = 0, n = 0, beat = 0, tilt = 0, owe = 0; const t0 = performance.now();
+  const add = (x, y, o) => { n++; parts.push({ x, y, a: 0, r: 1 + rnd(n) * 1.7, s: rnd(n + 170) < .1, w: rnd(n + 9) * 6.3, ...o }); };
   const frame = now => {
-    if (!cv.isConnected) return; const t = (now - t0) / 1000, dt = Math.min(.05, t - last); last = t;
-    const d = Math.min(2, devicePixelRatio || 1), R = root.getBoundingClientRect(), Wd = R.width, H = R.height;
-    if (cv.width !== Math.round(Wd * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(Wd * d); cv.height = Math.round(H * d); }
-    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.setTransform(d, 0, 0, d, 0, 0); c.globalCompositeOperation = 'lighter';
-    const F = fly.getBoundingClientRect(), Wb = word.getBBox(), M = svg.getScreenCTM();
-    const wand = [F.left - R.left + F.width * .86, F.top - R.top + F.height * .62];
-    // during the wipe the light runs along the name, just ahead of the uncovered edge
-    const u = Math.min(1, Math.max(0, (t - W0) / (W1 - W0))), e = u < .5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2;
-    const wx = Wb.x + Wb.width * e; wipe.setAttribute('width', Math.max(0, wx - vb.x + 4));
-    const sweep = [M.a * wx + M.e - R.left, M.d * (Wb.y + Wb.height * .55) + M.f - R.top];
-    const src = t < W0 ? wand : t < W1 ? sweep : wand, on = t > .15 && t < W1 + .15;
-    if (on) { const k = t < W0 ? 3 : 2; for (let i = 0; i < k; i++) { n++; parts.push({ x: src[0], y: src[1], vx: (rnd(n) - .5) * 70 - (t < W0 ? 30 : 0), vy: (rnd(n + 50) - .65) * 70, l: .6 + rnd(n + 90) * .7, a: 0, r: 1 + rnd(n + 130) * 2.2, s: rnd(n + 170) < .18 }); } }
-    for (const p of parts) { p.a += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 60 * dt; p.vx *= .97; }
-    for (let i = parts.length - 1; i >= 0; i--) if (parts[i].a > parts[i].l) parts.splice(i, 1);
-    for (const p of parts) { const f = 1 - p.a / p.l; if (p.s) { c.globalCompositeOperation = 'source-over'; star(p.x, p.y, p.r * 3.2, f * .9); c.globalCompositeOperation = 'lighter'; } else { c.globalAlpha = f * .9; spot(core, p.x, p.y, p.r * 7); } }
-    if (on) { const g = t < .4 ? (t - .15) / .25 : t > W1 - .1 ? Math.max(0, 1 - (t - W1 + .1) / .25) : 1; c.globalAlpha = g; spot(halo, src[0], src[1], t < W0 ? 90 : 60); spot(core, src[0], src[1], t < W0 ? 22 : 16); c.globalAlpha = g * .55; spot(core, src[0], src[1], 70, 2); spot(core, src[0], src[1], 2, 34); }
-    c.globalAlpha = 1; if (t < 5 || parts.length) requestAnimationFrame(frame);
+    if (!cv.isConnected) return; const t = (now - t0) / 1000, dt = Math.min(.05, Math.max(0, t - last)); last = t;
+    // the fairy
+    const [x, y] = pathAt(t), [x1, y1] = pathAt(t - .03), sp = Math.hypot(x - x1, y - y1) / .03, k = cl(sp / 1100), hov = cl((t - T.land + .25) / .8);
+    const want = k * (10 + 26 * cl((y - y1) / Math.max(1, Math.abs(x - x1)) + .5) - 13); tilt += (want - tilt) * Math.min(1, dt * 9);
+    const fu = cl((t - T.flick) / .62), flick = Math.sin(Math.PI * fu) * Math.sin(Math.PI * fu * 2) * 7; // a small dip forward and back
+    const rise = Math.sin((t - T.land) * 2.1) * 7 * hov, sc = .86 + .14 * io(cl((t - T.in) / (T.land - T.in)));
+    fly.style.opacity = cl((t - T.in) / .15); fly.setAttribute('transform', `translate(${x.toFixed(2)} ${(y - rise).toFixed(2)}) rotate(${(tilt + flick).toFixed(2)} 612 300) translate(${(612 * (1 - sc)).toFixed(2)} ${(300 * (1 - sc)).toFixed(2)}) scale(${sc.toFixed(4)})`);
+    beat += dt * (2.2 + 8 * k) * 2 * Math.PI; const open = 1 - (.1 + .3 * k) * (.5 - .5 * Math.cos(beat));
+    wing.setAttribute('transform', `translate(612 0) scale(${open.toFixed(4)} 1) translate(-612 0)`);
+    // the name appears under the falling dust, from the middle outwards, with a soft edge
+    const u = io(cl((t - T.name) / (T.done - T.name))), half = u * 860, soft = Math.min(.5, 170 / (2 * half + 340)); grad.setAttribute('x1', MID - half - 170 * u); grad.setAttribute('x2', MID + half + 170 * u + .01); edge[0].setAttribute('offset', soft); edge[1].setAttribute('offset', 1 - soft); word.style.opacity = tag.style.opacity = cl(u / .22);
+    // the logo's own stars
+    stars.forEach((p, i) => { const q = cl((t - T.flick - .25 - i * .09) / .5), z = 1 - (1 - q) ** 3; p.style.opacity = z * (.78 + .22 * Math.sin(t * 1.7 + i * 1.9)); p.style.transform = `scale(${z.toFixed(3)})`; });
+    // dust
+    const d = Math.min(2, devicePixelRatio || 1), R = root.getBoundingClientRect(), z = R.width / (root.offsetWidth || R.width), W = R.width / z, H = R.height / z;
+    if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.setTransform(d, 0, 0, d, 0, 0);
+    const M = svg.getScreenCTM(), F = fly.getScreenCTM(), at = (m, X, Y) => [(m.a * X + m.c * Y + m.e - R.left) / z, (m.b * X + m.d * Y + m.f - R.top) / z], S = M.a / z / .25, w = at(F, ...DUST);
+    if (t < T.land && k > .02) { owe += dt * (30 + 80 * k); while (owe > 1) { owe--; add(w[0] + (rnd(n) - .5) * 14 * S, w[1] + (rnd(n + 50) - .5) * 14 * S, { vx: (rnd(n + 20) - .5) * 16 * S, vy: (6 + rnd(n + 30) * 22) * S, g: 14, l: .7 + rnd(n + 90) * .7 }); } }
+    if (t > T.flick + .16 && t < T.flick + .75) { owe += dt * 150; while (owe > 1) { owe--; const a = rnd(n + 40) * 2 - 1; add(w[0] + a * 12 * S, w[1] + 10 * S, { vx: a * 120 * S - 20 * S, vy: (10 + rnd(n + 30) * 30) * S, g: 95, l: .75 + rnd(n + 90) * .6 }); } }
+    if (u > 0 && u < 1) { owe += dt * 70; while (owe > 1) { owe--; const side = n % 2 ? 1 : -1, X = MID + side * half * .8; if (X > 10 && X < 1200) { const q = at(M, X, 490 + rnd(n + 60) * 110); add(q[0], q[1], { vx: side * 26 * S, vy: (rnd(n + 30) - .6) * 26 * S, g: 20, l: .45 + rnd(n + 90) * .5 }); } else n++; } }
+    c.globalCompositeOperation = 'lighter';
+    const g = cl((t - T.in) / .3) * (1 - cl((t - T.name - .3) / .7)); if (g > 0) { c.globalAlpha = g; c.drawImage(halo, w[0] - 36 * S, w[1] - 36 * S, 72 * S, 72 * S); }
+    c.fillStyle = '#FFF6E8';
+    for (let i = parts.length - 1; i >= 0; i--) { const p = parts[i]; p.a += dt; if (p.a > p.l) { parts.splice(i, 1); continue; } p.vy += p.g * S * dt; p.vx *= 1 - 1.6 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      const f = Math.min(1, p.a / .08) * (1 - p.a / p.l), tw = .75 + .25 * Math.sin(p.a * 14 + p.w); c.globalAlpha = f * tw; if (p.s) star(p.x, p.y, p.r * 2.6 * S); else { const q = p.r * 4.4 * S; c.drawImage(grain, p.x - q / 2, p.y - q / 2, q, q); } }
+    c.globalAlpha = 1; requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
 }
@@ -216,7 +232,8 @@ screen('c01', G1, 'Splash', {
     const root = app.querySelector('.spv'); if (root.querySelector('.spw-c')) splashLight(root.querySelector('.spw-c'), root.querySelector('.spw-l'));
     // client splash: the client's logo is drawn in, path by path, like BeaHub's (Triet 30 Dec)
     const art = root.querySelector('.spc-art'); if (art) fetch(art.dataset.src).then(r => r.text()).then(t => { art.innerHTML = t; requestAnimationFrame(() => { root.classList.add('go'); BHTheme.client === 'handy' ? handyMagic(root, art) : clientLight(root, art, BHTheme.client); }); }).catch(() => root.classList.add('go'));
-    const cs = !!art; later(() => { if (root.isConnected) root.classList.add('out'); }, cs ? 5400 : 4300); later(() => { if (root.isConnected) go('c02'); }, cs ? 5900 : 4800);
+    const cs = !!art, hf = cs && BHTheme.client === 'handy', end = hf ? 4500 : cs ? 5400 : 4300; later(() => { if (root.isConnected) root.classList.add('out'); }, end); later(() => { if (root.isConnected) go('c02'); }, end + 550);
+    new Image().src = `/assets/ph/${OBX_P.book}.jpg`; // the next page's photo, so it is there when the splash ends
   }
 });
 
