@@ -9116,3 +9116,6 @@ html body .cl-logo .cl-n small:empty{display:none}
 .spc-freya .a-wr{animation-delay:1.75s!important}
 .spc-freya.go .a-arch{animation-duration:1.1s,.6s;animation-delay:.15s,2.3s}
 @media (prefers-reduced-motion:reduce){.spc .spc-ch{animation:none;opacity:1;transform:none;filter:none}}
+/* Freya splash on a deep ground like BeaHub's (Triet 31 Dec): espresso-rust stage with a warm glow, logo in cream with copper arch */
+.spv.spw.spc-freya:not(#_x):not(#_y){--sp-ink:#F7E6DC;--sp-ink2:#D9935E;--sp-t:#F4D9C8;--sp-s:#CBAA9B;--sp-r:#D9935E;background:radial-gradient(90% 70% at 50% 44%,#4A2118 0%,#2B130E 52%,#170A08 100%)!important}
+.spv.spw.spc-freya::before{background:radial-gradient(42% 30% at 50% 42%,rgb(217 147 94/.22),transparent 70%)!important}

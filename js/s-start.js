@@ -110,7 +110,7 @@ function seqDraw(root, svg, client) {
   return ps;
 }
 // client splash light (Triet 30 Dec): like BeaHub's, a bright pen travels the logo's longest line while it is drawn, then sweeps across with a trail of sparks; a shine passes over the filled logo
-const SPL_LIGHT = { lunhata: ['255,236,180', '237,193,92', 1], freya: ['255,226,200', '200,131,74', 0], handy: ['255,246,225', '255,200,150', 1], kingston: ['255,214,232', '236,85,152', 1] };
+const SPL_LIGHT = { lunhata: ['255,236,180', '237,193,92', 1], freya: ['255,226,200', '210,140,90', 1], handy: ['255,246,225', '255,200,150', 1], kingston: ['255,214,232', '236,85,152', 1] };
 function clientLight(root, art, client) {
   const svg = art.querySelector('svg'), C = SPL_LIGHT[client]; if (!svg || !C || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const seq = seqDraw(root, svg, client), SB = seq && seq.length ? seq[seq.length - 1].start + seq[seq.length - 1].dur : 0;
