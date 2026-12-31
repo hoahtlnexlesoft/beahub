@@ -95,7 +95,7 @@
     handy: ['anim-handy.svg', '', 'Home · Office · Deep clean'], kingston: ['anim-kingston.svg', '', 'Manicure · Pedicure · Nail art'] }[q];
   const LOGOS = { lunhata: ['lunhata-mark.png', 'lunhata-mark.png', 'Lunhata', 'Head Spa'], freya: ['freya-mark.svg', 'freya-mark-light.svg', 'Freya Spa', 'Head Spa'],
     handy: ['handy-mark.png', 'handy-mark.png', 'Handy Fairies', ''], kingston: ['kingston.svg', 'kingston.svg', '', ''] }, LG = LOGOS[q];
-  const swapLogo = e => { if (!LG || !e.matches('svg[aria-label="BeaHub"]')) return false; const h = parseFloat(e.style.height) || 28, dark = !!e.closest('.si2-l,.lx-hero,.card.dark,.q-h,.pay,.hero'), x = document.createElement('span');
+  const swapLogo = e => { if (!LG || !e.matches('svg[aria-label="BeaHub"]')) return false; const h = parseFloat(e.style.height) || 28, dark = /^#fff(fff)?$/i.test(e.lastElementChild?.getAttribute('fill') || '') || !!e.closest('.si2-l,.lx-hero,.card.dark,.q-h,.pay,.hero,.obx-top,.apx-top,.ci4-hd,.ab3-top') /* white lettering, or a place that is always dark: the client's name turns white too (Triet 31 Dec: dark red name lost on the Welcome photo) */, x = document.createElement('span');
     x.className = (e.getAttribute('class') || '') + ' cl-logo cl-' + q + (dark ? ' cl-on-dark' : ''); x.setAttribute('role', 'img'); x.setAttribute('aria-label', THEMES[q][0]);
     x.style.setProperty('--lh', h + 'px');
     x.innerHTML = LG[2] ? `<img src="${LOGO_BASE + (dark ? LG[1] : LG[0])}" alt="" decoding="sync"><span class="cl-n"><b>${LG[2]}</b><small>${LG[3]}</small></span>` : `<img class="cl-word" src="${LOGO_BASE + LG[0]}" alt="" decoding="sync">`;

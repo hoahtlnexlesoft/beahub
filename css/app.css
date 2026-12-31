@@ -9079,3 +9079,12 @@ html body .cl-logo .cl-n small:empty{display:none}
 @media (prefers-reduced-motion:no-preference){.spc-handy .a-fly,.spc-handy .a-spark path{opacity:0}}
 .spc-handy .a-spark path{transform-box:fill-box;transform-origin:center}
 .spc-handy .spc-in{position:relative} /* above the ground glow, so the fairy is as white as the name */
+.spv.spw.spc-freya:not(#_x):not(#_y){--sp-ink:#F7E6DC;--sp-ink2:#D9935E;--sp-t:#F4D9C8;--sp-s:#CBAA9B;--sp-r:#D9935E;background:radial-gradient(90% 70% at 50% 44%,#4A2118 0%,#2B130E 52%,#170A08 100%)!important}
+.spv.spw.spc-freya::before{background:radial-gradient(42% 30% at 50% 42%,rgb(217 147 94/.22),transparent 70%)!important}
+/* a client's logo is a span, not the svg the layout rules name: on Welcome it pushes Intro to the right edge as BeaHub's does, and grows on iPad (Triet 31 Dec) */
+.obx-top>.cl-logo{margin-right:auto}
+@media (min-width:700px){body:not(.duo) :is(.obx-top,.apx-top) .cl-logo{--lh:38px!important}}
+body.duo.tab :is(.obx-top,.apx-top) .cl-logo{--lh:38px!important}
+/* on the gift card the top row's label style is for "GIFT CARD", not for the client's logo */
+html body .gb-prev>.gbc .gbc-top>.cl-logo:not(#_g):not(#_g2):not(#_g3){padding:0;margin:0;background:none;border-radius:0;text-transform:none;letter-spacing:0;--lh:26px!important}
+html body .gbc-top .cl-logo .cl-n:not(#_g):not(#_g2),html body .gbc-top .cl-logo .cl-n b:not(#_g):not(#_g2){text-transform:none;letter-spacing:0;opacity:1}

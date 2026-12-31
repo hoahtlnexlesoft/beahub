@@ -247,3 +247,4 @@ and publish every file that differs (patch mode) — not just the ones you touch
 ### Gift card hero (C59), 30 Dec
 Built from Triet's mockup: `assets/gift-blush.webp` (silk wave, white box, plum bow, two gold sparks) fills the card at 750/388; logo, price, recipient and the GIFT CARD pill are live text. The three designs share this layout.
 In a client theme drawn brand pictures move with the colour: put `data-brand` on the `<img>` (with `x,y,w,h` fractions for parts that keep their colour, like the gold sparks) and `js/theme.js` repaints it with the same rule as the CSS. Photos of people and salons never get it (Triet 30 Dec).
+Client logos: on a dark ground the name (and one-colour marks) turn white. `swapLogo` in `js/theme.js` does it when the BeaHub lettering there is #fff or the logo sits in one of the always-dark places it lists; add a new dark place to that list. The logo is a span, so a layout rule written for `>svg` must name `.cl-logo` too (Triet 31 Dec).
